@@ -869,24 +869,45 @@ class FileHandler:
             self.thread_delete(self._dropped_dir)
             self._dropped_dir = None
 
-    def keep_copy(self, path: str) -> str:
+    def keep_copy(self, path: str, link: bool = False) -> str:
         """Copy the file at <path> to a temporary folder of the book's
-        own, and return the copy's path; raises OSError.
+        own, and return the copy's path; raises OSError.  With <link>,
+        the copy is a hard link to the file where the disk allows one.
 
         For a page dropped into the archive editor from another MComix:
         the file is that one's, unpacked into a folder it deletes when
-        its book closes, which may be before this book is written.  The
-        copies go when this book closes, as its unpacked pages do.  Each
-        gets a folder of its own, so that two pages of one name, from
-        two books or two folders of one, are both kept.
+        its book closes, which may be before this book is written.  And
+        for a page dragged out of it, linked: a program that moves the
+        file it is given takes the link, not the page's file.  The
+        copies go when this book closes, as its unpacked pages do, or
+        with forget_copies().  Each gets a folder of its own, so that
+        two pages of one name, from two books or two folders of one,
+        are both kept.
         """
         if self._dropped_dir is None:
             self._dropped_dir = tempfile.mkdtemp(
                 prefix='mcomix.', suffix=os.sep, dir=unpack_folder())
         folder = tempfile.mkdtemp(dir=self._dropped_dir)
         copy = os.path.join(folder, os.path.basename(path))
+        if link:
+            try:
+                os.link(path, copy)
+                return copy
+            except OSError:
+                # Another disk, or a file system with no hard links.
+                pass
         shutil.copyfile(path, copy)
         return copy
+
+    def forget_copies(self, copies: "Iterable[str]") -> None:
+        """Delete copies keep_copy() made that nothing needs now."""
+        if self._dropped_dir is None:
+            return
+        for copy in copies:
+            folder = os.path.dirname(copy)
+            if os.path.dirname(folder) == os.path.normpath(
+                    self._dropped_dir):
+                shutil.rmtree(folder, ignore_errors=True)
 
     def _initialize_fileprovider(self, path: str | list[str],
                                  keep_fileprovider: bool) -> str:

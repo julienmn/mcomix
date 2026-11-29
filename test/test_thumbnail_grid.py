@@ -133,18 +133,51 @@ class ThumbnailGridViewTest(MComixTest):
                 self.assertFalse(
                     provider.ref_formats().contain_gtype(Gdk.FileList))
 
-    def test_a_drag_carrying_files_only_copies_them(self):
-        """A file manager that took a move would take the page's file
-        out from under the book."""
+    def _controllers(self, widget, kind):
+        controllers = widget.observe_controllers()
+        return [controllers.get_item(i)
+                for i in range(controllers.get_n_items())
+                if isinstance(controllers.get_item(i), kind)]
+
+    def test_a_drag_carrying_files_copies_or_moves_them(self):
+        """A copy unless SHIFT is held; and a reordering is still a
+        move, which the cells take and show the move cursor for, where
+        a target that took copies too made a copy of it."""
         self.view.set_reorderable(True)
         self.view.files_to_drag = lambda position: []
         cell = next(iter(self.view._each_cell()))
         self.view._decorate_cell(cell)
-        controllers = cell.observe_controllers()
-        sources = [controllers.get_item(i)
-                   for i in range(controllers.get_n_items())
-                   if isinstance(controllers.get_item(i), Gtk.DragSource)]
-        self.assertEqual(Gdk.DragAction.COPY, sources[-1].get_actions())
+        self.assertEqual(Gdk.DragAction.MOVE | Gdk.DragAction.COPY,
+                         self._controllers(cell, Gtk.DragSource)[-1]
+                         .get_actions())
+        self.assertEqual(Gdk.DragAction.MOVE,
+                         self._controllers(cell, Gtk.DropTarget)[-1]
+                         .get_actions())
+
+    def test_files_dropped_may_be_moved_here(self):
+        self.view.accept_dropped_files(lambda paths, position: True)
+        self.assertEqual(Gdk.DragAction.COPY | Gdk.DragAction.MOVE,
+                         self._controllers(self.view, Gtk.DropTarget)[-1]
+                         .get_actions())
+
+    def test_a_drag_says_whether_its_files_were_moved_away(self):
+        """A move this view's own cells took is a reordering; any other
+        took the files."""
+        ended = []
+        self.view.files_drag_ended = \
+            lambda moved, reordered: ended.append((moved, reordered))
+        cell = next(iter(self.view._each_cell()))
+        self.view._reorder_prepare(None, 0.0, 0.0, cell)
+        self.view._files_drag_end(None, None, True)
+        self.view._reorder_prepare(None, 0.0, 0.0, cell)
+        self.view._files_drag_end(None, None, False)
+        self.view._reorder_prepare(None, 0.0, 0.0, cell)
+        self.assertTrue(self.view._move_dragged(0, 2))
+        self.view._files_drag_end(None, None, True)
+        # The next drag is no reordering until it is dropped on a cell.
+        self.view._files_drag_end(None, None, True)
+        self.assertEqual([(True, False), (False, False), (False, True),
+                          (True, False)], ended)
 
     def _drop(self, local):
         drop = unittest.mock.Mock()

@@ -4,6 +4,7 @@ import os
 import weakref
 from gi.repository import Gdk, GdkPixbuf, Gio, Gtk
 
+from mcomix import log
 from mcomix import widgets
 from mcomix import image_tools
 from mcomix import preview
@@ -48,9 +49,14 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         self._grid.set_reorderable(True)
         self._grid.about_to_reorder = lambda: self._edit_dialog.record_change()
         # Pages dragged to another MComix's editor, or a file manager,
-        # are copied there; pages and pictures dropped from them are
-        # added.
+        # are copied there, or moved with SHIFT held; pages and pictures
+        # dropped from them are added.
         self._grid.files_to_drag = self._files_to_drag
+        self._grid.files_drag_ended = self._files_drag_ended
+        #: The entries the drag under way carries, and the copies of
+        #: their files it offers.
+        self._dragged: list[thumbnail_list.ThumbnailItem] = []
+        self._drag_copies: list[str] = []
         self._grid.accept_dropped_files(self._files_dropped)
         clicks = Gtk.GestureClick()
         clicks.set_button(3)
@@ -224,13 +230,20 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         """The files a drag from the page at <position> offers another
         program: every page selected, where it is one of them, or that
         page alone.  A page not unpacked yet is left out: there is no
-        file to copy until there is."""
+        file to copy until there is.
+
+        Each is a link to the page's file, or a copy of it, that the
+        book keeps until it closes: a file manager that moves the file
+        it is given takes that, and leaves the page's own file to the
+        book, which the editor may still have to write or put back.
+        """
         if self._grid.selection.is_selected(position):
             items = self._grid.get_selected_items()
         else:
             item = self._grid.get_item(position)
             items = [item] if item is not None else []
-        paths = []
+        paths: list[str] = []
+        dragged = []
         for item in items:
             path = item.uid
             assert isinstance(path, str)
@@ -239,9 +252,36 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             except KeyError:
                 # Imported: a file of its own, there or not.
                 ready = os.path.isfile(path)
-            if ready:
-                paths.append(path)
+            if not ready:
+                continue
+            try:
+                paths.append(self._window.filehandler.keep_copy(
+                    path, link=True))
+            except OSError as error:
+                log.warning(_('! Could not read %s'), path)
+                log.debug('%s', error)
+                continue
+            dragged.append(item)
+        self._dragged, self._drag_copies = dragged, paths
         return paths
+
+    def _files_drag_ended(self, moved: bool, reordered: bool) -> None:
+        """Take the pages out that another program moved away, with an
+        undo; and after a reordering, drop the copies of their files
+        that nothing was given.  Any other drag leaves its copies to the
+        book, for a program that copies a file after its drop."""
+        dragged, copies = self._dragged, self._drag_copies
+        self._dragged, self._drag_copies = [], []
+        if reordered:
+            self._window.filehandler.forget_copies(copies)
+        if not moved or not dragged:
+            return
+        positions = [position for position, item
+                     in enumerate(self._grid.each_item())
+                     if any(item is gone for gone in dragged)]
+        if positions:
+            self._edit_dialog.record_change()
+            self._grid.remove_positions(positions)
 
     def _files_dropped(self, paths: list[str], position: int) -> bool:
         return self._edit_dialog.import_dropped(paths, position)

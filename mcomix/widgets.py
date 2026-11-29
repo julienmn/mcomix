@@ -647,11 +647,12 @@ class DragReorderable:
         source.set_actions(Gdk.DragAction.MOVE)
         source.connect('prepare', self._reorder_prepare, cell)
         cell.add_controller(source)
-        # Copy as well as move: a view whose drag also carries files
-        # offers them to be copied only (see ThumbnailGridView), and
-        # its reordering is then a copying drag.
-        target = Gtk.DropTarget.new(
-            str, Gdk.DragAction.MOVE | Gdk.DragAction.COPY)
+        # A move only, which is what a reordering is: a view whose drag
+        # also carries files offers them to be copied too (see
+        # ThumbnailGridView), and a target that took copies as well
+        # would make a copy of its reordering, and show the copy
+        # cursor for it.
+        target = Gtk.DropTarget.new(str, Gdk.DragAction.MOVE)
         target.connect('accept', self._reorder_accept)
         target.connect('drop', self._reorder_drop, cell)
         cell.add_controller(target)

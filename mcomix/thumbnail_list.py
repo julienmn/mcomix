@@ -781,10 +781,19 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
         #: for its undo.
         self.about_to_reorder: "Callable[[], None] | None" = None
         #: The files a drag from the entry at a position carries, for
-        #: another program to copy; None, or nothing returned, carries
-        #: none.  Set before the view is shown: the cells' drag sources
-        #: are made to copy only when it is.
+        #: another program to copy, or to move with SHIFT held; None,
+        #: or nothing returned, carries none.  Set before the view is
+        #: shown: the cells' drag sources offer a copy only when it is.
+        #: The files are the view owner's to keep: a program that moves
+        #: them takes them away.
         self.files_to_drag: "Callable[[int], list[str]] | None" = None
+        #: Called once a drag that may have carried files has ended,
+        #: with whether another program moved them away and whether the
+        #: drag was a reordering of this view's own instead.
+        self.files_drag_ended: "Callable[[bool, bool], None] | None" = None
+        #: Whether the drag under way has been dropped here, as a
+        #: reordering.
+        self._reordered_by_drag = False
         #: What files dropped from another program are handed to, with
         #: the position they go in at; see accept_dropped_files().
         self._files_dropped: "Callable[[list[str], int], bool] | None" = None
@@ -861,16 +870,19 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
         if source is not None:
             source.connect('drag-begin', self._reorder_begin, cell)
             if self.files_to_drag is not None:
-                # Never a move: a file manager that moved a page's file
-                # would take it out from under the book.
-                source.set_actions(Gdk.DragAction.COPY)
+                # A copy for another program unless SHIFT is held; a
+                # reordering is still a move, which is what the cells'
+                # targets take.
+                source.set_actions(Gdk.DragAction.MOVE | Gdk.DragAction.COPY)
+                source.connect('drag-end', self._files_drag_end)
 
     def _reorder_prepare(self, source: "Gtk.DragSource | None", x: float,
                          y: float, cell: Gtk.Widget
                          ) -> "Gdk.ContentProvider | None":
         """The reordering drag, carrying the files of the entries
         dragged as well where files_to_drag names any, for another
-        program to copy."""
+        program to copy or move."""
+        self._reordered_by_drag = False
         provider = super()._reorder_prepare(source, x, y, cell)
         if provider is None or self.files_to_drag is None:
             return provider
@@ -882,6 +894,15 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
         return Gdk.ContentProvider.new_union(
             [provider, Gdk.ContentProvider.new_for_value(files)])
 
+    def _files_drag_end(self, source: "Gtk.DragSource | None",
+                        drag: "Gdk.Drag | None", delete_data: bool) -> None:
+        """Tell files_drag_ended how the drag ended: a move that this
+        view's own cells took is a reordering, and any other is one
+        that took the files away."""
+        reordered, self._reordered_by_drag = self._reordered_by_drag, False
+        if self.files_drag_ended is not None:
+            self.files_drag_ended(delete_data and not reordered, reordered)
+
     def accept_dropped_files(
             self, dropped: "Callable[[list[str], int], bool]") -> None:
         """Hand files dropped from another program to <dropped>, with
@@ -892,7 +913,9 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
         one from elsewhere in this process is no business of this view.
         """
         self._files_dropped = dropped
-        target = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
+        # A move as well, for another MComix to take its pages out.
+        target = Gtk.DropTarget.new(
+            Gdk.FileList, Gdk.DragAction.COPY | Gdk.DragAction.MOVE)
         target.connect('accept', self._files_accept)
         target.connect('drop', self._files_drop)
         self.add_controller(target)
@@ -930,6 +953,7 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
         self.store.insert(min(position, self.store.get_n_items()), item)
 
     def _move_dragged(self, source: int, destination: int) -> bool:
+        self._reordered_by_drag = True
         return self.move_item(source, destination)
 
     def _reorder_begin(self, source: Gtk.DragSource, drag: Gdk.Drag,

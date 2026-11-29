@@ -739,12 +739,81 @@ class EditArchiveDialogTest(MComixTest):
             lambda: all(handler.file_is_available(page) for page in pages)))
         area = self.dialog._image_area
         area._grid.select_positions([0, 2])
-        self.assertEqual([pages[0], pages[2]], area._files_to_drag(2))
-        self.assertEqual([pages[1]], area._files_to_drag(1))
+        offered = area._files_to_drag(2)
+        self.assertEqual([os.path.basename(pages[0]),
+                          os.path.basename(pages[2])],
+                         [os.path.basename(path) for path in offered])
+        # Not the pages' own files, which a program moving them would
+        # take from the book; their pictures all the same.
+        for page, path in zip((pages[0], pages[2]), offered):
+            self.assertNotEqual(page, path)
+            with open(page, 'rb') as one, open(path, 'rb') as other:
+                self.assertEqual(one.read(), other.read())
+        self.assertEqual([os.path.basename(pages[1])],
+                         [os.path.basename(path)
+                          for path in area._files_to_drag(1)])
         # Not unpacked yet, a page has no file to copy.
         with unittest.mock.patch.object(handler, 'file_is_available',
                                         return_value=False):
             self.assertEqual([], area._files_to_drag(1))
+
+    def _dragged_out(self, positions, moved, reordered):
+        """Drag the pages at <positions> out, and end the drag as
+        <moved> and <reordered> say; the files offered."""
+        handler = self.window.filehandler
+        pages = self._pages()
+        self.assertTrue(wait_for(
+            lambda: all(handler.file_is_available(page) for page in pages)))
+        area = self.dialog._image_area
+        area._grid.select_positions(positions)
+        offered = area._files_to_drag(positions[0])
+        self.assertEqual(len(positions), len(offered))
+        area._files_drag_ended(moved, reordered)
+        return offered
+
+    def test_pages_moved_away_leave_the_book_with_an_undo(self):
+        self._load()
+        before = self._pages()
+        self.assertGreater(len(before), 2, 'the fixture has too few pages')
+        self._dragged_out([0, 2], True, False)
+        self.assertEqual([before[1]] + before[3:], self._pages())
+        for page in before:
+            self.assertTrue(os.path.isfile(page),
+                            'a page\'s own file went with the move')
+        self.assertTrue(self.dialog.undo())
+        self.assertEqual(before, self._pages())
+
+    def test_a_drag_copied_from_leaves_its_copies_and_pages(self):
+        """A file manager may copy a file after the drop has ended."""
+        self._load()
+        before = self._pages()
+        offered = self._dragged_out([1], False, False)
+        self.assertEqual(before, self._pages())
+        for path in offered:
+            self.assertTrue(os.path.isfile(path))
+        self.assertFalse(self.dialog.undo(), 'a change to undo')
+
+    def test_a_reordering_drops_the_copies_it_made(self):
+        self._load()
+        offered = self._dragged_out([0, 1], False, True)
+        for path in offered:
+            self.assertFalse(os.path.exists(path))
+
+    def test_a_copy_kept_to_offer_is_a_link_where_the_disk_allows(self):
+        source = os.path.join(self.tmp_dir, 'x.png')
+        shutil.copyfile(get_testfile_path('images', 'blue.png'), source)
+        handler = self.window.filehandler
+        copy = handler.keep_copy(source, link=True)
+        with open(source, 'rb') as one, open(copy, 'rb') as other:
+            self.assertEqual(one.read(), other.read())
+        if os.stat(source).st_dev == os.stat(os.path.dirname(copy)).st_dev:
+            self.assertTrue(os.path.samefile(source, copy))
+        with unittest.mock.patch('os.link', side_effect=OSError):
+            copy = handler.keep_copy(source, link=True)
+        self.assertFalse(os.path.samefile(source, copy))
+        handler.forget_copies([copy, source])
+        self.assertFalse(os.path.exists(copy))
+        self.assertTrue(os.path.isfile(source), 'not a copy of its own')
 
     def test_f2_asks_for_a_name_for_the_page_selected(self):
         """The key a file manager renames with, on the list that shows
