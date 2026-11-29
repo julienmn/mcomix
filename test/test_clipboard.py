@@ -6,6 +6,7 @@ copied turned, a flipped one flipped, and a two-page spread is joined
 along the axis the view lays it out on, in the order it shows it.
 """
 
+import unittest.mock
 from types import SimpleNamespace
 
 from . import MComixTest, pixel, solid_pixbuf
@@ -205,3 +206,20 @@ class ClipboardTest(MComixTest):
                 [box.Box((4, 6), (0, 0)), box.Box((4, 6), (0, 6))]))
 
 # vim: expandtab:sw=4:ts=4
+
+
+class ClipboardFormatsTest(MComixTest):
+
+    """What copy() offers, as another program reads it."""
+
+    def test_the_page_is_offered_as_a_picture_and_as_text(self):
+        """A GdkMemoryTexture was offered as just that, and GTK turns
+        only a GdkTexture into image/png: another program could paste
+        the path and never the picture."""
+        clipboard = Clipboard.__new__(Clipboard)
+        clipboard._clipboard = unittest.mock.Mock()
+        clipboard.copy('/books/page.png', solid_pixbuf(4, 3, 0x336699FF))
+        provider, = clipboard._clipboard.set_content.call_args.args
+        mime_types = provider.ref_formats().union_serialize_mime_types()
+        self.assertTrue(mime_types.contain_mime_type('image/png'))
+        self.assertTrue(mime_types.contain_mime_type('text/plain'))

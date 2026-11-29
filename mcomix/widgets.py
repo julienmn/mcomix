@@ -372,6 +372,19 @@ def display() -> Gdk.Display:
     return opened
 
 
+def content(gtype: GObject.GType, value: "GObject.Object | Gio.File"
+            ) -> Gdk.ContentProvider:
+    """What offers <value>, to another program too, as a <gtype>.
+
+    Gdk.ContentProvider.new_for_value() offers an object as its own
+    class, such as GdkMemoryTexture or GLocalFile, and GTK turns only
+    the classes its serializers are registered for, GdkTexture and
+    GFile, into the image/png and text/uri-list another program reads:
+    a page copied, or a thumbnail dragged away, offered it nothing.
+    """
+    return Gdk.ContentProvider.new_for_value(GObject.Value(gtype, value))
+
+
 def menu_label(text: str) -> str:
     """<text> as a menu item's label, with nothing read as a mnemonic.
 

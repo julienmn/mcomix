@@ -20,6 +20,7 @@ from mcomix import constants
 from mcomix import thumbbar
 from mcomix import bookmark_backend
 from mcomix import theme
+from mcomix import widgets
 from mcomix.preferences import prefs
 
 
@@ -158,13 +159,17 @@ class ThumbnailSidebarTest(MComixTest):
         self.sidebar.load_thumbnails()
         self._hover(2)
         offered = []
+        content = widgets.content
         with unittest.mock.patch.object(
-                Gdk.ContentProvider, 'new_for_value',
-                side_effect=lambda value: offered.append(value) or 'provider'):
-            self.assertEqual('provider', self.sidebar._drag_prepare(
-                unittest.mock.Mock(), 0, 0))
+                widgets, 'content', side_effect=lambda gtype, value:
+                offered.append(value) or content(gtype, value)):
+            provider = self.sidebar._drag_prepare(unittest.mock.Mock(), 0, 0)
         self.assertEqual([self.window.imagehandler.get_path_to_page(3)],
                          [value.get_path() for value in offered])
+        # As a file manager reads it: offered as a GLocalFile, the file
+        # was nothing GTK could hand another program.
+        self.assertTrue(provider.ref_formats().union_serialize_mime_types()
+                        .contain_mime_type('text/uri-list'))
 
     def test_a_thumbnail_dragged_carries_its_picture(self):
         """The drag's icon is the thumbnail being dragged.  Asking the

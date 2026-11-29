@@ -3,7 +3,7 @@
 import functools
 import os
 
-from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk
+from gi.repository import Gdk, GdkPixbuf, Gio, GLib, GObject, Gtk
 
 from mcomix.preferences import prefs
 
@@ -437,7 +437,8 @@ class ThumbnailSidebar(Gtk.ScrolledWindow, widgets.Releasable):
             return None
         # A Gio.File is what the other end reads a text/uri-list from;
         # there is no URI left to spell out by hand.
-        return Gdk.ContentProvider.new_for_value(Gio.File.new_for_path(path))
+        return widgets.content(GObject.type_from_name('GFile'),
+                               Gio.File.new_for_path(path))
 
     def _drag_begin(self, source: Gtk.DragSource, drag: Gdk.Drag) -> None:
         """Set the hotspot for the cursor at the top left corner of the

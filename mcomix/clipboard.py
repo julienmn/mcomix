@@ -35,8 +35,8 @@ class Clipboard:
         # pastes to take the one it understands.
         self._clipboard.set_content(Gdk.ContentProvider.new_union([
             Gdk.ContentProvider.new_for_value(text),
-            Gdk.ContentProvider.new_for_value(
-                image_tools.pixbuf_to_texture(pixbuf)),
+            widgets.content(Gdk.Texture.__gtype__,
+                            image_tools.pixbuf_to_texture(pixbuf)),
         ]))
 
     def copy_page(self, *args: object) -> None:
