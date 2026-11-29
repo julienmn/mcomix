@@ -123,12 +123,32 @@ class LanguageTest(MComixTest):
         # generated; setlocale() answers that with locale.Error.
         prefs['language'] = 'auto'
         portability.get_default_locale = lambda: 'fr_FR'
-        with unittest.mock.patch.object(
-                locale, 'setlocale',
-                side_effect=locale.Error('unsupported locale setting')):
+        refused = locale.Error('unsupported locale setting')
+        with unittest.mock.patch.object(locale, 'setlocale',
+                                        side_effect=refused) as setlocale:
             i18n.install_gettext()
+        setlocale.assert_called_once_with(locale.LC_ALL, '')
         # The C locale only decides formatting, so the language survives.
         self.assertEqual('fr_FR', i18n.get_language())
+
+    def test_the_catalogue_of_the_language_is_loaded(self):
+        """The interface is translated from the catalogue the language
+        names, each context apart, and GTK is told the language."""
+        i18n.install_gettext('de')
+        self.assertEqual('Keine Kopien gefunden.', i18n._('No copies found.'))
+        self.assertEqual('Schl_ießen', i18n.pgettext('File menu', '_Close'))
+        self.assertEqual('de', os.environ['LANGUAGE'])
+
+    def test_a_locale_takes_the_catalogue_of_its_language(self):
+        prefs['language'] = 'auto'
+        portability.get_default_locale = lambda: 'de_AT.UTF-8'
+        i18n.install_gettext()
+        self.assertEqual('Keine Kopien gefunden.', i18n._('No copies found.'))
+
+    def test_a_language_without_a_catalogue_stays_english(self):
+        i18n.install_gettext('de')
+        i18n.install_gettext('xx')
+        self.assertEqual('No copies found.', i18n._('No copies found.'))
 
     def test_rtl_languages(self):
         for language in ('he', 'fa', 'he_IL', 'fa_IR', 'he.UTF-8', 'he@quot'):
@@ -266,5 +286,35 @@ class ToUnicodeTest(unittest.TestCase):
         for text in (self.GERMAN, self.FRENCH):
             with self.subTest(text=text[:10]):
                 self.assertEqual(text, i18n.to_unicode(text.encode('cp1252')))
+
+    def test_text_to_bytes(self):
+        self.assertEqual(b'Gr\xc3\xb6\xc3\x9fe', i18n.to_utf8('Größe'))
+        self.assertEqual(b'Gr\xf6\xdfe', i18n.to_utf8(b'Gr\xf6\xdfe'))
+
+    def test_a_name_not_in_utf_8_is_shown_with_replacement_marks(self):
+        """A file name the system could not decode keeps its bytes as
+        surrogates, which GTK refuses to draw."""
+        self.assertEqual('Größe', i18n.to_display_string('Größe'))
+        self.assertEqual('Gr\ufffd\ufffde', i18n.to_display_string(
+            b'Gr\xf6\xdfe'.decode('utf-8', 'surrogateescape')))
+
+
+class BestDecodingTest(unittest.TestCase):
+
+    def test_the_largest_share_of_letters_wins(self):
+        """A share, not a count: UTF-8 read as Windows-1252 makes twice
+        the letters and signs, and so more letters than UTF-8 itself."""
+        text = 'Größe, mañana, déjà vu'
+        self.assertEqual('utf-8', i18n.best_decoding(
+            [text.encode('utf-8')], ['cp1252', 'utf-8']))
+
+    def test_a_tie_goes_to_the_one_named_first(self):
+        for candidates in (['cp1252', 'latin-1'], ['latin-1', 'cp1252']):
+            with self.subTest(candidates=candidates):
+                self.assertEqual(candidates[0], i18n.best_decoding(
+                    [b'caf\xe9'], candidates))
+
+    def test_none_that_reads_every_item(self):
+        self.assertIsNone(i18n.best_decoding([b'\xff'], ['utf-8', 'ascii']))
 
 # vim: expandtab:sw=4:ts=4
