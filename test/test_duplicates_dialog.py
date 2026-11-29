@@ -110,6 +110,20 @@ class FindDuplicatesTest(_LibraryWindowTest):
             self.assertTrue(os.path.isfile(path), msg=path)
         self.assertEqual([], found.ticked())
 
+    @unittest.skipIf(os.name == 'nt', 'a symbolic link needs a privilege')
+    def test_a_link_to_a_book_is_no_copy(self):
+        """A symbolic link to a book is not listed, even where it was
+        added first, so the copies ticked are real ones."""
+        link = os.path.join(self.tmp_dir, 'link.cbz')
+        os.symlink(self.first, link)
+        found = self._found(link, self.first)
+        self.assertEqual({}, found._ticks)
+        found.destroy()
+        pump()
+        found = self._found(link, self.first, self.same)
+        self.assertEqual({self._id(self.first), self._id(self.same)},
+                         set(found._ticks))
+
     def _ticks(self, found):
         return {path: found._ticks[self._id(path)].get_active()
                 for path in (self.first, self.same, self.longer)}

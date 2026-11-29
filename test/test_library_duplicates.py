@@ -2,9 +2,11 @@
 
 import hashlib
 import io
+import os
 import random
 import threading
 import time
+import unittest
 
 from PIL import Image, ImageOps
 
@@ -243,3 +245,39 @@ class ToKeepTest(MComixTest):
                      fingerprint.Sample(b'', b'', 1, 1),)),
                  2: fingerprint.Fingerprint(500, 0, 12, ())}
         self.assertEqual(1, duplicates.to_keep((1, 2), books))
+
+
+@unittest.skipIf(os.name == 'nt', 'a symbolic link needs a privilege')
+class OtherWaysInTest(MComixTest):
+
+    def _paths(self, *names):
+        return {book: os.path.join(self.tmp_dir, name)
+                for book, name in enumerate(names, 1)}
+
+    def test_a_link_to_another_book(self):
+        """A link to a book listed is left out, whatever its place, and
+        so is one through a linked folder; a link to a file not listed
+        is not."""
+        os.mkdir(os.path.join(self.tmp_dir, 'shelf'))
+        for name in ('a.cbz', 'b.cbz', 'shelf/c.cbz'):
+            open(os.path.join(self.tmp_dir, name), 'wb').close()
+        for target, link in (('a.cbz', 'to-a.cbz'), ('b.cbz', 'to-b.cbz'),
+                             ('shelf', 'linked')):
+            os.symlink(os.path.join(self.tmp_dir, target),
+                       os.path.join(self.tmp_dir, link))
+        books = self._paths('to-a.cbz', 'a.cbz', 'linked/c.cbz',
+                            'shelf/c.cbz', 'to-b.cbz')
+        self.assertEqual({1, 3}, duplicates.other_ways_in(books))
+
+    def test_a_library_in_a_linked_folder(self):
+        """Where every path to a file goes through a link, the first
+        stays."""
+        os.mkdir(os.path.join(self.tmp_dir, 'shelf'))
+        open(os.path.join(self.tmp_dir, 'shelf', 'a.cbz'), 'wb').close()
+        os.symlink(os.path.join(self.tmp_dir, 'shelf'),
+                   os.path.join(self.tmp_dir, 'one'))
+        os.symlink(os.path.join(self.tmp_dir, 'shelf'),
+                   os.path.join(self.tmp_dir, 'two'))
+        books = self._paths('two/a.cbz', 'one/a.cbz')
+        self.assertEqual({2}, duplicates.other_ways_in(books))
+        self.assertEqual(set(), duplicates.other_ways_in({1: books[1]}))

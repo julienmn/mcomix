@@ -124,6 +124,9 @@ class DuplicatesDialog(Dialog):
         self._done = 0
         self._total = 0
         self._comparing = False
+        #: How many books are read, once the thread knows: all but the
+        #: other ways in to a file through a symbolic link.
+        self._searched = len(self._books)
         #: The groups found, each book with its tick, once they are.
         self._ticks: dict[int, Gtk.CheckButton] = {}
         #: The book of each row listed.
@@ -171,8 +174,12 @@ class DuplicatesDialog(Dialog):
 
     def _run(self) -> None:
         """Read the books and compare them; on the thread."""
+        others = duplicates.other_ways_in(self._books)
+        books = {book: path for book, path in self._books.items()
+                 if book not in others}
+        self._searched = len(books)
         found = fingerprint.update(
-            self._books, self._backend.fingerprints(),
+            books, self._backend.fingerprints(),
             self._backend.store_fingerprint, self._stop, self._progress,
             prefs['max threads'])
         self._comparing = True
@@ -350,7 +357,7 @@ class DuplicatesDialog(Dialog):
         self._thread.join()
         self.finished = True
         self._bar.set_visible(False)
-        stopped = len(found) < len(self._books)
+        stopped = len(found) < self._searched
         if not groups:
             text = _('No copies found.')
         else:
@@ -361,8 +368,8 @@ class DuplicatesDialog(Dialog):
             text += ' ' + i18n.get_translation().ngettext(
                 'Stopped with %d book not yet read.',
                 'Stopped with %d books not yet read.',
-                len(self._books) - len(found)) % (
-                    len(self._books) - len(found))
+                self._searched - len(found)) % (
+                    self._searched - len(found))
         self._status.set_text(text)
 
         if groups:

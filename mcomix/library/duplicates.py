@@ -29,6 +29,7 @@ import dataclasses
 import enum
 import itertools
 import operator
+import os
 import threading
 
 from collections.abc import Callable, Iterable, Mapping, Sequence
@@ -141,6 +142,28 @@ def to_keep(books: Sequence[int],
         area = cover.width * cover.height if cover is not None else 0
         return made.pages, area, -made.size
     return max(books, key=rank)
+
+
+def other_ways_in(books: Mapping[int, str]) -> set[int]:
+    """The books of <books> (id to path) whose paths lead through a
+    symbolic link to the file of another of them.
+
+    A link takes no room and was made on purpose, so it is no copy to
+    offer for the trash.  Of the paths to one file, the one through no
+    link is not among these, or the first by id where every one goes
+    through a link, as where the library lies in a linked folder."""
+    ways: dict[str, list[int]] = {}
+    for book in sorted(books):
+        real = os.path.normcase(os.path.realpath(books[book]))
+        ways.setdefault(real, []).append(book)
+    others: set[int] = set()
+    for real, found in ways.items():
+        if len(found) > 1:
+            kept = next((book for book in found
+                         if os.path.normcase(books[book]) == real),
+                        found[0])
+            others.update(book for book in found if book != kept)
+    return others
 
 
 class _Joins:
