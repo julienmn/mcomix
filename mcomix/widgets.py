@@ -666,6 +666,14 @@ class DragReorderable:
         prefix = self._REORDER_TYPE + ':'
         if not isinstance(value, str) or not value.startswith(prefix):
             return False
+        # The position travels as plain text, which GTK offers to every
+        # program as text/plain, and a cell takes text from any of
+        # them: a page dragged out of another MComix would move this
+        # view's entry at the position it named.  Only a drag this
+        # process started is one of its own reorderings.
+        drop = target.get_current_drop() if target is not None else None
+        if drop is not None and drop.get_drag() is None:
+            return False
         if not self._may_reorder():
             return False
         try:

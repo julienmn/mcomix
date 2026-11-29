@@ -202,6 +202,26 @@ class DragReorderableTest(MComixTest):
                     view._reorder_drop(None, value, 0.0, 0.0, self._cell(1)))
         self.assertEqual([], view.moved)
 
+    def test_a_drag_from_another_program_moves_nothing(self):
+        """The position is plain text, which a cell would take from
+        any program: dropped from a second MComix, it moved this view's
+        entry at the position named."""
+        view = _Reorderable()
+        target = unittest.mock.Mock()
+        target.get_current_drop.return_value.get_drag.return_value = None
+        self.assertFalse(view._reorder_drop(
+            target, 'application/x-mcomix-test-position:3', 0.0, 0.0,
+            self._cell(1)))
+        self.assertEqual([], view.moved)
+
+        # The same drop, started here, moves the entry.
+        target.get_current_drop.return_value.get_drag.return_value = \
+            unittest.mock.Mock()
+        self.assertTrue(view._reorder_drop(
+            target, 'application/x-mcomix-test-position:3', 0.0, 0.0,
+            self._cell(1)))
+        self.assertEqual([(3, 1)], view.moved)
+
 
 class MenuClickTest(MComixTest):
 
