@@ -2,7 +2,7 @@
 
 import os
 import weakref
-from gi.repository import Gdk, GdkPixbuf, Gio, Gtk
+from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk
 
 from mcomix import log
 from mcomix import widgets
@@ -19,6 +19,11 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from mcomix import edit_dialog as edit_dialog_module
     from mcomix import main
+
+
+#: The name a picture pasted into the editor is given; the page is
+#: named after the book when the archive is written.
+_PASTED_NAME = 'pasted.png'
 
 
 class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
@@ -113,6 +118,8 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         actions = Gio.SimpleActionGroup()
         for name, activated in (('rename', self._rename_page),
                                 ('save', self._save_page),
+                                ('copy', self._copy_pages),
+                                ('paste', self._paste),
                                 ('remove', self._remove_pages),
                                 ('select-all', self._select_all),
                                 ('undo', self._undo),
@@ -126,6 +133,8 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         pages = Gio.Menu()
         pages.append(_('Re_name page...'), 'imagearea.rename')
         pages.append(_('_Save page as...'), 'imagearea.save')
+        pages.append(_('_Copy pages'), 'imagearea.copy')
+        pages.append(_('_Paste'), 'imagearea.paste')
         pages.append(_('Remove from archive'), 'imagearea.remove')
         pages.append(_('Select _All'), 'imagearea.select-all')
         model.append_section(None, pages)
@@ -242,6 +251,13 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         else:
             item = self._grid.get_item(position)
             items = [item] if item is not None else []
+        self._dragged, self._drag_copies = self._copies_of(items)
+        return self._drag_copies
+
+    def _copies_of(self, items: list[thumbnail_list.ThumbnailItem]
+                   ) -> tuple[list[thumbnail_list.ThumbnailItem], list[str]]:
+        """The entries of <items> whose files are there, and a link to
+        each file or a copy of it (FileHandler.keep_copy())."""
         paths: list[str] = []
         dragged = []
         for item in items:
@@ -262,8 +278,66 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
                 log.debug('%s', error)
                 continue
             dragged.append(item)
-        self._dragged, self._drag_copies = dragged, paths
-        return paths
+        return dragged, paths
+
+    def _copy_pages(self, *args: object) -> None:
+        """Put the pages selected on the clipboard, as files for another
+        MComix's editor or a file manager to paste: links to them, or
+        copies, as a drag offers."""
+        items, paths = self._copies_of(self._grid.get_selected_items())
+        if not paths:
+            return
+        widgets.display().get_clipboard().set_content(
+            Gdk.ContentProvider.new_for_value(Gdk.FileList.new_from_list(
+                [Gio.File.new_for_path(path) for path in paths])))
+
+    def _paste(self, *args: object) -> None:
+        """Add the files on the clipboard, or the picture, after the
+        last page selected, or at the end where none is."""
+        selected = self._grid.get_selected_positions()
+        position = max(selected) + 1 if selected \
+            else self._grid.model.get_n_items()
+        clipboard = widgets.display().get_clipboard()
+        formats = clipboard.get_formats()
+        if formats.contain_gtype(Gdk.FileList):
+            clipboard.read_value_async(Gdk.FileList, GLib.PRIORITY_DEFAULT,
+                                       None, self._files_pasted, position)
+        elif formats.contain_gtype(Gdk.Texture):
+            clipboard.read_texture_async(None, self._picture_pasted, position)
+
+    def _files_pasted(self, clipboard: Gdk.Clipboard,
+                      result: Gio.AsyncResult, position: int) -> None:
+        try:
+            files = clipboard.read_value_finish(result)
+        except GLib.Error as error:
+            log.debug('Nothing pasted: %s', error.message)
+            return
+        if self._editor() is None or not isinstance(files, Gdk.FileList):
+            return
+        paths = [path for path in
+                 (pasted.get_path() for pasted in files.get_files())
+                 if path is not None]
+        if paths:
+            self._edit_dialog.import_dropped(paths, position)
+
+    def _picture_pasted(self, clipboard: Gdk.Clipboard,
+                        result: Gio.AsyncResult, position: int) -> None:
+        """A picture copied as one, such as a page MComix's own Copy page
+        put there, goes in as a PNG of its own."""
+        try:
+            texture = clipboard.read_texture_finish(result)
+        except GLib.Error as error:
+            log.debug('Nothing pasted: %s', error.message)
+            return
+        if self._editor() is None or texture is None:
+            return
+        try:
+            path = self._window.filehandler.kept_path(_PASTED_NAME)
+        except OSError as error:
+            log.warning('%s', error)
+            return
+        if texture.save_to_png(path):
+            self._edit_dialog.import_kept([path], position)
 
     def _files_drag_ended(self, moved: bool, reordered: bool) -> None:
         """Take the pages out that another program moved away, with an
@@ -345,8 +419,18 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         selected.  The menu names what the keyboard can do with the
         pages, and was reachable with the pointer alone; from the
         keyboard it opens at the corner of the view, which has no
-        position of its own to open at.
+        position of its own to open at.  CTRL+C and CTRL+V copy and
+        paste pages, as the menu's Copy and Paste do.
         """
+        if state & Gdk.ModifierType.CONTROL_MASK and not state & (
+                Gdk.ModifierType.SHIFT_MASK | Gdk.ModifierType.ALT_MASK):
+            key = Gdk.keyval_to_lower(keyval)
+            if key == Gdk.KEY_c:
+                self._copy_pages()
+                return Gdk.EVENT_STOP
+            if key == Gdk.KEY_v:
+                self._paste()
+                return Gdk.EVENT_STOP
         if widgets.list_key(
                 keyval, state, self._remove_pages, self._rename_page,
                 lambda: widgets.popup_at(self._popup_menu, self._grid, 0, 0)):

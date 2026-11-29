@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-11-29 11:05+0100\n"
+"POT-Creation-Date: 2026-11-29 11:45+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -53,7 +53,8 @@ msgid "! Extraction error: %s"
 msgstr "！ 解壓縮錯誤：%s"
 
 #: mcomix/archive_extractor.py:460 mcomix/archive_tools.py:255
-#: mcomix/book_store.py:66 mcomix/image_tools.py:521
+#: mcomix/book_store.py:66 mcomix/edit_dialog.py:413
+#: mcomix/edit_image_area.py:277 mcomix/image_tools.py:521
 #, python-format
 msgid "! Could not read %s"
 msgstr "！ 無法讀取 %s"
@@ -240,8 +241,8 @@ msgstr "新快速鍵..."
 msgid "Comments"
 msgstr "註解"
 
-#: mcomix/comment_dialog.py:132 mcomix/file_handler.py:630
-#: mcomix/file_handler.py:1174
+#: mcomix/comment_dialog.py:132 mcomix/file_handler.py:633
+#: mcomix/file_handler.py:1225
 #, python-format
 msgid "Could not read %s"
 msgstr "無法讀取 %s"
@@ -262,16 +263,16 @@ msgstr "大小"
 msgid "Re_name file..."
 msgstr "重新命名檔案(_N)..."
 
-#: mcomix/edit_comment_area.py:116 mcomix/edit_image_area.py:118
+#: mcomix/edit_comment_area.py:116 mcomix/edit_image_area.py:138
 msgid "Remove from archive"
 msgstr "從壓縮檔移除"
 
-#: mcomix/edit_comment_area.py:119 mcomix/edit_image_area.py:122
+#: mcomix/edit_comment_area.py:119 mcomix/edit_image_area.py:142
 #: mcomix/ui.py:482
 msgid "_Undo"
 msgstr "復原(_U)"
 
-#: mcomix/edit_comment_area.py:120 mcomix/edit_image_area.py:123
+#: mcomix/edit_comment_area.py:120 mcomix/edit_image_area.py:143
 #: mcomix/ui.py:485
 msgid "_Redo"
 msgstr "重做(_R)"
@@ -332,37 +333,45 @@ msgstr "無法儲存新壓縮檔！"
 msgid "The original files have not been removed."
 msgstr "原始檔案沒有被移除。"
 
-#: mcomix/edit_dialog.py:407
+#: mcomix/edit_dialog.py:441
 msgid "Archives are stored as ZIP files."
 msgstr "已儲存為 ZIP 壓縮檔。"
 
-#: mcomix/edit_dialog.py:491
+#: mcomix/edit_dialog.py:525
 msgid "Close the book the archive editor is working on?"
 msgstr "要關閉壓縮檔編輯器正在處理的書嗎？"
 
-#: mcomix/edit_dialog.py:492
+#: mcomix/edit_dialog.py:526
 msgid ""
 "The editor holds changes that have not been applied or saved. They go with "
 "the book."
 msgstr "編輯器中有尚未套用也未儲存的變更。它們會隨書一起消失。"
 
-#: mcomix/edit_dialog.py:496
+#: mcomix/edit_dialog.py:530
 msgid "_Go on editing"
 msgstr "繼續編輯(_G)"
 
-#: mcomix/edit_dialog.py:497
+#: mcomix/edit_dialog.py:531
 msgid "_Close the book"
 msgstr "關閉這本書(_C)"
 
-#: mcomix/edit_image_area.py:116 mcomix/ui.py:463
+#: mcomix/edit_image_area.py:134 mcomix/ui.py:463
 msgid "Re_name page..."
 msgstr "重新命名頁面(_N)..."
 
-#: mcomix/edit_image_area.py:117
+#: mcomix/edit_image_area.py:135
 msgid "_Save page as..."
 msgstr "頁面另存為(_S)..."
 
-#: mcomix/edit_image_area.py:119
+#: mcomix/edit_image_area.py:136
+msgid "_Copy pages"
+msgstr "複製頁面(_C)"
+
+#: mcomix/edit_image_area.py:137
+msgid "_Paste"
+msgstr "貼上(_P)"
+
+#: mcomix/edit_image_area.py:139
 msgid "Select _All"
 msgstr "全選(_A)"
 
@@ -702,33 +711,33 @@ msgstr "加入(_A)..."
 msgid "! Could not unpack into %s; the temporary folder is used instead."
 msgstr "! 無法解壓縮到 %s，改用暫存資料夾。"
 
-#: mcomix/file_handler.py:679 mcomix/library/backend.py:793
+#: mcomix/file_handler.py:682 mcomix/library/backend.py:793
 #, python-format
 msgid "No images in '%s'"
 msgstr "%s 裏沒有圖片"
 
-#: mcomix/file_handler.py:966
+#: mcomix/file_handler.py:1017
 #, python-format
 msgid "Could not open %s: No such file."
 msgstr "無法開啟 %s：沒有這個檔案。"
 
-#: mcomix/file_handler.py:969 mcomix/file_provider.py:300
+#: mcomix/file_handler.py:1020 mcomix/file_provider.py:300
 #: mcomix/file_provider.py:401
 #, python-format
 msgid "Could not open %s: Permission denied."
 msgstr "無法開啟 %s：沒有權限。"
 
-#: mcomix/file_handler.py:1188
+#: mcomix/file_handler.py:1239
 #, python-format
 msgid "There is no room left to unpack the pages in %s."
 msgstr "%s 中沒有剩餘空間來解壓縮頁面。"
 
-#: mcomix/file_handler.py:1277
+#: mcomix/file_handler.py:1328
 #, python-format
 msgid "Continue reading from page %d?"
 msgstr "要從第%d頁開始繼續讀嗎？"
 
-#: mcomix/file_handler.py:1278
+#: mcomix/file_handler.py:1329
 #, python-format
 msgid ""
 "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
@@ -738,7 +747,7 @@ msgstr ""
 "你在 %(date)s %(time)s 時讀到這裏就停了。如果你選「是」，可以從第 %(page)d 頁"
 "開始讀；否則就會載入第一頁。"
 
-#: mcomix/file_handler.py:1859
+#: mcomix/file_handler.py:1910
 #, python-format
 msgid ""
 "! Corrupt file \"%s\", deleting it; the last file read will not be reopened."

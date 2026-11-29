@@ -40,6 +40,7 @@ The archive on disk is untouched until the changes are written.
 - "Import" adds images from disk.
 - A page dragged out of "Images" is copied to where it is dropped: another MComix's archive editor, or a file manager. With several pages selected, a drag from one of them takes them all.
 - Hold Shift as you drop to move the pages instead: they leave this book, and Undo puts them back.
+- "Copy pages", in the page's right-click menu, or CTRL+C, puts the selected pages on the clipboard as files. "Paste", or CTRL+V, adds the files on the clipboard after the last page selected, or at the end: pages copied in another MComix, files copied in a file manager, or a picture, such as one "Copy page" copied.
 - Pictures dropped on "Images", from another MComix or a file manager, go in before the page they are dropped on; one undo takes them out again. MComix keeps its own copies of them until the book closes.
 - CTRL+Z undoes, CTRL+Y or CTRL+SHIFT+Z redoes.
 - "Apply" hands the new page list to the main window, to read before saving; nothing is written.

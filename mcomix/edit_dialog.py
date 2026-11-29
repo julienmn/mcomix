@@ -413,6 +413,12 @@ class _EditArchiveDialog(Dialog):
                 log.warning(_('! Could not read %s'), path)
         return self._import_files(copies, position)
 
+    def import_kept(self, paths: list[str], position: int) -> bool:
+        """Add files the book keeps already (FileHandler.kept_path()),
+        the images before the page at <position>; whether any was
+        added."""
+        return self._import_files(paths, position)
+
     def _response(self, dialog: Dialog, response: int) -> None:
 
         if response == constants.RESPONSE_SAVE_AS:

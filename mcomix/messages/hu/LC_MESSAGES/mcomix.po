@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-11-29 11:05+0100\n"
+"POT-Creation-Date: 2026-11-29 11:45+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -41,7 +41,8 @@ msgid "! Extraction error: %s"
 msgstr "! Kibontási hiba: %s"
 
 #: mcomix/archive_extractor.py:460 mcomix/archive_tools.py:255
-#: mcomix/book_store.py:66 mcomix/image_tools.py:521
+#: mcomix/book_store.py:66 mcomix/edit_dialog.py:413
+#: mcomix/edit_image_area.py:277 mcomix/image_tools.py:521
 #, python-format
 msgid "! Could not read %s"
 msgstr "! Nem sikerült beolvasni: %s"
@@ -235,8 +236,8 @@ msgstr "Új gyorsbillentyű..."
 msgid "Comments"
 msgstr "Megjegyzések"
 
-#: mcomix/comment_dialog.py:132 mcomix/file_handler.py:630
-#: mcomix/file_handler.py:1174
+#: mcomix/comment_dialog.py:132 mcomix/file_handler.py:633
+#: mcomix/file_handler.py:1225
 #, python-format
 msgid "Could not read %s"
 msgstr "Nem olvasható a(z) %s"
@@ -258,16 +259,16 @@ msgstr "Méret"
 msgid "Re_name file..."
 msgstr "Új név me_gadása..."
 
-#: mcomix/edit_comment_area.py:116 mcomix/edit_image_area.py:118
+#: mcomix/edit_comment_area.py:116 mcomix/edit_image_area.py:138
 msgid "Remove from archive"
 msgstr "Törlés a gyűjteményből."
 
-#: mcomix/edit_comment_area.py:119 mcomix/edit_image_area.py:122
+#: mcomix/edit_comment_area.py:119 mcomix/edit_image_area.py:142
 #: mcomix/ui.py:482
 msgid "_Undo"
 msgstr "_Visszavonás"
 
-#: mcomix/edit_comment_area.py:120 mcomix/edit_image_area.py:123
+#: mcomix/edit_comment_area.py:120 mcomix/edit_image_area.py:143
 #: mcomix/ui.py:485
 msgid "_Redo"
 msgstr "Új_ra"
@@ -328,15 +329,15 @@ msgstr "Nem lehet elmenteni az új arhívumot!"
 msgid "The original files have not been removed."
 msgstr "Az eredeti fájlok megmaradtak."
 
-#: mcomix/edit_dialog.py:407
+#: mcomix/edit_dialog.py:441
 msgid "Archives are stored as ZIP files."
 msgstr "Az arhívumok ZIP állományként lesznek tárolva."
 
-#: mcomix/edit_dialog.py:491
+#: mcomix/edit_dialog.py:525
 msgid "Close the book the archive editor is working on?"
 msgstr "Bezárja a könyvet, amelyen az archívumszerkesztő dolgozik?"
 
-#: mcomix/edit_dialog.py:492
+#: mcomix/edit_dialog.py:526
 msgid ""
 "The editor holds changes that have not been applied or saved. They go with "
 "the book."
@@ -344,23 +345,31 @@ msgstr ""
 "A szerkesztőben olyan változások vannak, amelyeket nem alkalmaztak és nem "
 "mentettek. A könyvvel együtt elvesznek."
 
-#: mcomix/edit_dialog.py:496
+#: mcomix/edit_dialog.py:530
 msgid "_Go on editing"
 msgstr "_Szerkesztés folytatása"
 
-#: mcomix/edit_dialog.py:497
+#: mcomix/edit_dialog.py:531
 msgid "_Close the book"
 msgstr "Könyv _bezárása"
 
-#: mcomix/edit_image_area.py:116 mcomix/ui.py:463
+#: mcomix/edit_image_area.py:134 mcomix/ui.py:463
 msgid "Re_name page..."
 msgstr "Új név me_gadása..."
 
-#: mcomix/edit_image_area.py:117
+#: mcomix/edit_image_area.py:135
 msgid "_Save page as..."
 msgstr "Oldal men_tése másként..."
 
-#: mcomix/edit_image_area.py:119
+#: mcomix/edit_image_area.py:136
+msgid "_Copy pages"
+msgstr "_Oldalak másolása"
+
+#: mcomix/edit_image_area.py:137
+msgid "_Paste"
+msgstr "_Beillesztés"
+
+#: mcomix/edit_image_area.py:139
 msgid "Select _All"
 msgstr "Ö_sszes kijelölése"
 
@@ -715,33 +724,33 @@ msgstr "Hozzá_adás"
 msgid "! Could not unpack into %s; the temporary folder is used instead."
 msgstr "! Nem sikerült kibontani ide: %s; az ideiglenes mappa lesz használva."
 
-#: mcomix/file_handler.py:679 mcomix/library/backend.py:793
+#: mcomix/file_handler.py:682 mcomix/library/backend.py:793
 #, python-format
 msgid "No images in '%s'"
 msgstr "Nincsenek képek a következő helyen: '%s'"
 
-#: mcomix/file_handler.py:966
+#: mcomix/file_handler.py:1017
 #, python-format
 msgid "Could not open %s: No such file."
 msgstr "%s-t nem lehet megnyitni: Nincs ilyen fájl."
 
-#: mcomix/file_handler.py:969 mcomix/file_provider.py:300
+#: mcomix/file_handler.py:1020 mcomix/file_provider.py:300
 #: mcomix/file_provider.py:401
 #, python-format
 msgid "Could not open %s: Permission denied."
 msgstr "%s-t nem lehet megnyitni: Hozzáférés megtagadva."
 
-#: mcomix/file_handler.py:1188
+#: mcomix/file_handler.py:1239
 #, python-format
 msgid "There is no room left to unpack the pages in %s."
 msgstr "Nincs több hely az oldalak kibontásához itt: %s."
 
-#: mcomix/file_handler.py:1277
+#: mcomix/file_handler.py:1328
 #, python-format
 msgid "Continue reading from page %d?"
 msgstr "Folytatja az olvasást a %d. oldaltól?"
 
-#: mcomix/file_handler.py:1278
+#: mcomix/file_handler.py:1329
 #, python-format
 msgid ""
 "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
@@ -752,7 +761,7 @@ msgstr ""
 "választásakor az olvasás a %(page)d. oldalon folytatódik, egyébként az első "
 "oldal töltődik be."
 
-#: mcomix/file_handler.py:1859
+#: mcomix/file_handler.py:1910
 #, python-format
 msgid ""
 "! Corrupt file \"%s\", deleting it; the last file read will not be reopened."

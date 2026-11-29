@@ -884,11 +884,7 @@ class FileHandler:
         two pages of one name, from two books or two folders of one,
         are both kept.
         """
-        if self._dropped_dir is None:
-            self._dropped_dir = tempfile.mkdtemp(
-                prefix='mcomix.', suffix=os.sep, dir=unpack_folder())
-        folder = tempfile.mkdtemp(dir=self._dropped_dir)
-        copy = os.path.join(folder, os.path.basename(path))
+        copy = self.kept_path(os.path.basename(path))
         if link:
             try:
                 os.link(path, copy)
@@ -898,6 +894,15 @@ class FileHandler:
                 pass
         shutil.copyfile(path, copy)
         return copy
+
+    def kept_path(self, name: str) -> str:
+        """A path named <name> in a folder of its own among the copies
+        keep_copy() makes, for a file to be written there; raises
+        OSError."""
+        if self._dropped_dir is None:
+            self._dropped_dir = tempfile.mkdtemp(
+                prefix='mcomix.', suffix=os.sep, dir=unpack_folder())
+        return os.path.join(tempfile.mkdtemp(dir=self._dropped_dir), name)
 
     def forget_copies(self, copies: "Iterable[str]") -> None:
         """Delete copies keep_copy() made that nothing needs now."""

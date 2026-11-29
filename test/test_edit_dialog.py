@@ -10,7 +10,7 @@ import shutil
 import unittest.mock
 import zipfile
 
-from gi.repository import Gdk, Gtk
+from gi.repository import Gdk, Gio, GObject, Gtk
 
 from . import (MComixTest, MainWindowLaterTest, children, descendants,
                get_testfile_path, hold_open, prompts_over, pump,
@@ -569,7 +569,8 @@ class EditArchiveDialogTest(MComixTest):
         self.assertEqual(
             self._popup_actions(
                 self.dialog._image_area._popup_menu.get_menu_model()),
-            ['imagearea.rename', 'imagearea.save', 'imagearea.remove',
+            ['imagearea.rename', 'imagearea.save', 'imagearea.copy',
+             'imagearea.paste', 'imagearea.remove',
              'imagearea.select-all', 'imagearea.undo', 'imagearea.redo'])
 
     def test_the_comment_menu_names_undo_and_redo_too(self):
@@ -798,6 +799,117 @@ class EditArchiveDialogTest(MComixTest):
         offered = self._dragged_out([0, 1], False, True)
         for path in offered:
             self.assertFalse(os.path.exists(path))
+
+    def _clipboard(self, value=None, gtype=None):
+        """A clipboard of the test's own holding <value> as a <gtype>,
+        in place of the display's: every xdist worker shares one X
+        clipboard."""
+        test = self
+
+        class Clipboard:
+            content = None
+
+            def set_content(self, provider):
+                self.content = provider
+
+            def get_formats(self):
+                return Gdk.ContentFormats.new_for_gtype(
+                    gtype or GObject.TYPE_NONE)
+
+            def read_value_async(self, read, priority, cancellable,
+                                 callback, *data):
+                test.assertEqual(Gdk.FileList, read)
+                callback(self, None, *data)
+
+            def read_texture_async(self, cancellable, callback, *data):
+                callback(self, None, *data)
+
+            def read_value_finish(self, result):
+                return value
+
+            read_texture_finish = read_value_finish
+
+        clipboard = Clipboard()
+        return clipboard, unittest.mock.patch.object(
+            widgets, 'display', return_value=unittest.mock.Mock(
+                get_clipboard=lambda: clipboard))
+
+    def test_pages_copied_go_on_the_clipboard_as_files(self):
+        self._load()
+        pages = self._pages()
+        handler = self.window.filehandler
+        self.assertTrue(wait_for(
+            lambda: all(handler.file_is_available(page) for page in pages)))
+        area = self.dialog._image_area
+        area._grid.select_positions([0, 2])
+        clipboard, patched = self._clipboard()
+        listed = []
+        made = Gdk.FileList.new_from_list
+
+        def new_from_list(files):
+            listed.append([copy.get_path() for copy in files])
+            return made(files)
+
+        # PyGObject cannot read a value back out of a provider.
+        with patched, unittest.mock.patch.object(
+                Gdk.FileList, 'new_from_list', new_from_list):
+            self.assertEqual(Gdk.EVENT_STOP, area._key_press(
+                None, Gdk.KEY_c, 0, Gdk.ModifierType.CONTROL_MASK))
+        self.assertTrue(clipboard.content.ref_formats().contain_gtype(
+            Gdk.FileList))
+        copied, = listed
+        self.assertEqual([os.path.basename(pages[0]),
+                          os.path.basename(pages[2])],
+                         [os.path.basename(path) for path in copied])
+        self.assertNotIn(pages[0], copied, 'the page\'s own file')
+        self.assertEqual(pages, self._pages())
+
+    def test_files_pasted_go_in_after_the_page_selected(self):
+        self._load()
+        before = self._pages()
+        source = os.path.join(self.tmp_dir, 'x.png')
+        shutil.copyfile(get_testfile_path('images', 'blue.png'), source)
+        files = Gdk.FileList.new_from_list([Gio.File.new_for_path(source)])
+        area = self.dialog._image_area
+        area._grid.select_only(0)
+        clipboard, patched = self._clipboard(files, Gdk.FileList)
+        with patched:
+            self.assertEqual(Gdk.EVENT_STOP, area._key_press(
+                None, Gdk.KEY_v, 0, Gdk.ModifierType.CONTROL_MASK))
+        pages = self._pages()
+        self.assertEqual(len(before) + 1, len(pages))
+        self.assertEqual(before[:1] + before[1:], pages[:1] + pages[2:])
+        self.assertEqual('x.png', os.path.basename(pages[1]))
+        self.assertNotEqual(source, pages[1], 'not a copy of its own')
+        self.assertTrue(self.dialog.undo())
+        self.assertEqual(before, self._pages())
+
+    def test_a_picture_pasted_goes_in_at_the_end_as_a_png(self):
+        """Such as a page Copy page put on the clipboard."""
+        self._load()
+        before = self._pages()
+        texture = Gdk.Texture.new_from_filename(
+            get_testfile_path('images', 'blue.png'))
+        area = self.dialog._image_area
+        area._grid.selection.unselect_all()
+        clipboard, patched = self._clipboard(texture, Gdk.Texture)
+        with patched:
+            area._paste()
+        pages = self._pages()
+        self.assertEqual(before, pages[:-1])
+        with open(pages[-1], 'rb') as pasted:
+            self.assertEqual(b'\x89PNG', pasted.read(4))
+        self.assertEqual(texture.get_width(),
+                         Gdk.Texture.new_from_filename(pages[-1]).get_width())
+
+    def test_nothing_to_paste_changes_nothing(self):
+        self._load()
+        before = self._pages()
+        clipboard, patched = self._clipboard('text', str)
+        with patched:
+            self.dialog._image_area._paste()
+        self.assertEqual(before, self._pages())
+        self.assertFalse(self.dialog.undo(), 'a change to undo')
 
     def test_a_copy_kept_to_offer_is_a_link_where_the_disk_allows(self):
         source = os.path.join(self.tmp_dir, 'x.png')

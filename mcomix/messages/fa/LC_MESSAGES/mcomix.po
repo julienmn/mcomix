@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-11-29 11:05+0100\n"
+"POT-Creation-Date: 2026-11-29 11:45+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -46,7 +46,8 @@ msgid "! Extraction error: %s"
 msgstr "! خطای استخراج: %s"
 
 #: mcomix/archive_extractor.py:460 mcomix/archive_tools.py:255
-#: mcomix/book_store.py:66 mcomix/image_tools.py:521
+#: mcomix/book_store.py:66 mcomix/edit_dialog.py:413
+#: mcomix/edit_image_area.py:277 mcomix/image_tools.py:521
 #, python-format
 msgid "! Could not read %s"
 msgstr "! خواندن %s ممکن نشد"
@@ -258,8 +259,8 @@ msgstr "توضیحات"
 
 #
 # File: src/comment.py, line: 53
-#: mcomix/comment_dialog.py:132 mcomix/file_handler.py:630
-#: mcomix/file_handler.py:1174
+#: mcomix/comment_dialog.py:132 mcomix/file_handler.py:633
+#: mcomix/file_handler.py:1225
 #, python-format
 msgid "Could not read %s"
 msgstr "خواندن %s ممکن نشد"
@@ -286,16 +287,16 @@ msgstr "ت_غییر نام پرونده..."
 #
 # File: src/edit.py, line: 168
 # File: src/edit.py, line: 285
-#: mcomix/edit_comment_area.py:116 mcomix/edit_image_area.py:118
+#: mcomix/edit_comment_area.py:116 mcomix/edit_image_area.py:138
 msgid "Remove from archive"
 msgstr "برداشتن از بایگانی"
 
-#: mcomix/edit_comment_area.py:119 mcomix/edit_image_area.py:122
+#: mcomix/edit_comment_area.py:119 mcomix/edit_image_area.py:142
 #: mcomix/ui.py:482
 msgid "_Undo"
 msgstr "_واگرد"
 
-#: mcomix/edit_comment_area.py:120 mcomix/edit_image_area.py:123
+#: mcomix/edit_comment_area.py:120 mcomix/edit_image_area.py:143
 #: mcomix/ui.py:485
 msgid "_Redo"
 msgstr "_ازنو"
@@ -368,38 +369,46 @@ msgstr "پرونده‌های اصلی برداشته نشده‌اند."
 
 #
 # File: src/edit.py, line: 115
-#: mcomix/edit_dialog.py:407
+#: mcomix/edit_dialog.py:441
 msgid "Archives are stored as ZIP files."
 msgstr "بایگانی‌ها به شکل پرونده‌های ZIP ذخیره می‌شوند."
 
-#: mcomix/edit_dialog.py:491
+#: mcomix/edit_dialog.py:525
 msgid "Close the book the archive editor is working on?"
 msgstr "کتابی که ویرایشگر بایگانی روی آن کار می‌کند بسته شود؟"
 
-#: mcomix/edit_dialog.py:492
+#: mcomix/edit_dialog.py:526
 msgid ""
 "The editor holds changes that have not been applied or saved. They go with "
 "the book."
 msgstr ""
 "ویرایشگر تغییرهایی دارد که نه اعمال شده‌اند و نه ذخیره. با کتاب از دست می‌روند."
 
-#: mcomix/edit_dialog.py:496
+#: mcomix/edit_dialog.py:530
 msgid "_Go on editing"
 msgstr "_ادامهٔ ویرایش"
 
-#: mcomix/edit_dialog.py:497
+#: mcomix/edit_dialog.py:531
 msgid "_Close the book"
 msgstr "_بستن کتاب"
 
-#: mcomix/edit_image_area.py:116 mcomix/ui.py:463
+#: mcomix/edit_image_area.py:134 mcomix/ui.py:463
 msgid "Re_name page..."
 msgstr "ت_غییر نام صفحه..."
 
-#: mcomix/edit_image_area.py:117
+#: mcomix/edit_image_area.py:135
 msgid "_Save page as..."
 msgstr "ذخ_یره صفحه با نام..."
 
-#: mcomix/edit_image_area.py:119
+#: mcomix/edit_image_area.py:136
+msgid "_Copy pages"
+msgstr "_رونوشت صفحه‌ها"
+
+#: mcomix/edit_image_area.py:137
+msgid "_Paste"
+msgstr "_چسباندن"
+
+#: mcomix/edit_image_area.py:139
 msgid "Select _All"
 msgstr "انتخاب _همه"
 
@@ -784,37 +793,37 @@ msgstr "! باز کردن در %s ممکن نشد؛ پوشهٔ موقت به ک�
 
 #
 # File: src/filehandler.py, line: 285
-#: mcomix/file_handler.py:679 mcomix/library/backend.py:793
+#: mcomix/file_handler.py:682 mcomix/library/backend.py:793
 #, python-format
 msgid "No images in '%s'"
 msgstr "هیچ تصویری در «%s» نیست"
 
 #
 # File: src/filehandler.py, line: 213
-#: mcomix/file_handler.py:966
+#: mcomix/file_handler.py:1017
 #, python-format
 msgid "Could not open %s: No such file."
 msgstr "گشودن %s ممکن نشد: چنین پرونده‌ای وجود ندارد."
 
 #
 # File: src/filehandler.py, line: 217
-#: mcomix/file_handler.py:969 mcomix/file_provider.py:300
+#: mcomix/file_handler.py:1020 mcomix/file_provider.py:300
 #: mcomix/file_provider.py:401
 #, python-format
 msgid "Could not open %s: Permission denied."
 msgstr "گشودن %s ممکن نشد: اجازه داده نشد."
 
-#: mcomix/file_handler.py:1188
+#: mcomix/file_handler.py:1239
 #, python-format
 msgid "There is no room left to unpack the pages in %s."
 msgstr "دیگر فضایی برای باز کردن صفحه‌ها در %s نمانده است."
 
-#: mcomix/file_handler.py:1277
+#: mcomix/file_handler.py:1328
 #, python-format
 msgid "Continue reading from page %d?"
 msgstr "خواندن از صفحهٔ %d ادامه یابد؟"
 
-#: mcomix/file_handler.py:1278
+#: mcomix/file_handler.py:1329
 #, python-format
 msgid ""
 "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
@@ -825,7 +834,7 @@ msgstr ""
 "برگزینید، خواندن از صفحهٔ %(page)d پی گرفته می‌شود. در غیر این صورت نخستین "
 "صفحه بار می‌شود."
 
-#: mcomix/file_handler.py:1859
+#: mcomix/file_handler.py:1910
 #, python-format
 msgid ""
 "! Corrupt file \"%s\", deleting it; the last file read will not be reopened."

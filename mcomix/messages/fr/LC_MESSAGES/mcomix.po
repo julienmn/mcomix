@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-11-29 11:05+0100\n"
+"POT-Creation-Date: 2026-11-29 11:45+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -46,7 +46,8 @@ msgid "! Extraction error: %s"
 msgstr "Erreur d'extraction : %s"
 
 #: mcomix/archive_extractor.py:460 mcomix/archive_tools.py:255
-#: mcomix/book_store.py:66 mcomix/image_tools.py:521
+#: mcomix/book_store.py:66 mcomix/edit_dialog.py:413
+#: mcomix/edit_image_area.py:277 mcomix/image_tools.py:521
 #, python-format
 msgid "! Could not read %s"
 msgstr "! Impossible de lire %s"
@@ -240,8 +241,8 @@ msgstr "Nouveau raccourci…"
 msgid "Comments"
 msgstr "Commentaires"
 
-#: mcomix/comment_dialog.py:132 mcomix/file_handler.py:630
-#: mcomix/file_handler.py:1174
+#: mcomix/comment_dialog.py:132 mcomix/file_handler.py:633
+#: mcomix/file_handler.py:1225
 #, python-format
 msgid "Could not read %s"
 msgstr "Impossible de lire %s"
@@ -263,16 +264,16 @@ msgstr "Taille"
 msgid "Re_name file..."
 msgstr "Reno_mmer le fichier..."
 
-#: mcomix/edit_comment_area.py:116 mcomix/edit_image_area.py:118
+#: mcomix/edit_comment_area.py:116 mcomix/edit_image_area.py:138
 msgid "Remove from archive"
 msgstr "Effacer de l'archive"
 
-#: mcomix/edit_comment_area.py:119 mcomix/edit_image_area.py:122
+#: mcomix/edit_comment_area.py:119 mcomix/edit_image_area.py:142
 #: mcomix/ui.py:482
 msgid "_Undo"
 msgstr "Ann_uler"
 
-#: mcomix/edit_comment_area.py:120 mcomix/edit_image_area.py:123
+#: mcomix/edit_comment_area.py:120 mcomix/edit_image_area.py:143
 #: mcomix/ui.py:485
 msgid "_Redo"
 msgstr "_Rétablir"
@@ -333,15 +334,15 @@ msgstr "Impossible d'enregistrer la nouvelle archive !"
 msgid "The original files have not been removed."
 msgstr "Les fichiers originaux n'ont pas été supprimés."
 
-#: mcomix/edit_dialog.py:407
+#: mcomix/edit_dialog.py:441
 msgid "Archives are stored as ZIP files."
 msgstr "Les archives sont enregistrés comme fichiers ZIP."
 
-#: mcomix/edit_dialog.py:491
+#: mcomix/edit_dialog.py:525
 msgid "Close the book the archive editor is working on?"
 msgstr "Fermer le livre sur lequel travaille l’éditeur d’archive ?"
 
-#: mcomix/edit_dialog.py:492
+#: mcomix/edit_dialog.py:526
 msgid ""
 "The editor holds changes that have not been applied or saved. They go with "
 "the book."
@@ -349,23 +350,31 @@ msgstr ""
 "L’éditeur contient des modifications qui n’ont été ni appliquées ni "
 "enregistrées. Elles partent avec le livre."
 
-#: mcomix/edit_dialog.py:496
+#: mcomix/edit_dialog.py:530
 msgid "_Go on editing"
 msgstr "_Continuer l’édition"
 
-#: mcomix/edit_dialog.py:497
+#: mcomix/edit_dialog.py:531
 msgid "_Close the book"
 msgstr "_Fermer le livre"
 
-#: mcomix/edit_image_area.py:116 mcomix/ui.py:463
+#: mcomix/edit_image_area.py:134 mcomix/ui.py:463
 msgid "Re_name page..."
 msgstr "Reno_mmer la page..."
 
-#: mcomix/edit_image_area.py:117
+#: mcomix/edit_image_area.py:135
 msgid "_Save page as..."
 msgstr "_Enregistrer la page sous…"
 
-#: mcomix/edit_image_area.py:119
+#: mcomix/edit_image_area.py:136
+msgid "_Copy pages"
+msgstr "_Copier les pages"
+
+#: mcomix/edit_image_area.py:137
+msgid "_Paste"
+msgstr "C_oller"
+
+#: mcomix/edit_image_area.py:139
 msgid "Select _All"
 msgstr "_Tout sélectionner"
 
@@ -726,33 +735,33 @@ msgid "! Could not unpack into %s; the temporary folder is used instead."
 msgstr ""
 "! Impossible de décompresser dans %s ; le dossier temporaire est utilisé."
 
-#: mcomix/file_handler.py:679 mcomix/library/backend.py:793
+#: mcomix/file_handler.py:682 mcomix/library/backend.py:793
 #, python-format
 msgid "No images in '%s'"
 msgstr "Pas d'images dans '%s'"
 
-#: mcomix/file_handler.py:966
+#: mcomix/file_handler.py:1017
 #, python-format
 msgid "Could not open %s: No such file."
 msgstr "Impossible d'ouvrir %s : fichier inexistant."
 
-#: mcomix/file_handler.py:969 mcomix/file_provider.py:300
+#: mcomix/file_handler.py:1020 mcomix/file_provider.py:300
 #: mcomix/file_provider.py:401
 #, python-format
 msgid "Could not open %s: Permission denied."
 msgstr "Impossible d'ouvrir %s : permission refusée."
 
-#: mcomix/file_handler.py:1188
+#: mcomix/file_handler.py:1239
 #, python-format
 msgid "There is no room left to unpack the pages in %s."
 msgstr "Il n'y a plus de place pour décompresser les pages dans %s."
 
-#: mcomix/file_handler.py:1277
+#: mcomix/file_handler.py:1328
 #, python-format
 msgid "Continue reading from page %d?"
 msgstr "Continuer la lecture depuis la page %d ?"
 
-#: mcomix/file_handler.py:1278
+#: mcomix/file_handler.py:1329
 #, python-format
 msgid ""
 "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
@@ -763,7 +772,7 @@ msgstr ""
 "choisissez « Oui  », la lecture se poursuivra depuis la page %(page)d. "
 "Autrement, elle reprendra à la première page du livre."
 
-#: mcomix/file_handler.py:1859
+#: mcomix/file_handler.py:1910
 #, python-format
 msgid ""
 "! Corrupt file \"%s\", deleting it; the last file read will not be reopened."

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-11-29 11:05+0100\n"
+"POT-Creation-Date: 2026-11-29 11:45+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -44,7 +44,8 @@ msgid "! Extraction error: %s"
 msgstr "! Помилка розпакування: %s"
 
 #: mcomix/archive_extractor.py:460 mcomix/archive_tools.py:255
-#: mcomix/book_store.py:66 mcomix/image_tools.py:521
+#: mcomix/book_store.py:66 mcomix/edit_dialog.py:413
+#: mcomix/edit_image_area.py:277 mcomix/image_tools.py:521
 #, python-format
 msgid "! Could not read %s"
 msgstr "! Не вдалося прочитати %s"
@@ -237,8 +238,8 @@ msgstr "Нове сполучення клавіш..."
 msgid "Comments"
 msgstr "Коментарі"
 
-#: mcomix/comment_dialog.py:132 mcomix/file_handler.py:630
-#: mcomix/file_handler.py:1174
+#: mcomix/comment_dialog.py:132 mcomix/file_handler.py:633
+#: mcomix/file_handler.py:1225
 #, python-format
 msgid "Could not read %s"
 msgstr "Не можу прочитати %s"
@@ -260,16 +261,16 @@ msgstr "Розмір"
 msgid "Re_name file..."
 msgstr "Перей_менувати файл..."
 
-#: mcomix/edit_comment_area.py:116 mcomix/edit_image_area.py:118
+#: mcomix/edit_comment_area.py:116 mcomix/edit_image_area.py:138
 msgid "Remove from archive"
 msgstr "Видалити з архіву"
 
-#: mcomix/edit_comment_area.py:119 mcomix/edit_image_area.py:122
+#: mcomix/edit_comment_area.py:119 mcomix/edit_image_area.py:142
 #: mcomix/ui.py:482
 msgid "_Undo"
 msgstr "_Скасувати"
 
-#: mcomix/edit_comment_area.py:120 mcomix/edit_image_area.py:123
+#: mcomix/edit_comment_area.py:120 mcomix/edit_image_area.py:143
 #: mcomix/ui.py:485
 msgid "_Redo"
 msgstr "П_овторити"
@@ -330,15 +331,15 @@ msgstr "Не можу зберегти новий архів!"
 msgid "The original files have not been removed."
 msgstr "Оригінальні файли не були видалені."
 
-#: mcomix/edit_dialog.py:407
+#: mcomix/edit_dialog.py:441
 msgid "Archives are stored as ZIP files."
 msgstr "Архіви зберігаються як ZIP файли."
 
-#: mcomix/edit_dialog.py:491
+#: mcomix/edit_dialog.py:525
 msgid "Close the book the archive editor is working on?"
 msgstr "Закрити книгу, над якою працює редактор архіву?"
 
-#: mcomix/edit_dialog.py:492
+#: mcomix/edit_dialog.py:526
 msgid ""
 "The editor holds changes that have not been applied or saved. They go with "
 "the book."
@@ -346,23 +347,31 @@ msgstr ""
 "У редакторі є зміни, які не застосовано й не збережено. Вони підуть разом із "
 "книгою."
 
-#: mcomix/edit_dialog.py:496
+#: mcomix/edit_dialog.py:530
 msgid "_Go on editing"
 msgstr "_Продовжити редагування"
 
-#: mcomix/edit_dialog.py:497
+#: mcomix/edit_dialog.py:531
 msgid "_Close the book"
 msgstr "_Закрити книгу"
 
-#: mcomix/edit_image_area.py:116 mcomix/ui.py:463
+#: mcomix/edit_image_area.py:134 mcomix/ui.py:463
 msgid "Re_name page..."
 msgstr "Перей_менувати сторінку..."
 
-#: mcomix/edit_image_area.py:117
+#: mcomix/edit_image_area.py:135
 msgid "_Save page as..."
 msgstr "Зберегти сторінку _як..."
 
-#: mcomix/edit_image_area.py:119
+#: mcomix/edit_image_area.py:136
+msgid "_Copy pages"
+msgstr "_Копіювати сторінки"
+
+#: mcomix/edit_image_area.py:137
+msgid "_Paste"
+msgstr "Вст_авити"
+
+#: mcomix/edit_image_area.py:139
 msgid "Select _All"
 msgstr "Виді_лити все"
 
@@ -721,33 +730,33 @@ msgstr "_Додати"
 msgid "! Could not unpack into %s; the temporary folder is used instead."
 msgstr "! Не вдалося розпакувати до %s; використовується тимчасова тека."
 
-#: mcomix/file_handler.py:679 mcomix/library/backend.py:793
+#: mcomix/file_handler.py:682 mcomix/library/backend.py:793
 #, python-format
 msgid "No images in '%s'"
 msgstr "Немає зображень у '%s'"
 
-#: mcomix/file_handler.py:966
+#: mcomix/file_handler.py:1017
 #, python-format
 msgid "Could not open %s: No such file."
 msgstr "Не можу відкрити %s: Нема такого файла."
 
-#: mcomix/file_handler.py:969 mcomix/file_provider.py:300
+#: mcomix/file_handler.py:1020 mcomix/file_provider.py:300
 #: mcomix/file_provider.py:401
 #, python-format
 msgid "Could not open %s: Permission denied."
 msgstr "Не можу відкрити %s: Доступ заборонено."
 
-#: mcomix/file_handler.py:1188
+#: mcomix/file_handler.py:1239
 #, python-format
 msgid "There is no room left to unpack the pages in %s."
 msgstr "У %s не залишилося місця для розпакування сторінок."
 
-#: mcomix/file_handler.py:1277
+#: mcomix/file_handler.py:1328
 #, python-format
 msgid "Continue reading from page %d?"
 msgstr "Продовжити читання зі сторінки %d?"
 
-#: mcomix/file_handler.py:1278
+#: mcomix/file_handler.py:1329
 #, python-format
 msgid ""
 "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
@@ -757,7 +766,7 @@ msgstr ""
 "Ви зупинилися тут %(date)s о %(time)s. Якщо вибрати «Так», читання "
 "продовжиться зі сторінки %(page)d. Інакше буде завантажено першу сторінку."
 
-#: mcomix/file_handler.py:1859
+#: mcomix/file_handler.py:1910
 #, python-format
 msgid ""
 "! Corrupt file \"%s\", deleting it; the last file read will not be reopened."
