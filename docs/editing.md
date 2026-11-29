@@ -38,6 +38,8 @@ The archive on disk is untouched until the changes are written.
 - "Rename page..." or F2 names the selected page; "Rename file..." or F2 names a comment file.
 - "Save page as..." in the page's right-click menu saves a copy of the selected page to a file of its own.
 - "Import" adds images from disk.
+- A page dragged out of "Images" is copied to where it is dropped: another MComix's archive editor, or a file manager. With several pages selected, a drag from one of them takes them all.
+- Pictures dropped on "Images", from another MComix or a file manager, go in before the page they are dropped on; one undo takes them out again. MComix keeps its own copies of them until the book closes.
 - CTRL+Z undoes, CTRL+Y or CTRL+SHIFT+Z redoes.
 - "Apply" hands the new page list to the main window, to read before saving; nothing is written.
 - "Save As" writes pages and comment files as a new archive.

@@ -47,6 +47,11 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         self._grid.device_scale = window.device_scale()
         self._grid.set_reorderable(True)
         self._grid.about_to_reorder = lambda: self._edit_dialog.record_change()
+        # Pages dragged to another MComix's editor, or a file manager,
+        # are copied there; pages and pictures dropped from them are
+        # added.
+        self._grid.files_to_drag = self._files_to_drag
+        self._grid.accept_dropped_files(self._files_dropped)
         clicks = Gtk.GestureClick()
         clicks.set_button(3)
         clicks.connect('pressed', self._button_press)
@@ -207,9 +212,39 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
                                                     self._made_size)
         return pixbuf
 
-    def add_extra_image(self, path: str) -> None:
-        """Add an imported image (at <path>) to the end of the image list."""
-        self._grid.append_item(self._item_for(path))
+    def add_extra_image(self, path: str, position: int | None = None) -> None:
+        """Add an imported image (at <path>) to the end of the image
+        list, or before the page at <position>."""
+        if position is None:
+            self._grid.append_item(self._item_for(path))
+        else:
+            self._grid.insert_item(position, self._item_for(path))
+
+    def _files_to_drag(self, position: int) -> list[str]:
+        """The files a drag from the page at <position> offers another
+        program: every page selected, where it is one of them, or that
+        page alone.  A page not unpacked yet is left out: there is no
+        file to copy until there is."""
+        if self._grid.selection.is_selected(position):
+            items = self._grid.get_selected_items()
+        else:
+            item = self._grid.get_item(position)
+            items = [item] if item is not None else []
+        paths = []
+        for item in items:
+            path = item.uid
+            assert isinstance(path, str)
+            try:
+                ready = self._window.filehandler.file_is_available(path)
+            except KeyError:
+                # Imported: a file of its own, there or not.
+                ready = os.path.isfile(path)
+            if ready:
+                paths.append(path)
+        return paths
+
+    def _files_dropped(self, paths: list[str], position: int) -> bool:
+        return self._edit_dialog.import_dropped(paths, position)
 
     def get_file_listing(self) -> list[str]:
         """Return a list with the full paths to all the images, in order."""

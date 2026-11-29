@@ -7,10 +7,11 @@ and reordering by dragging, which is a drag source and a drop target on
 every cell.
 """
 
+import os
 import unittest
 import unittest.mock
 
-from gi.repository import Gtk
+from gi.repository import Gdk, Gio, Graphene, Gtk
 
 from . import MComixTest, pump, solid_pixbuf, wait_for, wait_frames
 
@@ -105,6 +106,84 @@ class ThumbnailGridViewTest(MComixTest):
         cell = next(iter(self.view._each_cell()))
         provider = self.view._reorder_prepare(None, 0.0, 0.0, cell)
         self.assertIsNotNone(provider)
+
+    # -- Files dragged out and dropped in ---------------------------------
+
+    def test_the_drag_carries_the_files_named_for_the_entry(self):
+        cell = next(iter(self.view._each_cell()))
+        asked = []
+
+        def files(position):
+            asked.append(position)
+            return ['/nowhere/one.png'] if position == 0 else []
+
+        self.view.files_to_drag = files
+        provider = self.view._reorder_prepare(None, 0.0, 0.0, cell)
+        self.assertEqual([cell.position], asked)
+        self.assertTrue(provider.ref_formats().contain_gtype(Gdk.FileList))
+        self.assertTrue(provider.ref_formats().contain_gtype(str),
+                        'the drag no longer reorders')
+
+    def test_a_drag_with_no_files_named_carries_none(self):
+        cell = next(iter(self.view._each_cell()))
+        for files in (None, lambda position: []):
+            with self.subTest(files=files):
+                self.view.files_to_drag = files
+                provider = self.view._reorder_prepare(None, 0.0, 0.0, cell)
+                self.assertFalse(
+                    provider.ref_formats().contain_gtype(Gdk.FileList))
+
+    def test_a_drag_carrying_files_only_copies_them(self):
+        """A file manager that took a move would take the page's file
+        out from under the book."""
+        self.view.set_reorderable(True)
+        self.view.files_to_drag = lambda position: []
+        cell = next(iter(self.view._each_cell()))
+        self.view._decorate_cell(cell)
+        controllers = cell.observe_controllers()
+        sources = [controllers.get_item(i)
+                   for i in range(controllers.get_n_items())
+                   if isinstance(controllers.get_item(i), Gtk.DragSource)]
+        self.assertEqual(Gdk.DragAction.COPY, sources[-1].get_actions())
+
+    def _drop(self, local):
+        drop = unittest.mock.Mock()
+        drop.get_drag.return_value = unittest.mock.Mock() if local else None
+        drop.get_actions.return_value = Gdk.DragAction.COPY
+        drop.get_formats.return_value = \
+            Gdk.ContentFormats.new_for_gtype(Gdk.FileList)
+        return drop
+
+    def test_files_are_taken_from_another_program_only(self):
+        """A drag of the view's own is a reordering, which its cells
+        take."""
+        target = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
+        self.assertTrue(self.view._files_accept(target, self._drop(False)))
+        self.assertFalse(self.view._files_accept(target, self._drop(True)))
+
+    def test_files_dropped_are_handed_over_with_the_entry_dropped_on(self):
+        dropped = []
+        self.view.accept_dropped_files(
+            lambda paths, position: dropped.append((paths, position)) or True)
+        cell = [cell for cell in self.view._each_cell()
+                if cell.position == 2][0]
+        found, point = cell.compute_point(self.view, Graphene.Point().init(2, 2))
+        self.assertTrue(found)
+        paths = [os.path.join(self.tmp_dir, name) for name in ('x.png', 'y.png')]
+        files = Gdk.FileList.new_from_list(
+            [Gio.File.new_for_path(path) for path in paths])
+        self.assertTrue(self.view._files_drop(None, files, point.x, point.y))
+        self.assertEqual([(paths, 2)], dropped)
+
+        # Below the last entry, they go at the end.
+        self.view._files_drop(None, files, 2.0, 399.0)
+        self.assertEqual(len(self.NAMES), dropped[-1][1])
+
+    def test_an_entry_can_be_put_in_before_another(self):
+        self.view.insert_item(1, thumbnail_list.ThumbnailItem('new'))
+        self.view.insert_item(99, thumbnail_list.ThumbnailItem('last'))
+        self.assertEqual(['one', 'new', 'two', 'three', 'four', 'five',
+                          'last'], self._order())
 
     def test_a_cell_says_where_it_sits_now_not_where_it_was_bound(self):
         """GTK does not bind a cell again for entries removed before it,

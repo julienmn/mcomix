@@ -178,6 +178,9 @@ class FileHandler:
         self._base_path: str | None = None
         #: Temporary directory used for extracting archives.
         self._tmp_dir: str | None = None
+        #: Where the copies of files dropped into the archive editor
+        #: are kept, made when the first is dropped; see keep_copy().
+        self._dropped_dir: str | None = None
         #: The name within the archive of each page that the archive
         #: was written again under, by the path of its file: a save
         #: numbers the pages anew, and their files stay where they were
@@ -862,6 +865,28 @@ class FileHandler:
         if self._tmp_dir is not None:
             self.thread_delete(self._tmp_dir)
             self._tmp_dir = None
+        if self._dropped_dir is not None:
+            self.thread_delete(self._dropped_dir)
+            self._dropped_dir = None
+
+    def keep_copy(self, path: str) -> str:
+        """Copy the file at <path> to a temporary folder of the book's
+        own, and return the copy's path; raises OSError.
+
+        For a page dropped into the archive editor from another MComix:
+        the file is that one's, unpacked into a folder it deletes when
+        its book closes, which may be before this book is written.  The
+        copies go when this book closes, as its unpacked pages do.  Each
+        gets a folder of its own, so that two pages of one name, from
+        two books or two folders of one, are both kept.
+        """
+        if self._dropped_dir is None:
+            self._dropped_dir = tempfile.mkdtemp(
+                prefix='mcomix.', suffix=os.sep, dir=unpack_folder())
+        folder = tempfile.mkdtemp(dir=self._dropped_dir)
+        copy = os.path.join(folder, os.path.basename(path))
+        shutil.copyfile(path, copy)
+        return copy
 
     def _initialize_fileprovider(self, path: str | list[str],
                                  keep_fileprovider: bool) -> str:

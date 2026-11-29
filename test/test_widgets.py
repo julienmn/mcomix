@@ -202,6 +202,19 @@ class DragReorderableTest(MComixTest):
                     view._reorder_drop(None, value, 0.0, 0.0, self._cell(1)))
         self.assertEqual([], view.moved)
 
+    def test_a_cell_takes_only_a_drag_of_this_process(self):
+        """Another program's drag is left to the view under the cell,
+        which may want the files it carries."""
+        target = Gtk.DropTarget.new(
+            str, Gdk.DragAction.MOVE | Gdk.DragAction.COPY)
+        drop = unittest.mock.Mock()
+        drop.get_actions.return_value = Gdk.DragAction.COPY
+        drop.get_formats.return_value = Gdk.ContentFormats.new_for_gtype(str)
+        drop.get_drag.return_value = unittest.mock.Mock()
+        self.assertTrue(widgets.DragReorderable._reorder_accept(target, drop))
+        drop.get_drag.return_value = None
+        self.assertFalse(widgets.DragReorderable._reorder_accept(target, drop))
+
     def test_a_drag_from_another_program_moves_nothing(self):
         """The position is plain text, which a cell would take from
         any program: dropped from a second MComix, it moved this view's

@@ -647,10 +647,24 @@ class DragReorderable:
         source.set_actions(Gdk.DragAction.MOVE)
         source.connect('prepare', self._reorder_prepare, cell)
         cell.add_controller(source)
-        target = Gtk.DropTarget.new(str, Gdk.DragAction.MOVE)
+        # Copy as well as move: a view whose drag also carries files
+        # offers them to be copied only (see ThumbnailGridView), and
+        # its reordering is then a copying drag.
+        target = Gtk.DropTarget.new(
+            str, Gdk.DragAction.MOVE | Gdk.DragAction.COPY)
+        target.connect('accept', self._reorder_accept)
         target.connect('drop', self._reorder_drop, cell)
         cell.add_controller(target)
         return source
+
+    @staticmethod
+    def _reorder_accept(target: Gtk.DropTarget, drop: Gdk.Drop) -> bool:
+        """Take only a drag this process started, and what any target
+        takes.  Another program's drag is left to whatever is under the
+        cell, which may want the files it carries."""
+        return drop.get_drag() is not None \
+            and bool(drop.get_actions() & target.get_actions()) \
+            and formats_match(target, drop)
 
     def _reorder_prepare(self, source: "Gtk.DragSource | None", x: float,
                          y: float, cell: Gtk.Widget
@@ -705,6 +719,12 @@ def autoscroll_step(y: float, height: int) -> float:
     if y > height - edge:
         return AUTOSCROLL_STEP * (min(y, height) - (height - edge)) / edge
     return 0.0
+
+
+def formats_match(target: Gtk.DropTarget, drop: Gdk.Drop) -> bool:
+    """Whether <drop> carries something <target> takes."""
+    formats = target.get_formats()
+    return formats is not None and formats.match(drop.get_formats())
 
 
 def _position(cell: Gtk.Widget) -> int:

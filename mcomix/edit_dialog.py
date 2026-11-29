@@ -362,8 +362,9 @@ class _EditArchiveDialog(Dialog):
 
     # -- Adding files -----------------------------------------------------
 
-    def _import_files(self, paths: list[str]) -> None:
-        """Add the chosen <paths> to the archive being edited."""
+    @staticmethod
+    def _importable(paths: list[str]) -> tuple[list[str], list[str]]:
+        """The images among <paths>, and the comment files."""
         # The extensions are read as text, not as a pattern: see
         # FileHandler.update_comment_extensions().
         comment_re = re.compile(
@@ -374,16 +375,43 @@ class _EditArchiveDialog(Dialog):
         comments = [path for path in paths
                     if path not in images and os.path.isfile(path)
                     and comment_re.search(path)]
+        return images, comments
+
+    def _import_files(self, paths: list[str],
+                      position: int | None = None) -> bool:
+        """Add the chosen <paths> to the archive being edited, the
+        images at the end or before the page at <position>; whether any
+        was added."""
+        images, comments = self._importable(paths)
         if not images and not comments:
-            return
+            return False
 
         # One change, however many files were chosen, so that a single
         # undo takes the whole import back.
         self.record_change()
-        for path in images:
-            self._image_area.add_extra_image(path)
+        for offset, path in enumerate(images):
+            self._image_area.add_extra_image(
+                path, None if position is None else position + offset)
         for path in comments:
             self._comment_area.add_extra_file(path)
+        return True
+
+    def import_dropped(self, paths: list[str], position: int) -> bool:
+        """Add copies of the files dropped from another program, the
+        images before the page at <position>; whether any was added.
+
+        Copies, kept with the book (FileHandler.keep_copy()): a page
+        dragged from another MComix is a file that one deletes when its
+        book closes.  A file that cannot be copied is left out.
+        """
+        images, comments = self._importable(paths)
+        copies = []
+        for path in images + comments:
+            try:
+                copies.append(self._window.filehandler.keep_copy(path))
+            except OSError:
+                log.warning(_('! Could not read %s'), path)
+        return self._import_files(copies, position)
 
     def _response(self, dialog: Dialog, response: int) -> None:
 

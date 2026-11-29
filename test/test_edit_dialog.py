@@ -678,6 +678,74 @@ class EditArchiveDialogTest(MComixTest):
         with open(page, 'rb') as original, open(target, 'rb') as saved:
             self.assertEqual(original.read(), saved.read())
 
+    def test_pages_dropped_from_another_program_go_in_where_dropped(self):
+        """A page dragged from another MComix's editor is a file that
+        one deletes when its book closes: what is added is a copy, and
+        one undo takes the whole drop back."""
+        self._load()
+        before = self._pages()
+        other = os.path.join(self.tmp_dir, 'other')
+        os.makedirs(os.path.join(other, 'a'))
+        sources = [os.path.join(other, os.path.basename(before[0])),
+                   os.path.join(other, 'a', os.path.basename(before[0]))]
+        for source in sources:
+            shutil.copyfile(before[0], source)
+        junk = os.path.join(other, 'notes.bin')
+        with open(junk, 'wb') as handle:
+            handle.write(b'not a picture')
+
+        self.assertTrue(self.dialog._image_area._files_dropped(
+            sources + [junk], 1))
+        pages = self._pages()
+        self.assertEqual(len(before) + 2, len(pages))
+        self.assertEqual(before[:1] + before[1:], pages[:1] + pages[3:])
+        copies = pages[1:3]
+        self.assertEqual(2, len(set(copies)), 'one copy over the other')
+        for copy in copies:
+            self.assertFalse(copy.startswith(other))
+        shutil.rmtree(other)
+        for copy in copies:
+            with open(copy, 'rb') as page, open(before[0], 'rb') as original:
+                self.assertEqual(original.read(), page.read())
+
+        self.assertTrue(self.dialog.undo())
+        self.assertEqual(before, self._pages())
+
+    def test_a_drop_of_nothing_to_import_changes_nothing(self):
+        self._load()
+        before = self._pages()
+        junk = os.path.join(self.tmp_dir, 'notes.bin')
+        with open(junk, 'wb') as handle:
+            handle.write(b'not a picture')
+        self.assertFalse(self.dialog._image_area._files_dropped([junk], 0))
+        self.assertEqual(before, self._pages())
+        self.assertFalse(self.dialog.undo(), 'an empty change to undo')
+
+    def test_the_copies_dropped_in_go_when_the_book_closes(self):
+        source = os.path.join(self.tmp_dir, 'x.png')
+        shutil.copyfile(get_testfile_path('images', 'blue.png'), source)
+        copy = self.window.filehandler.keep_copy(source)
+        self.assertTrue(os.path.isfile(copy))
+        self.window.filehandler.close_file()
+        self.assertTrue(wait_for(lambda: not os.path.exists(copy)),
+                        'the copy outlived its book')
+
+    def test_a_drag_offers_the_pages_selected_or_the_one_dragged(self):
+        self._load()
+        pages = self._pages()
+        self.assertGreater(len(pages), 2, 'the fixture has too few pages')
+        handler = self.window.filehandler
+        self.assertTrue(wait_for(
+            lambda: all(handler.file_is_available(page) for page in pages)))
+        area = self.dialog._image_area
+        area._grid.select_positions([0, 2])
+        self.assertEqual([pages[0], pages[2]], area._files_to_drag(2))
+        self.assertEqual([pages[1]], area._files_to_drag(1))
+        # Not unpacked yet, a page has no file to copy.
+        with unittest.mock.patch.object(handler, 'file_is_available',
+                                        return_value=False):
+            self.assertEqual([], area._files_to_drag(1))
+
     def test_f2_asks_for_a_name_for_the_page_selected(self):
         """The key a file manager renames with, on the list that shows
         the pages: the menu's rename was the only way to reach it."""

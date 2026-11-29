@@ -780,6 +780,14 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
         #: to remember the order it was in.  The archive editor does,
         #: for its undo.
         self.about_to_reorder: "Callable[[], None] | None" = None
+        #: The files a drag from the entry at a position carries, for
+        #: another program to copy; None, or nothing returned, carries
+        #: none.  Set before the view is shown: the cells' drag sources
+        #: are made to copy only when it is.
+        self.files_to_drag: "Callable[[int], list[str]] | None" = None
+        #: What files dropped from another program are handed to, with
+        #: the position they go in at; see accept_dropped_files().
+        self._files_dropped: "Callable[[list[str], int], bool] | None" = None
         super().__init__(model=self.selection, factory=self._make_factory())
         # One until the view knows how wide it and its cells are: see
         # do_size_allocate().
@@ -852,6 +860,74 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
         source = self._add_reorder_controllers(cell)
         if source is not None:
             source.connect('drag-begin', self._reorder_begin, cell)
+            if self.files_to_drag is not None:
+                # Never a move: a file manager that moved a page's file
+                # would take it out from under the book.
+                source.set_actions(Gdk.DragAction.COPY)
+
+    def _reorder_prepare(self, source: "Gtk.DragSource | None", x: float,
+                         y: float, cell: Gtk.Widget
+                         ) -> "Gdk.ContentProvider | None":
+        """The reordering drag, carrying the files of the entries
+        dragged as well where files_to_drag names any, for another
+        program to copy."""
+        provider = super()._reorder_prepare(source, x, y, cell)
+        if provider is None or self.files_to_drag is None:
+            return provider
+        paths = self.files_to_drag(cast(_ThumbnailCell, cell).position)
+        if not paths:
+            return provider
+        files = Gdk.FileList.new_from_list(
+            [Gio.File.new_for_path(path) for path in paths])
+        return Gdk.ContentProvider.new_union(
+            [provider, Gdk.ContentProvider.new_for_value(files)])
+
+    def accept_dropped_files(
+            self, dropped: "Callable[[list[str], int], bool]") -> None:
+        """Hand files dropped from another program to <dropped>, with
+        the position of the entry dropped on (they go in before it), or
+        the end where none is; it answers whether it took them.
+
+        A drag of this view's own is a reordering, which its cells take;
+        one from elsewhere in this process is no business of this view.
+        """
+        self._files_dropped = dropped
+        target = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
+        target.connect('accept', self._files_accept)
+        target.connect('drop', self._files_drop)
+        self.add_controller(target)
+
+    @staticmethod
+    def _files_accept(target: Gtk.DropTarget, drop: Gdk.Drop) -> bool:
+        return drop.get_drag() is None \
+            and bool(drop.get_actions() & target.get_actions()) \
+            and widgets.formats_match(target, drop)
+
+    def _files_drop(self, target: "Gtk.DropTarget | None",
+                    value: Gdk.FileList, x: float, y: float) -> bool:
+        if self._files_dropped is None:
+            return False
+        paths = [path for path in
+                 (dropped.get_path() for dropped in value.get_files())
+                 if path is not None]
+        if not paths:
+            return False
+        return self._files_dropped(paths, self._position_at(x, y))
+
+    def _position_at(self, x: float, y: float) -> int:
+        """The position of the entry at <x>, <y>, or the end where
+        none is."""
+        widget = self.pick(x, y, Gtk.PickFlags.DEFAULT)
+        while widget is not None and widget is not self:
+            if isinstance(widget, _ThumbnailCell) and widget.position >= 0:
+                return widget.position
+            widget = widget.get_parent()
+        return self.model.get_n_items()
+
+    def insert_item(self, position: int, item: ThumbnailItem) -> None:
+        """Add one entry at <position>, or at the end past it."""
+        self._updates_stopped = False
+        self.store.insert(min(position, self.store.get_n_items()), item)
 
     def _move_dragged(self, source: int, destination: int) -> bool:
         return self.move_item(source, destination)
