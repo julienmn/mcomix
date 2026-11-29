@@ -664,6 +664,24 @@ class ExternalExecutableArchive(NonUnicodeArchive):
             + [self.archive, self._original_filename(filename)],
             os.path.join(destination_dir, filename))
 
+    def _read_from_stream(self, stored: str, filename: str,
+                          destination_dir: str) -> bool:
+        """Whether <stored>, the name the member <filename> is stored
+        under, holds a '*' or '?', and the member was therefore read out
+        of the whole archive printed by iter_extract() into
+        <destination_dir>.
+
+        unrar and 7z take a name they are given for a wildcard: asked for
+        "f?o.jpg", each prints foo.jpg as well, and unrar also a/foo.jpg,
+        run together as one file.  Only for a handler whose iter_extract()
+        does not call extract().
+        """
+        if '*' not in stored and '?' not in stored:
+            return False
+        for _ in self.iter_extract([filename], destination_dir):
+            pass
+        return True
+
     def _write_output_of(self, command: Sequence[str], path: str) -> int:
         """Run <command>, write what it prints to the file <path>, and
         answer with its exit code.

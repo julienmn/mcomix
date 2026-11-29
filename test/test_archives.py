@@ -476,6 +476,76 @@ class RarStarNameTest(MComixTest):
             self.assertIsNone(self._extract(unrar=False, sevenzip=False))
 
 
+class WildcardNameTest(MComixTest):
+
+    """A member named with a '*' or '?', which unrar and 7z take for a
+    wildcard when given the name: extract() still writes that member
+    alone, not every member the name matches run together."""
+
+    # Each name after those it matches: unrar stops at a member named
+    # exactly as asked, and prints only what came before it.
+    _NAMES = (
+        ('foo.JPG', '02-JPG-RGB.jpg'),
+        ('a/foo.JPG', '01-JPG-Indexed.jpg'),
+        ('f?o.JPG', '04-PNG-Indexed.png'),
+        ('*oo.JPG', '03-PNG-RGB.png'),
+    )
+
+    def setUp(self):
+        super().setUp()
+        if 'win32' == sys.platform:
+            self.skipTest('no file on Windows holds a "*" or "?" to pack')
+
+    def _check(self, format, handler):
+        if not handler.is_available():
+            self.skipTest('%s is not installed' % handler.__name__)
+        path = os.path.join(self.tmp_dir, 'names.' + format)
+        try:
+            if 'rar' == format:
+                self._pack_in_order(path)
+            else:
+                make_archive(path, [
+                    (name, get_testfile_path('images', picture))
+                    for name, picture in self._NAMES], format=format)
+        except (UnsupportedFormat, OSError):
+            self.skipTest('%s is not installed' % format)
+        archive = handler(path)
+        destination = os.path.join(self.tmp_dir, 'out')
+        try:
+            self.assertEqual(sorted(name for name, picture in self._NAMES),
+                             sorted(archive.list_contents()))
+            for name, picture in self._NAMES:
+                with self.subTest(name=name):
+                    archive.extract(name, destination)
+                    self.assertEqual(
+                        md5(get_testfile_path('images', picture)),
+                        md5(os.path.join(destination, name)))
+        finally:
+            archive.close()
+
+    def _pack_in_order(self, path):
+        """A RAR of _NAMES in their order, one member added at a time,
+        each from a folder holding only it: rar orders the members of
+        one run itself, and takes a wildcard among the names to add."""
+        for name, picture in self._NAMES:
+            folder = tempfile.mkdtemp(dir=self.tmp_dir)
+            os.makedirs(os.path.join(folder, os.path.dirname(name)),
+                        exist_ok=True)
+            shutil.copy(get_testfile_path('images', picture),
+                        os.path.join(folder, name))
+            subprocess.run(['rar', 'a', '-inul', '--', path, name],
+                           cwd=folder, check=True)
+
+    def test_unrar(self):
+        self._check('rar', rar_external.RarArchive)
+
+    def test_7z_on_a_rar(self):
+        self._check('rar', sevenzip_external.SevenZipArchive)
+
+    def test_7z(self):
+        self._check('7z', sevenzip_external.SevenZipArchive)
+
+
 class _Listed(Exception):
     """Raised by a listing a test stands in for, to show it was asked."""
 

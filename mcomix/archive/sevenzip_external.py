@@ -287,6 +287,9 @@ class SevenZipArchive(archive_base.ExternalExecutableArchive):
 
         if not self._ready_to_extract():
             return
+        if self._read_from_stream(self._original_filename(filename),
+                                  filename, destination_dir):
+            return
 
         tmplistfile = tempfile.NamedTemporaryFile(prefix='mcomix.7z.', delete=False)
         try:

@@ -209,6 +209,9 @@ class RarArchive(archive_base.ExternalExecutableArchive):
             return
 
         desired_filename = self._original_filename(filename)
+        if self._read_from_stream(desired_filename, filename,
+                                  destination_dir):
+            return
         cmd = self._get_extract_arguments() + [desired_filename]
         path = os.path.join(destination_dir, filename)
         code = self._write_output_of(cmd, path)
