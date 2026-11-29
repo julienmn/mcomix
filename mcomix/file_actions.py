@@ -1213,52 +1213,58 @@ class FileActions:
         self.delete_page(self._window.popup_page)
 
     def _save_pages(self, pages: "Iterable[int]") -> None:
-        """Ask where each of <pages> should go, and put it there.
-
-        A number is appended to the name offered where a file of that
-        name is in the target directory already.
-        """
+        """Ask where each of <pages> should go, and put it there."""
         for page in pages:
             file_path = self._window.imagehandler.get_path_to_page(page)
             if not file_path:
                 return
-            file_name = os.path.split(file_path)[-1]
+            self.save_page_as(file_path)
 
-            if self._window.filehandler.archive_type is not None:
-                # Prepend the archive base name to the filename being displayed
-                archive_name = self._window.filehandler.get_pretty_current_filename()
-                file_name = (
-                    os.path.splitext(archive_name)[0] + '_' + file_name)
+    def save_page_as(self, file_path: str,
+                     parent: Gtk.Window | None = None) -> None:
+        """Ask, over <parent> (the main window unless another, such as
+        the archive editor, asked), where the page at <file_path> should
+        go, and put it there.
 
-            target_dir = prefs['path of last saved in filechooser']
-            suggest_name = i18n.to_unicode(file_name)
-            attempt = 1
-            while os.path.exists(os.path.join(target_dir, suggest_name)):
-                suggest_name = tools.append_number_to_filename(
-                    file_name, number=attempt)
-                attempt += 1
+        A number is appended to the name offered where a file of that
+        name is in the target directory already.
+        """
+        file_name = os.path.split(file_path)[-1]
 
-            # MComix' own chooser, as the archive editor's Save As and
-            # every Open in the program use.  A Gtk.FileDialog asks the
-            # desktop for the chooser instead, which is drawn by the
-            # file chooser portal where one is installed - another
-            # program, which MComix' colour scheme does not reach.
-            save_dialog = file_chooser_simple_dialog.SimpleFileChooserDialog(
-                Gtk.FileChooserAction.SAVE, self._window, folder=target_dir)
-            save_dialog.set_title(_('Save page as'))
-            save_dialog.set_save_name(suggest_name)
+        if self._window.filehandler.archive_type is not None:
+            # Prepend the archive base name to the filename being displayed
+            archive_name = self._window.filehandler.get_pretty_current_filename()
+            file_name = (
+                os.path.splitext(archive_name)[0] + '_' + file_name)
 
-            # Both pages of a double page get a dialog of their own, and
-            # they stand at the same time: each answer needs the page it
-            # was asked about, not whichever one the loop ended on.
-            def saved(paths: list[str], file_path: str = file_path,
-                      dialog: file_chooser_simple_dialog.SimpleFileChooserDialog
-                      = save_dialog) -> None:
-                dialog.destroy()
-                if paths:
-                    self._save_page_to(file_path, paths[0])
+        target_dir = prefs['path of last saved in filechooser']
+        suggest_name = i18n.to_unicode(file_name)
+        attempt = 1
+        while os.path.exists(os.path.join(target_dir, suggest_name)):
+            suggest_name = tools.append_number_to_filename(
+                file_name, number=attempt)
+            attempt += 1
 
-            save_dialog.run_async(saved)
+        # MComix' own chooser, as the archive editor's Save As and
+        # every Open in the program use.  A Gtk.FileDialog asks the
+        # desktop for the chooser instead, which is drawn by the file
+        # chooser portal where one is installed - another program,
+        # which MComix' colour scheme does not reach.
+        save_dialog = file_chooser_simple_dialog.SimpleFileChooserDialog(
+            Gtk.FileChooserAction.SAVE, parent or self._window,
+            folder=target_dir)
+        save_dialog.set_title(_('Save page as'))
+        save_dialog.set_save_name(suggest_name)
+
+        # Both pages of a double page get a dialog of their own, and
+        # they stand at the same time: each answer needs the page it
+        # was asked about.
+        def saved(paths: list[str]) -> None:
+            save_dialog.destroy()
+            if paths:
+                self._save_page_to(file_path, paths[0])
+
+        save_dialog.run_async(saved)
 
     def _save_page_to(self, file_path: str, target: str) -> None:
         """Copy the page at <file_path> to <target>.

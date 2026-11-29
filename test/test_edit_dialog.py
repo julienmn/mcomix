@@ -569,8 +569,8 @@ class EditArchiveDialogTest(MComixTest):
         self.assertEqual(
             self._popup_actions(
                 self.dialog._image_area._popup_menu.get_menu_model()),
-            ['imagearea.rename', 'imagearea.remove', 'imagearea.select-all',
-             'imagearea.undo', 'imagearea.redo'])
+            ['imagearea.rename', 'imagearea.save', 'imagearea.remove',
+             'imagearea.select-all', 'imagearea.undo', 'imagearea.redo'])
 
     def test_the_comment_menu_names_undo_and_redo_too(self):
         self.assertEqual(
@@ -653,6 +653,30 @@ class EditArchiveDialogTest(MComixTest):
         self.assertEqual(self.window.file_actions.page_name(1), 'Cover.png')
         self.assertEqual(grid.get_item(0).tooltip, 'Cover.png',
                          'the thumbnail still shows the old name')
+
+    def test_a_page_is_saved_from_the_page_menu(self):
+        """The editor's menu had no Save page as, which the main
+        window's has: its chooser stands over the editor, and the page
+        selected is what is copied."""
+        self._load()
+        grid = self.dialog._image_area._grid
+        grid.select_only(1)
+        page = grid.get_item(1).uid
+        target = os.path.join(self.tmp_dir, 'saved.png')
+        asked = []
+
+        def answer(chooser, on_paths):
+            asked.append(chooser.get_transient_for())
+            on_paths([target])
+
+        with unittest.mock.patch.object(
+                file_chooser_simple_dialog.SimpleFileChooserDialog,
+                'run_async', answer):
+            self.dialog._image_area._save_page()
+            pump()
+        self.assertEqual([self.dialog], asked)
+        with open(page, 'rb') as original, open(target, 'rb') as saved:
+            self.assertEqual(original.read(), saved.read())
 
     def test_f2_asks_for_a_name_for_the_page_selected(self):
         """The key a file manager renames with, on the list that shows

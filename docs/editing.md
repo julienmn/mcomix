@@ -36,6 +36,7 @@ The archive on disk is untouched until the changes are written.
 - "Comment files" lists the text files that came with them.
 - "Remove from archive", in either list's right-click menu, or Delete, takes out what is selected.
 - "Rename page..." or F2 names the selected page; "Rename file..." or F2 names a comment file.
+- "Save page as..." in the page's right-click menu saves a copy of the selected page to a file of its own.
 - "Import" adds images from disk.
 - CTRL+Z undoes, CTRL+Y or CTRL+SHIFT+Z redoes.
 - "Apply" hands the new page list to the main window, to read before saving; nothing is written.

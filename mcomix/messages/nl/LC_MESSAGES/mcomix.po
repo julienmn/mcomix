@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-11-28 17:24+0100\n"
+"POT-Creation-Date: 2026-11-29 11:05+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -51,7 +51,7 @@ msgid "! Could not read %s"
 msgstr "! Kon %s niet lezen"
 
 #
-#: mcomix/archive_packer.py:736 mcomix/file_actions.py:1545
+#: mcomix/archive_packer.py:736 mcomix/file_actions.py:1551
 #: mcomix/library/book_area.py:1538
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
@@ -85,52 +85,52 @@ msgstr "Kon %(file)s niet openen: %(first)s of %(second)s is nodig."
 msgid "Non-supported archive format: %s"
 msgstr "Niet-ondersteund archiefformaat: %s"
 
-#: mcomix/bookmark_backend.py:390
+#: mcomix/bookmark_backend.py:400
 #, python-format
 msgid "! Could not parse bookmarks file %s"
 msgstr "! Kon bladwijzerbestand %s niet verwerken"
 
-#: mcomix/bookmark_backend.py:487 mcomix/book_store.py:83
-#: mcomix/file_actions.py:1307
+#: mcomix/bookmark_backend.py:497 mcomix/book_store.py:83
+#: mcomix/file_actions.py:1313
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! Kon %(file)s niet opslaan in %(directory)s: %(error)s"
 
-#: mcomix/bookmark_backend.py:493 mcomix/file_actions.py:1317
+#: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1323
 #: mcomix/webp_dialog.py:562
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Kon \"%(file)s\" niet opslaan in \"%(directory)s\""
 
-#: mcomix/bookmark_backend.py:508 mcomix/message_dialog.py:28
+#: mcomix/bookmark_backend.py:518 mcomix/message_dialog.py:28
 msgid "_Yes"
 msgstr "_Ja"
 
 #
-#: mcomix/bookmark_backend.py:509 mcomix/message_dialog.py:27
+#: mcomix/bookmark_backend.py:519 mcomix/message_dialog.py:27
 msgid "_No"
 msgstr "_Nee"
 
-#: mcomix/bookmark_backend.py:510 mcomix/edit_dialog.py:66
-#: mcomix/file_actions.py:900 mcomix/file_actions.py:1358
-#: mcomix/file_actions.py:1531 mcomix/file_chooser_base_dialog.py:237
+#: mcomix/bookmark_backend.py:520 mcomix/edit_dialog.py:66
+#: mcomix/file_actions.py:900 mcomix/file_actions.py:1364
+#: mcomix/file_actions.py:1537 mcomix/file_chooser_base_dialog.py:237
 #: mcomix/file_chooser_base_dialog.py:242
 #: mcomix/file_chooser_library_dialog.py:42 mcomix/message_dialog.py:26
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
 #: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:152
 #: mcomix/shrink_dialog.py:289 mcomix/shrink_dialog.py:345
-#: mcomix/webp_dialog.py:137 mcomix/library/duplicates_dialog.py:272
+#: mcomix/webp_dialog.py:137 mcomix/library/duplicates_dialog.py:279
 msgid "_Cancel"
 msgstr "A_nnuleren"
 
-#: mcomix/bookmark_backend.py:518
+#: mcomix/bookmark_backend.py:528
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
 msgstr[0] "De bestaande bladwijzer op pagina %s vervangen?"
 msgstr[1] "De bestaande bladwijzers op pagina's %s vervangen?"
 
-#: mcomix/bookmark_backend.py:523
+#: mcomix/bookmark_backend.py:533
 #, python-format
 msgid ""
 "The current book already contains marked pages. Do you want to replace them "
@@ -139,7 +139,7 @@ msgstr ""
 "Dit boek bevat al gemarkeerde pagina's. Wilt u ze vervangen door een nieuwe "
 "bladwijzer op pagina %d?"
 
-#: mcomix/bookmark_backend.py:526
+#: mcomix/bookmark_backend.py:536
 msgid ""
 "Selecting \"No\" will create a new bookmark without affecting the other "
 "bookmarks."
@@ -147,11 +147,11 @@ msgstr ""
 "Met \"Nee\" wordt een nieuwe bladwijzer gemaakt zonder de andere te wijzigen."
 
 #
-#: mcomix/bookmark_backend.py:546
+#: mcomix/bookmark_backend.py:556
 msgid "Clear all bookmarks?"
 msgstr "Alle bladwijzers wissen?"
 
-#: mcomix/bookmark_backend.py:547
+#: mcomix/bookmark_backend.py:557
 msgid ""
 "All stored bookmarks will be removed. Are you sure that you want to continue?"
 msgstr ""
@@ -170,7 +170,7 @@ msgstr "Bladwij_zers wissen..."
 
 #: mcomix/bookmark_dialog.py:33 mcomix/main.py:1562 mcomix/openwith.py:429
 #: mcomix/library/collection_area.py:141
-#: mcomix/library/duplicates_dialog.py:273 mcomix/library/watchlist.py:69
+#: mcomix/library/duplicates_dialog.py:280 mcomix/library/watchlist.py:69
 msgid "_Remove"
 msgstr "_Verwijderen"
 
@@ -180,7 +180,7 @@ msgstr "_Verwijderen"
 #: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:105
 #: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:290
 #: mcomix/webp_dialog.py:488 mcomix/library/book_check_dialog.py:180
-#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:381
+#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:388
 #: mcomix/library/watchlist.py:41
 msgid "_Close"
 msgstr "_Sluiten"
@@ -236,7 +236,7 @@ msgstr "Bladwijzers van dit boek _verwijderen..."
 msgid "_Edit bookmarks..."
 msgstr "Bladwijzers be_werken..."
 
-#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1591
+#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1597
 #, python-format
 msgid "Remove the bookmarks in \"%s\"?"
 msgstr "De bladwijzers in \"%s\" verwijderen?"
@@ -287,16 +287,16 @@ msgstr "Bestand _hernoemen..."
 #
 # File: src/edit.py, line: 168
 # File: src/edit.py, line: 285
-#: mcomix/edit_comment_area.py:116 mcomix/edit_image_area.py:116
+#: mcomix/edit_comment_area.py:116 mcomix/edit_image_area.py:118
 msgid "Remove from archive"
 msgstr "Uit archief verwijderen"
 
-#: mcomix/edit_comment_area.py:119 mcomix/edit_image_area.py:120
+#: mcomix/edit_comment_area.py:119 mcomix/edit_image_area.py:122
 #: mcomix/ui.py:482
 msgid "_Undo"
 msgstr "_Ongedaan maken"
 
-#: mcomix/edit_comment_area.py:120 mcomix/edit_image_area.py:121
+#: mcomix/edit_comment_area.py:120 mcomix/edit_image_area.py:123
 #: mcomix/ui.py:485
 msgid "_Redo"
 msgstr "Op_nieuw"
@@ -393,11 +393,15 @@ msgstr "_Verder bewerken"
 msgid "_Close the book"
 msgstr "Boek _sluiten"
 
-#: mcomix/edit_image_area.py:115 mcomix/ui.py:463
+#: mcomix/edit_image_area.py:116 mcomix/ui.py:463
 msgid "Re_name page..."
 msgstr "Pagina _hernoemen..."
 
 #: mcomix/edit_image_area.py:117
+msgid "_Save page as..."
+msgstr "Pagina op_slaan als..."
+
+#: mcomix/edit_image_area.py:119
 msgid "Select _All"
 msgstr "_Alles selecteren"
 
@@ -501,8 +505,8 @@ msgstr "Afbeeldings_kleuren omkeren"
 msgid "Invert (negate) image colors."
 msgstr "Keert de kleuren van de afbeelding om."
 
-#: mcomix/file_actions.py:378 mcomix/file_actions.py:1734
-#: mcomix/file_actions.py:1864
+#: mcomix/file_actions.py:378 mcomix/file_actions.py:1740
+#: mcomix/file_actions.py:1870
 msgid "A file of that name is there already."
 msgstr "Er staat daar al een bestand met die naam."
 
@@ -601,54 +605,54 @@ msgstr "Opgeslagen als %s"
 msgid "Could not show the folder: %s"
 msgstr "Kon de map niet tonen: %s"
 
-#: mcomix/file_actions.py:1248 mcomix/keybindings.py:167
+#: mcomix/file_actions.py:1256 mcomix/keybindings.py:167
 msgid "Save page as"
 msgstr "Pagina opslaan als"
 
-#: mcomix/file_actions.py:1311 mcomix/file_actions.py:1866
+#: mcomix/file_actions.py:1317 mcomix/file_actions.py:1872
 #, python-format
 msgid "There is not enough room there: the file is %s."
 msgstr "Daar is niet genoeg ruimte: het bestand is %s."
 
-#: mcomix/file_actions.py:1348
+#: mcomix/file_actions.py:1354
 msgid "There is no trash for this folder, so it cannot be restored."
 msgstr "Deze map heeft geen prullenbak, dus het kan niet worden hersteld."
 
-#: mcomix/file_actions.py:1356
+#: mcomix/file_actions.py:1362
 #, python-format
 msgid "Delete \"%s\"?"
 msgstr "\"%s\" verwijderen?"
 
-#: mcomix/file_actions.py:1357
+#: mcomix/file_actions.py:1363
 msgid "The file is moved to the trash."
 msgstr "Het bestand wordt naar de prullenbak verplaatst."
 
-#: mcomix/file_actions.py:1359
+#: mcomix/file_actions.py:1365
 msgid "_Move to Trash"
 msgstr "Naar prullenbak _verplaatsen"
 
-#: mcomix/file_actions.py:1389 mcomix/library/book_area.py:1461
+#: mcomix/file_actions.py:1395 mcomix/library/book_area.py:1461
 msgid "It does not go to the trash and cannot be restored."
 msgstr "Het gaat niet naar de prullenbak en kan niet worden hersteld."
 
-#: mcomix/file_actions.py:1397 mcomix/library/book_area.py:1453
+#: mcomix/file_actions.py:1403 mcomix/library/book_area.py:1453
 #, python-format
 msgid "Delete \"%s\" permanently?"
 msgstr "\"%s\" definitief verwijderen?"
 
-#: mcomix/file_actions.py:1504
+#: mcomix/file_actions.py:1510
 #, python-format
 msgid "Could not move \"%s\" to the trash"
 msgstr "Kon \"%s\" niet naar de prullenbak verplaatsen"
 
-#: mcomix/file_actions.py:1508 mcomix/library/book_area.py:1552
+#: mcomix/file_actions.py:1514 mcomix/library/book_area.py:1552
 #, python-format
 msgid "%d book could not be moved to the trash."
 msgid_plural "%d books could not be moved to the trash."
 msgstr[0] "%d boek kon niet naar de prullenbak worden verplaatst."
 msgstr[1] "%d boeken konden niet naar de prullenbak worden verplaatst."
 
-#: mcomix/file_actions.py:1512
+#: mcomix/file_actions.py:1518
 msgid "Delete it permanently instead? It cannot be restored."
 msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] ""
@@ -656,23 +660,23 @@ msgstr[0] ""
 msgstr[1] ""
 "In plaats daarvan definitief verwijderen? Ze kunnen niet worden hersteld."
 
-#: mcomix/file_actions.py:1532
+#: mcomix/file_actions.py:1538
 msgid "_Delete Permanently"
 msgstr "_Definitief verwijderen"
 
-#: mcomix/file_actions.py:1555
+#: mcomix/file_actions.py:1561
 #, python-format
 msgid "Could not delete \"%s\""
 msgstr "Kon \"%s\" niet verwijderen"
 
-#: mcomix/file_actions.py:1561
+#: mcomix/file_actions.py:1567
 #, python-format
 msgid "%d book could not be deleted."
 msgid_plural "%d books could not be deleted."
 msgstr[0] "%d boek kon niet worden verwijderd."
 msgstr[1] "%d boeken konden niet worden verwijderd."
 
-#: mcomix/file_actions.py:1587
+#: mcomix/file_actions.py:1593
 #, python-format
 msgid "The file is gone, and its %d bookmark cannot be opened any more."
 msgid_plural ""
@@ -682,21 +686,21 @@ msgstr[0] ""
 msgstr[1] ""
 "Het bestand is weg en de %d bladwijzers erin kunnen niet meer worden geopend."
 
-#: mcomix/file_actions.py:1687 mcomix/file_actions.py:1860
+#: mcomix/file_actions.py:1693 mcomix/file_actions.py:1866
 #: mcomix/thumbnail_tools.py:385
 #, python-format
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! Kon %(file)s niet naar %(directory)s verplaatsen: %(error)s"
 
-#: mcomix/file_actions.py:1738
+#: mcomix/file_actions.py:1744
 msgid "Rename archive?"
 msgstr "Archief hernoemen?"
 
-#: mcomix/file_actions.py:1739
+#: mcomix/file_actions.py:1745
 msgid "Please enter a new name for this archive."
 msgstr "Voer een nieuwe naam in voor dit archief."
 
-#: mcomix/file_actions.py:1872
+#: mcomix/file_actions.py:1878
 #, python-format
 msgid "Could not move \"%(file)s\" to \"%(directory)s\""
 msgstr "Kon \"%(file)s\" niet naar \"%(directory)s\" verplaatsen"
@@ -704,7 +708,7 @@ msgstr "Kon \"%(file)s\" niet naar \"%(directory)s\" verplaatsen"
 #: mcomix/file_chooser_base_dialog.py:76 mcomix/file_chooser_base_dialog.py:893
 #: mcomix/properties_dialog.py:137 mcomix/library/book_properties.py:95
 #: mcomix/library/book_properties.py:158 mcomix/library/control_area.py:161
-#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:467
+#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:474
 #, python-format
 msgid "%d page"
 msgid_plural "%d pages"
@@ -1570,7 +1574,7 @@ msgstr "De bladwijzers verwijderen"
 msgid "Keep its bookmarks"
 msgstr "De bladwijzers behouden"
 
-#: mcomix/message_dialog.py:149
+#: mcomix/message_dialog.py:156
 msgid "Do not ask again."
 msgstr "Niet meer vragen."
 
@@ -3035,7 +3039,7 @@ msgstr "Boeken _zoeken"
 #: mcomix/shrink_dialog.py:193 mcomix/webp_dialog.py:262
 #: mcomix/library/add_progress_dialog.py:57
 #: mcomix/library/book_check_dialog.py:65
-#: mcomix/library/duplicates_dialog.py:145
+#: mcomix/library/duplicates_dialog.py:148
 msgid "_Stop"
 msgstr "_Stoppen"
 
@@ -4187,7 +4191,7 @@ msgstr "Het archief is met een wachtwoord beveiligd:"
 msgid "Please enter the password to continue:"
 msgstr "Voer het wachtwoord in om verder te gaan:"
 
-#: mcomix/archive/sevenzip_external.py:318
+#: mcomix/archive/sevenzip_external.py:321
 #, python-format
 msgid "Extraction of %(archivefile)s might have failed: %(error)s"
 msgstr "Het uitpakken van %(archivefile)s is mogelijk mislukt: %(error)s"
@@ -4377,7 +4381,7 @@ msgstr "Verplaat_sen naar"
 msgid "Library books"
 msgstr "Boeken in de bibliotheek"
 
-#: mcomix/library/book_area.py:465 mcomix/library/duplicates_dialog.py:429
+#: mcomix/library/book_area.py:465 mcomix/library/duplicates_dialog.py:436
 msgid "Remove"
 msgstr "Verwijderen"
 
@@ -4543,7 +4547,7 @@ msgid "Every book can be read in full."
 msgstr "Elk boek is volledig te lezen."
 
 #: mcomix/library/book_check_dialog.py:159
-#: mcomix/library/duplicates_dialog.py:362
+#: mcomix/library/duplicates_dialog.py:369
 #, python-format
 msgid "Stopped with %d book not yet read."
 msgid_plural "Stopped with %d books not yet read."
@@ -4558,7 +4562,7 @@ msgstr[0] "%d boek kon niet worden gecontroleerd: zie het logboek."
 msgstr[1] "%d boeken konden niet worden gecontroleerd: zie het logboek."
 
 #: mcomix/library/book_check_dialog.py:184
-#: mcomix/library/duplicates_dialog.py:387
+#: mcomix/library/duplicates_dialog.py:394
 msgid "_Select in Library"
 msgstr "_In bibliotheek selecteren"
 
@@ -4796,52 +4800,52 @@ msgid "Pages that look the same"
 msgstr "Pagina's die er hetzelfde uitzien"
 
 #: mcomix/library/duplicates_dialog.py:109
-#: mcomix/library/duplicates_dialog.py:251
+#: mcomix/library/duplicates_dialog.py:258
 msgid "Duplicates"
 msgstr "Dubbele boeken"
 
-#: mcomix/library/duplicates_dialog.py:212
+#: mcomix/library/duplicates_dialog.py:219
 msgid "Comparing the books..."
 msgstr "Boeken vergelijken..."
 
-#: mcomix/library/duplicates_dialog.py:217
+#: mcomix/library/duplicates_dialog.py:224
 #, python-format
 msgid "Reading %(done)d of %(count)d book"
 msgid_plural "Reading %(done)d of %(count)d books"
 msgstr[0] "Lezen: %(done)d van %(count)d boek"
 msgstr[1] "Lezen: %(done)d van %(count)d boeken"
 
-#: mcomix/library/duplicates_dialog.py:268
+#: mcomix/library/duplicates_dialog.py:275
 #, python-format
 msgid "Remove %d book from the library?"
 msgid_plural "Remove %d books from the library?"
 msgstr[0] "%d boek uit de bibliotheek verwijderen?"
 msgstr[1] "%d boeken uit de bibliotheek verwijderen?"
 
-#: mcomix/library/duplicates_dialog.py:271
+#: mcomix/library/duplicates_dialog.py:278
 msgid "Their files are left where they are."
 msgstr "Hun bestanden blijven waar ze zijn."
 
-#: mcomix/library/duplicates_dialog.py:355
+#: mcomix/library/duplicates_dialog.py:362
 msgid "No copies found."
 msgstr "Geen kopieën gevonden."
 
-#: mcomix/library/duplicates_dialog.py:358
+#: mcomix/library/duplicates_dialog.py:365
 #, python-format
 msgid "%d group of copies found."
 msgid_plural "%d groups of copies found."
 msgstr[0] "%d groep kopieën gevonden."
 msgstr[1] "%d groepen kopieën gevonden."
 
-#: mcomix/library/duplicates_dialog.py:388
+#: mcomix/library/duplicates_dialog.py:395
 msgid "Put All in a Collection"
 msgstr "Alles in een collectie plaatsen"
 
-#: mcomix/library/duplicates_dialog.py:403
+#: mcomix/library/duplicates_dialog.py:410
 msgid "Tick _Recommended"
 msgstr "_Aanbevolen aanvinken"
 
-#: mcomix/library/duplicates_dialog.py:405
+#: mcomix/library/duplicates_dialog.py:412
 msgid ""
 "Tick every copy but the one to keep. A group whose ticks were changed by "
 "hand gets back the ticks given it."
@@ -4849,11 +4853,11 @@ msgstr ""
 "Vinkt elke kopie aan behalve die te houden is. Een groep waarvan de vinkjes "
 "met de hand zijn veranderd, krijgt de vinkjes terug die hem gegeven zijn."
 
-#: mcomix/library/duplicates_dialog.py:409
+#: mcomix/library/duplicates_dialog.py:416
 msgid "_Untick All"
 msgstr "Alles _uitvinken"
 
-#: mcomix/library/duplicates_dialog.py:473
+#: mcomix/library/duplicates_dialog.py:480
 msgid "the copy to keep"
 msgstr "de kopie om te bewaren"
 

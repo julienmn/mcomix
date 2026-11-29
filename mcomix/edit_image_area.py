@@ -101,6 +101,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         """
         actions = Gio.SimpleActionGroup()
         for name, activated in (('rename', self._rename_page),
+                                ('save', self._save_page),
                                 ('remove', self._remove_pages),
                                 ('select-all', self._select_all),
                                 ('undo', self._undo),
@@ -113,6 +114,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         model = Gio.Menu()
         pages = Gio.Menu()
         pages.append(_('Re_name page...'), 'imagearea.rename')
+        pages.append(_('_Save page as...'), 'imagearea.save')
         pages.append(_('Remove from archive'), 'imagearea.remove')
         pages.append(_('Select _All'), 'imagearea.select-all')
         model.append_section(None, pages)
@@ -121,6 +123,18 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         history.append(_('_Redo'), 'imagearea.redo')
         model.append_section(None, history)
         return widgets.context_menu(model)
+
+    def _save_page(self, *args: object) -> None:
+        """Ask where to save a copy of the page that is selected, as
+        Save page as does in the main window: one page, as for a rename,
+        the one the menu was opened over.  A page imported from disk is
+        saved from where it lies."""
+        items = self._grid.get_selected_items()
+        if len(items) != 1:
+            return
+        path = items[0].uid
+        assert isinstance(path, str)
+        self._window.file_actions.save_page_as(path, self._edit_dialog)
 
     def _rename_page(self, *args: object) -> None:
         """Ask what to call the page that is selected.

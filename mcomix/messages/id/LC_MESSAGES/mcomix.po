@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-11-28 17:24+0100\n"
+"POT-Creation-Date: 2026-11-29 11:05+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -55,7 +55,7 @@ msgstr "! Tidak dapat membaca %s"
 
 #
 # File: src/comment.py, line: 53
-#: mcomix/archive_packer.py:736 mcomix/file_actions.py:1545
+#: mcomix/archive_packer.py:736 mcomix/file_actions.py:1551
 #: mcomix/library/book_area.py:1538
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
@@ -89,54 +89,54 @@ msgstr "Tak dapat membuka %(file)s: perlu %(first)s atau %(second)s."
 msgid "Non-supported archive format: %s"
 msgstr "Format arsip tidak didukung: %s"
 
-#: mcomix/bookmark_backend.py:390
+#: mcomix/bookmark_backend.py:400
 #, python-format
 msgid "! Could not parse bookmarks file %s"
 msgstr "! Tidak dapat mengurai berkas bookmark %s"
 
-#: mcomix/bookmark_backend.py:487 mcomix/book_store.py:83
-#: mcomix/file_actions.py:1307
+#: mcomix/bookmark_backend.py:497 mcomix/book_store.py:83
+#: mcomix/file_actions.py:1313
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! Tidak dapat menyimpan %(file)s ke %(directory)s: %(error)s"
 
-#: mcomix/bookmark_backend.py:493 mcomix/file_actions.py:1317
+#: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1323
 #: mcomix/webp_dialog.py:562
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Tidak dapat menyimpan \"%(file)s\" ke \"%(directory)s\""
 
-#: mcomix/bookmark_backend.py:508 mcomix/message_dialog.py:28
+#: mcomix/bookmark_backend.py:518 mcomix/message_dialog.py:28
 msgid "_Yes"
 msgstr "_Ya"
 
 #
 # File: src/ui.py, line: 69
-#: mcomix/bookmark_backend.py:509 mcomix/message_dialog.py:27
+#: mcomix/bookmark_backend.py:519 mcomix/message_dialog.py:27
 msgid "_No"
 msgstr "_Tidak"
 
 #
 # File: src/preferences.py, line: 230
-#: mcomix/bookmark_backend.py:510 mcomix/edit_dialog.py:66
-#: mcomix/file_actions.py:900 mcomix/file_actions.py:1358
-#: mcomix/file_actions.py:1531 mcomix/file_chooser_base_dialog.py:237
+#: mcomix/bookmark_backend.py:520 mcomix/edit_dialog.py:66
+#: mcomix/file_actions.py:900 mcomix/file_actions.py:1364
+#: mcomix/file_actions.py:1537 mcomix/file_chooser_base_dialog.py:237
 #: mcomix/file_chooser_base_dialog.py:242
 #: mcomix/file_chooser_library_dialog.py:42 mcomix/message_dialog.py:26
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
 #: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:152
 #: mcomix/shrink_dialog.py:289 mcomix/shrink_dialog.py:345
-#: mcomix/webp_dialog.py:137 mcomix/library/duplicates_dialog.py:272
+#: mcomix/webp_dialog.py:137 mcomix/library/duplicates_dialog.py:279
 msgid "_Cancel"
 msgstr "Ba_tal"
 
-#: mcomix/bookmark_backend.py:518
+#: mcomix/bookmark_backend.py:528
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
 msgstr[0] "Ganti bookmark yang ada pada halaman %s?"
 
-#: mcomix/bookmark_backend.py:523
+#: mcomix/bookmark_backend.py:533
 #, python-format
 msgid ""
 "The current book already contains marked pages. Do you want to replace them "
@@ -145,7 +145,7 @@ msgstr ""
 "Buku ini sudah memuat halaman yang ditandai. Gantikah dengan bookmark baru "
 "pada halaman %d?"
 
-#: mcomix/bookmark_backend.py:526
+#: mcomix/bookmark_backend.py:536
 msgid ""
 "Selecting \"No\" will create a new bookmark without affecting the other "
 "bookmarks."
@@ -153,13 +153,13 @@ msgstr "Memilih \"Tidak\" membuat bookmark baru tanpa mengubah yang lain."
 
 #
 # File: src/bookmark.py, line: 31
-#: mcomix/bookmark_backend.py:546
+#: mcomix/bookmark_backend.py:556
 msgid "Clear all bookmarks?"
 msgstr "Hapus semua bookmark?"
 
 #
 # File: src/bookmark.py, line: 79
-#: mcomix/bookmark_backend.py:547
+#: mcomix/bookmark_backend.py:557
 msgid ""
 "All stored bookmarks will be removed. Are you sure that you want to continue?"
 msgstr "Semua bookmark tersimpan akan dihapus. Anda yakin ingin melanjutkan?"
@@ -176,7 +176,7 @@ msgstr "Ha_pus bookmark..."
 
 #: mcomix/bookmark_dialog.py:33 mcomix/main.py:1562 mcomix/openwith.py:429
 #: mcomix/library/collection_area.py:141
-#: mcomix/library/duplicates_dialog.py:273 mcomix/library/watchlist.py:69
+#: mcomix/library/duplicates_dialog.py:280 mcomix/library/watchlist.py:69
 msgid "_Remove"
 msgstr "_Hapus"
 
@@ -186,7 +186,7 @@ msgstr "_Hapus"
 #: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:105
 #: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:290
 #: mcomix/webp_dialog.py:488 mcomix/library/book_check_dialog.py:180
-#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:381
+#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:388
 #: mcomix/library/watchlist.py:41
 msgid "_Close"
 msgstr "_Tutup"
@@ -244,7 +244,7 @@ msgstr "_Hapus bookmark buku ini..."
 msgid "_Edit bookmarks..."
 msgstr "_Sunting bookmark..."
 
-#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1591
+#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1597
 #, python-format
 msgid "Remove the bookmarks in \"%s\"?"
 msgstr "Hapus bookmark dalam \"%s\"?"
@@ -297,16 +297,16 @@ msgstr "_Ganti nama berkas..."
 #
 # File: src/edit.py, line: 168
 # File: src/edit.py, line: 285
-#: mcomix/edit_comment_area.py:116 mcomix/edit_image_area.py:116
+#: mcomix/edit_comment_area.py:116 mcomix/edit_image_area.py:118
 msgid "Remove from archive"
 msgstr "Hapus dari arsip"
 
-#: mcomix/edit_comment_area.py:119 mcomix/edit_image_area.py:120
+#: mcomix/edit_comment_area.py:119 mcomix/edit_image_area.py:122
 #: mcomix/ui.py:482
 msgid "_Undo"
 msgstr "_Tak jadi"
 
-#: mcomix/edit_comment_area.py:120 mcomix/edit_image_area.py:121
+#: mcomix/edit_comment_area.py:120 mcomix/edit_image_area.py:123
 #: mcomix/ui.py:485
 msgid "_Redo"
 msgstr "_Jadi lagi"
@@ -406,11 +406,15 @@ msgstr "_Lanjutkan menyunting"
 msgid "_Close the book"
 msgstr "_Tutup buku"
 
-#: mcomix/edit_image_area.py:115 mcomix/ui.py:463
+#: mcomix/edit_image_area.py:116 mcomix/ui.py:463
 msgid "Re_name page..."
 msgstr "_Ganti nama halaman..."
 
 #: mcomix/edit_image_area.py:117
+msgid "_Save page as..."
+msgstr "_Simpan halaman sebagai..."
+
+#: mcomix/edit_image_area.py:119
 msgid "Select _All"
 msgstr "Pilih Semu_a"
 
@@ -517,8 +521,8 @@ msgstr "Balik _warna gambar"
 msgid "Invert (negate) image colors."
 msgstr "Membalik (menegasikan) warna gambar."
 
-#: mcomix/file_actions.py:378 mcomix/file_actions.py:1734
-#: mcomix/file_actions.py:1864
+#: mcomix/file_actions.py:378 mcomix/file_actions.py:1740
+#: mcomix/file_actions.py:1870
 msgid "A file of that name is there already."
 msgstr "Berkas dengan nama itu sudah ada di sana."
 
@@ -617,74 +621,74 @@ msgstr "Disimpan sebagai %s"
 msgid "Could not show the folder: %s"
 msgstr "Tidak dapat menampilkan direktori: %s"
 
-#: mcomix/file_actions.py:1248 mcomix/keybindings.py:167
+#: mcomix/file_actions.py:1256 mcomix/keybindings.py:167
 msgid "Save page as"
 msgstr "Simpan halaman sebagai"
 
-#: mcomix/file_actions.py:1311 mcomix/file_actions.py:1866
+#: mcomix/file_actions.py:1317 mcomix/file_actions.py:1872
 #, python-format
 msgid "There is not enough room there: the file is %s."
 msgstr "Ruang di sana tidak cukup: berkas berukuran %s."
 
-#: mcomix/file_actions.py:1348
+#: mcomix/file_actions.py:1354
 msgid "There is no trash for this folder, so it cannot be restored."
 msgstr ""
 "Direktori ini tidak memiliki Tong Sampah, jadi berkas tidak dapat dipulihkan."
 
-#: mcomix/file_actions.py:1356
+#: mcomix/file_actions.py:1362
 #, python-format
 msgid "Delete \"%s\"?"
 msgstr "Hapus \"%s\"?"
 
-#: mcomix/file_actions.py:1357
+#: mcomix/file_actions.py:1363
 msgid "The file is moved to the trash."
 msgstr "Berkas dipindahkan ke Tong Sampah."
 
-#: mcomix/file_actions.py:1359
+#: mcomix/file_actions.py:1365
 msgid "_Move to Trash"
 msgstr "Pindahkan ke Tong Sa_mpah"
 
-#: mcomix/file_actions.py:1389 mcomix/library/book_area.py:1461
+#: mcomix/file_actions.py:1395 mcomix/library/book_area.py:1461
 msgid "It does not go to the trash and cannot be restored."
 msgstr "Berkas tidak dipindahkan ke Tong Sampah dan tidak dapat dipulihkan."
 
-#: mcomix/file_actions.py:1397 mcomix/library/book_area.py:1453
+#: mcomix/file_actions.py:1403 mcomix/library/book_area.py:1453
 #, python-format
 msgid "Delete \"%s\" permanently?"
 msgstr "Hapus \"%s\" secara permanen?"
 
-#: mcomix/file_actions.py:1504
+#: mcomix/file_actions.py:1510
 #, python-format
 msgid "Could not move \"%s\" to the trash"
 msgstr "Tidak dapat memindahkan \"%s\" ke Tong Sampah"
 
-#: mcomix/file_actions.py:1508 mcomix/library/book_area.py:1552
+#: mcomix/file_actions.py:1514 mcomix/library/book_area.py:1552
 #, python-format
 msgid "%d book could not be moved to the trash."
 msgid_plural "%d books could not be moved to the trash."
 msgstr[0] "%d buku tidak dapat dipindahkan ke Tong Sampah."
 
-#: mcomix/file_actions.py:1512
+#: mcomix/file_actions.py:1518
 msgid "Delete it permanently instead? It cannot be restored."
 msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "Hapus secara permanen saja? Tidak dapat dipulihkan."
 
-#: mcomix/file_actions.py:1532
+#: mcomix/file_actions.py:1538
 msgid "_Delete Permanently"
 msgstr "_Hapus Permanen"
 
-#: mcomix/file_actions.py:1555
+#: mcomix/file_actions.py:1561
 #, python-format
 msgid "Could not delete \"%s\""
 msgstr "Tidak dapat menghapus \"%s\""
 
-#: mcomix/file_actions.py:1561
+#: mcomix/file_actions.py:1567
 #, python-format
 msgid "%d book could not be deleted."
 msgid_plural "%d books could not be deleted."
 msgstr[0] "%d buku tidak dapat dihapus."
 
-#: mcomix/file_actions.py:1587
+#: mcomix/file_actions.py:1593
 #, python-format
 msgid "The file is gone, and its %d bookmark cannot be opened any more."
 msgid_plural ""
@@ -692,21 +696,21 @@ msgid_plural ""
 msgstr[0] ""
 "Berkas sudah tidak ada, dan %d bookmark di dalamnya tidak dapat dibuka lagi."
 
-#: mcomix/file_actions.py:1687 mcomix/file_actions.py:1860
+#: mcomix/file_actions.py:1693 mcomix/file_actions.py:1866
 #: mcomix/thumbnail_tools.py:385
 #, python-format
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! Tidak dapat memindahkan %(file)s ke %(directory)s: %(error)s"
 
-#: mcomix/file_actions.py:1738
+#: mcomix/file_actions.py:1744
 msgid "Rename archive?"
 msgstr "Ganti nama arsip?"
 
-#: mcomix/file_actions.py:1739
+#: mcomix/file_actions.py:1745
 msgid "Please enter a new name for this archive."
 msgstr "Silakan masukkan nama baru untuk arsip ini."
 
-#: mcomix/file_actions.py:1872
+#: mcomix/file_actions.py:1878
 #, python-format
 msgid "Could not move \"%(file)s\" to \"%(directory)s\""
 msgstr "Tidak dapat memindahkan \"%(file)s\" ke \"%(directory)s\""
@@ -714,7 +718,7 @@ msgstr "Tidak dapat memindahkan \"%(file)s\" ke \"%(directory)s\""
 #: mcomix/file_chooser_base_dialog.py:76 mcomix/file_chooser_base_dialog.py:893
 #: mcomix/properties_dialog.py:137 mcomix/library/book_properties.py:95
 #: mcomix/library/book_properties.py:158 mcomix/library/control_area.py:161
-#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:467
+#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:474
 #, python-format
 msgid "%d page"
 msgid_plural "%d pages"
@@ -1588,7 +1592,7 @@ msgstr "Hapus bookmark-nya"
 msgid "Keep its bookmarks"
 msgstr "Pertahankan bookmark-nya"
 
-#: mcomix/message_dialog.py:149
+#: mcomix/message_dialog.py:156
 msgid "Do not ask again."
 msgstr "Jangan tanya lagi."
 
@@ -3084,7 +3088,7 @@ msgstr "_Cari buku"
 #: mcomix/shrink_dialog.py:193 mcomix/webp_dialog.py:262
 #: mcomix/library/add_progress_dialog.py:57
 #: mcomix/library/book_check_dialog.py:65
-#: mcomix/library/duplicates_dialog.py:145
+#: mcomix/library/duplicates_dialog.py:148
 msgid "_Stop"
 msgstr "_Hentikan"
 
@@ -4220,7 +4224,7 @@ msgstr "Arsip ini dilindungi kata sandi:"
 msgid "Please enter the password to continue:"
 msgstr "Masukkan kata sandi untuk melanjutkan:"
 
-#: mcomix/archive/sevenzip_external.py:318
+#: mcomix/archive/sevenzip_external.py:321
 #, python-format
 msgid "Extraction of %(archivefile)s might have failed: %(error)s"
 msgstr "Ekstraksi %(archivefile)s mungkin gagal: %(error)s"
@@ -4409,7 +4413,7 @@ msgstr "P_indahkan ke"
 msgid "Library books"
 msgstr "Buku perpustakaan"
 
-#: mcomix/library/book_area.py:465 mcomix/library/duplicates_dialog.py:429
+#: mcomix/library/book_area.py:465 mcomix/library/duplicates_dialog.py:436
 msgid "Remove"
 msgstr "Hapus"
 
@@ -4570,7 +4574,7 @@ msgid "Every book can be read in full."
 msgstr "Semua buku bisa dibaca seluruhnya."
 
 #: mcomix/library/book_check_dialog.py:159
-#: mcomix/library/duplicates_dialog.py:362
+#: mcomix/library/duplicates_dialog.py:369
 #, python-format
 msgid "Stopped with %d book not yet read."
 msgid_plural "Stopped with %d books not yet read."
@@ -4583,7 +4587,7 @@ msgid_plural "%d books could not be checked: see the log."
 msgstr[0] "%d buku tidak bisa diperiksa: lihat log."
 
 #: mcomix/library/book_check_dialog.py:184
-#: mcomix/library/duplicates_dialog.py:387
+#: mcomix/library/duplicates_dialog.py:394
 msgid "_Select in Library"
 msgstr "_Pilih di Perpustakaan"
 
@@ -4817,49 +4821,49 @@ msgid "Pages that look the same"
 msgstr "Halaman yang tampak sama"
 
 #: mcomix/library/duplicates_dialog.py:109
-#: mcomix/library/duplicates_dialog.py:251
+#: mcomix/library/duplicates_dialog.py:258
 msgid "Duplicates"
 msgstr "Duplikat"
 
-#: mcomix/library/duplicates_dialog.py:212
+#: mcomix/library/duplicates_dialog.py:219
 msgid "Comparing the books..."
 msgstr "Membandingkan buku..."
 
-#: mcomix/library/duplicates_dialog.py:217
+#: mcomix/library/duplicates_dialog.py:224
 #, python-format
 msgid "Reading %(done)d of %(count)d book"
 msgid_plural "Reading %(done)d of %(count)d books"
 msgstr[0] "Membaca %(done)d dari %(count)d buku"
 
-#: mcomix/library/duplicates_dialog.py:268
+#: mcomix/library/duplicates_dialog.py:275
 #, python-format
 msgid "Remove %d book from the library?"
 msgid_plural "Remove %d books from the library?"
 msgstr[0] "Hapus %d buku dari perpustakaan?"
 
-#: mcomix/library/duplicates_dialog.py:271
+#: mcomix/library/duplicates_dialog.py:278
 msgid "Their files are left where they are."
 msgstr "Berkasnya tetap di tempatnya."
 
-#: mcomix/library/duplicates_dialog.py:355
+#: mcomix/library/duplicates_dialog.py:362
 msgid "No copies found."
 msgstr "Tidak ada salinan yang ditemukan."
 
-#: mcomix/library/duplicates_dialog.py:358
+#: mcomix/library/duplicates_dialog.py:365
 #, python-format
 msgid "%d group of copies found."
 msgid_plural "%d groups of copies found."
 msgstr[0] "%d kelompok salinan ditemukan."
 
-#: mcomix/library/duplicates_dialog.py:388
+#: mcomix/library/duplicates_dialog.py:395
 msgid "Put All in a Collection"
 msgstr "Masukkan semua ke koleksi"
 
-#: mcomix/library/duplicates_dialog.py:403
+#: mcomix/library/duplicates_dialog.py:410
 msgid "Tick _Recommended"
 msgstr "Centang yang _Disarankan"
 
-#: mcomix/library/duplicates_dialog.py:405
+#: mcomix/library/duplicates_dialog.py:412
 msgid ""
 "Tick every copy but the one to keep. A group whose ticks were changed by "
 "hand gets back the ticks given it."
@@ -4868,11 +4872,11 @@ msgstr ""
 "centangnya diubah dengan tangan mendapatkan kembali centang yang diberikan "
 "padanya."
 
-#: mcomix/library/duplicates_dialog.py:409
+#: mcomix/library/duplicates_dialog.py:416
 msgid "_Untick All"
 msgstr "_Hapus Semua Centang"
 
-#: mcomix/library/duplicates_dialog.py:473
+#: mcomix/library/duplicates_dialog.py:480
 msgid "the copy to keep"
 msgstr "salinan yang disimpan"
 
