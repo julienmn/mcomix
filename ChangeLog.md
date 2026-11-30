@@ -1,3 +1,202 @@
+# MComix 26.12
+## Release date: 2026-12-01
+
+### New
+
+- With no book open, the window shows the library's covers: the books last read, or every book. Enter or a double click opens one; files dropped on them open.
+- "Collection" in those covers' right-click menu picks the collection they show, and CTRL+F searches every book by name or path. "Show the library while no book is open" in Preferences turns them off.
+- "Go to page" lists a book's chapters: an EPUB's table of contents, a PDF's outline or a ComicInfo.xml's bookmarks.
+- A TIFF of several pages opens as a book of them.
+- "Go → Back" (CTRL+[) returns to the page a jump left: Home, End, Go to page, a thumbnail, a bookmark or a random page. "Go → Forward" (CTRL+]) goes there again.
+- "Go → Shuffle books" opens the folder's books in random order, each once before any comes again.
+- "Go → Books in library order" (CTRL+SHIFT+L) switches a book opened from the library between the library's books and its folder's for Next and Previous book.
+- A book keeps the reading direction set for it with M. Books never set open the way M was last set.
+- CTRL and the mouse wheel zoom about the pointer.
+- A running slideshow keeps the screen from dimming or locking.
+- "Hide the pointer after" in Preferences sets how long the pointer and the Leave fullscreen button stay; 0 keeps them.
+- A border width for thumbnails and library covers, in Preferences, Thumbnails; 0 draws none.
+- The log names the desktop: Wayland, X11 or Windows, and the desktop and session type.
+- On Linux and macOS, SIGUSR1 writes where each thread of MComix is, for a bug report on a hang (see Troubleshooting).
+
+### Library
+
+- "Find duplicates..." lists the copies among the books on show: the same file, the same pages packed again, or pages that look the same (scanned again, resized, recompressed, turned).
+- It marks the copy to keep (most pages, then largest pages, then smallest file) and ticks the others, to select, remove, trash, delete or put in a "Duplicates" collection. A second search reads only books added or changed.
+- "Select books" selects every book on show, those with no pages, those whose file is not there, or those that cannot be read in full: damaged, encrypted, not an archive, or in a format nothing installed reads.
+- "Properties" (ALT+Return) describes the selected book, with what its ComicInfo.xml says, or sums up several.
+- "Rename" (F2) and "Move to", for books open or not; bookmarks, last page and settings go with them.
+- "Add to collection" and "Move to collection" file the selected books without dragging, in the library and over the main window's covers.
+- "Open with" runs an external command on the selected books.
+- "Open in a new window" opens the selected book in a second MComix, as a middle click does.
+- CTRL+Enter, CTRL and a double click, or "Open among its folder's books", open a book so that Next and Previous archive walk its folder.
+- "Delete permanently" (SHIFT+Delete), under Remove, as in the main window.
+- The search matches word by word: "batman 01" finds "Batman - 01.cbz".
+- A choice beside the search shows only the unread, started or finished books; the count of started books leaves out the finished ones, to match.
+- The covers sort by "Date modified" and by "Pages".
+- The scan of watched folders follows a book moved or renamed within a folder, with its collections, cover, bookmarks and last page, and removes a book deleted. A folder missing or empty, as on a drive not connected, keeps its books.
+- A book whose file is not there has its cover drawn faded.
+- The right-click menu keeps its ways to take books out under "Remove", and its commands that make books smaller, with "Find duplicates...", under "Free up space".
+
+### Free up space
+
+These are in the library's right-click menu.
+
+- "Repack as ZIP..." packs books to read fast: pages already compressed are stored, so a book of JPEG pages reads back about seventeen times as fast as one deflated. The rest is compressed.
+- A RAR, 7z or tar book is replaced by the ZIP: .cbr, .cb7 and .cbt become .cbz. A ZIP is replaced where that makes it smaller or faster to read. The library, bookmarks and cover follow a renamed book.
+- "Make pages smaller without loss..." writes each PNG or GIF page as a lossless WebP where that is smaller, and optimises JPEG pages with jpegtran. Names, other files and the format stay.
+- "Shrink oversized pages..." makes pages taller than a limit (4320 pixels to begin with) that high, as WebP. It ticks the books that would save at least a share set beside it (a quarter to begin with); each book as it was goes to the trash.
+- Each of the three offers the other two as ticks, done in the same pass over each book.
+- They ask first, show progress and the room saved, stop without losing a book, and sum up the books left alone and why. "Save Log…" lists every book.
+- A book with a damaged file is left alone, unless the question's tick says to write it without that file.
+
+### Editing and saving
+
+- "Save an edited archive as", in Preferences: a ZIP where the book is one (the default), the format it was opened in, or always a ZIP. Earlier settings carry over.
+- With "Always a ZIP", a RAR, 7z or tar book saved with changes is replaced by a ZIP, read back first. Before, it could not be saved in place.
+- With "Always a ZIP", the archive editor's Save As under the ZIP name it offers replaces the book too; any other name writes a copy.
+- "Make pages smaller without loss when saving an archive", in Preferences, writes PNG and GIF pages as lossless WebP where smaller, and optimises JPEG pages with jpegtran. Off by default: some readers cannot show WebP.
+- "File → Make pages smaller without loss..." does the same for the open book.
+- "File → Rename archive..." (SHIFT+F2) renames the book being read; its place, bookmarks and settings stay.
+- "Move to" is in the File menu too.
+- "Move to" offers "Rename" and "Replace" where a file of the book's name is there already. A move to another disk checks the room first.
+- "Save rotation to file", under Page, writes a JPEG page's turn into its file without loss.
+- A save that takes over half a second shows its progress and can be cancelled. The window no longer freezes while it writes.
+- CTRL+E opens the archive editor.
+- The archive editor saves a page to a file of its own with "Save page as...".
+- Pages drag out of the archive editor into another MComix's editor or a file manager; pictures dropped in go where dropped. Shift moves them instead.
+- The archive editor copies pages with CTRL+C and pastes files or a picture with CTRL+V.
+
+### Changes
+
+- A CBZ MComix writes stores JPEG, PNG and WebP pages as they are: written about six times and read about seventeen times as fast, for 0.1% more room.
+- "Use dynamic background colour" is on by default. A saved preference is kept.
+- The library stores its covers as WebP, a fifth of PNG's room. Older ones are converted as they are read.
+- The page's right-click menu keeps its page actions in a "Page" submenu; "Delete page" stands at its end.
+- pip's [fileformats] and the Flatpak install pymupdf-lite, PyMuPDF without its layout analysis: the Flatpak's PDF support shrinks from 69 MB to 26 MB.
+
+### Faster
+
+- The window opens about 30 ms sooner.
+- The first book opened in a large folder or library no longer reads the start of every other book; with 17,000 books that stalled the window for seconds.
+- A book among 2,000 in its folder opens in 20 ms rather than 54.
+- A 200-page book with thumbnails or the archive editor shown opens in 0.15 to 0.7 s rather than 1.5.
+- Each page's thumbnail is made once; some were made up to ten times.
+- A folder of 2,000 books sorts in 1.3 ms rather than 11; a library of 10,000 by name in 46 ms rather than 441.
+- A large library opens, changes collection and searches in 66 ms rather than 113 (10,000 books); a sort takes 45 ms rather than 81.
+- A large library builds only the covers in view, where it built up to 1,920; the archive editor's pages likewise.
+- The library's first covers are drawn in about half the time.
+- Covers come up sooner at each start: they are cached at the size drawn (0.1 s rather than 0.2).
+- After a jump across a large library the covers in view are drawn first (0.5 s rather than 0.8).
+- A collection switched back to, or a search cleared, shows its covers in the first frame, in 4 ms rather than 44.
+- Stored covers and thumbnails come up faster on many processors: 400 in 120 ms rather than 310 on 24.
+- "Crop borders" takes half the time.
+- The histogram in Enhance image draws four times as fast, keeping up with a dragged slider.
+
+### Windows
+
+- MComix no longer loads the PDF library at every start: 67 MB less to load and scan.
+- The installer is packed with LZX and smaller to download.
+- An animated page on screen can be renamed, moved or deleted.
+- A save, a setting or a thumbnail no longer fails while a virus scanner or Explorer's preview holds the file.
+- The pages of an archive inside an archive no longer go missing while a virus scanner reads it.
+- A RAR of read-only files, such as files off a CD, no longer leaves its pages in the temporary folder.
+- A read-only book can be deleted permanently; it failed with "Access is denied".
+- A failed save over a read-only archive leaves no tmp.….cbz beside it.
+- A page renamed with a character Windows refuses, such as ":", is no longer lost from a 7z or RAR save: it becomes "_".
+- The library's "Remove from library and disk" deletes the book open in the main window too.
+- A book with a picture imported from another drive saves; the archive editor got stuck.
+- Properties no longer lists an owner of 0 and made-up permissions.
+
+### Fixes
+
+- Closing the book ends a slideshow; it went on in the next book.
+- Previous book pressed while the next book opens goes back to the book left; MComix could lose track of the open book and show two books' pages in one window.
+- "Continue reading from page N?" goes when another book opens over it, and keeps its page when left unanswered.
+- A page turned from the menu, the toolbar or a thumbnail no longer turns on at the first key press past its edge.
+- In fullscreen the pointer and the Leave fullscreen button no longer come back every two seconds ([#73](https://github.com/twwn/mcomix/issues/73)).
+- "Crop borders" cuts margins with dust, a scanner's dark edge, the paper's edge or a spine's shadow.
+- "Crop borders" no longer keeps every page looked at in memory, which could fill gigabytes.
+- A transparent page with "Crop borders" on is drawn; it showed nothing.
+- A camera's JPEG with a preview, and a TIFF of several pages, no longer play as animations.
+- End or Home onto a page picked out no longer outlines the page left for a moment.
+- G with no book open no longer opens an empty "Go to page".
+- Next and previous folder skip hidden folders, and on Windows the recycle bin and System Volume Information.
+- With the folder sorted by date or size, a book saved keeps its place for Next and Previous archive.
+- `-m`, `-d`, `-b`, `-w` and `-h` hold for that start only; one `mcomix -m` made every later start manga mode.
+- A book whose name the system's code page cannot write (Windows, or LC_ALL=C) no longer makes the next start forget every book's reading direction, page marks and rotations.
+- On Linux, a second MComix is named mcomix, not python3, so `pkill mcomix` ends it.
+- A quit on a full disk or a read-only home ends the program; it stayed running with no window.
+- The "._" files macOS writes beside each page in a zip or tar are no longer shown as broken pages or taken as the cover.
+- A tar, RAR or 7z of uncompressed cbz volumes opens whole, not as its last volume.
+- A page updated inside a tar shows once, in its new version.
+- Next archive, the folder walk and the library find a book named .tgz, .tbz, .tbz2 or .txz.
+- An archive cut short by a download says "Could not read"; it showed its folder's pictures as pages.
+- A book holding an archive cut short or locked by a password shows its own pages.
+- On Windows and macOS, pages whose names differ only in case each show their own picture; on Windows a page named CON.jpg or another device name opens.
+- On Windows and macOS, a book opened by a path typed in another case is the same book.
+- An EPUB's pages show their own date in the status bar.
+- A part of a split KFX book copied in or briefly locked is no longer missed.
+- Closing an encrypted book while its password prompt is up no longer hangs MComix.
+- An encrypted 7z or RAR book opened a second time no longer loads its pages for ever.
+- A wrong password for a 7z book, or a RAR read by the unrar program, is asked for again at the next opening.
+- A book unpacked into a full temporary folder says so in the status bar, whatever reads it, and its pages are unpacked again later.
+- A RAR page whose name holds a `*`, which the UnRAR library 7.3.2 leaves out, is read with `unrar` or `7z`.
+- `unrar` and `7z` no longer take a page name with `*` or `?` for a pattern and run pages together.
+- Pages removed or reordered in the archive editor and applied are written when the book is left; they were dropped.
+- A book saved after editing is no longer offered for saving again at closing.
+- A save asks first where another program has written the archive since it was opened.
+- A book whose name is near the file system's longest can be saved again.
+- Moving a book with unsaved page changes no longer saves them where it was.
+- A page rename or swap the file system refuses in a folder of images says why.
+- "Save page as" onto a disk that fills keeps the file it would have replaced.
+- Saving a book with an imported picture no longer logs an error for it.
+- "Copy page" puts the picture on the clipboard for other programs, not only its path.
+- A sidebar thumbnail dragged to a file manager copies its page there.
+- A page dragged from another MComix onto the archive editor no longer moves one of its own pages.
+- In the archive editor, a dragged page scrolls the pages at the top or bottom edge.
+- In the archive editor, a comment file's right-click menu acts on the file clicked.
+- A failed move to another drive leaves no copy at the target.
+- Moving an encrypted book no longer asks for its password again.
+- A RAR book in volumes is deleted, moved and renamed whole, in the window and the library.
+- A book the main window moves or renames shows under its new path in the library at once.
+- A book picked in the library and then moved, renamed or deleted gives way to the next book the library showed.
+- The library no longer adds an archive with no picture in it.
+- The library opened the first time shows "All books".
+- "Clean up" keeps the books on a drive not connected, and says how many it kept.
+- "Scan now" and the watched-folder scan count only the books they added, and name those they could not add.
+- A watched folder that cannot be read no longer stops the scan of the rest.
+- A book already read, in a folder watched into no collection, is no longer added again at every scan.
+- Books copied into a new folder on a watched drive root (D:\ or /) are added.
+- Choosing a collection or typing a search no longer freezes the library until its covers are read.
+- A cover chosen while the old one was being read stays.
+- A cover made while the cover size changes takes the new size.
+- A book removed while its cover was being read leaves no cover on disk.
+- Closing the library no longer waits for a cover being read, nor refills its covers afterwards.
+- Library covers on a HiDPI or 4K screen are stored as large as drawn, not blurred up from 500 pixels.
+- On a HiDPI screen the file chooser's previews go to the thumbnail folder for their size, and the desktop's thumbnails are used.
+- The rows of covers stand as close as the columns.
+- A selected cover stands out; it was a dark blue on black.
+- Adding books fills the progress bar even where some could not be added.
+- With several books selected, the line under the covers sums them all up.
+- The search finds a name whatever its capitals, in any script.
+- A right click on a cover, collection or archive editor page moves the keyboard focus there, so Enter acts on it.
+- A right click on a collection selects it, so its menu acts on it.
+- ALT+KeyPadLeft and ALT+KeyPadRight move covers sorted by hand.
+- A damaged bookmarks file keeps the bookmarks read before the damage, as bookmarks.pickle.broken.
+- A bookmark that cannot be written to disk shows in the menu, and a dialog says why.
+- In Edit Bookmarks, typing or deleting moves the keyboard to that row.
+- The keypad's Delete, Enter and 0 work as their main keys do, and ALT turns pages with its arrows.
+- The shortcut editor binds Shift+Delete, Ctrl+BackSpace, Alt+Return and the like.
+- A right-click menu opened low on the page shows all its entries.
+- The library's right-click submenus open beside the menu, not in its place.
+- A double click on a file chooser's sidebar no longer answers the dialog; "Save page as" wrote into the folder being left.
+- The Open and Save dialogs no longer draw a line under their buttons.
+- Long names in Properties wrap inside the window.
+- Properties for a single picture no longer opens with the name selected.
+- A long comment file name, command label or library folder no longer widens its window past the screen.
+- Closing Preferences frees its Shortcuts tab; each opening kept a copy in memory.
+- The Close button no longer reads "Close file" in Spanish, Swedish and Indonesian.
+
 # MComix 26.11.1
 ## Release date: 2026-11-03
 

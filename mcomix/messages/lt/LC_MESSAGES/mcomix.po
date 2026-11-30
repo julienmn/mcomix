@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-11-30 18:42+0100\n"
+"POT-Creation-Date: 2026-11-30 19:13+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -48,13 +48,13 @@ msgid "! Extraction error: %s"
 msgstr "! Išpakavimo klaida: %s"
 
 #: mcomix/archive_extractor.py:460 mcomix/archive_tools.py:255
-#: mcomix/book_store.py:66 mcomix/edit_dialog.py:413
+#: mcomix/book_store.py:66 mcomix/edit_dialog.py:449
 #: mcomix/edit_image_area.py:277 mcomix/image_tools.py:521
 #, python-format
 msgid "! Could not read %s"
 msgstr "! Nepavyko perskaityti %s"
 
-#: mcomix/archive_packer.py:736 mcomix/file_actions.py:1576
+#: mcomix/archive_packer.py:736 mcomix/file_actions.py:1595
 #: mcomix/library/book_area.py:1538
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
@@ -94,12 +94,12 @@ msgid "! Could not parse bookmarks file %s"
 msgstr "! Nepavyko išnagrinėti žymelių failo %s"
 
 #: mcomix/bookmark_backend.py:497 mcomix/book_store.py:83
-#: mcomix/file_actions.py:1338
+#: mcomix/file_actions.py:1357
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! Nepavyko įrašyti %(file)s į %(directory)s: %(error)s"
 
-#: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1348
+#: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1367
 #: mcomix/webp_dialog.py:562
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
@@ -114,8 +114,8 @@ msgid "_No"
 msgstr "_Ne"
 
 #: mcomix/bookmark_backend.py:520 mcomix/edit_dialog.py:66
-#: mcomix/file_actions.py:925 mcomix/file_actions.py:1389
-#: mcomix/file_actions.py:1562 mcomix/file_actions.py:1935
+#: mcomix/file_actions.py:944 mcomix/file_actions.py:1408
+#: mcomix/file_actions.py:1581 mcomix/file_actions.py:1954
 #: mcomix/file_chooser_base_dialog.py:237
 #: mcomix/file_chooser_base_dialog.py:242
 #: mcomix/file_chooser_library_dialog.py:42 mcomix/message_dialog.py:26
@@ -166,7 +166,7 @@ msgstr "Žymelių keitimas"
 msgid "C_lear bookmarks..."
 msgstr "Iš_valyti žymeles..."
 
-#: mcomix/bookmark_dialog.py:33 mcomix/main.py:1562 mcomix/openwith.py:429
+#: mcomix/bookmark_dialog.py:33 mcomix/main.py:1566 mcomix/openwith.py:429
 #: mcomix/library/collection_area.py:141
 #: mcomix/library/duplicates_dialog.py:280 mcomix/library/watchlist.py:69
 msgid "_Remove"
@@ -190,7 +190,7 @@ msgstr "Tipas"
 msgid "Name"
 msgstr "Pavadinimas"
 
-#: mcomix/bookmark_dialog.py:65 mcomix/main.py:2758 mcomix/ui.py:548
+#: mcomix/bookmark_dialog.py:65 mcomix/main.py:2766 mcomix/ui.py:548
 #: mcomix/library/book_properties.py:107 mcomix/library/control_area.py:158
 msgid "Page"
 msgstr "Puslapis"
@@ -224,7 +224,7 @@ msgstr "_Pašalinti šios knygos žymeles..."
 msgid "_Edit bookmarks..."
 msgstr "_Keisti žymeles..."
 
-#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1622
+#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1641
 #, python-format
 msgid "Remove the bookmarks in \"%s\"?"
 msgstr "Pašalinti žymeles faile „%s“?"
@@ -242,8 +242,8 @@ msgstr "Nauja sparčioji klavišų kombinacija..."
 msgid "Comments"
 msgstr "Komentarai"
 
-#: mcomix/comment_dialog.py:132 mcomix/file_handler.py:633
-#: mcomix/file_handler.py:1225
+#: mcomix/comment_dialog.py:132 mcomix/file_handler.py:664
+#: mcomix/file_handler.py:1256
 #, python-format
 msgid "Could not read %s"
 msgstr "Nepavyko perskaityti %s"
@@ -289,11 +289,11 @@ msgstr "Kitas failas archyve jau vadinasi „%s“."
 msgid "A page of the book is called \"%s\" already."
 msgstr "Knygos puslapis jau vadinasi „%s“."
 
-#: mcomix/edit_comment_area.py:218 mcomix/file_actions.py:1996
+#: mcomix/edit_comment_area.py:218 mcomix/file_actions.py:2015
 msgid "Rename file?"
 msgstr "Pervadinti failą?"
 
-#: mcomix/edit_comment_area.py:219 mcomix/file_actions.py:1997
+#: mcomix/edit_comment_area.py:219 mcomix/file_actions.py:2016
 msgid "Please enter a new name for this file."
 msgstr "Įveskite naują šio failo pavadinimą."
 
@@ -321,29 +321,29 @@ msgstr "Vaizdai"
 msgid "Comment files"
 msgstr "Komentuoti failus"
 
-#: mcomix/edit_dialog.py:292 mcomix/file_actions.py:1010
+#: mcomix/edit_dialog.py:328 mcomix/file_actions.py:1029
 #: mcomix/webp_dialog.py:328
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Nepavyko išsaugoti archyvo %(archivefile)s: %(error)s"
 
-#: mcomix/edit_dialog.py:305 mcomix/file_actions.py:1015
+#: mcomix/edit_dialog.py:341 mcomix/file_actions.py:1034
 msgid "The new archive could not be saved!"
 msgstr "Naujo archyvo išsaugoti nepavyko!"
 
-#: mcomix/edit_dialog.py:306 mcomix/file_actions.py:1016
+#: mcomix/edit_dialog.py:342 mcomix/file_actions.py:1035
 msgid "The original files have not been removed."
 msgstr "Pradiniai failai nepašalinti."
 
-#: mcomix/edit_dialog.py:441
+#: mcomix/edit_dialog.py:477
 msgid "Archives are stored as ZIP files."
 msgstr "Archyvai išsaugomi kaip ZIP failai."
 
-#: mcomix/edit_dialog.py:525
+#: mcomix/edit_dialog.py:562
 msgid "Close the book the archive editor is working on?"
 msgstr "Užverti knygą, su kuria dirba archyvo rengyklė?"
 
-#: mcomix/edit_dialog.py:526
+#: mcomix/edit_dialog.py:563
 msgid ""
 "The editor holds changes that have not been applied or saved. They go with "
 "the book."
@@ -351,11 +351,11 @@ msgstr ""
 "Rengyklėje yra pakeitimų, kurie nebuvo nei pritaikyti, nei įrašyti. Jie "
 "dings kartu su knyga."
 
-#: mcomix/edit_dialog.py:530
+#: mcomix/edit_dialog.py:567
 msgid "_Go on editing"
 msgstr "_Tęsti redagavimą"
 
-#: mcomix/edit_dialog.py:531
+#: mcomix/edit_dialog.py:568
 msgid "_Close the book"
 msgstr "_Užverti knygą"
 
@@ -399,8 +399,8 @@ msgstr "Atsta_tyti"
 msgid "Go back to the saved values."
 msgstr "Grįžti prie įrašytų reikšmių."
 
-#: mcomix/enhance_dialog.py:51 mcomix/file_actions.py:839
-#: mcomix/file_actions.py:897 mcomix/file_actions.py:926
+#: mcomix/enhance_dialog.py:51 mcomix/file_actions.py:858
+#: mcomix/file_actions.py:916 mcomix/file_actions.py:945
 #: mcomix/file_chooser_base_dialog.py:243 mcomix/openwith.py:453
 msgid "_Save"
 msgstr "Į_rašyti"
@@ -466,8 +466,8 @@ msgstr "_Invertuoti paveikslėlio spalvas"
 msgid "Invert (negate) image colors."
 msgstr "Invertuoja (neigia) paveikslėlio spalvas."
 
-#: mcomix/file_actions.py:403 mcomix/file_actions.py:1786
-#: mcomix/file_actions.py:1922 mcomix/file_actions.py:1982
+#: mcomix/file_actions.py:403 mcomix/file_actions.py:1805
+#: mcomix/file_actions.py:1941 mcomix/file_actions.py:2001
 msgid "A file of that name is there already."
 msgstr "Failas tokiu pavadinimu ten jau yra."
 
@@ -508,28 +508,28 @@ msgstr "Automatiškai sukti paveikslėlius pagal jų metaduomenis"
 msgid "Could not turn \"%s\""
 msgstr "Nepavyko pasukti „%s“"
 
-#: mcomix/file_actions.py:835
+#: mcomix/file_actions.py:854
 #, python-format
 msgid "Write \"%s\" again before closing it?"
 msgstr "Įrašyti „%s“ iš naujo prieš užveriant?"
 
-#: mcomix/file_actions.py:836
+#: mcomix/file_actions.py:855
 msgid ""
 "The book has changes that the archive on disk does not hold. They are lost "
 "when it closes."
 msgstr ""
 "Knygoje yra pakeitimų, kurių nėra archyve diske. Užvėrus jie bus prarasti."
 
-#: mcomix/file_actions.py:838
+#: mcomix/file_actions.py:857
 msgid "_Close without saving"
 msgstr "Už_daryti neįrašius"
 
-#: mcomix/file_actions.py:892
+#: mcomix/file_actions.py:911
 #, python-format
 msgid "Write \"%s\" again now?"
 msgstr "Įrašyti „%s“ iš naujo dabar?"
 
-#: mcomix/file_actions.py:893
+#: mcomix/file_actions.py:912
 msgid ""
 "The archive on disk will be replaced by the book as it stands: the pages it "
 "holds now, in the order and under the names it shows."
@@ -537,16 +537,16 @@ msgstr ""
 "Archyvas diske bus pakeistas knyga tokia, kokia ji yra dabar: puslapiais, "
 "kuriuos ji turi dabar, tokia tvarka ir tokiais pavadinimais, kokius rodo."
 
-#: mcomix/file_actions.py:896
+#: mcomix/file_actions.py:915
 msgid "_Not now"
 msgstr "_Ne dabar"
 
-#: mcomix/file_actions.py:921
+#: mcomix/file_actions.py:940
 #, python-format
 msgid "\"%s\" has changed since it was opened"
 msgstr "„%s“ pasikeitė nuo atvėrimo"
 
-#: mcomix/file_actions.py:922
+#: mcomix/file_actions.py:941
 msgid ""
 "Another program has written it. Saving replaces it with the book as MComix "
 "shows it, and what that program changed is lost."
@@ -554,57 +554,57 @@ msgstr ""
 "Jį įrašė kita programa. Įrašant jis pakeičiamas knyga tokia, kokią rodo "
 "MComix, o tai, ką pakeitė ta programa, prarandama."
 
-#: mcomix/file_actions.py:1066
+#: mcomix/file_actions.py:1085
 #, python-format
 msgid "Saved as %s"
 msgstr "Įrašyta kaip %s"
 
-#: mcomix/file_actions.py:1226
+#: mcomix/file_actions.py:1245
 #, python-format
 msgid "Could not show the folder: %s"
 msgstr "Nepavyko parodyti aplanko: %s"
 
-#: mcomix/file_actions.py:1281 mcomix/keybindings.py:167
+#: mcomix/file_actions.py:1300 mcomix/keybindings.py:167
 msgid "Save page as"
 msgstr "Įrašyti puslapį taip"
 
-#: mcomix/file_actions.py:1342 mcomix/file_actions.py:1924
+#: mcomix/file_actions.py:1361 mcomix/file_actions.py:1943
 #, python-format
 msgid "There is not enough room there: the file is %s."
 msgstr "Ten nepakanka vietos: failas užima %s."
 
-#: mcomix/file_actions.py:1379
+#: mcomix/file_actions.py:1398
 msgid "There is no trash for this folder, so it cannot be restored."
 msgstr "Šis aplankas neturi šiukšlinės, todėl failo nebus galima atkurti."
 
-#: mcomix/file_actions.py:1387
+#: mcomix/file_actions.py:1406
 #, python-format
 msgid "Delete \"%s\"?"
 msgstr "Ištrinti „%s“?"
 
-#: mcomix/file_actions.py:1388
+#: mcomix/file_actions.py:1407
 msgid "The file is moved to the trash."
 msgstr "Failas perkeliamas į šiukšlinę."
 
-#: mcomix/file_actions.py:1390
+#: mcomix/file_actions.py:1409
 msgid "_Move to Trash"
 msgstr "_Perkelti į šiukšlinę"
 
-#: mcomix/file_actions.py:1420 mcomix/library/book_area.py:1461
+#: mcomix/file_actions.py:1439 mcomix/library/book_area.py:1461
 msgid "It does not go to the trash and cannot be restored."
 msgstr "Failas nebus perkeltas į šiukšlinę ir jo nebus galima atkurti."
 
-#: mcomix/file_actions.py:1428 mcomix/library/book_area.py:1453
+#: mcomix/file_actions.py:1447 mcomix/library/book_area.py:1453
 #, python-format
 msgid "Delete \"%s\" permanently?"
 msgstr "Ištrinti „%s“ negrįžtamai?"
 
-#: mcomix/file_actions.py:1535
+#: mcomix/file_actions.py:1554
 #, python-format
 msgid "Could not move \"%s\" to the trash"
 msgstr "Nepavyko perkelti „%s“ į šiukšlinę"
 
-#: mcomix/file_actions.py:1539 mcomix/library/book_area.py:1552
+#: mcomix/file_actions.py:1558 mcomix/library/book_area.py:1552
 #, python-format
 msgid "%d book could not be moved to the trash."
 msgid_plural "%d books could not be moved to the trash."
@@ -612,23 +612,23 @@ msgstr[0] "Nepavyko perkelti %d knygos į šiukšlinę."
 msgstr[1] "Nepavyko perkelti %d knygų į šiukšlinę."
 msgstr[2] "Nepavyko perkelti %d knygų į šiukšlinę."
 
-#: mcomix/file_actions.py:1543
+#: mcomix/file_actions.py:1562
 msgid "Delete it permanently instead? It cannot be restored."
 msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "Vietoj to ištrinti negrįžtamai? Jo nebus galima atkurti."
 msgstr[1] "Vietoj to ištrinti negrįžtamai? Jų nebus galima atkurti."
 msgstr[2] "Vietoj to ištrinti negrįžtamai? Jų nebus galima atkurti."
 
-#: mcomix/file_actions.py:1563
+#: mcomix/file_actions.py:1582
 msgid "_Delete Permanently"
 msgstr "_Ištrinti negrįžtamai"
 
-#: mcomix/file_actions.py:1586
+#: mcomix/file_actions.py:1605
 #, python-format
 msgid "Could not delete \"%s\""
 msgstr "Nepavyko ištrinti „%s“"
 
-#: mcomix/file_actions.py:1592
+#: mcomix/file_actions.py:1611
 #, python-format
 msgid "%d book could not be deleted."
 msgid_plural "%d books could not be deleted."
@@ -636,7 +636,7 @@ msgstr[0] "Nepavyko ištrinti %d knygos."
 msgstr[1] "Nepavyko ištrinti %d knygų."
 msgstr[2] "Nepavyko ištrinti %d knygų."
 
-#: mcomix/file_actions.py:1618
+#: mcomix/file_actions.py:1637
 #, python-format
 msgid "The file is gone, and its %d bookmark cannot be opened any more."
 msgid_plural ""
@@ -645,29 +645,29 @@ msgstr[0] "Failo nebėra, o %d jo žymelės nebegalima atverti."
 msgstr[1] "Failo nebėra, o %d jo žymelių nebegalima atverti."
 msgstr[2] "Failo nebėra, o %d jo žymelių nebegalima atverti."
 
-#: mcomix/file_actions.py:1738 mcomix/file_actions.py:1918
+#: mcomix/file_actions.py:1757 mcomix/file_actions.py:1937
 #: mcomix/thumbnail_tools.py:385
 #, python-format
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! Nepavyko perkelti %(file)s į %(directory)s: %(error)s"
 
-#: mcomix/file_actions.py:1790 mcomix/file_actions.py:1993
+#: mcomix/file_actions.py:1809 mcomix/file_actions.py:2012
 msgid "Rename archive?"
 msgstr "Pervadinti archyvą?"
 
-#: mcomix/file_actions.py:1791 mcomix/file_actions.py:1994
+#: mcomix/file_actions.py:1810 mcomix/file_actions.py:2013
 msgid "Please enter a new name for this archive."
 msgstr "Įveskite naują šio archyvo pavadinimą."
 
-#: mcomix/file_actions.py:1936 mcomix/library/collection_area.py:137
+#: mcomix/file_actions.py:1955 mcomix/library/collection_area.py:137
 msgid "Re_name"
 msgstr "Perva_dinti"
 
-#: mcomix/file_actions.py:1939 mcomix/rename_dialog.py:124
+#: mcomix/file_actions.py:1958 mcomix/rename_dialog.py:124
 msgid "_Replace"
 msgstr "Pakeis_ti"
 
-#: mcomix/file_actions.py:1942
+#: mcomix/file_actions.py:1961
 #, python-format
 msgid "Could not move \"%(file)s\" to \"%(directory)s\""
 msgstr "Nepavyko perkelti „%(file)s“ į „%(directory)s“"
@@ -740,33 +740,33 @@ msgstr "_Pridėti"
 msgid "! Could not unpack into %s; the temporary folder is used instead."
 msgstr "! Nepavyko išskleisti į %s; naudojamas laikinasis aplankas."
 
-#: mcomix/file_handler.py:682 mcomix/library/backend.py:793
+#: mcomix/file_handler.py:713 mcomix/library/backend.py:793
 #, python-format
 msgid "No images in '%s'"
 msgstr "Nėra paveikslėlių „%s“"
 
-#: mcomix/file_handler.py:1017
+#: mcomix/file_handler.py:1048
 #, python-format
 msgid "Could not open %s: No such file."
 msgstr "Nepavyko atverti %s: tokio failo nėra."
 
-#: mcomix/file_handler.py:1020 mcomix/file_provider.py:300
+#: mcomix/file_handler.py:1051 mcomix/file_provider.py:300
 #: mcomix/file_provider.py:401
 #, python-format
 msgid "Could not open %s: Permission denied."
 msgstr "Nepavyko atverti %s: prieiga uždrausta."
 
-#: mcomix/file_handler.py:1239
+#: mcomix/file_handler.py:1270
 #, python-format
 msgid "There is no room left to unpack the pages in %s."
 msgstr "%s nebeliko vietos puslapiams išskleisti."
 
-#: mcomix/file_handler.py:1328
+#: mcomix/file_handler.py:1359
 #, python-format
 msgid "Continue reading from page %d?"
 msgstr "Tęsti skaitymą nuo %d puslapio?"
 
-#: mcomix/file_handler.py:1329
+#: mcomix/file_handler.py:1360
 #, python-format
 msgid ""
 "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
@@ -776,7 +776,7 @@ msgstr ""
 "Skaitymą čia nutraukėte %(date)s %(time)s. Pasirinkus „Taip“ skaitymas bus "
 "tęsiamas %(page)d puslapyje. Kitu atveju bus įkeltas pirmas puslapis."
 
-#: mcomix/file_handler.py:1910
+#: mcomix/file_handler.py:1951
 #, python-format
 msgid ""
 "! Corrupt file \"%s\", deleting it; the last file read will not be reopened."
@@ -1313,7 +1313,7 @@ msgstr "Nepavyko įkelti sparčiųjų klavišų kombinacijų: %s"
 msgid "! Could not remove file \"%s\""
 msgstr "! Nepavyko pašalinti failo „%s“"
 
-#: mcomix/main.py:1553
+#: mcomix/main.py:1557
 #, python-format
 msgid "Remove the page picked out of \"%s\"?"
 msgid_plural "Remove the pages picked out of \"%s\"?"
@@ -1321,7 +1321,7 @@ msgstr[0] "Pašalinti pasirinktą puslapį iš „%s“?"
 msgstr[1] "Pašalinti pasirinktus puslapius iš „%s“?"
 msgstr[2] "Pašalinti pasirinktus puslapius iš „%s“?"
 
-#: mcomix/main.py:1556
+#: mcomix/main.py:1560
 msgid ""
 "They are taken out of the archive on disk, which is written again at once. "
 "Leaving the book without removing them forgets which pages they were."
@@ -1329,16 +1329,16 @@ msgstr ""
 "Jie pašalinami iš archyvo diske, kuris iškart įrašomas iš naujo. Palikus "
 "knygą jų nepašalinus, pamirštama, kurie puslapiai tai buvo."
 
-#: mcomix/main.py:1561
+#: mcomix/main.py:1565
 msgid "_Keep them"
 msgstr "_Palikti"
 
-#: mcomix/main.py:1777
+#: mcomix/main.py:1785
 #, python-format
 msgid "Animation speed: %s"
 msgstr "Animacijos greitis: %s"
 
-#: mcomix/main.py:2456
+#: mcomix/main.py:2464
 msgid "SLIDESHOW"
 msgstr "SKAIDRIŲ RODYMAS"
 
