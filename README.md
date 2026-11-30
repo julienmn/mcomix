@@ -16,9 +16,11 @@
 
 - **Opens everything** – images, folders, CBZ/ZIP, CBR/RAR (split volumes too), CB7/7z, CBT/tar, LHA, CBP/PDF, DjVu, EPUB, AZW3, KFX and TIFFs of several pages.
 - **Reads your way** – single or double page, one continuous strip for webtoons, manga right-to-left, fit to width, height or both, and smart scrolling that walks a page in reading order.
+- **Finds the way** – chapters from an EPUB's contents, a PDF's outline or a ComicInfo.xml; Back and Forward after a jump; with no book open, the covers of the books last read.
 - **Sharp pages** – Lanczos scaling with no moiré on screentones, and the plain margins of scans cropped away.
-- **Edits books** – rename, reorder, swap and delete pages while reading, with undo, and write the archive back in its own format with a ComicInfo.xml.
-- **Library** – collections, covers, reading progress and watched folders.
+- **Edits books** – rename, reorder, swap, turn and delete pages while reading or in the archive editor, with undo. The archive is written back in its own format or as a ZIP, with a ComicInfo.xml.
+- **Library** – collections, reading lists, covers, reading progress and watched folders that follow a moved book. Search word by word, show only unread, started or finished books, rename and move books with their bookmarks.
+- **Frees up space** – finds duplicate books, even scanned again or resized. Makes pages smaller without loss, shrinks oversized scans, and repacks books as ZIPs that read fast.
 - **Looks at home** – follows your light or dark theme, with a pitch-black variant for OLED screens.
 - **Speaks your language** – 24 complete translations.
 - **Plus** bookmarks, a magnifying lens, image enhancement and your own external commands.
@@ -58,7 +60,7 @@ These channels are prepared, but not live:
 
 - [Reading](https://github.com/twwn/mcomix/blob/main/docs/reading.md) – opening books, fit modes, double page and manga, slideshow
 - [Editing books](https://github.com/twwn/mcomix/blob/main/docs/editing.md) – rename, reorder and delete pages; save archives
-- [Library](https://github.com/twwn/mcomix/blob/main/docs/library.md) – collections, reading lists, covers, watched folders
+- [Library](https://github.com/twwn/mcomix/blob/main/docs/library.md) – collections, reading lists, covers, watched folders, freeing up space
 - [Preferences](https://github.com/twwn/mcomix/blob/main/docs/preferences.md) · [Keyboard and mouse](https://github.com/twwn/mcomix/blob/main/docs/shortcuts.md) · [External commands](https://github.com/twwn/mcomix/blob/main/docs/external-commands.md)
 - [Troubleshooting](https://github.com/twwn/mcomix/blob/main/docs/troubleshooting.md) – logs, common problems, reporting a bug
 - [Changelog](https://github.com/twwn/mcomix/blob/main/ChangeLog.md) – what changed, release by release
@@ -71,7 +73,7 @@ MComix continues [Comix](https://comix.sourceforge.net/), which stopped in 2009.
 
 - **Modern code** – Python 3.12+, fully typed (`mypy --strict`), and a large test suite run on every push, at the newest Python and at the oldest supported dependencies.
 - **Faster** – adding books to the library is hundreds of times quicker, watched-folder scans over ten times, and animated pages play at their full frame rate.
-- **Sturdier** – well over a hundred fixes, from lost settings and garbled file names to PDFs past page 9,999.
+- **Sturdier** – hundreds of fixes, from lost settings and garbled file names to PDFs past page 9,999.
 
 The GTK 4 port is offered back upstream.
 
