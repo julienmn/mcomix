@@ -25,6 +25,7 @@ from mcomix import enhance_dialog
 from mcomix import preferences
 from mcomix import preferences_dialog
 from mcomix import ui
+from mcomix.archive import pdf_multi
 
 #: The checkout, and the documentation inside it.
 ROOT = os.path.dirname(os.path.dirname(
@@ -409,10 +410,17 @@ class DependenciesTest(unittest.TestCase):
                 wrong[spelling] = floor
         self.assertEqual({}, wrong)
 
+    def test_the_page_asks_for_the_pymupdf_the_reader_takes(self):
+        """pip installs pymupdf-lite, whose floor pyproject.toml holds; a
+        PyMuPDF installed otherwise is taken from the reader's own
+        floor on."""
+        self.assertIn('PyMuPDF](https://pypi.org/project/PyMuPDF/) %s or newer'
+                      % pdf_multi.PYMUPDF_VERSION_REQUIRED, self.page)
+
     def test_the_page_names_the_dependencies_this_test_looks_for(self):
         """So that dropping one from the page quietly drops it out of the
         comparison rather than being checked against nothing."""
-        self.assertEqual(['PyGObject', 'pycairo', 'Pillow', 'PyMuPDF'],
+        self.assertEqual(['PyGObject', 'pycairo', 'Pillow', 'pymupdf-lite'],
                          list(self._floors()),
                          'the dependency list changed; check the page too')
         missing = [self.SPELLINGS.get(name, name) for name in self._floors()

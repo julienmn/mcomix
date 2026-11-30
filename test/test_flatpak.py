@@ -66,18 +66,21 @@ class ManifestTest(MComixTest):
         self.assertIn('s|>mcomix.desktop</launchable>|', manifest)
 
     def test_its_pymupdf_is_one_the_native_pdf_reader_takes(self):
-        versions = set(re.findall(r'/pymupdf-([\d.]+)-', _manifest()))
+        versions = set(re.findall(r'/pymupdf_lite-([\d.]+)-', _manifest()))
         self.assertEqual(1, len(versions), versions)
         self.assertGreaterEqual(Version(versions.pop()),
                                 Version(pdf_multi.PYMUPDF_VERSION_REQUIRED))
 
     def test_its_pymupdf_comes_without_the_layout_analysis(self):
-        """PyMuPDF 2.0 requires onnxruntime, numpy, networkx and the rest
-        of its layout analysis, which pip, given only the wheel, could
-        not find; the module imports none of them."""
+        """The PyMuPDF distribution requires onnxruntime, numpy, networkx
+        and the rest of its layout analysis from 2.0, which pip, given
+        only the wheel, could not find, and whose wheel is three times
+        the size; pymupdf-lite is the same module without them."""
         module = re.search(r'(?ms)^  - name: python3-PyMuPDF\n.*?^    sources:',
                            _manifest()).group(0)
+        self.assertIn('"pymupdf-lite"', module)
         self.assertIn('--no-deps', module)
+        self.assertNotRegex(_manifest(), r'/pymupdf-[\d.]+-')
 
     def test_its_unrar_is_a_release_not_a_beta(self):
         """The checker reads rar_add.htm, which links RARLAB's newest

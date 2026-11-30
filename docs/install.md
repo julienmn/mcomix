@@ -38,7 +38,7 @@ python3 -m venv --system-site-packages ~/mcomix-venv
 ```
 
 - `--system-site-packages` uses the system's PyGObject, which pip would otherwise try to build.
-- `[fileformats]` adds PyMuPDF (PDF) and chardet (non-UTF-8 names); leave it out to go without.
+- `[fileformats]` adds pymupdf-lite (PDF; PyMuPDF without its layout-analysis dependencies) and chardet (non-UTF-8 names); leave it out to go without.
 - To start it as `mcomix`: `ln -s ~/mcomix-venv/bin/mcomix ~/.local/bin/`, where `~/.local/bin` is on the `PATH`.
 - Desktop integration: copy the source archive's `share` folder (desktop file, icons, MIME types, AppStream metadata, man page) to `/usr/local/share`. pip neither installs nor removes it. The desktop file starts `mcomix`, so it needs the link above.
 - Uninstall: delete `~/mcomix-venv` and the link. Your settings stay: see [Settings and data](troubleshooting.md#settings-and-data).
@@ -80,7 +80,7 @@ Optional; programs are found on the `PATH`:
 Package or program | Adds
 -------------------|-----
 [libadwaita](https://gnome.pages.gitlab.gnome.org/libadwaita/) | Follows the desktop's GTK 4 theme fully. Without it, as far as plain GTK 4 can.
-[PyMuPDF](https://pypi.org/project/PyMuPDF/) 1.24.7 or newer, or `mutool` from [MuPDF](https://mupdf.com/) | PDF files, and the pages of a KFX book kept as pages of a PDF (print replicas).
+[PyMuPDF](https://pypi.org/project/PyMuPDF/) 1.24.7 or newer (from pip: [pymupdf-lite](https://pypi.org/project/pymupdf-lite/) 2.0 or newer, the same without the layout analysis), or `mutool` from [MuPDF](https://mupdf.com/) | PDF files, and the pages of a KFX book kept as pages of a PDF (print replicas).
 The [UnRAR library](https://www.rarlab.com/rar_add.htm) (`libunrar.so` or `UnRAR64.dll`), or the `unrar` or `rar` program | RAR files. `unrar-free` is not used. With the library, the `unrar` program or `7z` also reads the pages it skips, such as a name with a `*`.
 `7z` | 7z files; ZIP files with Deflate64, PPMd or AES members; LHA, xz and lzma files Python cannot read; RAR as a last resort.
 `lha` | LHA files, without `7z`.

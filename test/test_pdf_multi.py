@@ -17,6 +17,7 @@ from PIL import features
 
 from mcomix.archive import pdf_multi
 from mcomix.preferences import prefs
+from mcomix.version_tools import Version
 
 from . import MComixTest, posix_byte_names
 
@@ -34,15 +35,19 @@ class RequiredVersionTest(unittest.TestCase):
         with open(PYPROJECT, 'rb') as pyproject:
             extras = tomllib.load(pyproject)['project']['optional-dependencies']
         for requirement in extras['fileformats']:
-            match = re.fullmatch(r'PyMuPDF\s*>=\s*(\S+)', requirement)
+            # The PyMuPDF distribution requires its layout analysis
+            # from 2.0, onnxruntime and numpy among it, which MComix
+            # does not use; pymupdf-lite is the same module without it.
+            self.assertNotRegex(requirement, r'(?i)^pymupdf\b(?!-lite)')
+            match = re.fullmatch(r'pymupdf-lite\s*>=\s*(\S+)', requirement)
             if match is not None:
                 return match.group(1)
-        self.fail('pyproject.toml declares no minimum PyMuPDF version')
+        self.fail('pyproject.toml declares no minimum pymupdf-lite version')
 
     @unittest.skipUnless(os.path.isfile(PYPROJECT), 'not running from a source tree')
-    def test_pyproject_declares_the_same_minimum(self):
-        self.assertEqual(self._declared_requirement(),
-                         pdf_multi.PYMUPDF_VERSION_REQUIRED)
+    def test_pyproject_declares_a_pymupdf_the_reader_takes(self):
+        self.assertGreaterEqual(Version(self._declared_requirement()),
+                                Version(pdf_multi.PYMUPDF_VERSION_REQUIRED))
 
     def test_the_declared_minimum_is_accepted(self):
         # It was not: the check compared the required PyMuPDF version

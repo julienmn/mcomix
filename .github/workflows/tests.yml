@@ -159,14 +159,22 @@ jobs:
             unrar libunrar5t64 rar lhasa \
             librsvg2-common adwaita-icon-theme
       # Each lower bound in pyproject.toml, made the version to install.
+      # For PDF, the oldest PyMuPDF the reader takes rather than the
+      # pymupdf-lite pip installs: distributions ship PyMuPDF.
       - name: Install the dependency floors and MComix
         run: |
           python - > floors.txt <<'EOF'
+          import re
           import tomllib
           with open('pyproject.toml', 'rb') as fp:
               project = tomllib.load(fp)['project']
+          with open('mcomix/archive/pdf_multi.py', encoding='utf-8') as fp:
+              pymupdf = re.search(r'^PYMUPDF_VERSION_REQUIRED = "(.+)"$',
+                                  fp.read(), re.MULTILINE).group(1)
           for requirement in (project['dependencies']
                               + project['optional-dependencies']['fileformats']):
+              if requirement.startswith('pymupdf-lite'):
+                  requirement = 'PyMuPDF>=' + pymupdf
               print(requirement.replace('>=', '=='))
           EOF
           cat floors.txt

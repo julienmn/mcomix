@@ -159,35 +159,36 @@ modules:
   # wheel: its pypi type knows wheels of pure Python packages only.
   - name: python3-PyMuPDF
     buildsystem: simple
-    # PyMuPDF 2.0 requires onnxruntime, numpy, networkx, PyYAML, psutil,
-    # tabulate, pymupdf-layout and pymupdf4llm, for its layout analysis;
-    # the module itself imports none of them, and MComix uses none.
+    # pymupdf-lite is Artifex's PyMuPDF without the layout analysis
+    # (onnxruntime, numpy, networkx and five more) that the PyMuPDF
+    # distribution requires from 2.0; it installs the same pymupdf
+    # module, from a wheel of a third the size.
     build-commands:
       - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}"
-        --prefix=${FLATPAK_DEST} "PyMuPDF" --no-build-isolation --no-deps
+        --prefix=${FLATPAK_DEST} "pymupdf-lite" --no-build-isolation --no-deps
     cleanup:
       - /lib/python*/site-packages/pymupdf/mupdf-devel
     sources:
       - type: file
-        url: https://files.pythonhosted.org/packages/f6/fc/cbdf76a9b9bdacc50e9ef3099cca4c8bb9a369be033abfd0c0097ba4e8ef/pymupdf-2.0-cp311-abi3-manylinux_2_28_x86_64.whl
-        sha256: f92e8a7ae92c7b1cbffcbe8764166ab1234e0a37b07549f5951e7739241d34f0
+        url: https://files.pythonhosted.org/packages/99/ba/f1fe61e08cb3bb574006158755a9160b0c06fa4a517fe3fd5f47ee4bb978/pymupdf_lite-2.2-cp311-abi3-manylinux_2_28_x86_64.whl
+        sha256: 0e75d9e44783b3f1e368b7934241618159268cb9fc4d2c9c25de776e3b92667e
         only-arches:
           - x86_64
         x-checker-data:
           type: json
-          url: https://pypi.org/pypi/PyMuPDF/json
+          url: https://pypi.org/pypi/pymupdf-lite/json
           version-query: .info.version
-          url-query: '.urls[] | select(.filename | test("-manylinux_[0-9]+_[0-9]+_x86_64\\.whl$")) | .url'
+          url-query: '.urls[] | select(.filename | test("-abi3-manylinux_[0-9]+_[0-9]+_x86_64\\.whl$")) | .url'
       - type: file
-        url: https://files.pythonhosted.org/packages/45/4c/79c020bec68b7f70ca7e423fb2969a9dc64a5b5cc7e512bd2281f2ae7719/pymupdf-2.0-cp311-abi3-manylinux_2_28_aarch64.whl
-        sha256: c9faff6d6ec5882e934a21893917f2c460bbc79f3645318e1f8d726990ab4580
+        url: https://files.pythonhosted.org/packages/08/4b/f20847bd6d44e0427057fb68cc1b3d1456500c279bddf522c8f0bbd3cdfc/pymupdf_lite-2.2-cp311-abi3-manylinux_2_28_aarch64.whl
+        sha256: 4b3d385768746d44f3f9be3c28efb920753618d94e9e9356ab9b4893d77e2b89
         only-arches:
           - aarch64
         x-checker-data:
           type: json
-          url: https://pypi.org/pypi/PyMuPDF/json
+          url: https://pypi.org/pypi/pymupdf-lite/json
           version-query: .info.version
-          url-query: '.urls[] | select(.filename | test("-manylinux_[0-9]+_[0-9]+_aarch64\\.whl$")) | .url'
+          url-query: '.urls[] | select(.filename | test("-abi3-manylinux_[0-9]+_[0-9]+_aarch64\\.whl$")) | .url'
 
   - name: mcomix
     buildsystem: simple

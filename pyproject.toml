@@ -36,10 +36,13 @@ dependencies = [
 [project.optional-dependencies]
 fileformats = [
   "chardet",
-  # Keep in step with PYMUPDF_VERSION_REQUIRED in mcomix/archive/pdf_multi.py,
-  # which is what actually decides whether the native PDF handler loads;
-  # test/test_pdf_multi.py checks that the two agree.
-  "PyMuPDF>=1.24.7"
+  # PyMuPDF without the layout analysis (onnxruntime, numpy, networkx and
+  # five more) that the PyMuPDF distribution requires from 2.0, which
+  # MComix does not use; the same pymupdf module.  A PyMuPDF installed
+  # otherwise works from PYMUPDF_VERSION_REQUIRED in
+  # mcomix/archive/pdf_multi.py on, the version the floors job installs;
+  # test/test_pdf_multi.py checks that this one is no lower.
+  "pymupdf-lite>=2.0"
 ]
 dev = [
   # For running tests
