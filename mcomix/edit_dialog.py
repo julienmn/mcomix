@@ -462,7 +462,8 @@ class _EditArchiveDialog(Dialog):
         elif response == Response.APPLY:
 
             picked_out = self._image_area.selected_paths()
-            self._window.pages_replaced(self._image_area.get_file_listing())
+            self._window.file_actions.apply_listing(
+                self._image_area.get_file_listing())
             self._window.select_page_paths(picked_out)
             # The window has the listing now, so it is no longer work
             # that lives in the editor alone.  The names of the comment

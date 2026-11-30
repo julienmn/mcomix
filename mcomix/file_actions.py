@@ -678,6 +678,25 @@ class FileActions:
         self.offer_to_save()
         return True
 
+    def apply_listing(self, listing: list[str]) -> None:
+        """Make <listing>, the pages as the archive editor has them, the
+        book's pages, standing on the first.
+
+        A change like any other made in the window: it can be undone,
+        and the book holds it against the archive on disk, so that
+        leaving the book asks to write it.  Not offered for saving at
+        once, as a removal or a swap is: the editor that applied it is
+        still open, working on these pages, and Save As there is how it
+        writes them.  A listing with no pages is shown and not held as a
+        change: a book with no pages is no book to write, as
+        remove_pages() will not take the last page either.
+        """
+        current = self._window.imagehandler.get_image_files()
+        if listing and listing != current:
+            self._undone.append(list(current))
+            self._redone.clear()
+        self._show_pages(list(listing), 1)
+
     def _show_pages(self, listing: list[str], page: int) -> None:
         """Draw the book as <listing>, standing on <page>."""
         # Every change to the pages comes through here, and a change

@@ -465,6 +465,24 @@ class EditArchiveDialogTest(MComixTest):
         self.assertEqual(self.window.statusbar.get_page_number(),
                          '1 / %d' % len(kept))
 
+    def test_an_applied_change_is_written_when_the_book_is_left(self):
+        """Apply hands the window the editor's listing, and the window
+        held it against nothing: leaving the book, even with "Write
+        again before closing" answered Save for good, wrote nothing."""
+        self._load()
+        listing = self.window.imagehandler.get_image_files()
+        self.assertFalse(self.window.file_actions.has_unsaved_changes())
+        self._apply(listing[1:])
+        self.assertTrue(self.window.file_actions.has_unsaved_changes(),
+                        'the applied listing is not held as a change')
+        self.assertTrue(self.window.file_actions.undo())
+        self.assertEqual(self.window.imagehandler.get_image_files(), listing)
+
+    def test_applying_the_book_as_it_is_is_no_change(self):
+        self._load()
+        self._apply(self.window.imagehandler.get_image_files())
+        self.assertFalse(self.window.file_actions.has_unsaved_changes())
+
     def test_applying_a_book_with_no_pages_left_leaves_the_window_alone(self):
         """There is no page to move to, and applying an edit was not
         asked to close the file."""

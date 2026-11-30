@@ -43,14 +43,14 @@ The archive on disk is untouched until the changes are written.
 - "Copy pages", in the page's right-click menu, or CTRL+C, puts the selected pages on the clipboard as files. "Paste", or CTRL+V, adds the files on the clipboard after the last page selected, or at the end: pages copied in another MComix, files copied in a file manager, or a picture, such as one "Copy page" copied.
 - Pictures dropped on "Images", from another MComix or a file manager, go in before the page they are dropped on; one undo takes them out again. MComix keeps its own copies of them until the book closes.
 - CTRL+Z undoes, CTRL+Y or CTRL+SHIFT+Z redoes.
-- "Apply" hands the new page list to the main window, to read before saving; nothing is written.
-- "Save As" writes pages and comment files as a new archive.
+- "Apply" hands the new page list to the main window, to read before saving; nothing is written yet. It is then a change to the book like any other: Undo in the main window takes it back, and leaving the book offers to write it.
+- "Save As" writes pages and comment files as a new archive. The book it was made from stays; to write over it instead, "Apply" and save.
 - "Cancel" leaves book and archive as they were.
 - The editor closes with its book. With changes not applied or saved, MComix asks first, and the book stays open if you go on editing.
 
 ## Writing the changes
 
-- MComix offers to write the archive after any change to the pages, and when a book with pages picked out is left.
+- MComix offers to write the archive after any change made to the pages in the main window, and when a book with pages picked out is left. A change applied from the archive editor is offered on the way out.
 - A change not yet written is offered again on the way out: closing the book, opening another (also by turning past the last page), and quitting.
 - Each offer can be answered for good, and that answer also stands on the way out. Take it back under "Prompts answered for good" in the preferences.
 - Nothing is asked when every change was undone, when the book was saved after its last change, or when MComix deleted the archive.
