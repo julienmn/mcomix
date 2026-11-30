@@ -281,6 +281,7 @@ def run() -> None:
         except OSError as error:
             log.error('! Could not write the log to %s: %s', opts.output, error)
     log.log_uncaught_exceptions()
+    log.dump_threads_on_signal()
     since_start = portability.seconds_since_process_start()
     if since_start is not None:
         loading = time.monotonic() - mcomix.started

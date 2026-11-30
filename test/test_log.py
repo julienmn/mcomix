@@ -1,8 +1,10 @@
 """The log MComix writes to its standard output."""
 
+import faulthandler
 import io
 import logging
 import os
+import signal
 import sys
 import tempfile
 import threading
@@ -60,6 +62,32 @@ class LogFileTest(unittest.TestCase):
             handler.flush()
         with open(self.path, encoding='utf-8') as fp:
             return fp.read()
+
+    @unittest.skipUnless(hasattr(signal, 'SIGUSR1'), 'Windows has no SIGUSR1')
+    def test_sigusr1_writes_where_every_thread_is_into_the_file(self):
+        """A MComix that has stopped answering leaves no traceback of
+        its own: a reader sends it SIGUSR1 for the bug report, and the
+        thread it waits on is seldom the one that hangs, so every
+        thread is written, the parked ones too."""
+        mcomix.log.log_to_file(self.path)
+        mcomix.log.dump_threads_on_signal()
+        self.addCleanup(faulthandler.unregister, signal.SIGUSR1)
+        release = threading.Event()
+        parked = threading.Event()
+
+        def parked_for_good():
+            parked.set()
+            release.wait(20)
+        thread = threading.Thread(target=parked_for_good)
+        thread.start()
+        self.addCleanup(thread.join)
+        self.addCleanup(release.set)
+        self.assertTrue(parked.wait(10))
+        os.kill(os.getpid(), signal.SIGUSR1)
+        written = self._written()
+        self.assertIn('test_sigusr1_writes_where_every_thread_is_into_the_file',
+                      written)
+        self.assertIn('parked_for_good', written)
 
     def test_the_log_goes_to_the_file_as_well(self):
         with open(self.path, 'w') as fp:

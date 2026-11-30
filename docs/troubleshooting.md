@@ -35,6 +35,19 @@ GTK draws with the graphics card, and some drivers fail at it. Its software rend
 
 If that helps, set `GSK_RENDERER=cairo` in your environment for good, and mention the driver in a bug report.
 
+## MComix stops responding
+
+On Linux and macOS, MComix writes where each of its threads is when it receives `SIGUSR1`.
+`pgrep -af mcomix` lists its process; send the signal to its number, not to a process naming `multiprocessing`:
+
+```bash
+kill -USR1 <number>
+```
+
+The threads go to the log file `-o` names, or to standard error without one.
+MComix keeps running.
+Attach what it wrote, and the log, to a bug report.
+
 ## MComix takes long to start
 
 Start it with a log, as above, at `-W debug`.

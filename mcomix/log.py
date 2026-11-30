@@ -2,8 +2,10 @@
 pre-configured settings. Functions in this module are redirected to
 this default logger. """
 
-import sys
+import faulthandler
 import logging
+import signal
+import sys
 import threading
 import types
 from logging import DEBUG, INFO, WARNING, ERROR
@@ -13,6 +15,7 @@ __all__ = [
     'debug', 'info', 'warning', 'error',
     'DEBUG', 'INFO', 'WARNING', 'ERROR',
     'getLevel', 'setLevel', 'log_to_file', 'log_uncaught_exceptions',
+    'dump_threads_on_signal',
 ]
 
 
@@ -96,6 +99,27 @@ info = __logger.info
 warning = __logger.warning
 error = __logger.error
 setLevel = __logger.setLevel
+
+
+def dump_threads_on_signal() -> None:
+    """Have SIGUSR1 write where every thread of MComix is, to the log
+    file -o named, or to standard error where there is none.
+
+    What a reader can send a MComix that has stopped answering, for
+    the bug report: a hang leaves no traceback of its own, and the
+    thread it waits on is seldom the one that hangs.  faulthandler
+    writes from the signal handler itself, so the dump comes even
+    where the main thread is blocked and Python's own signal handlers
+    never run.  Windows has no SIGUSR1.
+    """
+    if not hasattr(signal, 'SIGUSR1'):
+        return
+    target = next((handler.stream for handler in __logger.handlers
+                   if isinstance(handler, logging.FileHandler)),
+                  sys.stderr)
+    if target is None:
+        return
+    faulthandler.register(signal.SIGUSR1, file=target, all_threads=True)
 
 
 # vim: expandtab:sw=4:ts=4
