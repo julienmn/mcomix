@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-11-29 11:45+0100\n"
+"POT-Creation-Date: 2026-11-30 18:42+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -54,7 +54,7 @@ msgstr "! 展開エラーです: %s"
 msgid "! Could not read %s"
 msgstr "! %s を読めませんでした"
 
-#: mcomix/archive_packer.py:736 mcomix/file_actions.py:1551
+#: mcomix/archive_packer.py:736 mcomix/file_actions.py:1576
 #: mcomix/library/book_area.py:1538
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
@@ -95,12 +95,12 @@ msgid "! Could not parse bookmarks file %s"
 msgstr "! ブックマークファイル %s をパースできませんでした"
 
 #: mcomix/bookmark_backend.py:497 mcomix/book_store.py:83
-#: mcomix/file_actions.py:1313
+#: mcomix/file_actions.py:1338
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! %(file)s を %(directory)s に保存できませんでした: %(error)s"
 
-#: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1323
+#: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1348
 #: mcomix/webp_dialog.py:562
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
@@ -115,8 +115,9 @@ msgid "_No"
 msgstr "いいえ(_N)"
 
 #: mcomix/bookmark_backend.py:520 mcomix/edit_dialog.py:66
-#: mcomix/file_actions.py:900 mcomix/file_actions.py:1364
-#: mcomix/file_actions.py:1537 mcomix/file_chooser_base_dialog.py:237
+#: mcomix/file_actions.py:925 mcomix/file_actions.py:1389
+#: mcomix/file_actions.py:1562 mcomix/file_actions.py:1935
+#: mcomix/file_chooser_base_dialog.py:237
 #: mcomix/file_chooser_base_dialog.py:242
 #: mcomix/file_chooser_library_dialog.py:42 mcomix/message_dialog.py:26
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
@@ -224,7 +225,7 @@ msgstr "この本のブックマークを削除(_R)..."
 msgid "_Edit bookmarks..."
 msgstr "ブックマークの編集(_E)..."
 
-#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1597
+#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1622
 #, python-format
 msgid "Remove the bookmarks in \"%s\"?"
 msgstr "\"%s\" のブックマークを削除しますか?"
@@ -289,11 +290,11 @@ msgstr "書庫内の別のファイルがすでに「%s」という名前です�
 msgid "A page of the book is called \"%s\" already."
 msgstr "本のページがすでに「%s」という名前です。"
 
-#: mcomix/edit_comment_area.py:218
+#: mcomix/edit_comment_area.py:218 mcomix/file_actions.py:1996
 msgid "Rename file?"
 msgstr "ファイルの名前を変更しますか?"
 
-#: mcomix/edit_comment_area.py:219
+#: mcomix/edit_comment_area.py:219 mcomix/file_actions.py:1997
 msgid "Please enter a new name for this file."
 msgstr "このファイルの新しい名前を入力してください。"
 
@@ -321,17 +322,17 @@ msgstr "画像"
 msgid "Comment files"
 msgstr "コメントファイル"
 
-#: mcomix/edit_dialog.py:292 mcomix/file_actions.py:985
+#: mcomix/edit_dialog.py:292 mcomix/file_actions.py:1010
 #: mcomix/webp_dialog.py:328
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! アーカイブファイル %(archivefile)s を保存できませんでした: %(error)s"
 
-#: mcomix/edit_dialog.py:305 mcomix/file_actions.py:990
+#: mcomix/edit_dialog.py:305 mcomix/file_actions.py:1015
 msgid "The new archive could not be saved!"
 msgstr "新しいアーカイブファイルが保存できませんでした!"
 
-#: mcomix/edit_dialog.py:306 mcomix/file_actions.py:991
+#: mcomix/edit_dialog.py:306 mcomix/file_actions.py:1016
 msgid "The original files have not been removed."
 msgstr "元のファイルは削除されません。"
 
@@ -398,8 +399,8 @@ msgstr "元に戻す(_R)"
 msgid "Go back to the saved values."
 msgstr "保存した値に戻します。"
 
-#: mcomix/enhance_dialog.py:51 mcomix/file_actions.py:814
-#: mcomix/file_actions.py:872 mcomix/file_actions.py:901
+#: mcomix/enhance_dialog.py:51 mcomix/file_actions.py:839
+#: mcomix/file_actions.py:897 mcomix/file_actions.py:926
 #: mcomix/file_chooser_base_dialog.py:243 mcomix/openwith.py:453
 msgid "_Save"
 msgstr "保存(_S)"
@@ -461,30 +462,30 @@ msgstr "画像の色を反転(_I)"
 msgid "Invert (negate) image colors."
 msgstr "画像の色を反転（ネガ）します。"
 
-#: mcomix/file_actions.py:378 mcomix/file_actions.py:1740
-#: mcomix/file_actions.py:1870
+#: mcomix/file_actions.py:403 mcomix/file_actions.py:1786
+#: mcomix/file_actions.py:1922 mcomix/file_actions.py:1982
 msgid "A file of that name is there already."
 msgstr "同じ名前のファイルがすでにあります。"
 
-#: mcomix/file_actions.py:404
+#: mcomix/file_actions.py:429
 #, python-format
 msgid "Could not rename \"%s\""
 msgstr "\"%s\" の名前を変更できませんでした"
 
-#: mcomix/file_actions.py:455
+#: mcomix/file_actions.py:480
 #, python-format
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "%(number)d ページ目はすでに「%(name)s」という名前です。"
 
-#: mcomix/file_actions.py:460
+#: mcomix/file_actions.py:485
 msgid "Rename page?"
 msgstr "ページの名前を変更しますか?"
 
-#: mcomix/file_actions.py:461
+#: mcomix/file_actions.py:486
 msgid "Please enter a new name for this page."
 msgstr "このページの新しい名前を入力してください。"
 
-#: mcomix/file_actions.py:563
+#: mcomix/file_actions.py:588
 #, python-format
 msgid ""
 "At its size, its pixels cannot be turned without loss. Only its Exif "
@@ -494,36 +495,36 @@ msgstr ""
 "このサイズでは、画素を劣化なしで回転できません。回転できるのは Exif の向きだ"
 "けですが、\"%s\" がオフの間は MComix はそれに従いません。"
 
-#: mcomix/file_actions.py:566 mcomix/preferences_dialog.py:475
+#: mcomix/file_actions.py:591 mcomix/preferences_dialog.py:475
 msgid "Automatically rotate images according to their metadata"
 msgstr "メタデータに従い画像を自動的に回転する"
 
-#: mcomix/file_actions.py:591
+#: mcomix/file_actions.py:616
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "\"%s\" を回転できませんでした"
 
-#: mcomix/file_actions.py:810
+#: mcomix/file_actions.py:835
 #, python-format
 msgid "Write \"%s\" again before closing it?"
 msgstr "閉じる前に「%s」を書き直しますか？"
 
-#: mcomix/file_actions.py:811
+#: mcomix/file_actions.py:836
 msgid ""
 "The book has changes that the archive on disk does not hold. They are lost "
 "when it closes."
 msgstr "この本には、ディスク上の書庫にない変更があります。閉じると失われます。"
 
-#: mcomix/file_actions.py:813
+#: mcomix/file_actions.py:838
 msgid "_Close without saving"
 msgstr "保存せずに閉じる(_C)"
 
-#: mcomix/file_actions.py:867
+#: mcomix/file_actions.py:892
 #, python-format
 msgid "Write \"%s\" again now?"
 msgstr "「%s」を今すぐ書き直しますか？"
 
-#: mcomix/file_actions.py:868
+#: mcomix/file_actions.py:893
 msgid ""
 "The archive on disk will be replaced by the book as it stands: the pages it "
 "holds now, in the order and under the names it shows."
@@ -531,16 +532,16 @@ msgstr ""
 "ディスク上の書庫が、現在の本で置き換えられます。今あるページが、表示されてい"
 "る順序と名前で書き込まれます。"
 
-#: mcomix/file_actions.py:871
+#: mcomix/file_actions.py:896
 msgid "_Not now"
 msgstr "今はしない(_N)"
 
-#: mcomix/file_actions.py:896
+#: mcomix/file_actions.py:921
 #, python-format
 msgid "\"%s\" has changed since it was opened"
 msgstr "「%s」は開いた後に変更されています"
 
-#: mcomix/file_actions.py:897
+#: mcomix/file_actions.py:922
 msgid ""
 "Another program has written it. Saving replaces it with the book as MComix "
 "shows it, and what that program changed is lost."
@@ -548,104 +549,112 @@ msgstr ""
 "別のプログラムが書き込みました。保存すると MComix に表示されている本で置き換"
 "えられ、そのプログラムが変更した内容は失われます。"
 
-#: mcomix/file_actions.py:1041
+#: mcomix/file_actions.py:1066
 #, python-format
 msgid "Saved as %s"
 msgstr "%s として保存しました"
 
-#: mcomix/file_actions.py:1201
+#: mcomix/file_actions.py:1226
 #, python-format
 msgid "Could not show the folder: %s"
 msgstr "ディレクトリーを表示できませんでした: %s"
 
-#: mcomix/file_actions.py:1256 mcomix/keybindings.py:167
+#: mcomix/file_actions.py:1281 mcomix/keybindings.py:167
 msgid "Save page as"
 msgstr "別名でページを保存"
 
-#: mcomix/file_actions.py:1317 mcomix/file_actions.py:1872
+#: mcomix/file_actions.py:1342 mcomix/file_actions.py:1924
 #, python-format
 msgid "There is not enough room there: the file is %s."
 msgstr "空き容量が足りません: ファイルサイズは %s です。"
 
-#: mcomix/file_actions.py:1354
+#: mcomix/file_actions.py:1379
 msgid "There is no trash for this folder, so it cannot be restored."
 msgstr "このディレクトリーにはゴミ箱がないため、元に戻すことはできません。"
 
-#: mcomix/file_actions.py:1362
+#: mcomix/file_actions.py:1387
 #, python-format
 msgid "Delete \"%s\"?"
 msgstr "\"%s\" を消去しますか?"
 
-#: mcomix/file_actions.py:1363
+#: mcomix/file_actions.py:1388
 msgid "The file is moved to the trash."
 msgstr "ファイルはゴミ箱へ移動されます。"
 
-#: mcomix/file_actions.py:1365
+#: mcomix/file_actions.py:1390
 msgid "_Move to Trash"
 msgstr "ゴミ箱へ移動する(_M)"
 
-#: mcomix/file_actions.py:1395 mcomix/library/book_area.py:1461
+#: mcomix/file_actions.py:1420 mcomix/library/book_area.py:1461
 msgid "It does not go to the trash and cannot be restored."
 msgstr "ゴミ箱へは移動されず、元に戻すことはできません。"
 
-#: mcomix/file_actions.py:1403 mcomix/library/book_area.py:1453
+#: mcomix/file_actions.py:1428 mcomix/library/book_area.py:1453
 #, python-format
 msgid "Delete \"%s\" permanently?"
 msgstr "\"%s\" を完全に削除しますか?"
 
-#: mcomix/file_actions.py:1510
+#: mcomix/file_actions.py:1535
 #, python-format
 msgid "Could not move \"%s\" to the trash"
 msgstr "\"%s\" をゴミ箱へ移動できませんでした"
 
-#: mcomix/file_actions.py:1514 mcomix/library/book_area.py:1552
+#: mcomix/file_actions.py:1539 mcomix/library/book_area.py:1552
 #, python-format
 msgid "%d book could not be moved to the trash."
 msgid_plural "%d books could not be moved to the trash."
 msgstr[0] "%d 個の本をゴミ箱へ移動できませんでした。"
 
-#: mcomix/file_actions.py:1518
+#: mcomix/file_actions.py:1543
 msgid "Delete it permanently instead? It cannot be restored."
 msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "代わりに完全に削除しますか? 元に戻すことはできません。"
 
-#: mcomix/file_actions.py:1538
+#: mcomix/file_actions.py:1563
 msgid "_Delete Permanently"
 msgstr "完全に削除(_D)"
 
-#: mcomix/file_actions.py:1561
+#: mcomix/file_actions.py:1586
 #, python-format
 msgid "Could not delete \"%s\""
 msgstr "\"%s\" を削除できませんでした"
 
-#: mcomix/file_actions.py:1567
+#: mcomix/file_actions.py:1592
 #, python-format
 msgid "%d book could not be deleted."
 msgid_plural "%d books could not be deleted."
 msgstr[0] "%d 個の本を削除できませんでした。"
 
-#: mcomix/file_actions.py:1593
+#: mcomix/file_actions.py:1618
 #, python-format
 msgid "The file is gone, and its %d bookmark cannot be opened any more."
 msgid_plural ""
 "The file is gone, and its %d bookmarks cannot be opened any more."
 msgstr[0] "ファイルは削除され、その %d 個のブックマークはもう開けません。"
 
-#: mcomix/file_actions.py:1693 mcomix/file_actions.py:1866
+#: mcomix/file_actions.py:1738 mcomix/file_actions.py:1918
 #: mcomix/thumbnail_tools.py:385
 #, python-format
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! %(file)s を %(directory)s に移動できませんでした: %(error)s"
 
-#: mcomix/file_actions.py:1744
+#: mcomix/file_actions.py:1790 mcomix/file_actions.py:1993
 msgid "Rename archive?"
 msgstr "アーカイブファイルの名前を変更しますか?"
 
-#: mcomix/file_actions.py:1745
+#: mcomix/file_actions.py:1791 mcomix/file_actions.py:1994
 msgid "Please enter a new name for this archive."
 msgstr "このアーカイブファイルの新しい名前を入力してください。"
 
-#: mcomix/file_actions.py:1878
+#: mcomix/file_actions.py:1936 mcomix/library/collection_area.py:137
+msgid "Re_name"
+msgstr "名称変更(_N)"
+
+#: mcomix/file_actions.py:1939 mcomix/rename_dialog.py:124
+msgid "_Replace"
+msgstr "置き換える(_R)"
+
+#: mcomix/file_actions.py:1942
 #, python-format
 msgid "Could not move \"%(file)s\" to \"%(directory)s\""
 msgstr "\"%(file)s\" を \"%(directory)s\" に移動できませんでした"
@@ -2567,13 +2576,9 @@ msgstr "項目が見つかりません"
 msgid "_Clear List"
 msgstr "一覧のクリア(_C)"
 
-#: mcomix/rename_dialog.py:115
+#: mcomix/rename_dialog.py:123
 msgid "S_wap the names"
 msgstr "名前を入れ替える(_W)"
-
-#: mcomix/rename_dialog.py:116
-msgid "_Replace"
-msgstr "置き換える(_R)"
 
 #: mcomix/run.py:56
 msgid "[OPTION...] [PATH]"
@@ -3485,89 +3490,89 @@ msgstr "マニュアルを開けませんでした: %s"
 
 #. TRANSLATORS: Why a book was left as it was, after "3 books left as
 #. they were: ". So are the others here and "open in the main window".
-#: mcomix/webp_books.py:136
+#: mcomix/webp_books.py:137
 msgid "split into volumes"
 msgstr "複数巻に分割されている"
 
-#: mcomix/webp_books.py:139 mcomix/library/book_check.py:34
+#: mcomix/webp_books.py:140 mcomix/library/book_check.py:34
 msgid "damaged, or not an archive"
 msgstr "壊れているか、アーカイブではない"
 
 #. TRANSLATORS: Why a book was left as it was, as the others;
 #. %s is a format, such as "PDF document".
-#: mcomix/webp_books.py:145
+#: mcomix/webp_books.py:146
 #, python-format
 msgid "not an archive of picture files: %s"
 msgstr "画像ファイルのアーカイブではありません: %s"
 
-#: mcomix/webp_books.py:150
+#: mcomix/webp_books.py:151
 #, python-format
 msgid "a format MComix does not write: %s"
 msgstr "MComix が書き込まない形式: %s"
 
-#: mcomix/webp_books.py:154
+#: mcomix/webp_books.py:155
 #, python-format
 msgid "the %s program that writes the format is not installed"
 msgstr "この形式を書き込む %s プログラムがインストールされていない"
 
-#: mcomix/webp_books.py:158 mcomix/library/book_check.py:36
+#: mcomix/webp_books.py:159 mcomix/library/book_check.py:36
 msgid "nothing installed here reads the format"
 msgstr "この形式を読み込むものがインストールされていない"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:179 mcomix/webp_books.py:186 mcomix/webp_books.py:274
+#: mcomix/webp_books.py:180 mcomix/webp_books.py:187 mcomix/webp_books.py:275
 msgid "no page over the limit"
 msgstr "上限を超えるページなし"
 
-#: mcomix/webp_books.py:262
+#: mcomix/webp_books.py:263
 msgid "the trash takes no files from its folder"
 msgstr "ゴミ箱は自身のフォルダーのファイルを受け付けません"
 
-#: mcomix/webp_books.py:275
+#: mcomix/webp_books.py:276
 msgid "no pages"
 msgstr "ページがありません"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:284
+#: mcomix/webp_books.py:285
 msgid "a file in it could not be read, and would be lost"
 msgstr "中のファイルが読めず、失われてしまう"
 
-#: mcomix/webp_books.py:316
+#: mcomix/webp_books.py:317
 msgid "no page made smaller"
 msgstr "小さくなったページがない"
 
 #. TRANSLATORS: Why a book was left as it was, as the others; %s is
 #. a file name, such as "Book.cbz".
-#: mcomix/webp_books.py:335 mcomix/webp_books.py:402 mcomix/webp_books.py:428
+#: mcomix/webp_books.py:336 mcomix/webp_books.py:403 mcomix/webp_books.py:433
 #, python-format
 msgid "%s is there already"
 msgstr "%s がすでにあります"
 
-#: mcomix/webp_books.py:340
+#: mcomix/webp_books.py:341
 #, python-format
 msgid "the trash refused it: %s"
 msgstr "ゴミ箱が拒否しました: %s"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:398
+#: mcomix/webp_books.py:399
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "シンボリックリンク(名前を変えるとリンク切れになります)"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:422
+#: mcomix/webp_books.py:427
 msgid "a ZIP already, no smaller packed again"
 msgstr "すでに ZIP で、詰め直しても小さくなりません"
 
-#: mcomix/webp_books.py:478 mcomix/webp_books.py:507 mcomix/webp_books.py:513
-#: mcomix/webp_books.py:533 mcomix/library/book_check.py:38
+#: mcomix/webp_books.py:504 mcomix/webp_books.py:533 mcomix/webp_books.py:539
+#: mcomix/webp_books.py:559 mcomix/library/book_check.py:38
 msgid "encrypted"
 msgstr "暗号化されている"
 
-#: mcomix/webp_books.py:480
+#: mcomix/webp_books.py:506
 msgid "archives inside"
 msgstr "中に他のアーカイブがある"
 
-#: mcomix/webp_books.py:488
+#: mcomix/webp_books.py:514
 msgid "no PNG, GIF or JPEG pages"
 msgstr "PNG・GIF・JPEG ページがない"
 
@@ -3582,13 +3587,13 @@ msgid ""
 "Each book is written again as a ZIP, with every file in it as it was: pages "
 "already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
 "replaced by the ZIP, named .cbz in place of .cbr, .cb7 or .cbt, and .zip in "
-"place of any other extension. A ZIP is replaced only where it comes out "
-"smaller."
+"place of any other extension. A ZIP is replaced where that makes it smaller "
+"or faster to read."
 msgstr ""
 "各本を ZIP として書き直し、中のファイルはすべてそのまま残します。すでに圧縮さ"
 "れたページは無圧縮で格納し、残りは圧縮します。RAR、7z、tar の本は ZIP に置き"
 "換わり、拡張子は .cbr、.cb7、.cbt なら .cbz に、それ以外なら .zip になりま"
-"す。ZIP の本は小さくなる場合にだけ置き換えます。"
+"す。ZIP の本は、小さくなるか読み込みが速くなる場合に置き換えます。"
 
 #: mcomix/webp_dialog.py:116
 msgid "_Repack"
@@ -4129,10 +4134,6 @@ msgstr "読み始め: %(started)d、読了: %(finished)d"
 msgid "New"
 msgstr "新規"
 
-#: mcomix/library/collection_area.py:137
-msgid "Re_name"
-msgstr "名称変更(_N)"
-
 #: mcomix/library/collection_area.py:138
 msgid "_Duplicate"
 msgstr "複製(_D)"
@@ -4414,6 +4415,18 @@ msgstr "サブディレクトリー含む"
 #: mcomix/library/watchlist.py:85
 msgid "Automatically scan for new books when library is _opened"
 msgstr "ライブラリーが開かれているとき自動的に新しい本をスキャン(_O)"
+
+#~ msgid ""
+#~ "Each book is written again as a ZIP, with every file in it as it was: "
+#~ "pages already compressed are stored, the rest compressed. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP, named .cbz in place of .cbr, .cb7 "
+#~ "or .cbt, and .zip in place of any other extension. A ZIP is replaced only "
+#~ "where it comes out smaller."
+#~ msgstr ""
+#~ "各本を ZIP として書き直し、中のファイルはすべてそのまま残します。すでに圧"
+#~ "縮されたページは無圧縮で格納し、残りは圧縮します。RAR、7z、tar の本は ZIP "
+#~ "に置き換わり、拡張子は .cbr、.cb7、.cbt なら .cbz に、それ以外なら .zip に"
+#~ "なります。ZIP の本は小さくなる場合にだけ置き換えます。"
 
 #~ msgid "_Remove from Library"
 #~ msgstr "ライブラリーから削除(_R)"

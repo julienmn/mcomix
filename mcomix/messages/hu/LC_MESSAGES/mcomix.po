@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-11-29 11:45+0100\n"
+"POT-Creation-Date: 2026-11-30 18:42+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -47,7 +47,7 @@ msgstr "! Kibontási hiba: %s"
 msgid "! Could not read %s"
 msgstr "! Nem sikerült beolvasni: %s"
 
-#: mcomix/archive_packer.py:736 mcomix/file_actions.py:1551
+#: mcomix/archive_packer.py:736 mcomix/file_actions.py:1576
 #: mcomix/library/book_area.py:1538
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
@@ -88,13 +88,13 @@ msgid "! Could not parse bookmarks file %s"
 msgstr "! Nem sikerült feldolgozni a(z) %s könyvjelzőfájlt"
 
 #: mcomix/bookmark_backend.py:497 mcomix/book_store.py:83
-#: mcomix/file_actions.py:1313
+#: mcomix/file_actions.py:1338
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr ""
 "! Nem sikerült menteni a(z) %(file)s fájlt ide: %(directory)s: %(error)s"
 
-#: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1323
+#: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1348
 #: mcomix/webp_dialog.py:562
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
@@ -109,8 +109,9 @@ msgid "_No"
 msgstr "_Nem"
 
 #: mcomix/bookmark_backend.py:520 mcomix/edit_dialog.py:66
-#: mcomix/file_actions.py:900 mcomix/file_actions.py:1364
-#: mcomix/file_actions.py:1537 mcomix/file_chooser_base_dialog.py:237
+#: mcomix/file_actions.py:925 mcomix/file_actions.py:1389
+#: mcomix/file_actions.py:1562 mcomix/file_actions.py:1935
+#: mcomix/file_chooser_base_dialog.py:237
 #: mcomix/file_chooser_base_dialog.py:242
 #: mcomix/file_chooser_library_dialog.py:42 mcomix/message_dialog.py:26
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
@@ -218,7 +219,7 @@ msgstr "A könyv könyvjelzőinek _eltávolítása..."
 msgid "_Edit bookmarks..."
 msgstr "Könyvjelzők s_zerkesztése..."
 
-#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1597
+#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1622
 #, python-format
 msgid "Remove the bookmarks in \"%s\"?"
 msgstr "Eltávolítja a(z) „%s” könyvjelzőit?"
@@ -283,11 +284,11 @@ msgstr "Az archívum egy másik fájljának neve már „%s”."
 msgid "A page of the book is called \"%s\" already."
 msgstr "A könyv egyik oldalának neve már „%s”."
 
-#: mcomix/edit_comment_area.py:218
+#: mcomix/edit_comment_area.py:218 mcomix/file_actions.py:1996
 msgid "Rename file?"
 msgstr "Átnevezi a fájlt?"
 
-#: mcomix/edit_comment_area.py:219
+#: mcomix/edit_comment_area.py:219 mcomix/file_actions.py:1997
 msgid "Please enter a new name for this file."
 msgstr "Adja meg a fájl új nevét."
 
@@ -315,17 +316,17 @@ msgstr "Képek"
 msgid "Comment files"
 msgstr "Megjegyzésfájlok"
 
-#: mcomix/edit_dialog.py:292 mcomix/file_actions.py:985
+#: mcomix/edit_dialog.py:292 mcomix/file_actions.py:1010
 #: mcomix/webp_dialog.py:328
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Nem sikerült menteni a(z) %(archivefile)s archívumot: %(error)s"
 
-#: mcomix/edit_dialog.py:305 mcomix/file_actions.py:990
+#: mcomix/edit_dialog.py:305 mcomix/file_actions.py:1015
 msgid "The new archive could not be saved!"
 msgstr "Nem lehet elmenteni az új arhívumot!"
 
-#: mcomix/edit_dialog.py:306 mcomix/file_actions.py:991
+#: mcomix/edit_dialog.py:306 mcomix/file_actions.py:1016
 msgid "The original files have not been removed."
 msgstr "Az eredeti fájlok megmaradtak."
 
@@ -393,8 +394,8 @@ msgstr "_Visszaállítás"
 msgid "Go back to the saved values."
 msgstr "Vissza a mentett értékekhez."
 
-#: mcomix/enhance_dialog.py:51 mcomix/file_actions.py:814
-#: mcomix/file_actions.py:872 mcomix/file_actions.py:901
+#: mcomix/enhance_dialog.py:51 mcomix/file_actions.py:839
+#: mcomix/file_actions.py:897 mcomix/file_actions.py:926
 #: mcomix/file_chooser_base_dialog.py:243 mcomix/openwith.py:453
 msgid "_Save"
 msgstr "M_entés"
@@ -460,30 +461,30 @@ msgstr "A kép színeinek _invertálása"
 msgid "Invert (negate) image colors."
 msgstr "Invertálja (negálja) a kép színeit."
 
-#: mcomix/file_actions.py:378 mcomix/file_actions.py:1740
-#: mcomix/file_actions.py:1870
+#: mcomix/file_actions.py:403 mcomix/file_actions.py:1786
+#: mcomix/file_actions.py:1922 mcomix/file_actions.py:1982
 msgid "A file of that name is there already."
 msgstr "Már van ott ilyen nevű fájl."
 
-#: mcomix/file_actions.py:404
+#: mcomix/file_actions.py:429
 #, python-format
 msgid "Could not rename \"%s\""
 msgstr "Nem sikerült átnevezni: „%s”"
 
-#: mcomix/file_actions.py:455
+#: mcomix/file_actions.py:480
 #, python-format
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "A(z) %(number)d. oldal neve már „%(name)s”."
 
-#: mcomix/file_actions.py:460
+#: mcomix/file_actions.py:485
 msgid "Rename page?"
 msgstr "Átnevezi az oldalt?"
 
-#: mcomix/file_actions.py:461
+#: mcomix/file_actions.py:486
 msgid "Please enter a new name for this page."
 msgstr "Adja meg az oldal új nevét."
 
-#: mcomix/file_actions.py:563
+#: mcomix/file_actions.py:588
 #, python-format
 msgid ""
 "At its size, its pixels cannot be turned without loss. Only its Exif "
@@ -494,21 +495,21 @@ msgstr ""
 "Exif tájolása lenne forgatható, amelyet az MComix nem követ, amíg a(z) „%s” "
 "ki van kapcsolva."
 
-#: mcomix/file_actions.py:566 mcomix/preferences_dialog.py:475
+#: mcomix/file_actions.py:591 mcomix/preferences_dialog.py:475
 msgid "Automatically rotate images according to their metadata"
 msgstr "A képek automatikus forgatása a metaadataik szerint"
 
-#: mcomix/file_actions.py:591
+#: mcomix/file_actions.py:616
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "Nem sikerült elforgatni: „%s”"
 
-#: mcomix/file_actions.py:810
+#: mcomix/file_actions.py:835
 #, python-format
 msgid "Write \"%s\" again before closing it?"
 msgstr "Újraírja a következőt bezárás előtt: „%s”?"
 
-#: mcomix/file_actions.py:811
+#: mcomix/file_actions.py:836
 msgid ""
 "The book has changes that the archive on disk does not hold. They are lost "
 "when it closes."
@@ -516,16 +517,16 @@ msgstr ""
 "A könyvben olyan változások vannak, amelyeket a lemezen lévő archívum nem "
 "tartalmaz. Bezáráskor elvesznek."
 
-#: mcomix/file_actions.py:813
+#: mcomix/file_actions.py:838
 msgid "_Close without saving"
 msgstr "_Bezárás mentés nélkül"
 
-#: mcomix/file_actions.py:867
+#: mcomix/file_actions.py:892
 #, python-format
 msgid "Write \"%s\" again now?"
 msgstr "Újraírja most a következőt: „%s”?"
 
-#: mcomix/file_actions.py:868
+#: mcomix/file_actions.py:893
 msgid ""
 "The archive on disk will be replaced by the book as it stands: the pages it "
 "holds now, in the order and under the names it shows."
@@ -533,16 +534,16 @@ msgstr ""
 "A lemezen lévő archívumot a könyv jelenlegi állapota váltja fel: a most "
 "meglévő oldalai, abban a sorrendben és azokkal a nevekkel, amelyeket mutat."
 
-#: mcomix/file_actions.py:871
+#: mcomix/file_actions.py:896
 msgid "_Not now"
 msgstr "Most _ne"
 
-#: mcomix/file_actions.py:896
+#: mcomix/file_actions.py:921
 #, python-format
 msgid "\"%s\" has changed since it was opened"
 msgstr "„%s” megváltozott a megnyitása óta"
 
-#: mcomix/file_actions.py:897
+#: mcomix/file_actions.py:922
 msgid ""
 "Another program has written it. Saving replaces it with the book as MComix "
 "shows it, and what that program changed is lost."
@@ -550,86 +551,86 @@ msgstr ""
 "Egy másik program írta. A mentés lecseréli a könyvre úgy, ahogy az MComix "
 "mutatja, és elvész, amit az a program módosított."
 
-#: mcomix/file_actions.py:1041
+#: mcomix/file_actions.py:1066
 #, python-format
 msgid "Saved as %s"
 msgstr "Mentve mint %s"
 
-#: mcomix/file_actions.py:1201
+#: mcomix/file_actions.py:1226
 #, python-format
 msgid "Could not show the folder: %s"
 msgstr "Nem sikerült megjeleníteni a mappát: %s"
 
-#: mcomix/file_actions.py:1256 mcomix/keybindings.py:167
+#: mcomix/file_actions.py:1281 mcomix/keybindings.py:167
 msgid "Save page as"
 msgstr "Oldal mentése másként"
 
-#: mcomix/file_actions.py:1317 mcomix/file_actions.py:1872
+#: mcomix/file_actions.py:1342 mcomix/file_actions.py:1924
 #, python-format
 msgid "There is not enough room there: the file is %s."
 msgstr "Nincs ott elég hely: a fájl %s."
 
-#: mcomix/file_actions.py:1354
+#: mcomix/file_actions.py:1379
 msgid "There is no trash for this folder, so it cannot be restored."
 msgstr "Ehhez a mappához nincs Kuka, ezért nem lehet visszaállítani."
 
-#: mcomix/file_actions.py:1362
+#: mcomix/file_actions.py:1387
 #, python-format
 msgid "Delete \"%s\"?"
 msgstr "Törli ezt: „%s”?"
 
-#: mcomix/file_actions.py:1363
+#: mcomix/file_actions.py:1388
 msgid "The file is moved to the trash."
 msgstr "A fájl a Kukába kerül."
 
-#: mcomix/file_actions.py:1365
+#: mcomix/file_actions.py:1390
 msgid "_Move to Trash"
 msgstr "Á_thelyezés a Kukába"
 
-#: mcomix/file_actions.py:1395 mcomix/library/book_area.py:1461
+#: mcomix/file_actions.py:1420 mcomix/library/book_area.py:1461
 msgid "It does not go to the trash and cannot be restored."
 msgstr "Nem kerül a Kukába, és nem lehet visszaállítani."
 
-#: mcomix/file_actions.py:1403 mcomix/library/book_area.py:1453
+#: mcomix/file_actions.py:1428 mcomix/library/book_area.py:1453
 #, python-format
 msgid "Delete \"%s\" permanently?"
 msgstr "Véglegesen törli ezt: „%s”?"
 
-#: mcomix/file_actions.py:1510
+#: mcomix/file_actions.py:1535
 #, python-format
 msgid "Could not move \"%s\" to the trash"
 msgstr "Nem sikerült a Kukába helyezni: „%s”"
 
-#: mcomix/file_actions.py:1514 mcomix/library/book_area.py:1552
+#: mcomix/file_actions.py:1539 mcomix/library/book_area.py:1552
 #, python-format
 msgid "%d book could not be moved to the trash."
 msgid_plural "%d books could not be moved to the trash."
 msgstr[0] "%d könyvet nem sikerült a Kukába helyezni."
 msgstr[1] "%d könyvet nem sikerült a Kukába helyezni."
 
-#: mcomix/file_actions.py:1518
+#: mcomix/file_actions.py:1543
 msgid "Delete it permanently instead? It cannot be restored."
 msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "Inkább véglegesen törli? Nem lehet visszaállítani."
 msgstr[1] "Inkább véglegesen törli őket? Nem lehet visszaállítani őket."
 
-#: mcomix/file_actions.py:1538
+#: mcomix/file_actions.py:1563
 msgid "_Delete Permanently"
 msgstr "_Végleges törlés"
 
-#: mcomix/file_actions.py:1561
+#: mcomix/file_actions.py:1586
 #, python-format
 msgid "Could not delete \"%s\""
 msgstr "Nem sikerült törölni: „%s”"
 
-#: mcomix/file_actions.py:1567
+#: mcomix/file_actions.py:1592
 #, python-format
 msgid "%d book could not be deleted."
 msgid_plural "%d books could not be deleted."
 msgstr[0] "%d könyvet nem sikerült törölni."
 msgstr[1] "%d könyvet nem sikerült törölni."
 
-#: mcomix/file_actions.py:1593
+#: mcomix/file_actions.py:1618
 #, python-format
 msgid "The file is gone, and its %d bookmark cannot be opened any more."
 msgid_plural ""
@@ -637,22 +638,30 @@ msgid_plural ""
 msgstr[0] "A fájl eltűnt, és a benne lévő %d könyvjelző már nem nyitható meg."
 msgstr[1] "A fájl eltűnt, és a benne lévő %d könyvjelző már nem nyitható meg."
 
-#: mcomix/file_actions.py:1693 mcomix/file_actions.py:1866
+#: mcomix/file_actions.py:1738 mcomix/file_actions.py:1918
 #: mcomix/thumbnail_tools.py:385
 #, python-format
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr ""
 "! Nem sikerült áthelyezni a(z) %(file)s fájlt ide: %(directory)s: %(error)s"
 
-#: mcomix/file_actions.py:1744
+#: mcomix/file_actions.py:1790 mcomix/file_actions.py:1993
 msgid "Rename archive?"
 msgstr "Átnevezi az archívumot?"
 
-#: mcomix/file_actions.py:1745
+#: mcomix/file_actions.py:1791 mcomix/file_actions.py:1994
 msgid "Please enter a new name for this archive."
 msgstr "Adja meg az archívum új nevét."
 
-#: mcomix/file_actions.py:1878
+#: mcomix/file_actions.py:1936 mcomix/library/collection_area.py:137
+msgid "Re_name"
+msgstr "Át_nevezés"
+
+#: mcomix/file_actions.py:1939 mcomix/rename_dialog.py:124
+msgid "_Replace"
+msgstr "C_sere"
+
+#: mcomix/file_actions.py:1942
 #, python-format
 msgid "Could not move \"%(file)s\" to \"%(directory)s\""
 msgstr "Nem sikerült áthelyezni: „%(file)s” ide: „%(directory)s”"
@@ -2598,13 +2607,9 @@ msgstr "Nincs találat"
 msgid "_Clear List"
 msgstr "_Lista törlése"
 
-#: mcomix/rename_dialog.py:115
+#: mcomix/rename_dialog.py:123
 msgid "S_wap the names"
 msgstr "Nevek _cseréje"
-
-#: mcomix/rename_dialog.py:116
-msgid "_Replace"
-msgstr "C_sere"
 
 #: mcomix/run.py:56
 msgid "[OPTION...] [PATH]"
@@ -3526,89 +3531,89 @@ msgstr "Nem sikerült megnyitni a kézikönyvet: %s"
 
 #. TRANSLATORS: Why a book was left as it was, after "3 books left as
 #. they were: ". So are the others here and "open in the main window".
-#: mcomix/webp_books.py:136
+#: mcomix/webp_books.py:137
 msgid "split into volumes"
 msgstr "kötetekre bontva"
 
-#: mcomix/webp_books.py:139 mcomix/library/book_check.py:34
+#: mcomix/webp_books.py:140 mcomix/library/book_check.py:34
 msgid "damaged, or not an archive"
 msgstr "sérült, vagy nem archívum"
 
 #. TRANSLATORS: Why a book was left as it was, as the others;
 #. %s is a format, such as "PDF document".
-#: mcomix/webp_books.py:145
+#: mcomix/webp_books.py:146
 #, python-format
 msgid "not an archive of picture files: %s"
 msgstr "nem képfájlok archívuma: %s"
 
-#: mcomix/webp_books.py:150
+#: mcomix/webp_books.py:151
 #, python-format
 msgid "a format MComix does not write: %s"
 msgstr "olyan formátum, amelyet az MComix nem ír: %s"
 
-#: mcomix/webp_books.py:154
+#: mcomix/webp_books.py:155
 #, python-format
 msgid "the %s program that writes the format is not installed"
 msgstr "a formátumot író %s program nincs telepítve"
 
-#: mcomix/webp_books.py:158 mcomix/library/book_check.py:36
+#: mcomix/webp_books.py:159 mcomix/library/book_check.py:36
 msgid "nothing installed here reads the format"
 msgstr "nincs telepítve semmi, ami olvasná a formátumot"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:179 mcomix/webp_books.py:186 mcomix/webp_books.py:274
+#: mcomix/webp_books.py:180 mcomix/webp_books.py:187 mcomix/webp_books.py:275
 msgid "no page over the limit"
 msgstr "nincs a határ feletti oldal"
 
-#: mcomix/webp_books.py:262
+#: mcomix/webp_books.py:263
 msgid "the trash takes no files from its folder"
 msgstr "a Kuka nem fogad el fájlokat a saját mappájából"
 
-#: mcomix/webp_books.py:275
+#: mcomix/webp_books.py:276
 msgid "no pages"
 msgstr "nincs oldala"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:284
+#: mcomix/webp_books.py:285
 msgid "a file in it could not be read, and would be lost"
 msgstr "egy fájlja nem olvasható, és elveszne"
 
-#: mcomix/webp_books.py:316
+#: mcomix/webp_books.py:317
 msgid "no page made smaller"
 msgstr "egyik oldal sem lett kisebb"
 
 #. TRANSLATORS: Why a book was left as it was, as the others; %s is
 #. a file name, such as "Book.cbz".
-#: mcomix/webp_books.py:335 mcomix/webp_books.py:402 mcomix/webp_books.py:428
+#: mcomix/webp_books.py:336 mcomix/webp_books.py:403 mcomix/webp_books.py:433
 #, python-format
 msgid "%s is there already"
 msgstr "%s már létezik"
 
-#: mcomix/webp_books.py:340
+#: mcomix/webp_books.py:341
 #, python-format
 msgid "the trash refused it: %s"
 msgstr "a Kuka elutasította: %s"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:398
+#: mcomix/webp_books.py:399
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "szimbolikus hivatkozás, amely már nem vezetne hozzá"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:422
+#: mcomix/webp_books.py:427
 msgid "a ZIP already, no smaller packed again"
 msgstr "már ZIP, újracsomagolva sem kisebb"
 
-#: mcomix/webp_books.py:478 mcomix/webp_books.py:507 mcomix/webp_books.py:513
-#: mcomix/webp_books.py:533 mcomix/library/book_check.py:38
+#: mcomix/webp_books.py:504 mcomix/webp_books.py:533 mcomix/webp_books.py:539
+#: mcomix/webp_books.py:559 mcomix/library/book_check.py:38
 msgid "encrypted"
 msgstr "titkosított"
 
-#: mcomix/webp_books.py:480
+#: mcomix/webp_books.py:506
 msgid "archives inside"
 msgstr "más archívumokat tartalmaz"
 
-#: mcomix/webp_books.py:488
+#: mcomix/webp_books.py:514
 msgid "no PNG, GIF or JPEG pages"
 msgstr "nincsenek PNG-, GIF- vagy JPEG-oldalak"
 
@@ -3624,14 +3629,14 @@ msgid ""
 "Each book is written again as a ZIP, with every file in it as it was: pages "
 "already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
 "replaced by the ZIP, named .cbz in place of .cbr, .cb7 or .cbt, and .zip in "
-"place of any other extension. A ZIP is replaced only where it comes out "
-"smaller."
+"place of any other extension. A ZIP is replaced where that makes it smaller "
+"or faster to read."
 msgstr ""
 "Minden könyv újra íródik ZIP-ként, minden fájlja úgy, ahogy volt: a már "
 "tömörített oldalak változatlanul tárolódnak, a többi tömörül. A RAR, 7z vagy "
 "tar könyvet a ZIP váltja fel, .cbz-vel a .cbr, .cb7 vagy .cbt helyett, "
-"és .zip-pel minden más kiterjesztés helyett. Egy ZIP csak akkor cserélődik, "
-"ha kisebb lesz."
+"és .zip-pel minden más kiterjesztés helyett. Egy ZIP akkor cserélődik, ha "
+"ettől kisebb vagy gyorsabban olvasható lesz."
 
 #: mcomix/webp_dialog.py:116
 msgid "_Repack"
@@ -4200,10 +4205,6 @@ msgstr "Elkezdve: %(started)d, befejezve: %(finished)d"
 msgid "New"
 msgstr "Új"
 
-#: mcomix/library/collection_area.py:137
-msgid "Re_name"
-msgstr "Át_nevezés"
-
 #: mcomix/library/collection_area.py:138
 msgid "_Duplicate"
 msgstr "_Duplikálás"
@@ -4489,6 +4490,19 @@ msgstr "Almappákkal együtt"
 #: mcomix/library/watchlist.py:85
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#~ msgid ""
+#~ "Each book is written again as a ZIP, with every file in it as it was: "
+#~ "pages already compressed are stored, the rest compressed. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP, named .cbz in place of .cbr, .cb7 "
+#~ "or .cbt, and .zip in place of any other extension. A ZIP is replaced only "
+#~ "where it comes out smaller."
+#~ msgstr ""
+#~ "Minden könyv újra íródik ZIP-ként, minden fájlja úgy, ahogy volt: a már "
+#~ "tömörített oldalak változatlanul tárolódnak, a többi tömörül. A RAR, 7z "
+#~ "vagy tar könyvet a ZIP váltja fel, .cbz-vel a .cbr, .cb7 vagy .cbt "
+#~ "helyett, és .zip-pel minden más kiterjesztés helyett. Egy ZIP csak akkor "
+#~ "cserélődik, ha kisebb lesz."
 
 #~ msgid "_Remove from Library"
 #~ msgstr "_Eltávolítás a könyvtárból"

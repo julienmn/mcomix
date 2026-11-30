@@ -111,8 +111,8 @@ def offer(parent: Gtk.Window, books: Sequence[str],
               'as it was: pages already compressed are stored, the rest '
               'compressed. A RAR, 7z or tar book is replaced by the ZIP, '
               'named .cbz in place of .cbr, .cb7 or .cbt, and .zip in place '
-              'of any other extension. A ZIP is replaced only where it '
-              'comes out smaller.'))
+              'of any other extension. A ZIP is replaced where that makes it '
+              'smaller or faster to read.'))
         do = _('_Repack')
     else:
         dialog.set_text(

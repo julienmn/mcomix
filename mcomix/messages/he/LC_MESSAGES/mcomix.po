@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-11-29 11:45+0100\n"
+"POT-Creation-Date: 2026-11-30 18:42+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -54,7 +54,7 @@ msgstr "! שגיאת חילוץ: %s"
 msgid "! Could not read %s"
 msgstr "! לא ניתן לקרוא את %s"
 
-#: mcomix/archive_packer.py:736 mcomix/file_actions.py:1551
+#: mcomix/archive_packer.py:736 mcomix/file_actions.py:1576
 #: mcomix/library/book_area.py:1538
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
@@ -94,12 +94,12 @@ msgid "! Could not parse bookmarks file %s"
 msgstr "! לא ניתן לנתח את קובץ הסימניות %s"
 
 #: mcomix/bookmark_backend.py:497 mcomix/book_store.py:83
-#: mcomix/file_actions.py:1313
+#: mcomix/file_actions.py:1338
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! לא ניתן היה לשמור את %(file)s ב־%(directory)s: %(error)s"
 
-#: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1323
+#: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1348
 #: mcomix/webp_dialog.py:562
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
@@ -114,8 +114,9 @@ msgid "_No"
 msgstr "_לא"
 
 #: mcomix/bookmark_backend.py:520 mcomix/edit_dialog.py:66
-#: mcomix/file_actions.py:900 mcomix/file_actions.py:1364
-#: mcomix/file_actions.py:1537 mcomix/file_chooser_base_dialog.py:237
+#: mcomix/file_actions.py:925 mcomix/file_actions.py:1389
+#: mcomix/file_actions.py:1562 mcomix/file_actions.py:1935
+#: mcomix/file_chooser_base_dialog.py:237
 #: mcomix/file_chooser_base_dialog.py:242
 #: mcomix/file_chooser_library_dialog.py:42 mcomix/message_dialog.py:26
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
@@ -222,7 +223,7 @@ msgstr "_הסרת הסימניות של חוברת זו..."
 msgid "_Edit bookmarks..."
 msgstr "_עריכת סימניות..."
 
-#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1597
+#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1622
 #, python-format
 msgid "Remove the bookmarks in \"%s\"?"
 msgstr "להסיר את הסימניות ב־\"%s\"?"
@@ -290,11 +291,11 @@ msgstr "קובץ אחר בארכיון כבר נקרא „%s”."
 msgid "A page of the book is called \"%s\" already."
 msgstr "עמוד בספר כבר נקרא „%s”."
 
-#: mcomix/edit_comment_area.py:218
+#: mcomix/edit_comment_area.py:218 mcomix/file_actions.py:1996
 msgid "Rename file?"
 msgstr "לשנות שם קובץ?"
 
-#: mcomix/edit_comment_area.py:219
+#: mcomix/edit_comment_area.py:219 mcomix/file_actions.py:1997
 msgid "Please enter a new name for this file."
 msgstr "נא להזין שם חדש עבור קובץ זה."
 
@@ -322,18 +323,18 @@ msgstr "תמונות"
 msgid "Comment files"
 msgstr "קבצי הערות"
 
-#: mcomix/edit_dialog.py:292 mcomix/file_actions.py:985
+#: mcomix/edit_dialog.py:292 mcomix/file_actions.py:1010
 #: mcomix/webp_dialog.py:328
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! לא ניתן היה לשמור את הארכיון %(archivefile)s: %(error)s"
 
 # מאחר ונרשם שמירה (saved) בנטיה לעבר, יש הכרח לציין את המילה "היה" (לשמור) בהתאמה
-#: mcomix/edit_dialog.py:305 mcomix/file_actions.py:990
+#: mcomix/edit_dialog.py:305 mcomix/file_actions.py:1015
 msgid "The new archive could not be saved!"
 msgstr "לא ניתן היה לשמור את הארכיון החדש!"
 
-#: mcomix/edit_dialog.py:306 mcomix/file_actions.py:991
+#: mcomix/edit_dialog.py:306 mcomix/file_actions.py:1016
 msgid "The original files have not been removed."
 msgstr "הקבצים הנוכחיים לא הוסרו."
 
@@ -399,8 +400,8 @@ msgstr "ה_חזרה"
 msgid "Go back to the saved values."
 msgstr "חזרה לערכים השמורים."
 
-#: mcomix/enhance_dialog.py:51 mcomix/file_actions.py:814
-#: mcomix/file_actions.py:872 mcomix/file_actions.py:901
+#: mcomix/enhance_dialog.py:51 mcomix/file_actions.py:839
+#: mcomix/file_actions.py:897 mcomix/file_actions.py:926
 #: mcomix/file_chooser_base_dialog.py:243 mcomix/openwith.py:453
 msgid "_Save"
 msgstr "_שמירה"
@@ -464,30 +465,30 @@ msgstr "היפוך _צבעי התמונה"
 msgid "Invert (negate) image colors."
 msgstr "הופך (מנגיד) את צבעי התמונה."
 
-#: mcomix/file_actions.py:378 mcomix/file_actions.py:1740
-#: mcomix/file_actions.py:1870
+#: mcomix/file_actions.py:403 mcomix/file_actions.py:1786
+#: mcomix/file_actions.py:1922 mcomix/file_actions.py:1982
 msgid "A file of that name is there already."
 msgstr "קובץ בשם הזה כבר נמצא שם."
 
-#: mcomix/file_actions.py:404
+#: mcomix/file_actions.py:429
 #, python-format
 msgid "Could not rename \"%s\""
 msgstr "לא ניתן היה לשנות את השם של \"%s\""
 
-#: mcomix/file_actions.py:455
+#: mcomix/file_actions.py:480
 #, python-format
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "עמוד %(number)d כבר נקרא „%(name)s”."
 
-#: mcomix/file_actions.py:460
+#: mcomix/file_actions.py:485
 msgid "Rename page?"
 msgstr "לשנות שם עמוד?"
 
-#: mcomix/file_actions.py:461
+#: mcomix/file_actions.py:486
 msgid "Please enter a new name for this page."
 msgstr "נא להזין שם חדש עבור עמוד זה."
 
-#: mcomix/file_actions.py:563
+#: mcomix/file_actions.py:588
 #, python-format
 msgid ""
 "At its size, its pixels cannot be turned without loss. Only its Exif "
@@ -497,36 +498,36 @@ msgstr ""
 "בגודל הזה, לא ניתן לסובב את הפיקסלים שלה ללא אובדן. ניתן היה לסובב רק את "
 "כיוון ה-Exif שלה, ש-MComix אינו מציית לו כל עוד \"%s\" כבוי."
 
-#: mcomix/file_actions.py:566 mcomix/preferences_dialog.py:475
+#: mcomix/file_actions.py:591 mcomix/preferences_dialog.py:475
 msgid "Automatically rotate images according to their metadata"
 msgstr "סובב אוטומטי של תמונות בהתאם לנתונים המוצמדים (Metadata) הטמונים בתוכן"
 
-#: mcomix/file_actions.py:591
+#: mcomix/file_actions.py:616
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "לא ניתן היה לסובב את \"%s\""
 
-#: mcomix/file_actions.py:810
+#: mcomix/file_actions.py:835
 #, python-format
 msgid "Write \"%s\" again before closing it?"
 msgstr "לכתוב את „%s” מחדש לפני הסגירה?"
 
-#: mcomix/file_actions.py:811
+#: mcomix/file_actions.py:836
 msgid ""
 "The book has changes that the archive on disk does not hold. They are lost "
 "when it closes."
 msgstr "בספר יש שינויים שאינם בארכיון בדיסק. הם יאבדו עם הסגירה."
 
-#: mcomix/file_actions.py:813
+#: mcomix/file_actions.py:838
 msgid "_Close without saving"
 msgstr "ס_גור בלי לשמור"
 
-#: mcomix/file_actions.py:867
+#: mcomix/file_actions.py:892
 #, python-format
 msgid "Write \"%s\" again now?"
 msgstr "לכתוב את „%s” מחדש עכשיו?"
 
-#: mcomix/file_actions.py:868
+#: mcomix/file_actions.py:893
 msgid ""
 "The archive on disk will be replaced by the book as it stands: the pages it "
 "holds now, in the order and under the names it shows."
@@ -534,16 +535,16 @@ msgstr ""
 "הארכיון בדיסק יוחלף בספר כפי שהוא כעת: העמודים שיש בו כעת, בסדר ובשמות שהוא "
 "מציג."
 
-#: mcomix/file_actions.py:871
+#: mcomix/file_actions.py:896
 msgid "_Not now"
 msgstr "_לא עכשיו"
 
-#: mcomix/file_actions.py:896
+#: mcomix/file_actions.py:921
 #, python-format
 msgid "\"%s\" has changed since it was opened"
 msgstr "„%s” השתנה מאז שנפתח"
 
-#: mcomix/file_actions.py:897
+#: mcomix/file_actions.py:922
 msgid ""
 "Another program has written it. Saving replaces it with the book as MComix "
 "shows it, and what that program changed is lost."
@@ -551,86 +552,86 @@ msgstr ""
 "תוכנה אחרת כתבה אותו. שמירה תחליף אותו בספר כפי ש־MComix מציג אותו, ומה "
 "שאותה תוכנה שינתה יאבד."
 
-#: mcomix/file_actions.py:1041
+#: mcomix/file_actions.py:1066
 #, python-format
 msgid "Saved as %s"
 msgstr "נשמר בשם %s"
 
-#: mcomix/file_actions.py:1201
+#: mcomix/file_actions.py:1226
 #, python-format
 msgid "Could not show the folder: %s"
 msgstr "לא ניתן להציג את המדור: %s"
 
-#: mcomix/file_actions.py:1256 mcomix/keybindings.py:167
+#: mcomix/file_actions.py:1281 mcomix/keybindings.py:167
 msgid "Save page as"
 msgstr "שמירת עמוד בשם"
 
-#: mcomix/file_actions.py:1317 mcomix/file_actions.py:1872
+#: mcomix/file_actions.py:1342 mcomix/file_actions.py:1924
 #, python-format
 msgid "There is not enough room there: the file is %s."
 msgstr "אין שם מספיק מקום: גודל הקובץ הוא %s."
 
-#: mcomix/file_actions.py:1354
+#: mcomix/file_actions.py:1379
 msgid "There is no trash for this folder, so it cannot be restored."
 msgstr "למדור זה אין אשפה, ולכן לא ניתן יהיה לשחזר את הקובץ."
 
-#: mcomix/file_actions.py:1362
+#: mcomix/file_actions.py:1387
 #, python-format
 msgid "Delete \"%s\"?"
 msgstr "למחוק את \"%s\"?"
 
-#: mcomix/file_actions.py:1363
+#: mcomix/file_actions.py:1388
 msgid "The file is moved to the trash."
 msgstr "הקובץ יועבר לאשפה."
 
-#: mcomix/file_actions.py:1365
+#: mcomix/file_actions.py:1390
 msgid "_Move to Trash"
 msgstr "ה_עברה לאשפה"
 
-#: mcomix/file_actions.py:1395 mcomix/library/book_area.py:1461
+#: mcomix/file_actions.py:1420 mcomix/library/book_area.py:1461
 msgid "It does not go to the trash and cannot be restored."
 msgstr "הקובץ לא יועבר לאשפה ולא ניתן יהיה לשחזר אותו."
 
-#: mcomix/file_actions.py:1403 mcomix/library/book_area.py:1453
+#: mcomix/file_actions.py:1428 mcomix/library/book_area.py:1453
 #, python-format
 msgid "Delete \"%s\" permanently?"
 msgstr "למחוק את \"%s\" לצמיתות?"
 
-#: mcomix/file_actions.py:1510
+#: mcomix/file_actions.py:1535
 #, python-format
 msgid "Could not move \"%s\" to the trash"
 msgstr "לא ניתן היה להעביר את \"%s\" לאשפה"
 
-#: mcomix/file_actions.py:1514 mcomix/library/book_area.py:1552
+#: mcomix/file_actions.py:1539 mcomix/library/book_area.py:1552
 #, python-format
 msgid "%d book could not be moved to the trash."
 msgid_plural "%d books could not be moved to the trash."
 msgstr[0] "לא ניתן היה להעביר %d חוברת לאשפה."
 msgstr[1] "לא ניתן היה להעביר %d חוברות לאשפה."
 
-#: mcomix/file_actions.py:1518
+#: mcomix/file_actions.py:1543
 msgid "Delete it permanently instead? It cannot be restored."
 msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "למחוק אותו לצמיתות במקום זאת? לא ניתן יהיה לשחזר אותו."
 msgstr[1] "למחוק אותם לצמיתות במקום זאת? לא ניתן יהיה לשחזר אותם."
 
-#: mcomix/file_actions.py:1538
+#: mcomix/file_actions.py:1563
 msgid "_Delete Permanently"
 msgstr "מחיקה _לצמיתות"
 
-#: mcomix/file_actions.py:1561
+#: mcomix/file_actions.py:1586
 #, python-format
 msgid "Could not delete \"%s\""
 msgstr "לא ניתן היה למחוק את \"%s\""
 
-#: mcomix/file_actions.py:1567
+#: mcomix/file_actions.py:1592
 #, python-format
 msgid "%d book could not be deleted."
 msgid_plural "%d books could not be deleted."
 msgstr[0] "לא ניתן היה למחוק %d חוברת."
 msgstr[1] "לא ניתן היה למחוק %d חוברות."
 
-#: mcomix/file_actions.py:1593
+#: mcomix/file_actions.py:1618
 #, python-format
 msgid "The file is gone, and its %d bookmark cannot be opened any more."
 msgid_plural ""
@@ -638,21 +639,29 @@ msgid_plural ""
 msgstr[0] "הקובץ נמחק, ולא ניתן עוד לפתוח את %d הסימנייה שבו."
 msgstr[1] "הקובץ נמחק, ולא ניתן עוד לפתוח את %d הסימניות שבו."
 
-#: mcomix/file_actions.py:1693 mcomix/file_actions.py:1866
+#: mcomix/file_actions.py:1738 mcomix/file_actions.py:1918
 #: mcomix/thumbnail_tools.py:385
 #, python-format
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! לא ניתן היה להעביר את %(file)s אל %(directory)s: %(error)s"
 
-#: mcomix/file_actions.py:1744
+#: mcomix/file_actions.py:1790 mcomix/file_actions.py:1993
 msgid "Rename archive?"
 msgstr "לשנות שם ארכיון?"
 
-#: mcomix/file_actions.py:1745
+#: mcomix/file_actions.py:1791 mcomix/file_actions.py:1994
 msgid "Please enter a new name for this archive."
 msgstr "נא להזין שם חדש עבור ארכיון זה."
 
-#: mcomix/file_actions.py:1878
+#: mcomix/file_actions.py:1936 mcomix/library/collection_area.py:137
+msgid "Re_name"
+msgstr "_שינוי שם..."
+
+#: mcomix/file_actions.py:1939 mcomix/rename_dialog.py:124
+msgid "_Replace"
+msgstr "החל_פה"
+
+#: mcomix/file_actions.py:1942
 #, python-format
 msgid "Could not move \"%(file)s\" to \"%(directory)s\""
 msgstr "לא ניתן היה להעביר את \"%(file)s\" אל \"%(directory)s\""
@@ -2584,13 +2593,9 @@ msgstr "לא נמצאו רשומות"
 msgid "_Clear List"
 msgstr "_פינוי הרשימה"
 
-#: mcomix/rename_dialog.py:115
+#: mcomix/rename_dialog.py:123
 msgid "S_wap the names"
 msgstr "ה_חלפת השמות"
-
-#: mcomix/rename_dialog.py:116
-msgid "_Replace"
-msgstr "החל_פה"
 
 #: mcomix/run.py:56
 msgid "[OPTION...] [PATH]"
@@ -3489,89 +3494,89 @@ msgstr "לא ניתן לפתוח את המדריך: %s"
 
 #. TRANSLATORS: Why a book was left as it was, after "3 books left as
 #. they were: ". So are the others here and "open in the main window".
-#: mcomix/webp_books.py:136
+#: mcomix/webp_books.py:137
 msgid "split into volumes"
 msgstr "מפוצלת לכרכים"
 
-#: mcomix/webp_books.py:139 mcomix/library/book_check.py:34
+#: mcomix/webp_books.py:140 mcomix/library/book_check.py:34
 msgid "damaged, or not an archive"
 msgstr "פגומה, או אינה ארכיון"
 
 #. TRANSLATORS: Why a book was left as it was, as the others;
 #. %s is a format, such as "PDF document".
-#: mcomix/webp_books.py:145
+#: mcomix/webp_books.py:146
 #, python-format
 msgid "not an archive of picture files: %s"
 msgstr "אינו ארכיון של קובצי תמונה: %s"
 
-#: mcomix/webp_books.py:150
+#: mcomix/webp_books.py:151
 #, python-format
 msgid "a format MComix does not write: %s"
 msgstr "תבנית ש־MComix אינו כותב: %s"
 
-#: mcomix/webp_books.py:154
+#: mcomix/webp_books.py:155
 #, python-format
 msgid "the %s program that writes the format is not installed"
 msgstr "התוכנה %s, שכותבת את התבנית, אינה מותקנת"
 
-#: mcomix/webp_books.py:158 mcomix/library/book_check.py:36
+#: mcomix/webp_books.py:159 mcomix/library/book_check.py:36
 msgid "nothing installed here reads the format"
 msgstr "לא מותקן כאן דבר שקורא את התבנית"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:179 mcomix/webp_books.py:186 mcomix/webp_books.py:274
+#: mcomix/webp_books.py:180 mcomix/webp_books.py:187 mcomix/webp_books.py:275
 msgid "no page over the limit"
 msgstr "אין עמוד מעל המגבלה"
 
-#: mcomix/webp_books.py:262
+#: mcomix/webp_books.py:263
 msgid "the trash takes no files from its folder"
 msgstr "האשפה לא מקבלת קבצים מהתיקייה שלה"
 
-#: mcomix/webp_books.py:275
+#: mcomix/webp_books.py:276
 msgid "no pages"
 msgstr "אין עמודים"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:284
+#: mcomix/webp_books.py:285
 msgid "a file in it could not be read, and would be lost"
 msgstr "קובץ בו לא נקרא והיה הולך לאיבוד"
 
-#: mcomix/webp_books.py:316
+#: mcomix/webp_books.py:317
 msgid "no page made smaller"
 msgstr "אף עמוד לא הוקטן"
 
 #. TRANSLATORS: Why a book was left as it was, as the others; %s is
 #. a file name, such as "Book.cbz".
-#: mcomix/webp_books.py:335 mcomix/webp_books.py:402 mcomix/webp_books.py:428
+#: mcomix/webp_books.py:336 mcomix/webp_books.py:403 mcomix/webp_books.py:433
 #, python-format
 msgid "%s is there already"
 msgstr "%s כבר קיים שם"
 
-#: mcomix/webp_books.py:340
+#: mcomix/webp_books.py:341
 #, python-format
 msgid "the trash refused it: %s"
 msgstr "האשפה דחתה אותו: %s"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:398
+#: mcomix/webp_books.py:399
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "קישור סמלי, שלא היה מוביל אליו עוד"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:422
+#: mcomix/webp_books.py:427
 msgid "a ZIP already, no smaller packed again"
 msgstr "כבר ZIP, לא קטן יותר באריזה מחדש"
 
-#: mcomix/webp_books.py:478 mcomix/webp_books.py:507 mcomix/webp_books.py:513
-#: mcomix/webp_books.py:533 mcomix/library/book_check.py:38
+#: mcomix/webp_books.py:504 mcomix/webp_books.py:533 mcomix/webp_books.py:539
+#: mcomix/webp_books.py:559 mcomix/library/book_check.py:38
 msgid "encrypted"
 msgstr "מוצפנת"
 
-#: mcomix/webp_books.py:480
+#: mcomix/webp_books.py:506
 msgid "archives inside"
 msgstr "מכילה ארכיונים אחרים"
 
-#: mcomix/webp_books.py:488
+#: mcomix/webp_books.py:514
 msgid "no PNG, GIF or JPEG pages"
 msgstr "אין עמודי PNG, GIF או JPEG"
 
@@ -3587,12 +3592,13 @@ msgid ""
 "Each book is written again as a ZIP, with every file in it as it was: pages "
 "already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
 "replaced by the ZIP, named .cbz in place of .cbr, .cb7 or .cbt, and .zip in "
-"place of any other extension. A ZIP is replaced only where it comes out "
-"smaller."
+"place of any other extension. A ZIP is replaced where that makes it smaller "
+"or faster to read."
 msgstr ""
 "כל ספר נכתב מחדש כ־ZIP, וכל קובץ בו כפי שהיה: עמודים שכבר דחוסים נשמרים כמות "
 "שהם, והשאר נדחס. ספר RAR,‏ 7z או tar מוחלף ב־ZIP, עם ‎.cbz במקום ‎.cbr,‏ ‎.cb7 או "
-"‎.cbt, ו־‎.zip במקום כל סיומת אחרת. ZIP מוחלף רק אם הוא יוצא קטן יותר."
+"‎.cbt, ו־‎.zip במקום כל סיומת אחרת. ZIP מוחלף אם כך הוא יוצא קטן יותר או מהיר "
+"יותר לקריאה."
 
 #: mcomix/webp_dialog.py:116
 msgid "_Repack"
@@ -4153,10 +4159,6 @@ msgstr "נפתחו: %(started)d, הושלמו: %(finished)d"
 msgid "New"
 msgstr "חדש"
 
-#: mcomix/library/collection_area.py:137
-msgid "Re_name"
-msgstr "_שינוי שם..."
-
 #: mcomix/library/collection_area.py:138
 msgid "_Duplicate"
 msgstr "ש_כפול"
@@ -4441,6 +4443,18 @@ msgstr "עם מדורי משנה"
 #: mcomix/library/watchlist.py:85
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid ""
+#~ "Each book is written again as a ZIP, with every file in it as it was: "
+#~ "pages already compressed are stored, the rest compressed. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP, named .cbz in place of .cbr, .cb7 "
+#~ "or .cbt, and .zip in place of any other extension. A ZIP is replaced only "
+#~ "where it comes out smaller."
+#~ msgstr ""
+#~ "כל ספר נכתב מחדש כ־ZIP, וכל קובץ בו כפי שהיה: עמודים שכבר דחוסים נשמרים "
+#~ "כמות שהם, והשאר נדחס. ספר RAR,‏ 7z או tar מוחלף ב־ZIP, עם ‎.cbz במקום ‎.cbr,‏ "
+#~ "‎.cb7 או ‎.cbt, ו־‎.zip במקום כל סיומת אחרת. ZIP מוחלף רק אם הוא יוצא קטן "
+#~ "יותר."
 
 #~ msgid "_Remove from Library"
 #~ msgstr "ה_סרה מהספרייה"

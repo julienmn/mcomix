@@ -27,6 +27,7 @@ import contextlib
 import os
 import tempfile
 import threading
+import zipfile
 from dataclasses import dataclass, field
 
 from gi.repository import GLib
@@ -411,13 +412,17 @@ def _repacked_in_place(path: str, written_to: str, becomes: str,
 
     It holds every file the old archive held, byte for byte or its
     pages made smaller without loss, so the old archive is replaced, not
-    kept in the trash as a shrunk book's is; a ZIP only where packing it
-    again made it smaller.  A shrunk book comes here only where the book
-    as it was is to be deleted rather than trashed.  Raises Skipped or
-    OSError, with nothing changed, where it cannot be.
+    kept in the trash as a shrunk book's is.  A ZIP is replaced where
+    packing it again made it smaller, or packed it otherwise
+    (_packed_alike()): a page stored rather than compressed again comes
+    out a little larger and reads back many times faster.  A shrunk book
+    comes here only where the book as it was is to be deleted rather
+    than trashed.  Raises Skipped or OSError, with nothing changed,
+    where it cannot be.
     """
     if becomes == path:
-        if os.stat(written_to).st_size >= before:
+        if os.stat(written_to).st_size >= before \
+                and _packed_alike(path, written_to):
             # TRANSLATORS: Why a book was left as it was, as the others.
             raise Skipped(_('a ZIP already, no smaller packed again'))
         portability.rename_once_closed(os.replace, written_to,
@@ -435,6 +440,27 @@ def _repacked_in_place(path: str, written_to: str, becomes: str,
         log.warning('"%s" was repacked as "%s", but could not be removed: %s',
                     i18n.to_display_string(path),
                     i18n.to_display_string(becomes), failure)
+
+
+def _packed_alike(old: str, new: str) -> bool:
+    """Whether the ZIP <new> holds the files of the ZIP <old> under the
+    same names, each compressed the same way.
+
+    What a repack of a ZIP no smaller still gains is how its files are
+    packed: a JPEG or PNG page compressed again, or a file compressed
+    with bzip2, LZMA or Zstandard, takes many times as long to read as
+    one stored or deflated.  A ZIP that zipfile cannot read is not
+    packed alike.  Folders are left out: the ZIP written again holds
+    files only.
+    """
+    def methods(path: str) -> dict[str, int]:
+        with zipfile.ZipFile(path) as book:
+            return {info.filename: info.compress_type
+                    for info in book.infolist() if not info.is_dir()}
+    try:
+        return methods(old) == methods(new)
+    except (OSError, zipfile.BadZipFile, NotImplementedError):
+        return False
 
 
 def _member(name: str) -> str:

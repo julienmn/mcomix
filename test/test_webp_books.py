@@ -3,6 +3,7 @@
 import errno
 import io
 import os
+import random
 import shutil
 import sys
 import tarfile
@@ -786,6 +787,22 @@ class RepackTest(_BookTest):
         self.assertLess(converted.after, converted.before)
         self.assertEqual(['book.cbz'], os.listdir(self.directory))
         self.assertPackedAsZip(path, members)
+
+    def test_a_zip_whose_pages_were_compressed_is_stored_though_larger(self):
+        """What the repack is for: a page compressed again reads back
+        many times slower than one stored, for next to no room.  Such a
+        ZIP came out a little larger stored, and was left as it was."""
+        # Random bytes, which deflate does not pay for, then a run of
+        # zeros past the sample _deflate_pays() reads: deflated whole,
+        # the old ZIP is the smaller.
+        page = random.Random(1).randbytes(200_000) + bytes(4_000)
+        path = os.path.join(self.directory, 'book.cbz')
+        with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as book:
+            book.writestr('01.jpg', page)
+        converted = self.convert(path)
+        self.assertGreater(converted.after, converted.before)
+        self.assertEqual(['book.cbz'], os.listdir(self.directory))
+        self.assertPackedAsZip(path, {'01.jpg': page})
 
     def test_a_zip_no_smaller_packed_again_is_left(self):
         path = self.zip_book({'01.png': line_art_png()})
