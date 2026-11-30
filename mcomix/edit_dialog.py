@@ -229,6 +229,28 @@ class _EditArchiveDialog(Dialog):
         return chosen == constants.SAVE_ALL_AS_ZIP \
             and opened in (constants.ZIP, constants.ZIP_EXTERNAL)
 
+    def _replaces_book(self, archive_path: str) -> bool:
+        """Whether a save at <archive_path> takes the book's place.
+
+        Where every archive is saved as a ZIP, "replacing other formats",
+        a RAR, 7z or tar saved under the name it takes as a ZIP - the one
+        Save as offers - replaces it, as saving from the window does
+        (FileActions.save_archive()): it used to be written beside it,
+        and the book was there twice.  Under any other name, or over a
+        file there already, it is a new file, as Save as always writes.
+        """
+        book = self.file_handler.get_path_to_base()
+        if book is None or prefs['save archive format'] \
+                != constants.SAVE_ALL_AS_ZIP \
+                or self.file_handler.archive_type in (
+                    constants.ZIP, constants.ZIP_EXTERNAL) \
+                or self._window.file_actions.writeable_archive_type() \
+                != constants.ZIP:
+            return False
+        own = os.path.normcase(os.path.abspath(webp_books.zip_name(book)))
+        return os.path.normcase(os.path.abspath(archive_path)) == own \
+            and not os.path.lexists(archive_path)
+
     def _pack_archive(self, archive_path: str) -> None:
         """Write the chosen files out as an archive at <archive_path>."""
         self.set_sensitive(False)
@@ -249,6 +271,7 @@ class _EditArchiveDialog(Dialog):
         # raise FileNotFoundError and lose the save.
         self.file_handler.wait_for_files(images + comments)
         carried_files = self.file_handler.get_other_files()
+        replaces = self._replaces_book(archive_path)
         # The archive may be the one being written over.
         self.file_handler.release_archive()
 
@@ -271,9 +294,22 @@ class _EditArchiveDialog(Dialog):
                 waiting=save_progress.waiting(self, archive_path,
                                               also=(self._window,)),
                 webp_pages=prefs['png pages as webp when saving'])
-            saved = True
             book = self.file_handler.get_path_to_base()
-            if (self.file_handler.archive_type is not None
+            replaces = replaces and book is not None
+            if replaces:
+                # The book goes for good once the ZIP takes its place,
+                # so the ZIP is read back first.
+                try:
+                    archive_packer.check_zip(archive_path, written.values())
+                except OSError:
+                    tools.remove_file(archive_path)
+                    raise
+            saved = True
+            if replaces:
+                assert book is not None
+                self._window.file_actions.replaced_by_zip(
+                    book, archive_path, written)
+            elif (self.file_handler.archive_type is not None
                     and book is not None and os.path.exists(book)
                     and os.path.samefile(book, archive_path)):
                 # Written over the book that is open: its pages are

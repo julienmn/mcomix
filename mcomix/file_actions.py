@@ -1013,7 +1013,7 @@ class FileActions:
                     raise
             self._written_as = (image_files, dict(self._page_names))
             if target != path:
-                self._replaced_by(path, target, written)
+                self.replaced_by_zip(path, target, written)
                 return True
             self.pages_written(path, written)
             # What the archive holds now: an undo past this point is a
@@ -1057,8 +1057,8 @@ class FileActions:
         handler.members_written(written)
         follow_pages(path, renamed)
 
-    def _replaced_by(self, path: str, target: str,
-                     written: "Mapping[str, str]") -> None:
+    def replaced_by_zip(self, path: str, target: str,
+                        written: "Mapping[str, str]") -> None:
         """Read the book at <path> at <target> from now on, where it has
         just been written as a ZIP of all of it, its pages named as
         <written> says: the file at <path> goes, and what is kept by

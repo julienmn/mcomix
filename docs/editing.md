@@ -44,7 +44,7 @@ The archive on disk is untouched until the changes are written.
 - Pictures dropped on "Images", from another MComix or a file manager, go in before the page they are dropped on; one undo takes them out again. MComix keeps its own copies of them until the book closes.
 - CTRL+Z undoes, CTRL+Y or CTRL+SHIFT+Z redoes.
 - "Apply" hands the new page list to the main window, to read before saving; nothing is written yet. It is then a change to the book like any other: Undo in the main window takes it back, and leaving the book offers to write it.
-- "Save As" writes pages and comment files as a new archive. The book it was made from stays; to write over it instead, "Apply" and save.
+- "Save As" writes pages and comment files as a new archive. The book it was made from stays, except under "Always a ZIP" (below); to write over it instead, "Apply" and save.
 - "Cancel" leaves book and archive as they were.
 - The editor closes with its book. With changes not applied or saved, MComix asks first, and the book stays open if you go on editing.
 
@@ -70,7 +70,7 @@ The archive on disk is untouched until the changes are written.
 - In a CBZ, a page that is compressed already, such as a JPEG, PNG or WebP, is stored as it is: compressing it again saves a tenth of a percent or so, and makes the book slower to write and to read. Text files and uncompressed pictures, such as BMP, are compressed.
 - With "Save an edited archive as" set to "Always a ZIP, replacing other formats", a RAR, 7z, tar or LHA book is written as a ZIP when its changes are saved, and the ZIP takes its place: Book.cbr, Book.cb7 or Book.cbt becomes Book.cbz, and any other name ends in .zip. The ZIP is read back first, every file in it checked; one that does not read back whole is dropped, and the book is left as it was. Otherwise the old file is removed, a notice says "Saved as" the new name, and the book is read from the ZIP from then on, at the same page; the library, bookmarks and the page it was left at follow it.
   - A book whose new name another file holds is not saved, and MComix says so. A RAR in volumes, and a book reached through a symbolic link, are saved as before.
-  - "Save As" in the archive editor writes a ZIP and offers the name it takes as one: a ZIP keeps its own name, Book.cbr is offered as Book.cbz, Book.rar as Book.zip. The book it was made from stays.
+  - "Save As" in the archive editor writes a ZIP and offers the name it takes as one: a ZIP keeps its own name, Book.cbr is offered as Book.cbz, Book.rar as Book.zip. Saved under that name, where no file has it, the ZIP replaces the book, as a save from the window does; under any other name the book stays.
   - The library's "Repack as ZIP..." does the same for books without changes; see [Library](library.md).
 - With "Make pages smaller without loss when saving an archive", each PNG or GIF page is written as a WebP instead, its name ending in .webp: "03 - Batman 01.webp".
   - Lossless: a page becomes a WebP only where that decodes to exactly the same pixels and is smaller. The drawn and painted pages it was tried on took a quarter to three fifths less room; a page that would not shrink stays as it was.

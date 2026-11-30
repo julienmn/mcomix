@@ -5,8 +5,10 @@ GTK4 does not have: setting it raised AttributeError and took the whole
 Save As branch with it.
 """
 
+import errno
 import os
 import shutil
+import tarfile
 import unittest.mock
 import zipfile
 
@@ -1287,6 +1289,75 @@ class EditArchiveDialogTest(MComixTest):
         self.assertIsNone(chooser._note,
                           'the book is a ZIP and stays one, so there is '
                           'nothing to say about it')
+
+    def _tar_book(self):
+        """Open a tar of the test book's pages, and the editor on it."""
+        book = os.path.join(self.tmp_dir, 'Book.cbt')
+        with tarfile.open(book, 'w') as tar:
+            for number, name in enumerate(('02-JPG-RGB.jpg',
+                                           '03-PNG-RGB.png'), 1):
+                tar.add(get_testfile_path('images', name),
+                        arcname='%02d.%s' % (number, name[-3:]))
+        self.dialog.destroy()
+        edit_dialog.close_dialog()
+        self.window.filehandler.open_file(book)
+        self.wait_for_pages()
+        self.dialog = edit_dialog._EditArchiveDialog(self.window)
+        pump()
+        return book
+
+    def test_saving_every_archive_as_a_zip_replaces_the_book(self):
+        """A tar saved as the ZIP Save as offers, "Book.cbz" for
+        "Book.cbt", was written beside it, leaving the book twice;
+        "Always a ZIP, replacing other formats" replaces it, as saving
+        from the window does."""
+        prefs['save archive format'] = constants.SAVE_ALL_AS_ZIP
+        book = self._tar_book()
+        target = os.path.join(self.tmp_dir, self._save_as_chooser().save_name)
+        self.assertEqual(target, os.path.join(self.tmp_dir, 'Book.cbz'))
+        self.dialog._pack_archive(target)
+        pump()
+        self.assertFalse(os.path.exists(book), 'the tar is still there')
+        with zipfile.ZipFile(target) as saved:
+            self.assertEqual(2, len([name for name in saved.namelist()
+                                     if name.endswith(('.jpg', '.png'))]),
+                             saved.namelist())
+        self.assertEqual(target, self.window.filehandler.get_path_to_base())
+
+    def test_a_zip_saved_under_another_name_is_a_copy(self):
+        """Any name but the one the book takes as a ZIP is a new file,
+        as Save as always writes, and so is one of another format."""
+        for chosen, name in ((constants.SAVE_ALL_AS_ZIP, 'Other.cbz'),
+                             (constants.SAVE_ZIP_ONLY, 'Book.cbz')):
+            with self.subTest(name):
+                prefs['save archive format'] = chosen
+                book = self._tar_book()
+                target = os.path.join(self.tmp_dir, name)
+                self.dialog._pack_archive(target)
+                pump()
+                self.assertTrue(os.path.exists(book))
+                self.assertTrue(os.path.exists(target))
+                os.unlink(target)
+
+    def test_a_zip_that_does_not_read_back_leaves_the_book(self):
+        prefs['save archive format'] = constants.SAVE_ALL_AS_ZIP
+        book = self._tar_book()
+        target = os.path.join(self.tmp_dir, 'Book.cbz')
+        standing = len(prompts_over(self.window))
+        with unittest.mock.patch.object(
+                archive_packer, 'check_zip',
+                side_effect=OSError(errno.EIO, 'bad CRC')):
+            self.dialog._pack_archive(target)
+            pump()
+        try:
+            self.assertEqual(len(prompts_over(self.window)), standing + 1,
+                             'the failure was not reported')
+            self.assertTrue(os.path.exists(book))
+            self.assertFalse(os.path.exists(target))
+        finally:
+            for dialog in prompts_over(self.window):
+                dialog.destroy()
+            pump()
 
     def test_a_format_is_only_offered_where_its_program_is_installed(self):
         """A 7z needs 7-Zip and a RAR needs rar, neither of which
