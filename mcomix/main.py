@@ -1522,11 +1522,15 @@ class MainWindow(Gtk.Window):
         archive" is not taken out of an archive into the next directory
         either, since that would be the same jump by another route.
         """
+        if self.filehandler.wait_for_opening(self.next_book):
+            return
         self._leaving_book(self._open_next_book)
 
     def previous_book(self) -> None:
         """Open whatever comes before the book being read, if anything
         should.  The preferences are read as next_book() reads them."""
+        if self.filehandler.wait_for_opening(self.previous_book):
+            return
         self._leaving_book(self._open_previous_book)
 
     def _leaving_book(self, then: "Callable[[], None]") -> None:
@@ -1586,6 +1590,10 @@ class MainWindow(Gtk.Window):
         """Open the archive beside the book, by <open_archive>, where
         the preferences let a page turn go on to it, or else the book in
         the folder beside it, by <open_directory>."""
+        if self.filehandler.wait_for_opening(
+                lambda: self._open_neighbouring_book(open_archive,
+                                                     open_directory)):
+            return
         archive_open = self.filehandler.archive_type is not None
         archive_opened = False
         if (self.slideshow.is_running() and

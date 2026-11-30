@@ -3653,6 +3653,41 @@ class MainWindowTest(MComixTest):
     def _delete_prompts_open(self):
         return self._leaving_prompts() + self._save_prompts()
 
+    def test_previous_book_pressed_while_the_next_opens_goes_back(self):
+        """Closing the book that goes runs what waits in the main loop,
+        and the reader's next key is among it.  Previous book pressed
+        right after Next came in while no book was open: it found none
+        to go back from, went on to the previous folder under the book
+        being opened, and two books' pages came into one window."""
+        folder = os.path.join(self.tmp_dir, 'shelf')
+        os.makedirs(folder)
+        for name in ('A.cbz', 'B.cbz', 'C.cbz'):
+            shutil.copy(NORMAL_ZIP, os.path.join(folder, name))
+        handler = self.window.filehandler
+        handler.open_file(os.path.join(folder, 'B.cbz'))
+        self._ready()
+        opened = []
+        real = handler._open_file
+
+        def recording(path, *args, **kwargs):
+            opened.append(os.path.basename(path))
+            return real(path, *args, **kwargs)
+
+        with unittest.mock.patch.object(handler, '_open_file', recording):
+            # Waiting in the main loop as a key press would, so that
+            # the close of B is what delivers it.
+            GLib.idle_add(lambda: self.window.previous_book() and False)
+            self.window.next_book()
+            self.assertTrue(wait_for(lambda: len(opened) == 2
+                                     and not handler.file_opening
+                                     and handler.file_loaded, seconds=20),
+                            'Previous book opened nothing: %s' % opened)
+            self._pump()
+        self.assertEqual(opened, ['C.cbz', 'B.cbz'])
+        self.assertEqual(os.path.basename(handler.get_path_to_base()), 'B.cbz')
+        self.assertEqual(self.window.imagehandler.get_number_of_pages(),
+                         len(self._pages()))
+
     def test_leaving_a_book_offers_to_remove_the_pages_picked_out(self):
         """Pages are picked out as a book goes by so that they can be
         dealt with together, and the end of the book is where that is."""

@@ -148,6 +148,12 @@ def _pick_at_random(files: Sequence[str], leave_out: set[str]) -> str | None:
     return None
 
 
+def _run_once(step: "Callable[[], object]") -> bool:
+    """Run <step> from the main loop, once."""
+    step()
+    return GLib.SOURCE_REMOVE
+
+
 class FileHandler:
 
     """The FileHandler keeps track of the actual files/archives opened.
@@ -165,6 +171,9 @@ class FileHandler:
         #: the book going is closed first, and for that moment nothing
         #: is open, but the window is to show nothing of that.
         self.file_opening = False
+        #: What was asked for meanwhile, by wait_for_opening(), to be
+        #: done once the new book is open.
+        self._after_opening: list[Callable[[], object]] = []
         #: None if current file is not an archive, or unrecognized format.
         self.archive_type: int | None = None
 
@@ -568,6 +577,28 @@ class FileHandler:
             if not (self.file_loaded or self.file_loading) \
                     and self._window is not None:
                 GLib.idle_add(self._window.update_shelf)
+            waiting, self._after_opening = self._after_opening, []
+            for step in waiting:
+                GLib.idle_add(_run_once, step)
+
+    def wait_for_opening(self, step: "Callable[[], object]") -> bool:
+        """Put <step> off until the book being put in the place of
+        another is open, and say whether it was put off; False, and
+        nothing done, where no book is being replaced.
+
+        For the commands that open the book beside this one.  Closing
+        the book that goes runs what is waiting in the main loop, and
+        the reader's next key press is among it: a Previous book pressed
+        right after Next came in while no book was open, found none to
+        go back from, went on to the previous folder and moved the walk
+        under the book being opened, and the pages of two books came
+        into one window.  Put off, it goes back from the book that
+        opened, as the reader meant.
+        """
+        if not self.file_opening:
+            return False
+        self._after_opening.append(step)
+        return True
 
     def _open_file(self, path: str | list[str], start_page: int = 0,
                    keep_fileprovider: bool = False,
@@ -1573,12 +1604,16 @@ class FileHandler:
         Only the command goes on: deleting the last archive opens the one
         before it in its folder, and a page turn walks on by itself.
         """
+        if self.wait_for_opening(self.next_archive):
+            return True
         if self.open_next_archive():
             return True
         return self._at_end_of_archives(-1) and self.open_next_directory()
 
     def previous_archive(self, *args: object) -> bool:
         """The Previous archive command, next_archive() the other way."""
+        if self.wait_for_opening(self.previous_archive):
+            return True
         if self.open_previous_archive():
             return True
         return self._at_end_of_archives(0) and self.open_previous_directory()
@@ -1599,6 +1634,8 @@ class FileHandler:
         """Open an archive picked at random from the open archive's folder,
         never the open one, and say whether one was.  The later volumes
         of RAR sets are left out, as the archive keys leave them out."""
+        if self.wait_for_opening(self.open_random_archive):
+            return True
         if self.archive_type is None:
             return False
         current = os.path.abspath(self._base_path or '')
@@ -1672,6 +1709,8 @@ class FileHandler:
         a book with changes that have not been written is asked about
         first, and the walk waits for the answer.
         """
+        if self.wait_for_opening(self.open_next_directory):
+            return True
 
         if self._file_provider is None:
             return False
@@ -1745,6 +1784,8 @@ class FileHandler:
         """Open a book in the previous directory on the shelf that holds
         one, the last unless the preferences say the first.  Returns as
         open_next_directory() does."""
+        if self.wait_for_opening(self.open_previous_directory):
+            return True
 
         if self._file_provider is None:
             return False
