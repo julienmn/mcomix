@@ -186,10 +186,10 @@ class FileMoverTest(MComixTest):
         volumes = self._volume_set()
         move_file = file_mover.move_file
 
-        def failing(path, directory):
+        def failing(path, directory, **kwargs):
             if path == volumes[2]:
                 raise OSError(errno.EIO, os.strerror(errno.EIO), path)
-            return move_file(path, directory)
+            return move_file(path, directory, **kwargs)
 
         with unittest.mock.patch.object(file_mover, 'move_file', failing), \
                 self.assertRaises(OSError):
@@ -203,13 +203,13 @@ class FileMoverTest(MComixTest):
         volumes = self._volume_set()
         move_file = file_mover.move_file
 
-        def failing(path, directory):
+        def failing(path, directory, **kwargs):
             if path == volumes[2]:
                 raise OSError(errno.EIO, os.strerror(errno.EIO), path)
             if directory == self.source:
                 raise PermissionError(errno.EACCES,
                                       os.strerror(errno.EACCES), path)
-            return move_file(path, directory)
+            return move_file(path, directory, **kwargs)
 
         with unittest.mock.patch.object(file_mover, 'move_file', failing), \
                 self.assertRaises(OSError) as raised:
@@ -224,9 +224,7 @@ class FileMoverTest(MComixTest):
     def _move_across_with(self, name, stand_in):
         """Move the book as across file systems, with <stand_in> for the
         function called <name>."""
-        crossing = OSError(errno.EXDEV, os.strerror(errno.EXDEV))
         with _across_file_systems(4096), \
-                unittest.mock.patch('os.rename', side_effect=crossing), \
                 unittest.mock.patch(name, stand_in), \
                 self.assertRaises(OSError):
             file_mover.move_file(self.book, self.target)
@@ -252,8 +250,9 @@ class FileMoverTest(MComixTest):
                 handle.write(b'x')
             raise OSError(errno.EIO, os.strerror(errno.EIO), destination)
 
-        # Windows copies with an API of its own, so the whole move stands in.
-        self._move_across_with('shutil.move', half_written)
+        # Windows copies with an API of its own, so the whole copy
+        # stands in.
+        self._move_across_with('shutil.copy2', half_written)
         self.assertTrue(os.path.isfile(self.book))
         self.assertEqual([], os.listdir(self.target))
 
@@ -261,14 +260,122 @@ class FileMoverTest(MComixTest):
         def half_written(source, destination, **kwargs):
             raise OSError(errno.EIO, os.strerror(errno.EIO), destination)
 
-        crossing = OSError(errno.EXDEV, os.strerror(errno.EXDEV))
         refused = PermissionError(errno.EACCES, os.strerror(errno.EACCES))
         with _across_file_systems(4096), \
-                unittest.mock.patch('os.rename', side_effect=crossing), \
-                unittest.mock.patch('shutil.move', half_written), \
+                unittest.mock.patch('shutil.copy2', half_written), \
                 unittest.mock.patch('os.unlink', side_effect=refused), \
                 self.assertRaises(OSError) as raised:
             file_mover.move_file(self.book, self.target)
         self.assertEqual(errno.EIO, raised.exception.errno)
+
+    # -- Replacing a file that holds the name ----------------------------
+
+    def _taken(self):
+        """A file of the book's name in the target folder; its path."""
+        taken = os.path.join(self.target, 'book.cbz')
+        with open(taken, 'wb') as handle:
+            handle.write(b'something else')
+        return taken
+
+    def _assert_replaced(self, moved, taken):
+        self.assertEqual(taken, moved)
+        with open(moved, 'rb') as handle:
+            self.assertEqual(b'x' * 1024, handle.read())
+        self.assertEqual([], os.listdir(self.source))
+        self.assertEqual(['book.cbz'], os.listdir(self.target))
+
+    def test_a_file_that_holds_the_name_is_replaced_when_asked(self):
+        taken = self._taken()
+        self.assertTrue(file_mover.can_replace(
+            file_mover.taken(self.book, self.target)))
+        self._assert_replaced(
+            file_mover.move_file(self.book, self.target, replace=True), taken)
+
+    def test_a_file_is_replaced_across_file_systems_where_there_is_room(self):
+        """The copy is written beside the file it replaces, which stays
+        until the copy is whole: the room is the whole book's."""
+        taken = self._taken()
+        with _across_file_systems(1024):
+            moved = file_mover.move_file(self.book, self.target, replace=True)
+        self._assert_replaced(moved, taken)
+
+    def test_no_room_to_replace_a_file_leaves_both_as_they_were(self):
+        taken = self._taken()
+        with _across_file_systems(1023):
+            with self.assertRaises(OSError) as raised:
+                file_mover.move_file(self.book, self.target, replace=True)
+        self.assertEqual(errno.ENOSPC, raised.exception.errno)
+        self.assertTrue(os.path.isfile(self.book))
+        with open(taken, 'rb') as handle:
+            self.assertEqual(b'something else', handle.read())
+
+    def test_a_copy_that_fails_leaves_the_file_it_was_to_replace(self):
+        taken = self._taken()
+        broken = OSError(errno.EIO, os.strerror(errno.EIO))
+        with _across_file_systems(1 << 20), \
+                unittest.mock.patch('shutil.copy2', side_effect=broken), \
+                self.assertRaises(OSError):
+            file_mover.move_file(self.book, self.target, replace=True)
+        self.assertTrue(os.path.isfile(self.book))
+        self.assertEqual(['book.cbz'], os.listdir(self.target))
+        with open(taken, 'rb') as handle:
+            self.assertEqual(b'something else', handle.read())
+
+    def test_a_folder_that_holds_the_name_is_not_replaced(self):
+        os.makedirs(os.path.join(self.target, 'book.cbz'))
+        self.assertFalse(file_mover.can_replace(
+            file_mover.taken(self.book, self.target)))
+        with self.assertRaises(FileExistsError):
+            file_mover.move_file(self.book, self.target, replace=True)
+        self.assertTrue(os.path.isfile(self.book))
+
+    def test_a_book_moved_into_its_own_folder_does_not_replace_itself(self):
+        self.assertEqual([(self.book, self.book)],
+                         file_mover.taken(self.book, self.source))
+        self.assertFalse(file_mover.can_replace(
+            file_mover.taken(self.book, self.source)))
+        with self.assertRaises(FileExistsError):
+            file_mover.move_file(self.book, self.source, replace=True)
+        self.assertTrue(os.path.isfile(self.book))
+
+    def test_a_rar_set_replaces_the_volumes_that_hold_its_names(self):
+        volumes = self._volume_set()
+        sizes = [os.path.getsize(volume) for volume in volumes]
+        with open(os.path.join(self.target, 'Set.part2.rar'), 'wb') as handle:
+            handle.write(b'something else')
+        moved = file_mover.move_book(volumes[0], self.target, replace=True)
+        self.assertEqual(os.path.join(self.target, 'Set.part1.rar'), moved)
+        self.assertEqual(sizes, [os.path.getsize(os.path.join(
+            self.target, os.path.basename(volume))) for volume in volumes])
+        self.assertFalse(any(map(os.path.exists, volumes)))
+
+    # -- Moving under another name ---------------------------------------
+
+    def test_the_first_free_numbered_name_is_found(self):
+        self.assertEqual('book (1).cbz',
+                         file_mover.free_name(self.book, self.target))
+        with open(os.path.join(self.target, 'book (1).cbz'), 'wb'):
+            pass
+        self.assertEqual('book (2).cbz',
+                         file_mover.free_name(self.book, self.target))
+
+    def test_a_book_moves_under_the_name_given(self):
+        moved = file_mover.move_book(self.book, self.target, name='other.cbz')
+        self.assertEqual(os.path.join(self.target, 'other.cbz'), moved)
+        self.assertEqual([], os.listdir(self.source))
+
+    def test_a_rar_set_numbered_keeps_its_volume_numbers(self):
+        """The RAR reader finds the next volume by the number at the end
+        of the name: a number put after it would end the set."""
+        volumes = self._volume_set()
+        os.makedirs(os.path.join(self.target, 'Set (1).part2.rar'))
+        name = file_mover.free_name(volumes[0], self.target)
+        self.assertEqual('Set (2).part1.rar', name)
+        moved = file_mover.move_book(volumes[0], self.target, name=name)
+        self.assertEqual(os.path.join(self.target, name), moved)
+        self.assertEqual(['Set (1).part2.rar', 'Set (2).part1.rar',
+                          'Set (2).part2.rar', 'Set (2).part3.rar'],
+                         sorted(os.listdir(self.target)))
+
 
 # vim: expandtab:sw=4:ts=4

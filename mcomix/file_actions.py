@@ -69,6 +69,31 @@ def follow_book(current_file: str, target: str) -> None:
     archive_password.follow(old, new)
 
 
+def _forget_replaced_book(book: str, target: str) -> None:
+    """Let go of the library's row for the file at <target>, which the
+    book at <book> was just moved over, where <book> has a row of its
+    own to take that path.
+
+    The path is the library's key: the book that moved could not take
+    a path another row held, and kept a row for a file that is gone.
+    Where <book> has no row, the one at <target> stays, for the book
+    that is there now, and is told the file was written again.
+    """
+    library = backend.LibraryBackend()
+    replaced = library.get_book_by_path(target)
+    if replaced is None or replaced.id is None:
+        return
+    if library.get_book_by_path(book) is None:
+        library.book_rewritten(target)
+    else:
+        library.remove_book(replaced.id)
+
+
+#: Moves a book again where its name was taken, given the name to take
+#: (its own where None) and whether to write over the file holding it.
+_MoveAgain = Callable[[str | None, bool], None]
+
+
 def follow_pages(book: str, renamed: "Mapping[str, str]") -> None:
     """Keep what is kept by the name of a page within the archive at
     <book>, which was just written again: <renamed> maps the name each
@@ -1642,23 +1667,34 @@ class FileActions:
         self.before_closing(lambda: self._move_now(directory))
 
     def _move_now(self, directory: str,
-                  parent: "Gtk.Window | None" = None) -> None:
-        """Move the book into <directory>, its changes dealt with."""
+                  parent: "Gtk.Window | None" = None, *,
+                  name: "str | None" = None, replace: bool = False) -> None:
+        """Move the book into <directory>, its changes dealt with, as
+        file_mover.move_book() moves it, called <name> there and writing
+        over a file that holds it where <replace> says."""
         current_file = self._window.imagehandler.get_real_path()
         if current_file is None:
             return
         self._window.filehandler.release_archive()
         try:
-            target = file_mover.move_book(current_file, directory)
+            target = file_mover.move_book(current_file, directory,
+                                          name=name, replace=replace)
         except OSError as error:
             self._stayed()
-            self._move_failed(current_file, directory, error, parent)
+            self._move_failed(
+                current_file, directory, error, parent,
+                lambda name, replace: self.before_closing(
+                    lambda: self._move_now(directory, parent, name=name,
+                                           replace=replace)))
             return
         self._window.uimanager.move_to.remember(directory)
+        if replace:
+            _forget_replaced_book(current_file, target)
         self._book_moved(current_file, target)
 
     def move_books(self, paths: "Iterable[str]", directory: str,
-                   parent: Gtk.Window) -> None:
+                   parent: Gtk.Window, *, name: "str | None" = None,
+                   replace: bool = False) -> None:
         """Move the books at <paths> into <directory>, as the library
         asks.
 
@@ -1668,6 +1704,8 @@ class FileActions:
         saved first, and reopened where it landed.  A book that will not
         go stays where it is; the first is said why over <parent>, the
         rest only logged, rather than a message for each of many books.
+        Where one alone stayed, for a name that is taken, the message
+        offers to move it again: under another <name>, or with <replace>.
         """
         failed: list[tuple[str, OSError]] = []
         is_open = None
@@ -1677,10 +1715,13 @@ class FileActions:
                 is_open = path
                 continue
             try:
-                target = file_mover.move_book(path, directory)
+                target = file_mover.move_book(path, directory, name=name,
+                                              replace=replace)
             except OSError as error:
                 failed.append((path, error))
                 continue
+            if replace:
+                _forget_replaced_book(path, target)
             follow_book(path, target)
             self._window.uimanager.recent.move_path(path, target)
             went = True
@@ -1688,14 +1729,19 @@ class FileActions:
             self._window.uimanager.move_to.remember(directory)
         if failed:
             first, why = failed[0]
-            self._move_failed(first, directory, why, parent)
+            self._move_failed(
+                first, directory, why, parent,
+                (lambda name, replace: self.move_books(
+                    [first], directory, parent, name=name, replace=replace))
+                if len(failed) == 1 else None)
             for path, why in failed[1:]:
                 log.error(_('! Could not move %(file)s to %(directory)s: '
                             '%(error)s'), {'file': path,
                                            'directory': directory,
                                            'error': why})
         if is_open is not None:
-            self.before_closing(lambda: self._move_now(directory, parent))
+            self.before_closing(lambda: self._move_now(
+                directory, parent, name=name, replace=replace))
 
     def rename_book(self, *args: object) -> None:
         """Ask what to call the archive being read, and rename it.
@@ -1855,13 +1901,19 @@ class FileActions:
         self._window.filehandler.last_read_page.clear_page(current_file)
 
     def _move_failed(self, current_file: str, directory: str,
-                     error: OSError,
-                     parent: "Gtk.Window | None" = None) -> None:
+                     error: OSError, parent: "Gtk.Window | None" = None,
+                     again: "_MoveAgain | None" = None) -> None:
         """Say why <current_file> did not move into <directory>.
 
         Nothing has moved when this is called, so what the message has
         to say is why, and it says it in the terms the reader can act
         on: a name that is taken, or a disk without the room.
+
+        For a name that is taken, where <again> can move the book again,
+        the message offers, beside Cancel, the default, to move it under
+        another name (_ask_move_name()) and, where files hold the names,
+        to write over them.  "Close" alone left the reader to remove the
+        file by hand, or rename the book, and move it again.
         """
         log.error(_('! Could not move %(file)s to %(directory)s: %(error)s'),
                   {'file': current_file, 'directory': directory,
@@ -1873,12 +1925,79 @@ class FileActions:
                       % tools.format_byte_size(os.path.getsize(current_file)))
         else:
             reason = str(error)
+        if error.errno != errno.EEXIST:
+            again = None
         dialog = message_dialog.MessageDialog(
-            parent or self._window, buttons=Gtk.ButtonsType.CLOSE)
+            parent or self._window,
+            buttons=Gtk.ButtonsType.CLOSE if again is None
+            else Gtk.ButtonsType.NONE)
+        if again is not None:
+            dialog.add_button(_('_Cancel'), Response.CANCEL)
+            dialog.add_button(_('Re_name'), Response.APPLY)
+            if file_mover.can_replace(
+                    file_mover.taken(current_file, directory)):
+                dialog.add_button(_('_Replace'), Response.OK) \
+                    .add_css_class('destructive-action')
+            dialog.set_default_response(Response.CANCEL)
         dialog.set_text(_('Could not move "%(file)s" to "%(directory)s"')
                         % {'file': os.path.basename(current_file),
                            'directory': directory},
                         reason)
-        dialog.run_async(lambda response: None)
+
+        def answered(response: int) -> None:
+            if again is None:
+                return
+            if response == Response.OK:
+                again(None, True)
+            elif response == Response.APPLY:
+                self._ask_move_name(current_file, directory,
+                                    parent or self._window, again)
+
+        dialog.run_async(answered)
+
+    @staticmethod
+    def _ask_move_name(path: str, directory: str, parent: Gtk.Window,
+                       again: _MoveAgain) -> None:
+        """Ask, over <parent>, what to call the book at <path> in
+        <directory>, where its own name is taken, and have <again> move
+        it under the answer.
+
+        The dialog opens on the first free numbered name ("Book
+        (1).cbz").  A name a file holds there, the book's own among
+        them, is flagged and offers Replace, so the reader who thinks
+        better of it can still write over the file; one a folder holds
+        is refused.  A name typed without an extension keeps the old
+        one, as a rename's does.
+        """
+        own = os.path.basename(path)
+
+        def clash(typed: str) -> "rename_dialog.Clash | None":
+            """What holds the name typed in <directory>, if anything."""
+            name = rename_dialog.name_of(own, typed)
+            held = [] if name is None \
+                else file_mover.taken(path, directory, name)
+            if not held:
+                return None
+            return rename_dialog.Clash(
+                _('A file of that name is there already.'),
+                file_mover.can_replace(held))
+
+        def answered(response: int, typed: str) -> None:
+            name = rename_dialog.name_of(own, typed)
+            if name is not None and response in (Response.OK,
+                                                 rename_dialog.REPLACE):
+                again(name, response == rename_dialog.REPLACE)
+
+        # A loose image is moved as a file, where a book is an archive.
+        if archive_tools.is_archive_file(path):
+            title = _('Rename archive?')
+            prompt = _('Please enter a new name for this archive.')
+        else:
+            title = _('Rename file?')
+            prompt = _('Please enter a new name for this file.')
+        rename_dialog.ask(
+            parent, title=title, prompt=prompt,
+            name=file_mover.free_name(path, directory), clash=clash,
+            answered=answered, swaps=False)
 
 # vim: expandtab:sw=4:ts=4

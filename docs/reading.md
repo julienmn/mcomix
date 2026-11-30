@@ -30,6 +30,9 @@
   The page keeps its thumbnail, drawn faint; untick "Skip this page" there to read it again.
 - "Cover in the library", in the same menu, makes the page the book's cover in the [library](library.md). It is offered for books the library holds.
 - "File → Move to", also in the right-click menu, moves the open file or archive to another folder.
+  Where a file of that name is there already, the message offers "Rename" and "Replace".
+  "Rename" asks for a new name, starting with a free numbered one such as "Book (1).cbz". Typing a name a file holds offers "Replace" there too.
+  "Replace" writes over the file. Moving to another disk needs room for the whole book first.
   Its place in the library, last page, bookmarks and recent-files entry follow it, and so do the turns and marks given to its pages.
   Changes to its pages not yet written are offered to be saved first, as when it closes.
 - "File → Rename archive..." (SHIFT+F2), also in the right-click menu, renames the open archive in its folder.

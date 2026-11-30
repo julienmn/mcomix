@@ -4290,19 +4290,21 @@ class MainWindowTest(MComixTest):
         with "being used by another process"."""
         source = self._movable_book()
         destination = self._destination()
-        move = shutil.move
-        held = []
+        rename = os.rename
+        renamed, held = [], []
 
         def moving(path, target):
+            renamed.append(path)
             held.extend(_descriptors_on(path))
-            return move(path, target)
+            return rename(path, target)
 
-        with unittest.mock.patch.object(file_mover.shutil, 'move', moving):
+        with unittest.mock.patch('os.rename', moving):
             self.window.file_actions.move_current_file(destination)
         self._pump()
         self.assertTrue(os.path.isfile(os.path.join(destination,
                                                     'Movable.cbz')))
         self.assertFalse(os.path.exists(source))
+        self.assertIn(source, renamed)
         self.assertEqual([], held)
 
     def _held_when_deleted(self, permanently):
@@ -4343,18 +4345,25 @@ class MainWindowTest(MComixTest):
     def test_nothing_holds_the_archive_open_when_it_is_deleted(self):
         self.assertEqual([], self._held_when_deleted(permanently=True))
 
-    def _move_refused(self, destination):
-        """Move the book into <destination>, which will not take it, and
-        answer with what the message that says so gives as the reason."""
-        source = self.window.filehandler.get_path_to_base()
-        self.window.file_actions.move_current_file(destination)
+    def _move_message(self, move):
+        """Run <move>, which leaves a book where it is, and answer with
+        the one message that says why."""
+        move()
         self._pump()
         messages = prompts_over(self.window)
         self.assertEqual(1, len(messages), 'nothing said it did not move')
         self.addCleanup(messages[0].destroy)
+        return messages[0]
+
+    def _move_refused(self, destination):
+        """Move the book into <destination>, which will not take it, and
+        answer with what the message that says so gives as the reason."""
+        source = self.window.filehandler.get_path_to_base()
+        message = self._move_message(
+            lambda: self.window.file_actions.move_current_file(destination))
         self.assertTrue(os.path.isfile(source), 'the book moved all the same')
         self.assertEqual([], prefs['recent move destinations'])
-        return messages[0]._secondary.get_text()
+        return message._secondary.get_text()
 
     def test_a_name_taken_in_the_destination_is_said_to_be(self):
         self._movable_book()
@@ -4479,6 +4488,187 @@ class MainWindowTest(MComixTest):
         for dialog in prompts_over(self.window):
             dialog.destroy()
         self._pump()
+
+    def _replace_offered(self, move, destination):
+        """Run <move> into <destination>, where a file holds the book's
+        name (written here unless the test has put one there), and
+        return the message that offers to replace it, Cancel its
+        default."""
+        taken = os.path.join(destination, 'Movable.cbz')
+        if not os.path.exists(taken):
+            with open(taken, 'wb') as handle:
+                handle.write(b'not the book')
+        message = self._move_message(move)
+        self.assertEqual('A file of that name is there already.',
+                         message._secondary.get_text())
+        self.assertIs(message.get_default_widget(),
+                      message.get_widget_for_response(Response.CANCEL))
+        replace = message.get_widget_for_response(Response.OK)
+        self.assertTrue(replace.has_css_class('destructive-action'))
+        return message
+
+    def test_a_name_taken_by_a_file_offers_to_replace_it(self):
+        """The message offered Close alone: the reader had to remove the
+        file by hand and move the book again."""
+        source = self._movable_book()
+        destination = self._destination()
+        library = backend.LibraryBackend()
+        self.assertTrue(library.add_book(source))
+        moved = os.path.join(destination, 'Movable.cbz')
+        shutil.copy(get_testfile_path('archives', 'double-pages-test.cbz'),
+                    moved)
+        self.assertNotEqual(os.path.getsize(NORMAL_ZIP),
+                            os.path.getsize(moved))
+        self.assertTrue(library.add_book(moved))
+        self.window.set_page(3)
+        self._pump()
+        message = self._replace_offered(
+            lambda: self.window.file_actions.move_current_file(destination),
+            destination)
+
+        message.get_widget_for_response(Response.OK).emit('clicked')
+        self._pump()
+
+        self.assertFalse(os.path.exists(source))
+        self.assertEqual(os.path.getsize(NORMAL_ZIP), os.path.getsize(moved))
+        self.assertTrue(wait_for(
+            lambda: self.window.imagehandler.get_current_page() == 3,
+            seconds=20), 'the book did not come back to the page being read')
+        self.assertEqual(moved, self.window.filehandler.get_path_to_base())
+        # The book's own row took the path the replaced file's held.
+        self.assertIsNone(library.get_book_by_path(source))
+        self.assertIsNotNone(library.get_book_by_path(moved))
+        self.assertEqual([destination], prefs['recent move destinations'])
+
+    def test_cancel_leaves_the_file_that_holds_the_name(self):
+        source = self._movable_book()
+        destination = self._destination()
+        message = self._replace_offered(
+            lambda: self.window.file_actions.move_current_file(destination),
+            destination)
+
+        message.get_widget_for_response(Response.CANCEL).emit('clicked')
+        self._pump()
+
+        self.assertTrue(os.path.isfile(source))
+        with open(os.path.join(destination, 'Movable.cbz'), 'rb') as handle:
+            self.assertEqual(b'not the book', handle.read())
+
+    def test_the_library_replaces_a_file_that_holds_a_book_s_name(self):
+        """A book that is not open, as the library's "Move to" moves
+        it."""
+        source = os.path.join(self.tmp_dir, 'Movable.cbz')
+        shutil.copy(NORMAL_ZIP, source)
+        destination = self._destination()
+        message = self._replace_offered(
+            lambda: self.window.file_actions.move_books(
+                [source], destination, self.window), destination)
+
+        message.get_widget_for_response(Response.OK).emit('clicked')
+        self._pump()
+
+        self.assertFalse(os.path.exists(source))
+        self.assertEqual(os.path.getsize(NORMAL_ZIP), os.path.getsize(
+            os.path.join(destination, 'Movable.cbz')))
+
+    def _move_name_asked(self, message):
+        """Press Rename on the move's <message>, and return the dialog
+        that asks for the name."""
+        message.get_widget_for_response(Response.APPLY).emit('clicked')
+        self._pump()
+        dialogs = prompts_over(self.window)
+        self.assertEqual(1, len(dialogs), 'nothing asked for a name')
+        self.addCleanup(dialogs[0].destroy)
+        return dialogs[0]
+
+    def test_rename_moves_the_book_under_the_first_free_numbered_name(self):
+        source = self._movable_book()
+        destination = self._destination()
+        with open(os.path.join(destination, 'Movable (1).cbz'), 'wb'):
+            pass
+        message = self._replace_offered(
+            lambda: self.window.file_actions.move_current_file(destination),
+            destination)
+        dialog = self._move_name_asked(message)
+        self.assertEqual('Movable (2).cbz', self._entry_of(dialog).get_text())
+
+        dialog.get_widget_for_response(Response.OK).emit('clicked')
+        self._pump()
+
+        moved = os.path.join(destination, 'Movable (2).cbz')
+        self.assertFalse(os.path.exists(source))
+        self.assertEqual(os.path.getsize(NORMAL_ZIP), os.path.getsize(moved))
+        with open(os.path.join(destination, 'Movable.cbz'), 'rb') as handle:
+            self.assertEqual(b'not the book', handle.read())
+        self.assertTrue(wait_for(
+            lambda: self.window.filehandler.get_path_to_base() == moved))
+
+    def test_the_taken_name_typed_back_offers_to_replace_the_file(self):
+        """The reader who thinks better of a new name can still write
+        over the file, from the dialog that asks for one."""
+        source = self._movable_book()
+        destination = self._destination()
+        message = self._replace_offered(
+            lambda: self.window.file_actions.move_current_file(destination),
+            destination)
+        dialog = self._move_name_asked(message)
+        self._typed_in(dialog, 'Movable')
+        self.assertFalse(dialog.get_widget_for_response(Response.OK)
+                         .get_visible())
+        self.assertFalse(dialog.get_widget_for_response(rename_dialog.SWAP)
+                         .get_visible())
+        replaces = dialog.get_widget_for_response(rename_dialog.REPLACE)
+        self.assertTrue(replaces.get_visible())
+
+        replaces.emit('clicked')
+        self._pump()
+
+        self.assertFalse(os.path.exists(source))
+        self.assertEqual(os.path.getsize(NORMAL_ZIP), os.path.getsize(
+            os.path.join(destination, 'Movable.cbz')))
+
+    def test_the_library_moves_a_book_under_another_name(self):
+        source = os.path.join(self.tmp_dir, 'Movable.cbz')
+        shutil.copy(NORMAL_ZIP, source)
+        destination = self._destination()
+        message = self._replace_offered(
+            lambda: self.window.file_actions.move_books(
+                [source], destination, self.window), destination)
+        dialog = self._move_name_asked(message)
+        self._typed_in(dialog, 'Other')
+
+        dialog.get_widget_for_response(Response.OK).emit('clicked')
+        self._pump()
+
+        self.assertFalse(os.path.exists(source))
+        self.assertTrue(os.path.isfile(os.path.join(destination, 'Other.cbz')))
+
+    def test_a_folder_that_holds_the_name_is_not_offered_to_be_replaced(self):
+        self._movable_book()
+        destination = self._destination()
+        os.makedirs(os.path.join(destination, 'Movable.cbz'))
+        message = self._move_message(
+            lambda: self.window.file_actions.move_current_file(destination))
+        self.assertIsNone(message.get_widget_for_response(Response.OK))
+        # A new name is still offered, and the folder's refused there.
+        dialog = self._move_name_asked(message)
+        self._typed_in(dialog, 'Movable')
+        for response in (Response.OK, rename_dialog.REPLACE):
+            with self.subTest(response=response):
+                self.assertFalse(dialog.get_widget_for_response(response)
+                                 .get_visible())
+
+    def test_a_loose_image_is_asked_a_new_name_as_a_file(self):
+        """The dialog asked to rename an archive where the reader had
+        moved an image."""
+        self._loose_book('loose_move')
+        destination = self._destination()
+        with open(os.path.join(destination, '0.png'), 'wb'):
+            pass
+        dialog = self._move_name_asked(self._move_message(
+            lambda: self.window.file_actions.move_current_file(destination)))
+        self.assertEqual('Rename file?', dialog._primary.get_text())
+        self.assertEqual('0 (1).png', self._entry_of(dialog).get_text())
 
     def _movable_changed_book(self):
         """A movable book with two pages swapped and not written."""

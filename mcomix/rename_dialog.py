@@ -43,9 +43,9 @@ class Clash(NamedTuple):
     answers: bool
 
 
-def read(current: str, typed: str) -> "str | None":
+def name_of(current: str, typed: str) -> "str | None":
     """What <typed> calls a file now called <current>, or None where it
-    calls it nothing it is not called already.
+    calls it nothing.
 
     A name typed with a folder in front of it is read as the last part
     of it, a file inside an archive being a name rather than a path, and
@@ -64,14 +64,19 @@ def read(current: str, typed: str) -> "str | None":
         return None
     if not os.path.splitext(name)[1]:
         name += os.path.splitext(current)[1]
-    if name == current:
-        return None
     return name
+
+
+def read(current: str, typed: str) -> "str | None":
+    """What <typed> calls a file now called <current> (name_of()), or
+    None where that is no name or the name it has already."""
+    name = name_of(current, typed)
+    return None if name == current else name
 
 
 def ask(parent: Gtk.Window, *, title: str, prompt: str, name: str,
         clash: Callable[[str], "Clash | None"],
-        answered: Callable[[int, str], None]) -> None:
+        answered: Callable[[int, str], None], swaps: bool = True) -> None:
     """Ask what to call the file called <name>, under <parent>.
 
     <title> and <prompt> are what the dialog says above the entry, which
@@ -81,7 +86,10 @@ def ask(parent: Gtk.Window, *, title: str, prompt: str, name: str,
     <clash> is asked what has been typed, as it is typed, and answers
     with a Clash where something else in the archive is called that, or
     None where the name is free.  A clash brings up the warning line and
-    replaces the plain rename with the answers the clash leaves.
+    replaces the plain rename with the answers the clash leaves, of
+    which <swaps> says whether swapping the two names is one: a book
+    moved where a file holds the name it would take can write over that
+    file, but has no name of its own there to give it in exchange.
 
     <answered> is handed the answer and the text that was typed, once
     the dialog has been taken down; it is not called at all for an
@@ -131,7 +139,7 @@ def ask(parent: Gtk.Window, *, title: str, prompt: str, name: str,
         if taken is not None:
             told.set_text(taken.told)
         warning.set_visible(taken is not None)
-        swap.set_visible(taken is not None and taken.answers)
+        swap.set_visible(taken is not None and taken.answers and swaps)
         replace.set_visible(taken is not None and taken.answers)
         renames = dialog.get_widget_for_response(Response.OK)
         if renames is not None:

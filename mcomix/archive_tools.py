@@ -523,6 +523,23 @@ def volume_set_renamed(volumes: list[str], name: str) -> list[str]:
             for number in range(1, len(volumes) + 1)]
 
 
+def numbered_name(volumes: list[str], number: int) -> str:
+    """The name of the first of <volumes>, as volume_set() gives them,
+    with <number> put to it as tools.append_number_to_filename() puts
+    one, "Book (1).cbz": for a book moved where its own name is taken.
+
+    A RAR set keeps its numbering at the end, "Set (1).part1.rar", as
+    volume_set_renamed() renames a set.
+    """
+    name = os.path.basename(volumes[0])
+    if len(volumes) > 1:
+        volume = _VOLUME_NAME.match(name)
+        assert volume is not None
+        name = volume.group('stem')[:-len('.part')] + volume.group('ext')
+    return os.path.basename(volume_set_renamed(
+        volumes, tools.append_number_to_filename(name, number))[0])
+
+
 def describe(path: str, archive_type: int) -> str:
     """How the archive at <path>, of <archive_type>, is described to the
     reader.
