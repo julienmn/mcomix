@@ -84,10 +84,18 @@ jobs:
           persist-credentials: false
       - name: Python with GTK 4, and Atheris
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            python3-venv python3-gi python3-gi-cairo python3-cairo python3-pil \
-            gir1.2-gtk-4.0
+          # apt tries each file again on its own, but a mirror down for
+          # minutes (a timeout, a 503) outlasts those tries: the lists are
+          # read again and the rest fetched after a minute, twice, before
+          # the job fails.
+          for attempt in 1 2 3; do
+            sudo apt-get update &&
+            sudo apt-get install -y --no-install-recommends \
+              python3-venv python3-gi python3-gi-cairo python3-cairo python3-pil \
+              gir1.2-gtk-4.0 && break
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 60
+          done
           python3 -m venv --system-site-packages "$RUNNER_TEMP/fuzz"
           "$RUNNER_TEMP/fuzz/bin/python" -m pip install --require-hashes -r .github/requirements/fuzz.txt
       # What the last run on main grew from the seeds, kept under a key of
