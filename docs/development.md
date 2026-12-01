@@ -133,7 +133,7 @@ Path | What
 `flatpak/` | The Flatpak's manifest, and the scripts that write the Flathub manifest from it and keep its format: see [Releasing](releasing.md#flatpak).
 `fuzz/` | The [fuzz targets](#fuzzing) and their seeds.
 `mcomixstarter.py` | The script the Windows build freezes into `MComix.exe`.
-`tools/` | `source_archive.py`, which builds the source archive: see [Releasing](releasing.md#source-archive).
+`tools/` | `source_archive.py`, which builds the source archive, and `release_notes.py`, which makes a `ChangeLog.md` section the release notes: see [Releasing](releasing.md).
 `.github/` | The [workflows](#continuous-integration), issue forms, pull request template and Dependabot's settings.
 `docs/` | This documentation. `test/test_wiki.py` checks it against the code.
 
@@ -195,7 +195,7 @@ Workflow | Runs | Does
 `codeql.yml` | A push to `main` that changes Python code or a workflow, every pull request, Mondays | Code scanning of the Python code and the workflows.
 `release.yml` | A version tag, a push to `main` or a pull request that changes the build, Mondays | Builds and tests the release files: see [Releasing](releasing.md).
 `pages.yml` | A push to `main` that changes a page | Publishes the manual on [GitHub Pages](https://twwn.github.io/mcomix/).
-`release-notes.yml` | A push to `main` that changes `ChangeLog.md` | Makes each published release's notes its `ChangeLog.md` section again.
+`release-notes.yml` | A push to `main` that changes `ChangeLog.md` or `tools/release_notes.py` | Makes each published release's notes its `ChangeLog.md` section again.
 `windows-tests.yml` | Every push to `main` and every pull request that changes more than the manual, by hand | The tests on Windows, in MSYS2's UCRT64 environment, as the Windows packages are built, with the UnRAR.dll they carry. The installed environment is cached for a week.
 `workflows.yml` | A push to `main` or a pull request that changes a workflow, Mondays | Lints the workflows: actionlint, with shellcheck over their scripts, and zizmor, with its online audits.
 `scorecard.yml` | A push to `main` that changes `.github/`, Mondays | [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/twwn/mcomix)'s supply-chain checks; findings under the Security tab, the result behind the badge on the front page.

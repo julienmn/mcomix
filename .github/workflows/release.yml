@@ -101,10 +101,7 @@ jobs:
         env:
           VERSION: ${{ steps.what.outputs.version }}
         run: |
-          awk -v heading="# MComix $VERSION" '
-            $0 == heading { found = 1; next }
-            found && /^# MComix / { exit }
-            found' ChangeLog.md > notes.md
+          python3 tools/release_notes.py ChangeLog.md "$VERSION" > notes.md
           if ! grep -q '[^[:space:]]' notes.md; then
             echo "::error::ChangeLog.md has no section headed \"# MComix $VERSION\""
             exit 1
