@@ -1,15 +1,16 @@
 name: CodeQL
 
 # GitHub's code scanning over the Python code and these workflows: on
-# main and on pull requests where either changed, and every Monday for
+# main where either changed, on every pull request, and every Monday for
 # new queries. Findings show under the repository's Security tab.
+# OpenSSF Scorecard counts a merged pull request that CodeQL did not
+# check as one without static analysis, a dependency bump among them.
 
 on:
   push:
     branches: [main]
     paths: ["**.py", ".github/workflows/**"]
   pull_request:
-    paths: ["**.py", ".github/workflows/**"]
   schedule:
     - cron: "29 3 * * 1"
 
