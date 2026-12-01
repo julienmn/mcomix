@@ -433,9 +433,18 @@ jobs:
     # flatpak-github-actions:gnome-51, pinned by digest as the actions
     # are by commit, since it runs privileged and builds a release file.
     # Move it with the runtime-version of the manifest.
+    # The image installs the runtimes system-wide, in /var/lib/flatpak,
+    # and flatpak-builder updates them before it builds.  On some of
+    # GitHub's runners the container's overlay file system refuses to
+    # rename a directory of the image's own layers ("Invalid cross-device
+    # link"), and the update failed before MComix was built.  A named
+    # volume there, which Docker fills from the image when the container
+    # starts, puts the installation on the runner's own file system.
     container:
       image: ghcr.io/flathub-infra/flatpak-github-actions@sha256:78d969b18225ae107ca29497bf09c4a3f791e5f1838a9a912a529d0024fb6210
       options: --privileged
+      volumes:
+        - flatpak-system:/var/lib/flatpak
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
