@@ -106,8 +106,11 @@ The run's summary has what Flathub's linter, `flatpak-builder-lint`, says of the
 - After that, no secret is needed. Flathub's own checker reads the `x-checker-data` of the manifest's MComix source every two hours, and opens the pull request for a new tag on [flathub/io.github.twwn.mcomix](https://github.com/flathub/io.github.twwn.mcomix). Merging it publishes the update.
 - The name stays MComix; only the id tells it from Flathub's `net.sourceforge.mcomix`, the original MComix 3.
 - `.github/workflows/flatpak-updates.yml` runs that checker over the other modules every Monday: 7-Zip, unrar, DjVuLibre, jxrlib, Pillow, chardet, pybind11 and PyMuPDF.
-  Without a token, a newer release does not fail the run: its summary and a notice list it.
-  With a token it opens a pull request instead: create the environment `flatpak-updates` as [above](#setting-up-the-environments), with the branch `main` in place of the tag rule, and give it the secret `FLATPAK_UPDATES_TOKEN`, a fine-grained token for this repository alone with Contents and Pull requests, read and write.
+  A newer release goes to the branch `flatpak-updates`, one commit on `main`, and from there to a pull request. The run's summary lists it; the run never fails for it.
+  It needs the environment `flatpak-updates`, created as [above](#setting-up-the-environments), with the branch `main` in place of the tag rule.
+  Without a secret there, the workflow's own token pushes the branch and starts the release workflow's test build on it.
+  That token opens the pull request only once Settings, Actions, General allows GitHub Actions to create pull requests. Until then a notice links the branch, to open the pull request by hand.
+  With the secret `FLATPAK_UPDATES_TOKEN`, a fine-grained token for this repository alone with Contents and Pull requests, read and write, the pull request is that token's, and its checks run as on any other.
   An unrar beta, which RARLAB's page links as often as not, is left out until its release is there.
   The checker rewrites the whole manifest in its own style; `flatpak/keep_manifest_format.py` keeps only its new values.
 

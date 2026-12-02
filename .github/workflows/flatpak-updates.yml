@@ -7,14 +7,19 @@ name: Flatpak updates
 # under github.com/flathub, and nothing had moved five of the eight
 # modules for months.
 #
-# Without a token, the run lists newer releases in its summary and a
-# notice, and succeeds.  With the secret FLATPAK_UPDATES_TOKEN in the environment
+# A newer release goes to the branch flatpak-updates, as one commit
+# on main, and from there to a pull request; the run itself succeeds
+# either way, and its summary lists what is newer.
+#
+# With the secret FLATPAK_UPDATES_TOKEN in the environment
 # flatpak-updates - a fine-grained token for this repository alone, with
-# Contents and Pull requests read and write - the run opens a pull
-# request with them instead, or updates the one it opened before, which
-# release.yml then builds.  The workflow's own token will not do: a pull
-# request it opens starts no workflow, and the repository does not let
-# Actions open pull requests.
+# Contents and Pull requests read and write - the pull request is that
+# token's, and release.yml builds it as any other.  Without it, the
+# workflow's own token pushes the branch and has release.yml build it
+# there, since nothing that token pushes or opens starts a workflow.  It
+# opens the pull request only where the repository lets Actions open
+# pull requests (Settings, Actions, General); elsewhere a notice links
+# the branch, to open it by hand.
 
 on:
   schedule:
@@ -40,6 +45,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment: flatpak-updates
+    # To push the branch, open the pull request and start release.yml
+    # on it, where FLATPAK_UPDATES_TOKEN is not set.  Only the last step
+    # holds a token: the checkout keeps none.
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
     env:
       MANIFEST: flatpak/io.github.twwn.mcomix.yml
       TOKEN: ${{ secrets.FLATPAK_UPDATES_TOKEN }}
@@ -100,14 +112,11 @@ jobs:
             } | tee changes.md >> "$GITHUB_STEP_SUMMARY"
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-      - name: Without a token there is no pull request to open
-        if: steps.changes.outputs.changed == 'true' && env.TOKEN == ''
-        run: |
-          echo "::notice::Newer releases of the Flatpak's modules are out; the run's summary lists them. FLATPAK_UPDATES_TOKEN is not set, so no pull request was opened."
       - name: A pull request with the newer releases
-        if: steps.changes.outputs.changed == 'true' && env.TOKEN != ''
+        if: steps.changes.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ secrets.FLATPAK_UPDATES_TOKEN }}
+          GH_TOKEN: ${{ secrets.FLATPAK_UPDATES_TOKEN || github.token }}
+          OWN_TOKEN: ${{ env.TOKEN == '' }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -119,6 +128,13 @@ jobs:
           EOF
           git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" flatpak-updates
           if [ -z "$(gh pr list --repo "$GITHUB_REPOSITORY" --head flatpak-updates --state open --json number --jq '.[].number')" ]; then
-            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head flatpak-updates \
-              --title "build: the Flatpak's modules move to their newest releases" --body-file changes.md
+            if ! gh pr create --repo "$GITHUB_REPOSITORY" --base main --head flatpak-updates \
+                --title "build: the Flatpak's modules move to their newest releases" --body-file changes.md; then
+              echo "::notice::The branch flatpak-updates has the newer releases. Actions may not open pull requests here: open it from ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...flatpak-updates?expand=1"
+            fi
+          fi
+          # Pushed with the workflow's own token, the branch starts no
+          # build by itself.
+          if [ "$OWN_TOKEN" = true ]; then
+            gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref flatpak-updates
           fi
