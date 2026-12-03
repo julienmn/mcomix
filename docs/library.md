@@ -9,6 +9,10 @@ While no book is open, the main window shows the covers of "Recent" itself, or o
 
 <sub>The covers are from "The Potion of Flight", episode 1 of [Pepper&Carrot](https://www.peppercarrot.com/) by David Revoy, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), scaled down.</sub>
 
+![The covers in the main window while no book is open](images/mcomix-covers.png)
+
+<sub>Covers drawn for this picture, in the pitch-black colour scheme.</sub>
+
 ## Collections
 
 - Collections are on the left; the selected one's books on the right, with those of the collections under it.

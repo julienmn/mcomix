@@ -12,6 +12,8 @@
 
 <sub>Shown: "The Potion of Flight", episode 1 of [Pepper&Carrot](https://www.peppercarrot.com/) by David Revoy, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), scaled down.</sub>
 
+![The covers in MComix' main window while no book is open](https://raw.githubusercontent.com/twwn/mcomix/main/docs/images/mcomix-covers.png)
+
 ## Highlights
 
 - **Opens everything** – images, folders, CBZ/ZIP, CBR/RAR (split volumes too), CB7/7z, CBT/tar, LHA, CBP/PDF, DjVu, EPUB, AZW3, KFX and TIFFs of several pages.
