@@ -336,13 +336,12 @@ class _LibraryDialog(Gtk.Window):
         <collection>.  Say how many were added, and which of <paths>
         could not be.
 
-        None files them in no collection, and so do the two collections
-        a book is not filed in: "All books", which holds every book
-        anyway, and "Recent", which holds the books that have been read.
-        Neither has a row of its own to file anything under.
+        None files them in no collection, and so do the collections a
+        book is not filed in by hand: "All books", which holds every
+        book anyway, "Recent", which holds the books that have been
+        read, and "Bookmarks", which holds those a bookmark is in.
         """
-        if collection in (constants.COLLECTION_ALL,
-                          constants.COLLECTION_RECENT):
+        if collection in constants.COLLECTIONS_BUILT_IN:
             collection = None
         adding = library_add_progress_dialog._AddLibraryProgressDialog(
             self, paths, collection)

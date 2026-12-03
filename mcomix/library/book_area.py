@@ -217,6 +217,10 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
 
         self._library.backend.book_added += self._new_book_in_library
         self._library.backend.book_added_to_collection += self._new_book_added
+        bookmarks = bookmark_backend.BookmarksStore
+        bookmarks.add_bookmark += self._bookmarks_changed
+        bookmarks.remove_bookmark += self._bookmarks_changed
+        bookmarks.clear_bookmarks += self._bookmarks_changed
         self._library.backend.book_cover_changed += self._cover_changed
         self._library.backend.book_moved += self._book_path_changed
 
@@ -562,6 +566,10 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         # from then on.
         self._library.backend.book_added -= self._new_book_in_library
         self._library.backend.book_added_to_collection -= self._new_book_added
+        bookmarks = bookmark_backend.BookmarksStore
+        bookmarks.add_bookmark -= self._bookmarks_changed
+        bookmarks.remove_bookmark -= self._bookmarks_changed
+        bookmarks.clear_bookmarks -= self._bookmarks_changed
         self._library.backend.book_moved -= self._book_path_changed
         self._library.backend.book_cover_changed -= self._cover_changed
 
@@ -698,6 +706,14 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         again for that, and is not drawn twice.
         """
         self._new_book_added(book, None)
+
+    def _bookmarks_changed(self, *args: object) -> None:
+        """Draw "Bookmarks" anew, where it is the collection on show."""
+        if (self._library_ref() is not None
+                and self._library.collection_area.get_current_collection()
+                == constants.COLLECTION_BOOKMARKS):
+            GLib.idle_add(self.display_covers,
+                          constants.COLLECTION_BOOKMARKS)
 
     def _new_book_added(self, book: 'backend_types._Book',
                         collection: int | None) -> None:
@@ -1303,7 +1319,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         and thus also from the _BookArea.
         """
         collection = self._library.collection_area.get_current_collection()
-        if collection is None or collection == constants.COLLECTION_ALL:
+        if collection is None or collection in constants.COLLECTIONS_LISTED:
             # There is no one collection to take the books out of.
             return
         selected = self._selected_items()
@@ -1753,7 +1769,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         selected = self._selected_items()
         books_selected = bool(selected)
         collection = self._library.collection_area.get_current_collection()
-        is_collection_all = collection == constants.COLLECTION_ALL
+        is_listed = collection in constants.COLLECTIONS_LISTED
 
         for action in ('open', 'open-by-hand', 'open-keep-library',
                        'mark-read',
@@ -1781,15 +1797,15 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         self._set_sensitive('add', collection is not None and manages)
         self._set_sensitive('cleanup', collection is not None)
         self._set_sensitive('remove-from-collection',
-                            books_selected and not is_collection_all)
+                            books_selected and not is_listed)
         self._set_sensitive('copy-to-clipboard', len(selected) == 1)
         self._set_sensitive('open-new-window', len(selected) == 1)
         self._set_sensitive('open-containing-folder', len(selected) == 1)
         self._set_sensitive('rename', len(selected) == 1)
         self._set_sensitive('select-no-pages', any(
             item.pages == 0 for item in self._each_item()))
-        moves = books_selected and collection not in (
-            None, constants.COLLECTION_ALL)
+        moves = (books_selected and collection is not None
+                 and not is_listed)
         for action, enabled in (('add-to-collection', books_selected),
                                 ('add-to-new-collection', books_selected),
                                 ('move-to-collection', moves),
@@ -1842,14 +1858,14 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         """Put <books> into <collection>; with <move>, take them out of
         the collection on show as well.
 
-        Books taken from "All books" are filed rather than moved, and so
-        are books with no collection shown.
+        Books taken from "All books" or "Bookmarks" are filed rather
+        than moved, and so are books with no collection shown.
         """
         backend = self._library.backend
         shown_collection = \
             self._library.collection_area.get_current_collection()
         move_from = (shown_collection if move and shown_collection is not None
-                     and shown_collection != constants.COLLECTION_ALL
+                     and shown_collection not in constants.COLLECTIONS_LISTED
                      else None)
         # Two writes a book: as transactions of their own, a few hundred
         # books held the window up for seconds.

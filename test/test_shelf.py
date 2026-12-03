@@ -1,5 +1,6 @@
 """The library's covers in the main window, while no book is open."""
 
+import datetime
 import os
 import shutil
 import unittest.mock
@@ -12,6 +13,7 @@ from . import (MainWindowLaterTest, collect_garbage, descendants,
                wait_frames)
 from .test_key_press import _Controller, bindings_recorded
 
+from mcomix import bookmark_backend
 from mcomix import constants
 from mcomix import keybindings
 from mcomix.library import backend
@@ -87,6 +89,34 @@ class ShelfTest(_ShelfWindowTest):
         found = self._shown()
         self.assertEqual(constants.COLLECTION_RECENT, found._collection)
         self.assertEqual([self.books[1]], found.book_area.shown_paths())
+
+    def test_the_menu_offers_the_bookmarked_books(self):
+        for path in self.books:
+            backend.LibraryBackend().add_book(path)
+        self._window()
+        found = self._shown()
+        self.assertIn(('Bookmarks', constants.COLLECTION_BOOKMARKS),
+                      self._menu_collections(found))
+        found.activate_action(
+            'shelf.collection',
+            GLib.Variant('i', constants.COLLECTION_BOOKMARKS))
+        self.assertEqual([], found.book_area.shown_paths())
+        # A bookmark made meanwhile is seen at once.
+        bookmark_backend.BookmarksStore.add_bookmark_by_values(
+            'x', self.books[0], 1, 4, None, datetime.datetime(2026, 1, 1))
+        self.assertTrue(wait_for(lambda: found.book_area.shown_paths()
+                                 == [self.books[0]]))
+        area = found.book_area
+        area._covers.select_only(0)
+        with unittest.mock.patch('mcomix.widgets.popup_at'):
+            area._popup_book_menu()
+        for action, offered in (('remove-from-collection', False),
+                                ('move-to-collection', False),
+                                ('add-to-collection', True)):
+            self.assertEqual(
+                offered,
+                area._popup_actions.lookup_action(action).get_enabled(),
+                action)
 
     def _menu_collections(self, found):
         """The labels and targets the covers' Collection submenu offers,

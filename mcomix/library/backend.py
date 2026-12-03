@@ -324,6 +324,11 @@ class _LibraryBackend:
         """
         if collection is None:
             return self.fetchall('select %s from Book order by id' % columns)
+        if collection == constants.COLLECTION_BOOKMARKS:
+            return self.fetchall(
+                'select %s from Book where %s order by id'
+                % (columns, backend_types.BOOKMARKED_SQL),
+                (backend_types.bookmarked_paths(),))
         # One statement over the collection and everything under it,
         # rather than one each with the answers added together, which
         # named a book filed in both a collection and one under it once
@@ -654,7 +659,10 @@ class _LibraryBackend:
 
         "Recent" is stored under the untranslated name RECENT and comes
         back translated, which is what the case expression is for.
+        "Bookmarks" is stored nowhere.
         """
+        if collection == constants.COLLECTION_BOOKMARKS:
+            return _('Bookmarks')
         name: str | None = self.fetchone('''select case when id = ? then ? else name end from Collection
             where id = ?''', (constants.COLLECTION_RECENT, _('Recent'), collection,))
         return name
@@ -676,16 +684,19 @@ class _LibraryBackend:
                              ) -> backend_types._Collection | None:
         """Return the collection with <id>, or None if there is none.
 
-        Two ids are answered without asking the database.  None and
+        Some ids are answered without asking the database.  None and
         COLLECTION_ALL are both the default collection, which stands for
         the whole library and has no row of its own; COLLECTION_RECENT
         has a row, but it holds the untranslated name RECENT, so the
         collection is built here with the translation instead.
+        COLLECTION_BOOKMARKS has no row either.
         """
         if id is None or id == constants.COLLECTION_ALL:
             return backend_types.DefaultCollection
         elif id == constants.COLLECTION_RECENT:
             return backend_types._Collection(constants.COLLECTION_RECENT, _('Recent'))
+        elif id == constants.COLLECTION_BOOKMARKS:
+            return backend_types._BookmarksCollection()
         else:
             result = self.fetchone('''select id, name, supercollection
                 from collection

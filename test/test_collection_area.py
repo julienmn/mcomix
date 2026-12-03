@@ -139,11 +139,12 @@ class CollectionAreaTest(MComixTest):
         self.assertEqual(self._shown()[0], constants.COLLECTION_ALL)
 
     def test_the_top_level_collections_are_listed(self):
-        # "Recent" is one the backend keeps for itself, beside the
+        # "Recent" and "Bookmarks" are the library's own, beside the
         # collections the user made.
         self.assertEqual(
             sorted(self._shown()),
             sorted([constants.COLLECTION_ALL,
+                    constants.COLLECTION_BOOKMARKS,
                     constants.COLLECTION_RECENT,
                     self.comics, self.manga]))
 
@@ -630,6 +631,8 @@ class CollectionAreaTest(MComixTest):
             payload, *self._middle_of(self.manga)))
         self.assertEqual(0, self.area._drag_motion(
             payload, *self._middle_of(constants.COLLECTION_RECENT)))
+        self.assertEqual(0, self.area._drag_motion(
+            payload, *self._middle_of(constants.COLLECTION_BOOKMARKS)))
 
     def test_only_a_drag_from_this_program_is_taken(self):
         """Another MComix's books are named by where their covers are in

@@ -1,4 +1,5 @@
 import contextlib
+import datetime
 import unittest
 from unittest import mock
 import tempfile
@@ -9,6 +10,7 @@ from . import NORMAL_ZIP, copy_rar_set, get_testfile_path, posix_byte_names
 from .test_library_backend import OpenLibraryTest
 
 from mcomix import archive_tools
+from mcomix import bookmark_backend
 from mcomix import constants
 from mcomix.library import backend
 from mcomix.library import backend_types
@@ -297,6 +299,57 @@ class CollectionTest(OpenLibraryTest):
     def test_get_default_collection(self):
         collection = self.library.get_collection_by_id(None)
         self.assertEqual(collection, backend_types.DefaultCollection)
+
+
+class BookmarksCollectionTest(OpenLibraryTest):
+
+    """The books a bookmark is in."""
+
+    def setUp(self):
+        super().setUp()
+        self.books = []
+        for name in ('One', 'Two'):
+            path = os.path.join(self.tmp_dir, name + '.cbz')
+            shutil.copy(NORMAL_ZIP, path)
+            self.library.add_book(path)
+            self.books.append(path)
+
+    def _mark(self, path, page=2):
+        bookmark_backend.BookmarksStore.add_bookmark_by_values(
+            'x', path, page, 4, None, datetime.datetime(2026, 1, 1))
+
+    def _shown(self, *args):
+        collection = self.library.get_collection_by_id(
+            constants.COLLECTION_BOOKMARKS)
+        return [book.path for book in collection.get_books(*args)]
+
+    def test_a_book_is_in_it_once_while_it_has_a_bookmark(self):
+        self.assertEqual([], self._shown())
+        self._mark(self.books[1])
+        self._mark(self.books[1], 3)
+        # Neither in the library, nor a name it could store.
+        self._mark(os.path.join(self.tmp_dir, 'elsewhere.cbz'))
+        self._mark('/odd\udcff.cbz')
+        self.assertEqual([self.books[1]], self._shown())
+        bookmark_backend.BookmarksStore.clear_bookmarks()
+        self.assertEqual([], self._shown())
+
+    def test_the_filter_and_the_reading_state_narrow_it(self):
+        for path in self.books:
+            self._mark(path)
+        self.assertEqual([self.books[0]], self._shown('one'))
+        self.assertEqual([], self._shown(None, backend_types.ReadState.FINISHED))
+        self.assertEqual(self.books, self._shown(None, backend_types.ReadState.UNREAD))
+
+    def test_it_is_named_and_cleaned_up_without_a_row(self):
+        self.assertEqual('Bookmarks', self.library.get_collection_name(
+            constants.COLLECTION_BOOKMARKS))
+        for path in self.books:
+            self._mark(path)
+        os.remove(self.books[0])
+        self.assertEqual((1, 0), self.library.clean_collection(
+            constants.COLLECTION_BOOKMARKS))
+        self.assertEqual([self.books[1]], self._shown())
 
 
 class BackendObjectTest(unittest.TestCase):

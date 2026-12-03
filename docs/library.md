@@ -25,7 +25,8 @@ While no book is open, the main window shows the covers of "Recent" itself, or o
 - Drag books onto a main window to open them there, from the library window or from the covers of another main window, also between two running MComix.
 - A drag that starts on a selected cover takes every selected book; one that starts on another cover takes that book alone.
 - "Recent" holds the books that are read, not books dragged onto it.
-- "Add..." and books dropped from a file manager go into the collection on show; under "All books" or "Recent" they join no collection.
+- "Bookmarks" holds the books of the library that a bookmark is in. A book joins it with its first bookmark and leaves it with its last; none is dragged onto it.
+- "Add..." and books dropped from a file manager go into the collection on show; under "All books", "Recent" or "Bookmarks" they join no collection.
 - Right-clicking a collection offers "Add...", "New", "Rename", "Duplicate", "Clean up", "Relocate..." and "Remove".
   - "Duplicate" makes a copy beside it, holding every book it shows.
   - "Clean up" drops books whose files are gone from a drive that is connected, even where their whole folder was deleted. Books on a drive not connected are kept; the status line says how many.
@@ -124,7 +125,7 @@ While no book is open, the main window shows the covers of "Recent" itself, or o
 - ALT+Left and ALT+Right, or ALT+KeyPadLeft and ALT+KeyPadRight, move the selected books one place.
 - Books nobody has placed follow the placed ones, by path. So does a book added later.
 - The order is the collection's own: a book in two collections has a place in each.
-- "All books" and "Recent" keep no order, and under another sort a drag between covers does nothing.
+- "All books", "Recent" and "Bookmarks" keep no order, and under another sort a drag between covers does nothing.
 - Books of a collection under it follow, by path. They are put in order in their own collection.
 - Opened from the library, the books are read in that order: the next archive is the next cover.
 - "Duplicate" keeps the order.

@@ -8,6 +8,7 @@ watched directory, are all queries made when they are asked for, through
 the one backend that mcomix.library.backend hands out.
 """
 
+import json
 import os
 import threading
 import traceback
@@ -15,7 +16,9 @@ import datetime
 import enum
 import unicodedata
 
+from mcomix import bookmark_backend
 from mcomix import callback
+from mcomix import constants
 from mcomix import archive_tools
 from mcomix import tools
 from mcomix import log
@@ -466,6 +469,47 @@ class _DefaultCollection(_Collection):
 
 
 DefaultCollection = _DefaultCollection()
+
+
+#: The condition on book that a bookmark is in it, with the argument
+#: bookmarked_paths() for the one placeholder.
+BOOKMARKED_SQL = 'book.path IN (SELECT value FROM json_each(?))'
+
+
+def bookmarked_paths() -> str:
+    """The files a bookmark is in, as the JSON list BOOKMARKED_SQL
+    takes: one argument, however many bookmarks there are."""
+    return json.dumps(sorted(
+        {path for path in (bookmark.get_path() for bookmark
+                           in bookmark_backend.BookmarksStore.get_bookmarks())
+         if storable(path)}))
+
+
+class _BookmarksCollection(_Collection):
+    """The books of the library a bookmark is in, in the shape of a
+    collection: no row of its own, nothing filed in it, no collection
+    under it."""
+
+    def __init__(self) -> None:
+        super().__init__(constants.COLLECTION_BOOKMARKS, _('Bookmarks'))
+
+    def get_books(self, filter_string: str | None = None,
+                  read_state: ReadState = ReadState.ANY) -> list['_Book']:
+        """Every book a bookmark is in, or the ones whose name or path
+        <filter_string> matches and that are in <read_state>."""
+        conditions = [BOOKMARKED_SQL]
+        sql_args = [bookmarked_paths()]
+        if filter_string:
+            conditions.append('mcomix_matches(?, book.name, book.path)')
+            sql_args.append(filter_string)
+        if read_state in _READ_STATE_SQL:
+            conditions.append(_READ_STATE_SQL[read_state])
+        rows = self.get_backend().fetchall(
+            '''SELECT book.id, book.name, book.path, book.pages,
+                      book.format, book.size, book.added
+               FROM book WHERE %s ORDER BY book.id'''
+            % ' AND '.join(conditions), sql_args)
+        return [_Book(*cols) for cols in rows]
 
 
 class _WatchList:

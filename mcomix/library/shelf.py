@@ -231,7 +231,8 @@ class Shelf(Gtk.Box):
         """Offer every book and each collection the library has now:
         the library window adds, renames and removes them."""
         self._collections.remove_all()
-        entries = [(_('All books'), constants.COLLECTION_ALL)]
+        entries = [(_('All books'), constants.COLLECTION_ALL),
+                   (_('Bookmarks'), constants.COLLECTION_BOOKMARKS)]
         for collection in self.backend.get_all_collections():
             name = self.backend.get_collection_name(collection)
             if name is not None:

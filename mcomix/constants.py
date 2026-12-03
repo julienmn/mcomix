@@ -94,6 +94,14 @@ NORMAL_CURSOR, GRAB_CURSOR, WAIT_CURSOR, NO_CURSOR = list(range(4))
 #: since the ids of real ones are assigned by SQLite and start at 1.
 COLLECTION_ALL = -1
 COLLECTION_RECENT = -2
+#: The books a bookmark is in: read from the bookmarks, with no row.
+COLLECTION_BOOKMARKS = -3
+#: The collections books are listed in without being filed there, so
+#: that none can be taken out of one.
+COLLECTIONS_LISTED = frozenset((COLLECTION_ALL, COLLECTION_BOOKMARKS))
+#: The collections the library makes itself: not renamed, removed or
+#: filed into by hand.
+COLLECTIONS_BUILT_IN = COLLECTIONS_LISTED | {COLLECTION_RECENT}
 
 #: What a drag within the library carries, as the first part of the
 #: text it hands over.  GTK4 has no drag target names to tell one kind
