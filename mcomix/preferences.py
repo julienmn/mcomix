@@ -266,7 +266,7 @@ _DEFAULTS: Preferences = {
     'bg colour': list(DEFAULT_BG_COLOUR),
     'thumb bg colour': list(DEFAULT_BG_COLOUR),
     'smart bg': True,
-    'smart thumb bg': False,
+    'smart thumb bg': True,
     'checkered bg for transparent images': True,
     'stretch': False,
     'crop borders': False,

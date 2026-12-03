@@ -84,8 +84,7 @@ class ViewActionsTest(MainWindowOpenTest):
         self.assertEqual(90, prefs['rotation'])
         self.assertEqual(Transform.ID, self._transform())
 
-    def test_the_thumbnails_take_the_page_s_colour_where_asked(self):
-        prefs['smart thumb bg'] = True
+    def test_the_thumbnails_take_the_page_s_colour_by_default(self):
         prefs['show thumbnails'] = True
         with mock.patch.object(self.window.thumbnailsidebar,
                                'change_thumbnail_background_color') as painted:
