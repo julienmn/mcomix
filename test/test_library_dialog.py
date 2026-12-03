@@ -2696,7 +2696,8 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
         asked = []
 
         def convert(path, stop, progress, shrink=None, repack=False,
-                    without_damaged=False, trash=True, lossless=None):
+                    without_damaged=False, trash=True, lossless=None,
+                    refused=webp_books.Refused.LEAVE):
             asked.append(without_damaged)
             raise webp_books.Skipped('looked at')
 
@@ -2848,7 +2849,8 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
         real = webp_books.convert
 
         def first_then_stop(path, stop, progress, shrink=None, repack=False,
-                    without_damaged=False, trash=True, lossless=None):
+                    without_damaged=False, trash=True, lossless=None,
+                    refused=webp_books.Refused.LEAVE):
             converted = real(path, stop, progress, shrink)
             stop.set()
             return converted
@@ -2868,7 +2870,8 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
         started = threading.Event()
 
         def until_stopped(path, stop, progress, shrink=None, repack=False,
-                    without_damaged=False, trash=True, lossless=None):
+                    without_damaged=False, trash=True, lossless=None,
+                    refused=webp_books.Refused.LEAVE):
             started.set()
             stop.wait(10)
             raise archive_packer.Cancelled()
@@ -2899,7 +2902,8 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
         real = webp_books.convert
 
         def convert(path, stop, progress, shrink=None, repack=False,
-                    without_damaged=False, trash=True, lossless=None):
+                    without_damaged=False, trash=True, lossless=None,
+                    refused=webp_books.Refused.LEAVE):
             if path in failing:
                 raise OSError('the disk went away')
             converted = real(path, stop, progress, shrink)
@@ -2970,7 +2974,8 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
         failing_convert = webp_books.convert
 
         def spoilt(path, stop, progress, shrink=None, repack=False,
-                    without_damaged=False, trash=True, lossless=None):
+                    without_damaged=False, trash=True, lossless=None,
+                    refused=webp_books.Refused.LEAVE):
             # Spoilt once the library holds it, which it would not take.
             if path == unreadable:
                 with open(unreadable, 'wb') as book:

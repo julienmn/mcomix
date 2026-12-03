@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-11-30 19:13+0100\n"
+"POT-Creation-Date: 2026-12-03 16:10+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -104,7 +104,7 @@ msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "！ 無法將 %(file)s 儲存到 %(directory)s：%(error)s"
 
 #: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1367
-#: mcomix/webp_dialog.py:562
+#: mcomix/webp_dialog.py:589
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "無法將 \"%(file)s\" 儲存到 \"%(directory)s\""
@@ -124,8 +124,8 @@ msgstr "否(_N)"
 #: mcomix/file_chooser_base_dialog.py:242
 #: mcomix/file_chooser_library_dialog.py:42 mcomix/message_dialog.py:26
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
-#: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:152
-#: mcomix/shrink_dialog.py:289 mcomix/shrink_dialog.py:345
+#: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:167
+#: mcomix/shrink_dialog.py:346 mcomix/shrink_dialog.py:418
 #: mcomix/webp_dialog.py:137 mcomix/library/duplicates_dialog.py:279
 msgid "_Cancel"
 msgstr "取消(_C)"
@@ -174,8 +174,8 @@ msgstr "移除(_R)"
 
 #: mcomix/bookmark_dialog.py:34 mcomix/comment_dialog.py:29
 #: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:105
-#: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:290
-#: mcomix/webp_dialog.py:488 mcomix/library/book_check_dialog.py:180
+#: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:347
+#: mcomix/webp_dialog.py:512 mcomix/library/book_check_dialog.py:180
 #: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:388
 #: mcomix/library/watchlist.py:41
 msgid "_Close"
@@ -321,7 +321,7 @@ msgid "Comment files"
 msgstr "註解檔"
 
 #: mcomix/edit_dialog.py:328 mcomix/file_actions.py:1029
-#: mcomix/webp_dialog.py:328
+#: mcomix/webp_dialog.py:335
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "！ 無法儲存壓縮檔 %(archivefile)s：%(error)s"
@@ -2641,11 +2641,11 @@ msgstr "在你的系統裏找不到任何版本的 Python Imaging 程式庫。"
 msgid "Writing \"%s\""
 msgstr "正在寫入「%s」"
 
-#: mcomix/shrink_dialog.py:71
+#: mcomix/shrink_dialog.py:74
 msgid "Shrink oversized pages"
 msgstr "縮小過大的頁面"
 
-#: mcomix/shrink_dialog.py:104
+#: mcomix/shrink_dialog.py:112
 msgid ""
 "Each page taller than the limit is made as high as the limit and stored as a "
 "WebP at the quality set here. Such pages lose detail. A long strip, far "
@@ -2656,38 +2656,56 @@ msgstr ""
 "面會失去細節。遠高於其寬度的長條漫畫只依寬度判斷。寫入的每本書會以原樣移到垃"
 "圾桶，可從那裡還原。"
 
-#: mcomix/shrink_dialog.py:120
+#: mcomix/shrink_dialog.py:128
 msgid "Page _height limit, in pixels:"
 msgstr "頁面高度上限（像素）(_H)："
 
-#: mcomix/shrink_dialog.py:121
+#: mcomix/shrink_dialog.py:129
 msgid "WebP _quality:"
 msgstr "WebP 品質(_Q)："
 
-#: mcomix/shrink_dialog.py:122
+#: mcomix/shrink_dialog.py:130
 msgid "_Least saving to tick a book, in percent:"
 msgstr "勾選書籍所需的最低節省比例（百分比）(_L)："
 
-#: mcomix/shrink_dialog.py:132
+#: mcomix/shrink_dialog.py:140
 msgid "Also make the other pages smaller without loss"
 msgstr "同時無損縮小其他頁面"
 
-#: mcomix/shrink_dialog.py:153
+#: mcomix/shrink_dialog.py:168
 msgid "_Find Books"
 msgstr "尋找書籍(_F)"
 
-#: mcomix/shrink_dialog.py:193 mcomix/webp_dialog.py:262
+#: mcomix/shrink_dialog.py:187
+#, python-format
+msgid "There is no trash for %d of these books."
+msgid_plural "There is no trash for %d of these books."
+msgstr[0] "這些書中有 %d 本沒有可用的垃圾桶。"
+
+#: mcomix/shrink_dialog.py:194
+msgid "Move the originals to a trash folder MComix makes"
+msgstr "將原本的書移到 MComix 建立的垃圾桶資料夾"
+
+#: mcomix/shrink_dialog.py:197
+msgid "Do not shrink these books"
+msgstr "不縮小這些書"
+
+#: mcomix/shrink_dialog.py:199
+msgid "Delete the originals permanently"
+msgstr "永久刪除原本的書"
+
+#: mcomix/shrink_dialog.py:248 mcomix/webp_dialog.py:268
 #: mcomix/library/add_progress_dialog.py:57
 #: mcomix/library/book_check_dialog.py:65
 #: mcomix/library/duplicates_dialog.py:148
 msgid "_Stop"
 msgstr "停止(_S)"
 
-#: mcomix/shrink_dialog.py:220 mcomix/webp_dialog.py:313
+#: mcomix/shrink_dialog.py:277 mcomix/webp_dialog.py:319
 msgid "open in the main window"
 msgstr "已在主視窗中開啟"
 
-#: mcomix/shrink_dialog.py:268
+#: mcomix/shrink_dialog.py:325
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -2696,28 +2714,34 @@ msgid_plural ""
 "smaller"
 msgstr[0] "%(book)s：%(pages)d 頁超過上限，約縮小 %(size)s (%(share)d%%)"
 
-#: mcomix/shrink_dialog.py:279
+#: mcomix/shrink_dialog.py:336
 msgid ""
 "Shrinking it saves a smaller share of the book than the least set for a book "
 "to be ticked."
 msgstr "縮小它所節省的比例低於勾選書籍所設的最低值。"
 
-#: mcomix/shrink_dialog.py:293
+#: mcomix/shrink_dialog.py:350
 msgid "_Shrink"
 msgstr "縮小(_S)"
 
-#: mcomix/shrink_dialog.py:305
+#: mcomix/shrink_dialog.py:362
 #, python-format
 msgid "%(count)d book has pages over the limit, about %(size)s to save"
 msgid_plural ""
 "%(count)d books have pages over the limit, about %(size)s to save"
 msgstr[0] "%(count)d 本書有超過上限的頁面，約可節省 %(size)s"
 
-#: mcomix/shrink_dialog.py:337
+#: mcomix/shrink_dialog.py:375
+#, python-format
+msgid "%d original will be deleted permanently"
+msgid_plural "%d originals will be deleted permanently"
+msgstr[0] "將永久刪除 %d 本原本的書"
+
+#: mcomix/shrink_dialog.py:410
 msgid "Not enough room to keep the books as they were"
 msgstr "空間不足，無法保留原本的書"
 
-#: mcomix/shrink_dialog.py:338
+#: mcomix/shrink_dialog.py:411
 #, python-format
 msgid ""
 "The books shrunk take about %(needed)s on the disk, which has %(free)s free: "
@@ -2728,7 +2752,7 @@ msgstr ""
 "縮小後的書在磁碟上約佔 %(needed)s，而可用空間為 %(free)s：原本的書留在垃圾桶"
 "中，清空之前仍佔用空間。改為永久刪除則每寫入一本書就釋放其空間。"
 
-#: mcomix/shrink_dialog.py:346
+#: mcomix/shrink_dialog.py:419
 msgid "_Delete Originals Permanently"
 msgstr "永久刪除原本的書(_D)"
 
@@ -3400,89 +3424,90 @@ msgstr "無法開啟使用手冊：%s"
 
 #. TRANSLATORS: Why a book was left as it was, after "3 books left as
 #. they were: ". So are the others here and "open in the main window".
-#: mcomix/webp_books.py:137
+#: mcomix/webp_books.py:155
 msgid "split into volumes"
 msgstr "分成了多冊"
 
-#: mcomix/webp_books.py:140 mcomix/library/book_check.py:34
+#: mcomix/webp_books.py:158 mcomix/library/book_check.py:34
 msgid "damaged, or not an archive"
 msgstr "已損壞，或不是封存檔"
 
 #. TRANSLATORS: Why a book was left as it was, as the others;
 #. %s is a format, such as "PDF document".
-#: mcomix/webp_books.py:146
+#: mcomix/webp_books.py:164
 #, python-format
 msgid "not an archive of picture files: %s"
 msgstr "不是圖片檔案的壓縮檔：%s"
 
-#: mcomix/webp_books.py:151
+#: mcomix/webp_books.py:169
 #, python-format
 msgid "a format MComix does not write: %s"
 msgstr "MComix 不寫入的格式：%s"
 
-#: mcomix/webp_books.py:155
+#: mcomix/webp_books.py:173
 #, python-format
 msgid "the %s program that writes the format is not installed"
 msgstr "未安裝寫入此格式的 %s 程式"
 
-#: mcomix/webp_books.py:159 mcomix/library/book_check.py:36
+#: mcomix/webp_books.py:177 mcomix/library/book_check.py:36
 msgid "nothing installed here reads the format"
 msgstr "此處未安裝可讀取此格式的程式"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:180 mcomix/webp_books.py:187 mcomix/webp_books.py:275
+#: mcomix/webp_books.py:198 mcomix/webp_books.py:205 mcomix/webp_books.py:302
 msgid "no page over the limit"
 msgstr "沒有超過上限的頁面"
 
-#: mcomix/webp_books.py:263
-msgid "the trash takes no files from its folder"
-msgstr "垃圾桶不接受其自身資料夾中的檔案"
-
-#: mcomix/webp_books.py:276
+#: mcomix/webp_books.py:303
 msgid "no pages"
 msgstr "沒有頁面"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:285
+#: mcomix/webp_books.py:312
 msgid "a file in it could not be read, and would be lost"
 msgstr "其中一個檔案無法讀取，會遺失"
 
-#: mcomix/webp_books.py:317
+#: mcomix/webp_books.py:344
 msgid "no page made smaller"
 msgstr "沒有頁面變小"
 
 #. TRANSLATORS: Why a book was left as it was, as the others; %s is
 #. a file name, such as "Book.cbz".
-#: mcomix/webp_books.py:336 mcomix/webp_books.py:403 mcomix/webp_books.py:433
+#: mcomix/webp_books.py:362 mcomix/webp_books.py:441 mcomix/webp_books.py:471
 #, python-format
 msgid "%s is there already"
 msgstr "%s 已存在"
 
-#: mcomix/webp_books.py:341
+#: mcomix/webp_books.py:369
 #, python-format
 msgid "the trash refused it: %s"
 msgstr "垃圾桶拒絕了它：%s"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:399
+#: mcomix/webp_books.py:408
+msgid "there is no trash for it"
+msgstr "沒有可用的垃圾桶"
+
+#. TRANSLATORS: Why a book was left as it was, as the others.
+#: mcomix/webp_books.py:437
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "符號連結，改名後將不再指向它"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:427
+#: mcomix/webp_books.py:465
 msgid "a ZIP already, no smaller packed again"
 msgstr "已是 ZIP，重新打包也不會更小"
 
-#: mcomix/webp_books.py:504 mcomix/webp_books.py:533 mcomix/webp_books.py:539
-#: mcomix/webp_books.py:559 mcomix/library/book_check.py:38
+#: mcomix/webp_books.py:542 mcomix/webp_books.py:571 mcomix/webp_books.py:577
+#: mcomix/webp_books.py:597 mcomix/library/book_check.py:38
 msgid "encrypted"
 msgstr "已加密"
 
-#: mcomix/webp_books.py:506
+#: mcomix/webp_books.py:544
 msgid "archives inside"
 msgstr "包含其他封存檔"
 
-#: mcomix/webp_books.py:514
+#: mcomix/webp_books.py:552
 msgid "no PNG, GIF or JPEG pages"
 msgstr "沒有 PNG、GIF 或 JPEG 頁面"
 
@@ -3539,90 +3564,96 @@ msgstr "同時無損縮小頁面"
 msgid "Also repack each book as a ZIP"
 msgstr "同時將每本書重新封裝為 ZIP"
 
-#: mcomix/webp_dialog.py:193
+#: mcomix/webp_dialog.py:196
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
 msgid_plural "%(count)d books left as they were: %(reason)s"
 msgstr[0] "%(count)d 本書保持原樣：%(reason)s"
 
-#: mcomix/webp_dialog.py:206
+#: mcomix/webp_dialog.py:209
 #, python-format
 msgid "Stopped with %d book not yet looked at"
 msgid_plural "Stopped with %d books not yet looked at"
 msgstr[0] "已停止，還有 %d 本書尚未檢查"
 
-#: mcomix/webp_dialog.py:227
+#: mcomix/webp_dialog.py:232
 msgid "Shrinking pages"
 msgstr "正在縮小大頁面"
 
-#: mcomix/webp_dialog.py:228
+#: mcomix/webp_dialog.py:233
 msgid "Repacking books as ZIP"
 msgstr "正在將書重新打包為 ZIP"
 
-#: mcomix/webp_dialog.py:229
+#: mcomix/webp_dialog.py:234
 msgid "Making pages smaller"
 msgstr "正在縮小頁面"
 
-#: mcomix/webp_dialog.py:369
+#: mcomix/webp_dialog.py:376
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
 "room until it is emptied."
 msgstr "磁碟已滿。原本的書在垃圾桶中，清空垃圾桶之前仍佔用其空間。"
 
-#: mcomix/webp_dialog.py:371
+#: mcomix/webp_dialog.py:378
 msgid "The disk is full."
 msgstr "磁碟已滿。"
 
-#: mcomix/webp_dialog.py:378
+#: mcomix/webp_dialog.py:385
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s larger"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
 msgstr[0] "已將 %(count)d 本書重新打包為 ZIP，增大 %(size)s"
 
-#: mcomix/webp_dialog.py:384
+#: mcomix/webp_dialog.py:391
 #, python-format
 msgid "%(count)d book shrunk, %(size)s smaller"
 msgid_plural "%(count)d books shrunk, %(size)s smaller"
 msgstr[0] "已縮小 %(count)d 本書，減少 %(size)s"
 
-#: mcomix/webp_dialog.py:387
+#: mcomix/webp_dialog.py:394
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s smaller"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
 msgstr[0] "已將 %(count)d 本書重新打包為 ZIP，減小 %(size)s"
 
-#: mcomix/webp_dialog.py:392
+#: mcomix/webp_dialog.py:399
 #, python-format
 msgid "%(count)d book stored with WebP pages, %(size)s smaller"
 msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
 msgstr[0] "%(count)d 本書已存為 WebP 頁面，減少了 %(size)s"
 
-#: mcomix/webp_dialog.py:405
+#: mcomix/webp_dialog.py:412
 #, python-format
 msgid "%d book stored without its damaged files"
 msgid_plural "%d books stored without their damaged files"
 msgstr[0] "%d 本書已儲存，不含其損壞的檔案"
 
-#: mcomix/webp_dialog.py:442
+#: mcomix/webp_dialog.py:426
+#, python-format
+msgid "%(count)d original moved to %(folder)s"
+msgid_plural "%(count)d originals moved to %(folder)s"
+msgstr[0] "已將 %(count)d 本原本的書移到 %(folder)s"
+
+#: mcomix/webp_dialog.py:464
 #, python-format
 msgid "About %d minute left"
 msgid_plural "About %d minutes left"
 msgstr[0] "大約還剩 %d 分鐘"
 
-#: mcomix/webp_dialog.py:473 mcomix/webp_dialog.py:527
+#: mcomix/webp_dialog.py:497 mcomix/webp_dialog.py:554
 #, python-format
 msgid "Could not be written: %s"
 msgstr "無法寫入：%s"
 
-#: mcomix/webp_dialog.py:491
+#: mcomix/webp_dialog.py:515
 msgid "_Save Log…"
 msgstr "儲存記錄(_S)…"
 
-#: mcomix/webp_dialog.py:496
+#: mcomix/webp_dialog.py:520
 msgid "Select Books with _Errors"
 msgstr "選取有錯誤的書籍(_E)"
 
-#: mcomix/webp_dialog.py:542
+#: mcomix/webp_dialog.py:569
 msgid "Save the log as"
 msgstr "記錄另存為"
 
@@ -4304,6 +4335,9 @@ msgstr "含子目錄"
 #: mcomix/library/watchlist.py:85
 msgid "Automatically scan for new books when library is _opened"
 msgstr "書庫開啟時自動搜尋新書(_O)"
+
+#~ msgid "the trash takes no files from its folder"
+#~ msgstr "垃圾桶不接受其自身資料夾中的檔案"
 
 #~ msgid ""
 #~ "Each book is written again as a ZIP, with every file in it as it was: "

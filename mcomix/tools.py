@@ -3,6 +3,7 @@
 import bisect
 import contextlib
 import ctypes
+import errno
 import functools
 import gc
 import itertools
@@ -14,7 +15,9 @@ import shutil
 import stat
 import sys
 import tempfile
+import time
 import types
+import urllib.parse
 from collections.abc import Collection, Iterable, Iterator, Mapping, Sequence
 from typing import Any, IO, Protocol, TypeVar
 
@@ -265,11 +268,12 @@ def trash_refuses(path: str) -> bool:
     any other to a trash at the top of its own mount, unless it counts
     that mount as internal to the system: a tmpfs, the root file system,
     and every mount whose root is not "/", which takes in a folder
-    bind-mounted from another partition.  That is GLib's own rule
-    (g_local_file_trash()), read here through the same calls.  A refusal
-    it does not foresee, such as a mount whose trash folder cannot be
-    made, still raises from move_to_trash(); where the rule cannot be
-    read - on Windows, or a GLib older than 2.80 - nothing is foreseen.
+    bind-mounted from another partition.  It refuses too where the trash
+    of the mount is not there and cannot be made.  That is GLib's own
+    rule (g_local_file_trash()), read here through the same calls.  A
+    refusal it does not foresee still raises from move_to_trash(); where
+    the rule cannot be read - on Windows, or a GLib older than 2.80 -
+    nothing is foreseen.
     """
     gio_unix = _gio_unix()
     if gio_unix is None:
@@ -278,14 +282,125 @@ def trash_refuses(path: str) -> bool:
         device = os.lstat(path).st_dev
         if device == os.stat(GLib.get_home_dir()).st_dev:
             return False
-        # The top of the mount: the last folder up on the same device.
-        top = os.path.dirname(os.path.abspath(path))
-        while (parent := os.path.dirname(top)) != top \
-                and os.lstat(parent).st_dev == device:
-            top = parent
+        top = _folders_up_the_mount(path)[-1]
     except OSError:
         return False
-    return _mount_has_no_trash(gio_unix, top)
+    return _mount_has_no_trash(gio_unix, top) or not _can_hold_a_trash(top)
+
+
+def _folders_up_the_mount(path: str) -> list[str]:
+    """The folder of the file at <path> and those above it on the same
+    device, the last of them the top of its mount."""
+    folder = os.path.dirname(os.path.abspath(path))
+    device = os.lstat(folder).st_dev
+    folders = [folder]
+    while (parent := os.path.dirname(folders[-1])) != folders[-1] \
+            and os.lstat(parent).st_dev == device:
+        folders.append(parent)
+    return folders
+
+
+def _trash_of(folder: str) -> str:
+    """The folder in <folder> that is this user's trash there."""
+    if sys.platform == 'win32':
+        raise NotImplementedError('Windows keeps the recycle bin itself')
+    return os.path.join(folder, '.Trash-%d' % os.getuid())
+
+
+def _is_own_folder(path: str) -> bool:
+    """Whether a folder, and no symbolic link to one, is at <path>, and
+    is this user's to write in."""
+    if sys.platform == 'win32':
+        raise NotImplementedError('Windows keeps the recycle bin itself')
+    try:
+        status = os.lstat(path)
+    except OSError:
+        return False
+    return (stat.S_ISDIR(status.st_mode) and status.st_uid == os.getuid()
+            and os.access(path, os.W_OK | os.X_OK))
+
+
+def _can_hold_a_trash(folder: str) -> bool:
+    """Whether this user's trash is in <folder>, or could be made there.
+
+    It is .Trash-<uid>, or .Trash/<uid> where the system's keeper made a
+    .Trash for every user, with the sticky bit set."""
+    if sys.platform == 'win32':
+        raise NotImplementedError('Windows keeps the recycle bin itself')
+    shared = os.path.join(folder, '.Trash')
+    try:
+        mode = os.lstat(shared).st_mode
+    except OSError:
+        mode = 0
+    if stat.S_ISDIR(mode) and mode & stat.S_ISVTX:
+        own = os.path.join(shared, str(os.getuid()))
+        if _is_own_folder(own) if os.path.lexists(own) \
+                else os.access(shared, os.W_OK | os.X_OK):
+            return True
+    own = _trash_of(folder)
+    if os.path.lexists(own):
+        return _is_own_folder(own)
+    return os.access(folder, os.W_OK | os.X_OK)
+
+
+def made_trash(path: str) -> "str | None":
+    """The trash folder move_to_made_trash() would move the file at
+    <path> to: .Trash-<uid> in the highest folder of its mount that can
+    hold one.  None where there is none, and on Windows.  Nothing is
+    made yet."""
+    if sys.platform == 'win32':
+        return None
+    try:
+        folders = _folders_up_the_mount(path)
+    except OSError:
+        return None
+    for folder in reversed(folders):
+        trash = _trash_of(folder)
+        if _is_own_folder(trash) if os.path.lexists(trash) \
+                else os.access(folder, os.W_OK | os.X_OK):
+            return trash
+    return None
+
+
+def move_to_made_trash(path: str) -> str:
+    """Move the file at <path> to a trash folder of MComix's making, for
+    a file move_to_trash() is refused; the folder is answered.
+
+    It is laid out as freedesktop.org's trash specification has it, the
+    file in files/ and where it came from in info/, so that a program
+    that looks there (KDE's trash, trash-cli) can put it back.  Raises
+    OSError, with the file where it was, where it cannot be moved.
+    """
+    trash = made_trash(path)
+    if trash is None:
+        raise OSError(errno.EACCES, os.strerror(errno.EACCES), path)
+    files, infos = (os.path.join(trash, name) for name in ('files', 'info'))
+    for folder in (trash, files, infos):
+        os.makedirs(folder, mode=0o700, exist_ok=True)
+    original = os.path.relpath(os.path.abspath(path), os.path.dirname(trash))
+    lines = ('[Trash Info]\nPath=%s\nDeletionDate=%s\n' % (
+        urllib.parse.quote(os.fsencode(original)),
+        time.strftime('%Y-%m-%dT%H:%M:%S'))).encode('ascii')
+    stem, extension = os.path.splitext(os.path.basename(path))
+    for number in itertools.count(1):
+        name = stem + (' (%d)' % number if number > 1 else '') + extension
+        info = os.path.join(infos, name + '.trashinfo')
+        held = os.path.join(files, name)
+        if os.path.lexists(held):
+            continue
+        try:
+            # What claims the name, as the specification has it.
+            with open(info, 'xb') as handle:
+                handle.write(lines)
+        except FileExistsError:
+            continue
+        try:
+            os.rename(path, held)
+        except OSError:
+            os.remove(info)
+            raise
+        return trash
+    raise AssertionError('itertools.count() does not end')
 
 
 def _gio_unix() -> "types.ModuleType | None":

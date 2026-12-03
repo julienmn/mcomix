@@ -8,7 +8,9 @@ pages and of the books as they were, then reads the books
 about how much room each would save, each ticked.  Only the books left
 ticked are written, by "Shrink", with the progress, Stop and summary of
 the lossless command (webp_dialog.write()); each goes to the trash as
-it was.
+it was.  Where the trash would refuse some of the books, which is found
+before any is read, the window asks at its start what becomes of those
+(webp_books.Refused).
 
 The books are read one at a time on a thread of their own.  Stop, or
 closing the window, ends the reading; what was found so far is listed.
@@ -25,6 +27,7 @@ from mcomix import i18n
 from mcomix import log
 from mcomix import message_dialog
 from mcomix import page_shrink
+from mcomix import tools
 from mcomix import webp_books
 from mcomix import webp_dialog
 from mcomix import widgets
@@ -82,12 +85,17 @@ class ShrinkDialog(Dialog):
         self._index = 0
         self._fraction = 0.0
         self._thread: threading.Thread | None = None
+        #: The books not read, the trash refusing them.
+        self._left_out: frozenset[str] = frozenset()
         self._tick = 0
         #: The books with pages over the limit, as the reading found
         #: each, in the order they were given.
         self.found: list[tuple[str, webp_books.Surveyed]] = []
         #: The books left out of the list, by why.
         self._left: dict[str, list[str]] = {}
+        #: The books the trash would refuse as they were, found before
+        #: any is read.
+        self.refused = _refused_by_the_trash(self._books)
         #: The tick of each book listed, by its path.
         self.ticks: dict[str, Gtk.CheckButton] = {}
         #: Whether the reading is over and what it found listed.
@@ -131,6 +139,12 @@ class ShrinkDialog(Dialog):
         self._lossless.set_label(
             _('Also make the other pages smaller without loss'))
         self._repack = webp_dialog.repack_tick()
+        self._originals = self._text()
+        #: What becomes of the originals the trash would refuse, by the
+        #: button that picks it; never kept for the next time.
+        self.choices: dict[webp_books.Refused, Gtk.CheckButton] = {}
+        if self.refused:
+            self._offer_choices()
         self._book = Gtk.Label(xalign=0, max_width_chars=_CHARACTERS,
                                visible=False)
         self._book.set_ellipsize(Pango.EllipsizeMode.MIDDLE)
@@ -143,7 +157,8 @@ class ShrinkDialog(Dialog):
             propagate_natural_height=True, max_content_height=_LIST_HEIGHT,
             visible=False)
         self._scrolled.set_child(self._list)
-        for widget in (warning, self._grid, self._lossless, self._repack,
+        for widget in (warning, self._originals, *self.choices.values(),
+                       self._grid, self._lossless, self._repack,
                        self._book, self._bar,
                        self._status, self._scrolled):
             box.append(widget)
@@ -162,6 +177,43 @@ class ShrinkDialog(Dialog):
         return Gtk.Label(xalign=0, wrap=True,
                          wrap_mode=Pango.WrapMode.WORD_CHAR,
                          max_width_chars=_CHARACTERS)
+
+    def _offer_choices(self) -> None:
+        """Say that the trash would refuse some of the books, and offer
+        what to do with those as they were: for this run only, beginning
+        with what can be put back."""
+        count = len(self.refused)
+        self._originals.set_text(i18n.get_translation().ngettext(
+            'There is no trash for %d of these books.',
+            'There is no trash for %d of these books.', count) % count)
+        trashes = dict.fromkeys(
+            trash for trash in map(tools.made_trash,
+                                   map(tools.replaced_path, self.refused))
+            if trash is not None)
+        offered = [(webp_books.Refused.KEEP,
+                    _('Move the originals to a trash folder MComix makes'))] \
+            if trashes else []
+        offered += [(webp_books.Refused.LEAVE,
+                     _('Do not shrink these books')),
+                    (webp_books.Refused.DELETE,
+                     _('Delete the originals permanently'))]
+        first = None
+        for choice, label in offered:
+            button = Gtk.CheckButton(label=label, active=first is None)
+            button.set_group(first)
+            first = first or button
+            self.choices[choice] = button
+        if trashes:
+            self.choices[webp_books.Refused.KEEP].set_tooltip_text(
+                '\n'.join(map(i18n.to_display_string, trashes)))
+
+    @property
+    def choice(self) -> webp_books.Refused:
+        """What becomes of the originals the trash would refuse."""
+        for choice, button in self.choices.items():
+            if button.get_active():
+                return choice
+        return webp_books.Refused.LEAVE
 
     @property
     def shrink(self) -> page_shrink.Shrink:
@@ -186,7 +238,10 @@ class ShrinkDialog(Dialog):
         prefs['shrink page height'] = shrink.limit
         prefs['shrink page quality'] = shrink.quality
         prefs['shrink least share'] = self._least.get_value_as_int()
-        self._grid.set_sensitive(False)
+        self._left_out = frozenset(
+            self.refused if self.choice is webp_books.Refused.LEAVE else ())
+        for widget in (self._grid, *self.choices.values()):
+            widget.set_sensitive(False)
         find = self.get_widget_for_response(_FIND)
         if find is not None:
             find.set_visible(False)
@@ -214,6 +269,8 @@ class ShrinkDialog(Dialog):
             self._index, self._fraction = index, 0.0
             outcome: "webp_books.Surveyed | str"
             try:
+                if path in self._left_out:
+                    raise webp_books.Skipped(webp_books.no_trash())
                 open_book = self._open_book()
                 if open_book is not None and \
                         os.path.abspath(open_book) == os.path.abspath(path):
@@ -312,6 +369,12 @@ class ShrinkDialog(Dialog):
         read = len(self.found) + sum(map(len, self._left.values()))
         if read < len(self._books):
             lines.append(webp_dialog.stopped_line(len(self._books) - read))
+        deleted = len(self.deleted())
+        if deleted:
+            lines.append(ngettext(
+                '%d original will be deleted permanently',
+                '%d originals will be deleted permanently',
+                deleted) % deleted)
         self._status.set_text('\n'.join(lines))
         self.set_response_sensitive(Response.OK, bool(self.ticked()))
 
@@ -320,6 +383,13 @@ class ShrinkDialog(Dialog):
         return [path for path, _surveyed in self.found
                 if self.ticks[path].get_active()]
 
+    def deleted(self) -> list[str]:
+        """Those of the books ticked whose originals are deleted for good,
+        the trash refusing them."""
+        if self.choice is not webp_books.Refused.DELETE:
+            return []
+        return [path for path in self.ticked() if path in self.refused]
+
     def _write(self) -> None:
         """Shrink the books left ticked, in a window of their own; first
         asking, where the disk has no room to keep the books as they were
@@ -327,7 +397,10 @@ class ShrinkDialog(Dialog):
         books = self.ticked()
         if not books:
             return
-        short = self._short_of_room(books)
+        # What is deleted takes no room beside the book shrunk.
+        deleted = frozenset(self.deleted())
+        short = self._short_of_room(
+            [path for path in books if path not in deleted])
         if short is None:
             self._shrink_books(books, trash=True)
             return
@@ -378,9 +451,26 @@ class ShrinkDialog(Dialog):
         shrink = self.shrink
         lossless = self._lossless.get_active()
         repack = self._repack.get_active()
+        choice = self.choice
         self.destroy()
         webp_dialog.write(self._parent, books, self._open_book,
                           self._written, lambda: None, self._select, shrink,
-                          trash=trash, lossless=lossless, repack=repack)
+                          trash=trash, lossless=lossless, repack=repack,
+                          refused=choice)
+
+
+def _refused_by_the_trash(books: Sequence[str]) -> frozenset[str]:
+    """Those of <books> the trash would refuse, asked once for each
+    folder they are in."""
+    answers: dict[str, bool] = {}
+    refused = set()
+    for path in books:
+        book = tools.replaced_path(path)
+        folder = os.path.dirname(book)
+        if folder not in answers:
+            answers[folder] = tools.trash_refuses(book)
+        if answers[folder]:
+            refused.add(path)
+    return frozenset(refused)
 
 # vim: expandtab:sw=4:ts=4

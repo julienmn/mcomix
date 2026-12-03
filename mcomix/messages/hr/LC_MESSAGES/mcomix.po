@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-11-30 19:13+0100\n"
+"POT-Creation-Date: 2026-12-03 16:10+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -100,7 +100,7 @@ msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! Nije moguće spremiti %(file)s u %(directory)s: %(error)s"
 
 #: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1367
-#: mcomix/webp_dialog.py:562
+#: mcomix/webp_dialog.py:589
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Nije moguće spremiti „%(file)s” u „%(directory)s”"
@@ -124,8 +124,8 @@ msgstr "_Ne"
 #: mcomix/file_chooser_base_dialog.py:242
 #: mcomix/file_chooser_library_dialog.py:42 mcomix/message_dialog.py:26
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
-#: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:152
-#: mcomix/shrink_dialog.py:289 mcomix/shrink_dialog.py:345
+#: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:167
+#: mcomix/shrink_dialog.py:346 mcomix/shrink_dialog.py:418
 #: mcomix/webp_dialog.py:137 mcomix/library/duplicates_dialog.py:279
 msgid "_Cancel"
 msgstr "O_dustani"
@@ -186,8 +186,8 @@ msgstr "_Ukloni"
 # File: src/ui.py, line: 48
 #: mcomix/bookmark_dialog.py:34 mcomix/comment_dialog.py:29
 #: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:105
-#: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:290
-#: mcomix/webp_dialog.py:488 mcomix/library/book_check_dialog.py:180
+#: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:347
+#: mcomix/webp_dialog.py:512 mcomix/library/book_check_dialog.py:180
 #: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:388
 #: mcomix/library/watchlist.py:41
 msgid "_Close"
@@ -365,7 +365,7 @@ msgstr "Datoteke s komentarima"
 #
 # File: src/library.py, line: 271
 #: mcomix/edit_dialog.py:328 mcomix/file_actions.py:1029
-#: mcomix/webp_dialog.py:328
+#: mcomix/webp_dialog.py:335
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Nije moguće spremiti arhivu %(archivefile)s: %(error)s"
@@ -3058,11 +3058,11 @@ msgstr "Na sustavu nije pronađena nijedna inačica Python Imaging Libraryja."
 msgid "Writing \"%s\""
 msgstr "Zapisivanje „%s“"
 
-#: mcomix/shrink_dialog.py:71
+#: mcomix/shrink_dialog.py:74
 msgid "Shrink oversized pages"
 msgstr "Smanji prevelike stranice"
 
-#: mcomix/shrink_dialog.py:104
+#: mcomix/shrink_dialog.py:112
 msgid ""
 "Each page taller than the limit is made as high as the limit and stored as a "
 "WebP at the quality set here. Such pages lose detail. A long strip, far "
@@ -3074,42 +3074,62 @@ msgstr ""
 "Duga traka, mnogo viša nego šira, procjenjuje se samo po širini. Svaka "
 "zapisana knjiga ide u smeće kakva je bila, odakle se može vratiti."
 
-#: mcomix/shrink_dialog.py:120
+#: mcomix/shrink_dialog.py:128
 msgid "Page _height limit, in pixels:"
 msgstr "Ograničenje _visine stranice, u pikselima:"
 
 #
 # File: src/preferences.py, line: 143
-#: mcomix/shrink_dialog.py:121
+#: mcomix/shrink_dialog.py:129
 msgid "WebP _quality:"
 msgstr "_Kvaliteta WebP-a:"
 
-#: mcomix/shrink_dialog.py:122
+#: mcomix/shrink_dialog.py:130
 msgid "_Least saving to tick a book, in percent:"
 msgstr "Najmanja _ušteda za označavanje knjige, u postocima:"
 
-#: mcomix/shrink_dialog.py:132
+#: mcomix/shrink_dialog.py:140
 msgid "Also make the other pages smaller without loss"
 msgstr "Također smanji ostale stranice bez gubitka"
 
 #
 # File: src/library.py, line: 910
-#: mcomix/shrink_dialog.py:153
+#: mcomix/shrink_dialog.py:168
 msgid "_Find Books"
 msgstr "_Pronađi knjige"
 
-#: mcomix/shrink_dialog.py:193 mcomix/webp_dialog.py:262
+#: mcomix/shrink_dialog.py:187
+#, python-format
+msgid "There is no trash for %d of these books."
+msgid_plural "There is no trash for %d of these books."
+msgstr[0] "Za %d od ovih knjiga nema smeća."
+msgstr[1] "Za %d od ovih knjiga nema smeća."
+msgstr[2] "Za %d od ovih knjiga nema smeća."
+
+#: mcomix/shrink_dialog.py:194
+msgid "Move the originals to a trash folder MComix makes"
+msgstr "Premjesti izvornike u smeće koje izrađuje MComix"
+
+#: mcomix/shrink_dialog.py:197
+msgid "Do not shrink these books"
+msgstr "Ne smanjuj ove knjige"
+
+#: mcomix/shrink_dialog.py:199
+msgid "Delete the originals permanently"
+msgstr "Obriši izvornike trajno"
+
+#: mcomix/shrink_dialog.py:248 mcomix/webp_dialog.py:268
 #: mcomix/library/add_progress_dialog.py:57
 #: mcomix/library/book_check_dialog.py:65
 #: mcomix/library/duplicates_dialog.py:148
 msgid "_Stop"
 msgstr "_Zaustavi"
 
-#: mcomix/shrink_dialog.py:220 mcomix/webp_dialog.py:313
+#: mcomix/shrink_dialog.py:277 mcomix/webp_dialog.py:319
 msgid "open in the main window"
 msgstr "otvoreno u glavnom prozoru"
 
-#: mcomix/shrink_dialog.py:268
+#: mcomix/shrink_dialog.py:325
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -3126,7 +3146,7 @@ msgstr[2] ""
 "%(book)s: %(pages)d stranica iznad ograničenja, oko %(size)s (%(share)d%%) "
 "manje"
 
-#: mcomix/shrink_dialog.py:279
+#: mcomix/shrink_dialog.py:336
 msgid ""
 "Shrinking it saves a smaller share of the book than the least set for a book "
 "to be ticked."
@@ -3134,11 +3154,11 @@ msgstr ""
 "Smanjivanje štedi manji dio knjige od najmanjeg postavljenog za označavanje "
 "knjige."
 
-#: mcomix/shrink_dialog.py:293
+#: mcomix/shrink_dialog.py:350
 msgid "_Shrink"
 msgstr "_Smanji"
 
-#: mcomix/shrink_dialog.py:305
+#: mcomix/shrink_dialog.py:362
 #, python-format
 msgid "%(count)d book has pages over the limit, about %(size)s to save"
 msgid_plural ""
@@ -3150,11 +3170,19 @@ msgstr[1] ""
 msgstr[2] ""
 "%(count)d knjiga ima stranice iznad ograničenja, oko %(size)s uštede"
 
-#: mcomix/shrink_dialog.py:337
+#: mcomix/shrink_dialog.py:375
+#, python-format
+msgid "%d original will be deleted permanently"
+msgid_plural "%d originals will be deleted permanently"
+msgstr[0] "%d izvornik bit će trajno obrisan"
+msgstr[1] "%d izvornika bit će trajno obrisana"
+msgstr[2] "%d izvornika bit će trajno obrisano"
+
+#: mcomix/shrink_dialog.py:410
 msgid "Not enough room to keep the books as they were"
 msgstr "Nema dovoljno mjesta da se knjige zadrže kakve su bile"
 
-#: mcomix/shrink_dialog.py:338
+#: mcomix/shrink_dialog.py:411
 #, python-format
 msgid ""
 "The books shrunk take about %(needed)s on the disk, which has %(free)s free: "
@@ -3167,7 +3195,7 @@ msgstr ""
 "se ono ne isprazni. Trajno brisanje oslobađa njihov prostor kako se svaka "
 "knjiga zapiše."
 
-#: mcomix/shrink_dialog.py:346
+#: mcomix/shrink_dialog.py:419
 msgid "_Delete Originals Permanently"
 msgstr "_Obriši izvornike trajno"
 
@@ -3988,89 +4016,90 @@ msgstr "Nije moguće otvoriti priručnik: %s"
 
 #. TRANSLATORS: Why a book was left as it was, after "3 books left as
 #. they were: ". So are the others here and "open in the main window".
-#: mcomix/webp_books.py:137
+#: mcomix/webp_books.py:155
 msgid "split into volumes"
 msgstr "podijeljeno u sveske"
 
-#: mcomix/webp_books.py:140 mcomix/library/book_check.py:34
+#: mcomix/webp_books.py:158 mcomix/library/book_check.py:34
 msgid "damaged, or not an archive"
 msgstr "oštećeno ili nije arhiva"
 
 #. TRANSLATORS: Why a book was left as it was, as the others;
 #. %s is a format, such as "PDF document".
-#: mcomix/webp_books.py:146
+#: mcomix/webp_books.py:164
 #, python-format
 msgid "not an archive of picture files: %s"
 msgstr "nije arhiva slikovnih datoteka: %s"
 
-#: mcomix/webp_books.py:151
+#: mcomix/webp_books.py:169
 #, python-format
 msgid "a format MComix does not write: %s"
 msgstr "format koji MComix ne zapisuje: %s"
 
-#: mcomix/webp_books.py:155
+#: mcomix/webp_books.py:173
 #, python-format
 msgid "the %s program that writes the format is not installed"
 msgstr "program %s koji zapisuje taj format nije instaliran"
 
-#: mcomix/webp_books.py:159 mcomix/library/book_check.py:36
+#: mcomix/webp_books.py:177 mcomix/library/book_check.py:36
 msgid "nothing installed here reads the format"
 msgstr "ovdje nije instalirano ništa što čita taj format"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:180 mcomix/webp_books.py:187 mcomix/webp_books.py:275
+#: mcomix/webp_books.py:198 mcomix/webp_books.py:205 mcomix/webp_books.py:302
 msgid "no page over the limit"
 msgstr "nijedna stranica iznad ograničenja"
 
-#: mcomix/webp_books.py:263
-msgid "the trash takes no files from its folder"
-msgstr "smeće ne prima datoteke iz svoje mape"
-
-#: mcomix/webp_books.py:276
+#: mcomix/webp_books.py:303
 msgid "no pages"
 msgstr "nema stranica"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:285
+#: mcomix/webp_books.py:312
 msgid "a file in it could not be read, and would be lost"
 msgstr "jedna datoteka u njoj ne može se pročitati i izgubila bi se"
 
-#: mcomix/webp_books.py:317
+#: mcomix/webp_books.py:344
 msgid "no page made smaller"
 msgstr "nijedna stranica nije smanjena"
 
 #. TRANSLATORS: Why a book was left as it was, as the others; %s is
 #. a file name, such as "Book.cbz".
-#: mcomix/webp_books.py:336 mcomix/webp_books.py:403 mcomix/webp_books.py:433
+#: mcomix/webp_books.py:362 mcomix/webp_books.py:441 mcomix/webp_books.py:471
 #, python-format
 msgid "%s is there already"
 msgstr "%s već postoji"
 
-#: mcomix/webp_books.py:341
+#: mcomix/webp_books.py:369
 #, python-format
 msgid "the trash refused it: %s"
 msgstr "smeće ju je odbilo: %s"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:399
+#: mcomix/webp_books.py:408
+msgid "there is no trash for it"
+msgstr "za nju nema smeća"
+
+#. TRANSLATORS: Why a book was left as it was, as the others.
+#: mcomix/webp_books.py:437
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "simbolička poveznica, koja više ne bi vodila do nje"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:427
+#: mcomix/webp_books.py:465
 msgid "a ZIP already, no smaller packed again"
 msgstr "već je ZIP, ponovno pakiran nije manji"
 
-#: mcomix/webp_books.py:504 mcomix/webp_books.py:533 mcomix/webp_books.py:539
-#: mcomix/webp_books.py:559 mcomix/library/book_check.py:38
+#: mcomix/webp_books.py:542 mcomix/webp_books.py:571 mcomix/webp_books.py:577
+#: mcomix/webp_books.py:597 mcomix/library/book_check.py:38
 msgid "encrypted"
 msgstr "šifrirano"
 
-#: mcomix/webp_books.py:506
+#: mcomix/webp_books.py:544
 msgid "archives inside"
 msgstr "sadrži druge arhive"
 
-#: mcomix/webp_books.py:514
+#: mcomix/webp_books.py:552
 msgid "no PNG, GIF or JPEG pages"
 msgstr "nema PNG, GIF ni JPEG stranica"
 
@@ -4134,7 +4163,7 @@ msgstr "Također smanji stranice bez gubitka"
 msgid "Also repack each book as a ZIP"
 msgstr "Također prepakiraj svaku knjigu kao ZIP"
 
-#: mcomix/webp_dialog.py:193
+#: mcomix/webp_dialog.py:196
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
 msgid_plural "%(count)d books left as they were: %(reason)s"
@@ -4142,7 +4171,7 @@ msgstr[0] "%(count)d knjiga ostavljena nepromijenjena: %(reason)s"
 msgstr[1] "%(count)d knjige ostavljene nepromijenjene: %(reason)s"
 msgstr[2] "%(count)d knjiga ostavljeno nepromijenjeno: %(reason)s"
 
-#: mcomix/webp_dialog.py:206
+#: mcomix/webp_dialog.py:209
 #, python-format
 msgid "Stopped with %d book not yet looked at"
 msgid_plural "Stopped with %d books not yet looked at"
@@ -4150,19 +4179,19 @@ msgstr[0] "Zaustavljeno, %d knjiga još nije pregledana"
 msgstr[1] "Zaustavljeno, %d knjige još nisu pregledane"
 msgstr[2] "Zaustavljeno, %d knjiga još nije pregledano"
 
-#: mcomix/webp_dialog.py:227
+#: mcomix/webp_dialog.py:232
 msgid "Shrinking pages"
 msgstr "Smanjivanje velikih stranica"
 
-#: mcomix/webp_dialog.py:228
+#: mcomix/webp_dialog.py:233
 msgid "Repacking books as ZIP"
 msgstr "Ponovno pakiranje knjiga kao ZIP"
 
-#: mcomix/webp_dialog.py:229
+#: mcomix/webp_dialog.py:234
 msgid "Making pages smaller"
 msgstr "Smanjivanje stranica"
 
-#: mcomix/webp_dialog.py:369
+#: mcomix/webp_dialog.py:376
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
 "room until it is emptied."
@@ -4170,11 +4199,11 @@ msgstr ""
 "Disk je pun. Knjige kakve su bile nalaze se u smeću, koje zauzima njihov "
 "prostor dok se ne isprazni."
 
-#: mcomix/webp_dialog.py:371
+#: mcomix/webp_dialog.py:378
 msgid "The disk is full."
 msgstr "Disk je pun."
 
-#: mcomix/webp_dialog.py:378
+#: mcomix/webp_dialog.py:385
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s larger"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
@@ -4182,7 +4211,7 @@ msgstr[0] "%(count)d knjiga pakirana kao ZIP, %(size)s veća"
 msgstr[1] "%(count)d knjige pakirane kao ZIP, %(size)s veće"
 msgstr[2] "%(count)d knjiga pakirano kao ZIP, %(size)s veće"
 
-#: mcomix/webp_dialog.py:384
+#: mcomix/webp_dialog.py:391
 #, python-format
 msgid "%(count)d book shrunk, %(size)s smaller"
 msgid_plural "%(count)d books shrunk, %(size)s smaller"
@@ -4190,7 +4219,7 @@ msgstr[0] "%(count)d knjiga smanjena, %(size)s manje"
 msgstr[1] "%(count)d knjige smanjene, %(size)s manje"
 msgstr[2] "%(count)d knjiga smanjeno, %(size)s manje"
 
-#: mcomix/webp_dialog.py:387
+#: mcomix/webp_dialog.py:394
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s smaller"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
@@ -4198,7 +4227,7 @@ msgstr[0] "%(count)d knjiga pakirana kao ZIP, %(size)s manja"
 msgstr[1] "%(count)d knjige pakirane kao ZIP, %(size)s manje"
 msgstr[2] "%(count)d knjiga pakirano kao ZIP, %(size)s manje"
 
-#: mcomix/webp_dialog.py:392
+#: mcomix/webp_dialog.py:399
 #, python-format
 msgid "%(count)d book stored with WebP pages, %(size)s smaller"
 msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
@@ -4206,7 +4235,7 @@ msgstr[0] "%(count)d knjiga spremljena s WebP stranicama, %(size)s manja"
 msgstr[1] "%(count)d knjige spremljene s WebP stranicama, %(size)s manje"
 msgstr[2] "%(count)d knjiga spremljeno s WebP stranicama, %(size)s manje"
 
-#: mcomix/webp_dialog.py:405
+#: mcomix/webp_dialog.py:412
 #, python-format
 msgid "%d book stored without its damaged files"
 msgid_plural "%d books stored without their damaged files"
@@ -4214,7 +4243,15 @@ msgstr[0] "%d knjiga spremljena bez svojih oštećenih datoteka"
 msgstr[1] "%d knjige spremljene bez svojih oštećenih datoteka"
 msgstr[2] "%d knjiga spremljeno bez svojih oštećenih datoteka"
 
-#: mcomix/webp_dialog.py:442
+#: mcomix/webp_dialog.py:426
+#, python-format
+msgid "%(count)d original moved to %(folder)s"
+msgid_plural "%(count)d originals moved to %(folder)s"
+msgstr[0] "%(count)d izvornik premješten u %(folder)s"
+msgstr[1] "%(count)d izvornika premještena u %(folder)s"
+msgstr[2] "%(count)d izvornika premješteno u %(folder)s"
+
+#: mcomix/webp_dialog.py:464
 #, python-format
 msgid "About %d minute left"
 msgid_plural "About %d minutes left"
@@ -4222,20 +4259,20 @@ msgstr[0] "Preostala je otprilike %d minuta"
 msgstr[1] "Preostale su otprilike %d minute"
 msgstr[2] "Preostalo je otprilike %d minuta"
 
-#: mcomix/webp_dialog.py:473 mcomix/webp_dialog.py:527
+#: mcomix/webp_dialog.py:497 mcomix/webp_dialog.py:554
 #, python-format
 msgid "Could not be written: %s"
 msgstr "Nije bilo moguće zapisati: %s"
 
-#: mcomix/webp_dialog.py:491
+#: mcomix/webp_dialog.py:515
 msgid "_Save Log…"
 msgstr "_Spremi zapisnik…"
 
-#: mcomix/webp_dialog.py:496
+#: mcomix/webp_dialog.py:520
 msgid "Select Books with _Errors"
 msgstr "Odaberi knjige s _greškama"
 
-#: mcomix/webp_dialog.py:542
+#: mcomix/webp_dialog.py:569
 msgid "Save the log as"
 msgstr "Spremi zapisnik kao"
 
@@ -5020,6 +5057,9 @@ msgstr "S poddirektorijima"
 #: mcomix/library/watchlist.py:85
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
+
+#~ msgid "the trash takes no files from its folder"
+#~ msgstr "smeće ne prima datoteke iz svoje mape"
 
 #~ msgid ""
 #~ "Each book is written again as a ZIP, with every file in it as it was: "

@@ -176,15 +176,18 @@ def write(parent: Gtk.Window, books: list[str],
           select: "Callable[[list[str]], None] | None" = None,
           shrink: "page_shrink.Shrink | None" = None,
           trash: bool = True, lossless: bool = False,
-          repack: bool = False) -> None:
+          repack: bool = False,
+          refused: webp_books.Refused = webp_books.Refused.LEAVE) -> None:
     """Write <books> again, showing how far it is, as offer() does once
     the reader has said yes; with the pages over the limit of <shrink>
     shrunk, where it is given (mcomix.shrink_dialog), instead of made
     smaller without loss, and with <lossless> and <repack> the other
-    pages made smaller without loss and the book repacked as a ZIP too."""
+    pages made smaller without loss and the book repacked as a ZIP too.
+    <refused> is as webp_books.convert() takes it."""
     _ProgressDialog(parent, books, open_book, written, finished, select,
                     shrink, repack=repack, trash=trash,
-                    lossless=lossless if shrink is not None else None)
+                    lossless=lossless if shrink is not None else None,
+                    refused=refused)
 
 
 def left_line(reason: str, count: int) -> str:
@@ -223,7 +226,9 @@ class _ProgressDialog(Dialog):
                  repack: bool = False,
                  without_damaged: bool = False,
                  trash: bool = True,
-                 lossless: "bool | None" = None) -> None:
+                 lossless: "bool | None" = None,
+                 refused: webp_books.Refused = webp_books.Refused.LEAVE
+                 ) -> None:
         super().__init__(title=_('Shrinking pages') if shrink is not None
                          else _('Repacking books as ZIP') if repack
                          else _('Making pages smaller'),
@@ -234,6 +239,7 @@ class _ProgressDialog(Dialog):
         self._lossless = lossless
         self._without_damaged = without_damaged
         self._trash = trash
+        self._refused = refused
         self._books = books
         self._open_book = open_book
         self._written = written
@@ -315,7 +321,8 @@ class _ProgressDialog(Dialog):
                                              self._progress, self._shrink,
                                              self._repack,
                                              self._without_damaged,
-                                             self._trash, self._lossless)
+                                             self._trash, self._lossless,
+                                             self._refused)
             except archive_packer.Cancelled:
                 break
             except webp_books.Skipped as reason:
@@ -405,6 +412,21 @@ class _ProgressDialog(Dialog):
             '%d book stored without its damaged files',
             '%d books stored without their damaged files', count) % count
 
+    def _kept(self) -> dict[str, list[str]]:
+        """The books whose originals were moved to a trash folder MComix
+        made, by that folder."""
+        kept: dict[str, list[str]] = {}
+        for path, converted in self._stored:
+            if converted.kept_in is not None:
+                kept.setdefault(converted.kept_in, []).append(path)
+        return kept
+
+    def _kept_line(self, folder: str, count: int) -> str:
+        return i18n.get_translation().ngettext(
+            '%(count)d original moved to %(folder)s',
+            '%(count)d originals moved to %(folder)s', count) % {
+                'count': count, 'folder': i18n.to_display_string(folder)}
+
     def faulty(self) -> list[str]:
         """The books found at fault, in the order they were given: those
         that could not be written, those written without their damaged
@@ -465,6 +487,8 @@ class _ProgressDialog(Dialog):
         damaged = self._damaged()
         if damaged:
             lines.append(self._damaged_line(len(damaged)))
+        for folder, paths in self._kept().items():
+            lines.append(self._kept_line(folder, len(paths)))
         for reason, paths in self._left_by_reason():
             lines.append(left_line(reason, len(paths)))
         # One to a line: joined, a few long names made one line wider
@@ -520,6 +544,9 @@ class _ProgressDialog(Dialog):
                     '    - %s: %s' % (i18n.to_display_string(name), why)
                     for name, why in converted.left_out.items())
             sections.append(section)
+        for folder, paths in self._kept().items():
+            sections.append([self._kept_line(folder, len(paths))]
+                            + [book(path) for path in paths])
         for reason, paths in self._left_by_reason():
             sections.append([left_line(reason, len(paths))]
                             + [book(path) for path in paths])

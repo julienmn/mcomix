@@ -4,6 +4,7 @@ import ntpath
 import os
 import random
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -594,10 +595,43 @@ class TestTrashRefuses(unittest.TestCase):
         self.assertTrue(self._refuses(glib))
         glib.mount_entry_at.assert_called_once_with(self._mount_top())
 
-    def test_any_other_mount_keeps_a_trash_of_its_own(self):
+    def _refuses_where_the_mount_ends_here(self):
+        """Ask with the file's folder as the top of a mount that GLib
+        keeps a trash on."""
         entry = self._entry()
         entry.is_system_internal.return_value = False
-        self.assertFalse(self._refuses(self._glib(entry)))
+        with unittest.mock.patch.object(tools, '_folders_up_the_mount',
+                                        return_value=[self.folder]):
+            return self._refuses(self._glib(entry))
+
+    def test_any_other_mount_keeps_a_trash_of_its_own(self):
+        self.assertFalse(self._refuses_where_the_mount_ends_here())
+
+    def test_a_mount_whose_trash_is_taken_has_none(self):
+        """By a file of its name; GLib tried to make a folder there and
+        refused only then."""
+        trash = os.path.join(self.folder, '.Trash-%d' % os.getuid())
+        open(trash, 'wb').close()
+        self.assertTrue(self._refuses_where_the_mount_ends_here())
+        os.remove(trash)
+        os.mkdir(trash)
+        self.assertFalse(self._refuses_where_the_mount_ends_here())
+
+    def test_a_mount_that_cannot_be_written_to_has_none(self):
+        with unittest.mock.patch.object(tools.os, 'access',
+                                        return_value=False):
+            self.assertTrue(self._refuses_where_the_mount_ends_here())
+
+    def test_a_trash_for_every_user_will_do(self):
+        shared = os.path.join(self.folder, '.Trash')
+        os.mkdir(shared)
+        own = os.path.join(shared, str(os.getuid()))
+        os.mkdir(own)
+        taken = os.path.join(self.folder, '.Trash-%d' % os.getuid())
+        open(taken, 'wb').close()
+        self.assertTrue(self._refuses_where_the_mount_ends_here())
+        os.chmod(shared, 0o1777)
+        self.assertFalse(self._refuses_where_the_mount_ends_here())
 
     def test_a_mount_glib_does_not_know_has_no_trash(self):
         self.assertTrue(self._refuses(self._glib(None)))
@@ -628,6 +662,77 @@ class TestTrashRefuses(unittest.TestCase):
         with warnings.catch_warnings():
             warnings.simplefilter('error')
             self.assertIsInstance(tools._mount_has_no_trash(glib, '/'), bool)
+
+
+@unittest.skipIf(sys.platform == 'win32', 'Windows keeps a recycle bin')
+class TestMadeTrash(unittest.TestCase):
+
+    """A trash folder of MComix's making, where the trash refuses."""
+
+    def setUp(self):
+        self.top = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.top)
+        self.folder = os.path.join(self.top, 'a series')
+        os.mkdir(self.folder)
+        self.trash = os.path.join(self.top, '.Trash-%d' % os.getuid())
+        self.enterContext(unittest.mock.patch.object(
+            tools, '_folders_up_the_mount',
+            return_value=[self.folder, self.top]))
+
+    def _book(self, text=b'a book'):
+        path = os.path.join(self.folder, 'b\xfc 1.cbz')
+        with open(path, 'wb') as book:
+            book.write(text)
+        return path
+
+    def test_it_is_made_at_the_top_of_the_mount(self):
+        book = self._book()
+        self.assertEqual(self.trash, tools.made_trash(book))
+        self.assertFalse(os.path.exists(self.trash), 'made by asking')
+        self.assertEqual(self.trash, tools.move_to_made_trash(book))
+        self.assertFalse(os.path.exists(book))
+        self.assertEqual(0o700, stat.S_IMODE(os.stat(self.trash).st_mode))
+        with open(os.path.join(self.trash, 'info',
+                               'b\xfc 1.cbz.trashinfo')) as info:
+            self.assertRegex(info.read(), (
+                r'\A\[Trash Info\]\nPath=a%20series/b%C3%BC%201\.cbz\n'
+                r'DeletionDate=\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\n\Z'))
+
+    def test_a_name_taken_in_it_is_numbered(self):
+        for text in (b'first', b'second'):
+            tools.move_to_made_trash(self._book(text))
+        files = os.path.join(self.trash, 'files')
+        self.assertEqual(['b\xfc 1 (2).cbz', 'b\xfc 1.cbz'],
+                         sorted(os.listdir(files)))
+        with open(os.path.join(files, 'b\xfc 1.cbz'), 'rb') as book:
+            self.assertEqual(b'first', book.read())
+        self.assertEqual(2, len(os.listdir(os.path.join(self.trash, 'info'))))
+
+    def test_it_is_made_lower_down_where_the_top_cannot_hold_it(self):
+        # A link there leads somewhere else, whoever made it.
+        os.symlink(self.folder, self.trash)
+        book = self._book()
+        self.assertEqual(os.path.join(self.folder,
+                                      os.path.basename(self.trash)),
+                         tools.made_trash(book))
+
+    def test_nowhere_to_make_it_leaves_the_file(self):
+        book = self._book()
+        with unittest.mock.patch.object(tools.os, 'access',
+                                        return_value=False):
+            self.assertIsNone(tools.made_trash(book))
+            with self.assertRaises(OSError):
+                tools.move_to_made_trash(book)
+        self.assertTrue(os.path.exists(book))
+
+    def test_a_move_that_fails_leaves_nothing_behind(self):
+        book = self._book()
+        with unittest.mock.patch.object(tools.os, 'rename',
+                                        side_effect=OSError('refused')), \
+                self.assertRaises(OSError):
+            tools.move_to_made_trash(book)
+        self.assertTrue(os.path.exists(book))
+        self.assertEqual([], os.listdir(os.path.join(self.trash, 'info')))
 
 
 class TestRemoveTree(unittest.TestCase):

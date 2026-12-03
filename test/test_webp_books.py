@@ -581,8 +581,60 @@ class ShrinkTest(_BookTest):
             self.assertSkipped(self.book, 'the trash refused it: no trash')
         with unittest.mock.patch.object(tools, 'trash_refuses',
                                         return_value=True):
-            self.assertSkipped(self.book,
-                               'the trash takes no files from its folder')
+            self.assertSkipped(self.book, 'there is no trash for it')
+
+    def _refused(self, refused, trash_refuses=True, trash=True):
+        """The book shrunk where the trash takes nothing from its
+        folder, foreseen or not."""
+        with unittest.mock.patch.object(tools, 'trash_refuses',
+                                        return_value=trash_refuses), \
+                unittest.mock.patch.object(
+                    tools, 'move_to_trash',
+                    side_effect=GLib.Error('no trash')), \
+                unittest.mock.patch.object(
+                    tools, '_folders_up_the_mount',
+                    return_value=[self.directory]):
+            return webp_books.convert(self.book, self.stop,
+                                      shrink=self.SHRINK, trash=trash,
+                                      refused=refused)
+
+    @unittest.skipIf(sys.platform == 'win32', 'Windows keeps a recycle bin')
+    def test_a_book_the_trash_refuses_can_go_to_one_mcomix_makes(self):
+        for foreseen in (True, False):
+            with self.subTest(foreseen=foreseen):
+                with open(self.book, 'rb') as book:
+                    before = book.read()
+                converted = self._refused(webp_books.Refused.KEEP, foreseen)
+                trash = os.path.join(self.directory,
+                                     '.Trash-%d' % os.getuid())
+                self.assertEqual(trash, converted.kept_in)
+                with open(os.path.join(trash, 'files', 'book.cbz'),
+                          'rb') as book:
+                    self.assertEqual(before, book.read())
+                with zipfile.ZipFile(self.book) as book:
+                    self.assertIn('01.webp', book.namelist())
+                shutil.rmtree(trash)
+                self.zip_book(self.members)
+
+    def test_a_book_the_trash_refuses_can_be_deleted_instead(self):
+        converted = self._refused(webp_books.Refused.DELETE)
+        self.assertIsNone(converted.kept_in)
+        self.assertEqual(['book.cbz'], os.listdir(self.directory))
+        with zipfile.ZipFile(self.book) as book:
+            self.assertIn('01.webp', book.namelist())
+
+    def test_only_a_refusal_foreseen_deletes_a_book(self):
+        with self.assertRaises(webp_books.Skipped):
+            self._refused(webp_books.Refused.DELETE, trash_refuses=False)
+        with zipfile.ZipFile(self.book) as book:
+            self.assertIn('01.jpg', book.namelist())
+
+    def test_no_trash_to_make_leaves_the_book(self):
+        with unittest.mock.patch.object(tools, 'made_trash',
+                                        return_value=None), \
+                self.assertRaises(webp_books.Skipped) as raised:
+            self._refused(webp_books.Refused.KEEP)
+        self.assertEqual(webp_books.no_trash(), str(raised.exception))
 
     def test_the_new_book_is_kept_where_the_old_one_could_not_be_replaced(
             self):

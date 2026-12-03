@@ -14,6 +14,7 @@ from . import drawn_page, encoded, pump, visible_prompts, wait_for
 from .test_library_dialog import _LibraryWindowTest
 from mcomix import constants
 from mcomix import shrink_dialog
+from mcomix import tools
 from mcomix import webp_books
 from mcomix import webp_dialog
 from mcomix.dialog import Response
@@ -154,6 +155,75 @@ class ShrinkPagesTest(_LibraryWindowTest):
         self.assertIn('not yet looked at', text)
         self.assertIn('in the trash', text)
         self.assertIn('The disk is full', progress.log_text())
+
+    def _refused_asked(self, *paths, made='/mnt/.Trash-1'):
+        """The command given where the trash takes nothing from the
+        folder of <paths>, and <made> is the one MComix could make."""
+        self.enterContext(unittest.mock.patch.object(
+            tools, 'trash_refuses', return_value=True))
+        self.enterContext(unittest.mock.patch.object(
+            tools, 'made_trash', return_value=made))
+        return self._asked(*paths)
+
+    def _find(self, asked):
+        asked.response(shrink_dialog._FIND)
+        self.assertTrue(wait_for(lambda: asked.surveyed, seconds=20))
+        pump()
+
+    def test_nothing_is_asked_where_the_trash_takes_every_book(self):
+        asked = self._asked(self.large)
+        self.assertEqual({}, asked.choices)
+        self.assertEqual('', asked._originals.get_text())
+
+    def test_no_trash_is_said_before_any_book_is_read(self):
+        """It was found only once a book had been unpacked and shrunk."""
+        asked = self._refused_asked(self.large, self.small)
+        self.assertIn('There is no trash for 2 of these books.',
+                      asked._originals.get_text())
+        self.assertIs(webp_books.Refused.KEEP, asked.choice)
+        keep = asked.choices[webp_books.Refused.KEEP]
+        self.assertEqual('/mnt/.Trash-1', keep.get_tooltip_text())
+
+    def test_books_without_a_trash_can_be_left_out_unread(self):
+        asked = self._refused_asked(self.large)
+        asked.choices[webp_books.Refused.LEAVE].set_active(True)
+        with unittest.mock.patch.object(shrink_dialog.webp_books,
+                                        'survey') as survey:
+            self._find(asked)
+        survey.assert_not_called()
+        self.assertIn('there is no trash for it',
+                      asked._status.get_text())
+
+    def test_originals_without_a_trash_can_be_deleted(self):
+        asked = self._refused_asked(self.large)
+        asked.choices[webp_books.Refused.DELETE].set_active(True)
+        self._find(asked)
+        self.assertIn('1 original will be deleted permanently',
+                      asked._status.get_text())
+        # They take no room beside the book shrunk.
+        full = types.SimpleNamespace(
+            disk_usage=lambda folder: types.SimpleNamespace(free=1))
+        with unittest.mock.patch.object(shrink_dialog, 'shutil', full):
+            progress = self._written(asked)
+        self.assertTrue(progress._status.get_text().startswith(
+            '1 book shrunk'))
+        self.assertFalse(os.path.exists(self.trash_dir), 'trashed')
+
+    def test_originals_can_go_to_a_trash_mcomix_makes(self):
+        asked = self._refused_asked(self.large)
+        self._find(asked)
+        with unittest.mock.patch.object(
+                tools, 'move_to_made_trash',
+                side_effect=lambda path: os.remove(path) or '/mnt/.Trash-1'):
+            progress = self._written(asked)
+        line = '1 original moved to /mnt/.Trash-1'
+        self.assertIn(line, progress._status.get_text())
+        self.assertIn(line + '\n  ' + self.large, progress.log_text())
+
+    def test_no_trash_to_make_is_not_offered(self):
+        asked = self._refused_asked(self.large, made=None)
+        self.assertNotIn(webp_books.Refused.KEEP, asked.choices)
+        self.assertIs(webp_books.Refused.LEAVE, asked.choice)
 
     def _short_of_room(self):
         """Found and asked to shrink with no room on the disk; answer

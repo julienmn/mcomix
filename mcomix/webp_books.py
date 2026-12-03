@@ -24,6 +24,7 @@ page's name (file_actions.follow_pages()), on the main thread.
 """
 
 import contextlib
+import enum
 import os
 import tempfile
 import threading
@@ -79,6 +80,20 @@ class Skipped(Exception):
         self.damaged = damaged
 
 
+class Refused(enum.Enum):
+
+    """What becomes of a book as it was, once it is shrunk, where the
+    trash takes no files from its folder."""
+
+    #: The book is left as it was, and not shrunk.
+    LEAVE = enum.auto()
+    #: It is moved to a trash folder MComix makes
+    #: (tools.move_to_made_trash()).
+    KEEP = enum.auto()
+    #: It is deleted for good.
+    DELETE = enum.auto()
+
+
 @dataclass(frozen=True)
 class Converted:
 
@@ -97,6 +112,9 @@ class Converted:
     #: Where the book is now, where it was renamed: a book repacked as a
     #: ZIP from another format takes a name that says so.
     moved_to: "str | None" = None
+    #: The trash folder MComix made for the book as it was, where it was
+    #: moved to one.
+    kept_in: "str | None" = None
 
 
 def _ignore_progress(done: float) -> None:
@@ -223,7 +241,8 @@ def convert(path: str, stop: threading.Event,
             repack: bool = False,
             without_damaged: bool = False,
             trash: bool = True,
-            lossless: "bool | None" = None) -> Converted:
+            lossless: "bool | None" = None,
+            refused: Refused = Refused.LEAVE) -> Converted:
     """Store the PNG pages of the archive at <path> as lossless WebP;
     or, given <shrink>, the pages over its limit shrunk, the archive as
     it was going to the trash; or, with <repack>, the whole archive as a
@@ -241,7 +260,8 @@ def convert(path: str, stop: threading.Event,
     leaves the file out instead, names it in what is answered, and
     writes the rest of the book.  A shrink with <trash> false replaces
     the book as it was in place instead of moving it to the trash, for
-    a disk that has no room left to keep both.
+    a disk that has no room left to keep both; <refused> says what
+    becomes of it where the trash takes no files from its folder.
 
     <lossless> has the pages made smaller without loss as well, those a
     shrink leaves among them, before a repack; left None, it is true
@@ -257,10 +277,16 @@ def convert(path: str, stop: threading.Event,
     if lossless is None:
         lossless = shrink is None and not repack
     archive, archive_type, unwritable = _opened(path, repack)
+    book = tools.replaced_path(path)
+    make_trash = False
     try:
         becomes = _zip_target(path, archive_type) if repack else path
-        if shrink is not None and trash and tools.trash_refuses(path):
-            raise Skipped(_('the trash takes no files from its folder'))
+        if shrink is not None and trash and tools.trash_refuses(book):
+            make_trash = refused is Refused.KEEP \
+                and tools.made_trash(book) is not None
+            trash = refused is not Refused.DELETE
+            if trash and not make_trash:
+                raise Skipped(no_trash())
     except Skipped:
         archive.close()
         raise
@@ -268,6 +294,7 @@ def convert(path: str, stop: threading.Event,
     directory = tempfile.mkdtemp(prefix='mcomix-webp-book.',
                                  dir=archive_packer.working_folder())
     target = path
+    kept_in: str | None = None
     try:
         try:
             pages, others, left_out = _unpack(
@@ -329,17 +356,21 @@ def convert(path: str, stop: threading.Event,
                                            tools.replaced_path(path))
             target = path
         elif target != path:
-            book = tools.replaced_path(path)
             into = book if becomes == path else becomes
             if into != book and os.path.lexists(into):
                 # Made while the book was being written.
                 raise Skipped(_('%s is there already') % i18n.to_display_string(
                     os.path.basename(into)))
             try:
-                tools.move_to_trash(book)
+                if not make_trash:
+                    tools.move_to_trash(book)
             except GLib.Error as error:
-                raise Skipped(_('the trash refused it: %s')
-                              % error.message) from None
+                if refused is not Refused.KEEP:
+                    raise Skipped(_('the trash refused it: %s')
+                                  % error.message) from None
+                make_trash = True
+            if make_trash:
+                kept_in = tools.move_to_made_trash(book)
             # The book as it was is in the trash: the new one is all that
             # is left in its folder, kept where it was written if it
             # cannot take the book's name.
@@ -360,7 +391,8 @@ def convert(path: str, stop: threading.Event,
         return Converted({_member(page_files[file]): _member(name)
                           for file, name in written.items()},
                          before, os.stat(becomes).st_size, left_out,
-                         moved_to=becomes if becomes != path else None)
+                         moved_to=becomes if becomes != path else None,
+                         kept_in=kept_in)
     finally:
         tools.remove_tree(directory)
         if target != path:
@@ -368,6 +400,12 @@ def convert(path: str, stop: threading.Event,
             # place.
             with contextlib.suppress(FileNotFoundError):
                 tools.remove_file(target)
+
+
+def no_trash() -> str:
+    """Why a book the trash would refuse is left as it was."""
+    # TRANSLATORS: Why a book was left as it was, as the others.
+    return _('there is no trash for it')
 
 
 def can_repack(archive_type: "int | None") -> bool:
