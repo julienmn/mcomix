@@ -17,10 +17,12 @@ from sqlite3 import dbapi2
 
 import PIL.Image
 
-from . import (NORMAL_ZIP, copy_rar_set, get_testfile_path, mounted_at,
+from . import (_SESSION_TMPDIR, NORMAL_ZIP, copy_rar_set,
+               fresh_bookmarks_store, get_testfile_path, mounted_at,
                posix_byte_names, refuse_passwords, skip_unless_rar_reads)
 
 from mcomix import archive_tools
+from mcomix import bookmark_backend
 from mcomix import constants
 from mcomix import thumbnail_tools
 from mcomix import tools
@@ -60,6 +62,7 @@ class LibraryDatabaseTest(unittest.TestCase):
         'LIBRARY_COVERS_PATH': 'library_covers',
         'LIBRARY_COVERS_SIZED_PATH': 'cache/library_covers_sized',
         'THUMBNAIL_PATH': 'thumbnails',
+        'BOOKMARK_PICKLE_PATH': 'bookmarks.pickle',
     }
 
     def setUp(self):
@@ -69,6 +72,9 @@ class LibraryDatabaseTest(unittest.TestCase):
         for name, leaf in self.REDIRECTED_PATHS.items():
             setattr(constants, name, self.tmp_dir if leaf is None
                     else os.path.join(self.tmp_dir, leaf))
+        # The bookmarks are in a store of the process, which the library
+        # lists the books of.
+        fresh_bookmarks_store()
         #: The database the backend under test will open.
         self.db = constants.LIBRARY_DATABASE_PATH
 
@@ -206,6 +212,7 @@ class LibraryDatabaseTest(unittest.TestCase):
     def tearDown(self):
         for name, path in self._saved_paths.items():
             setattr(constants, name, path)
+        fresh_bookmarks_store()
         # The backend is a singleton, and a test that left one open
         # would hand it to the next one - pointed at a database that is
         # about to be removed.
@@ -247,11 +254,17 @@ class RedirectedPathsTest(LibraryDatabaseTest):
             self.assertTrue(path.startswith(self.tmp_dir),
                             '%s points at %s' % (name, path))
 
+    def test_the_paths_outside_a_test_are_the_sessions_own(self):
+        for name, path in self._saved_paths.items():
+            if name != 'THUMBNAIL_PATH' and 'COVERS_SIZED' not in name:
+                self.assertTrue(path.startswith(_SESSION_TMPDIR),
+                                '%s points at %s' % (name, path))
+
     def test_every_path_the_library_reads_is_one_of_them(self):
         """A path constant the backend reaches that the base class does
         not repoint would be resolved against the reader's own home."""
         reached = set()
-        for module in (backend, last_read_page):
+        for module in (backend, last_read_page, bookmark_backend):
             reached.update(re.findall(r'constants\.([A-Z_]+(?:PATH|DIR))',
                                       inspect.getsource(module)))
         self.assertTrue(reached, 'the source was not searched')

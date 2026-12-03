@@ -82,6 +82,15 @@ atexit.register(shutil.rmtree, _SESSION_TMPDIR, True)
 # whose GTK defines no such colour.
 os.environ['XDG_CONFIG_HOME'] = os.path.join(_SESSION_TMPDIR, 'config')
 
+# The data directory as well: constants resolves the library, the
+# bookmarks and the last pages from it once, when it is imported, so a
+# test that repoints none of them, or not all, reaches this one and not
+# the reader's own.  A test of the bookmarks collection that did not
+# repoint the bookmarks emptied the bookmarks of whoever ran the suite.
+# On Windows the folder is under APPDATA.
+os.environ['XDG_DATA_HOME'] = os.path.join(_SESSION_TMPDIR, 'data')
+os.environ['APPDATA'] = os.path.join(_SESSION_TMPDIR, 'AppData', 'Roaming')
+
 from gi.repository import GdkPixbuf, GLib, Gtk
 
 assert GLib.get_tmp_dir() == _SESSION_TMPDIR, GLib.get_tmp_dir()
