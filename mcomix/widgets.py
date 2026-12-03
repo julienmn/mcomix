@@ -738,7 +738,10 @@ def autoscroll_step(y: float, height: int) -> float:
 def formats_match(target: Gtk.DropTarget | Gtk.DropTargetAsync,
                   drop: Gdk.Drop) -> bool:
     """Whether <drop> carries something <target> takes."""
-    formats = target.get_formats()
+    # Not get_formats(): before GTK 4.22, Gtk.DropTargetAsync's says the
+    # caller owns the formats, which are the target's own, and Python
+    # freed them under it.
+    formats: Gdk.ContentFormats | None = target.get_property('formats')
     return formats is not None and formats.match(drop.get_formats())
 
 

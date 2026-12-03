@@ -122,6 +122,14 @@ class BooksDropTest(_DropTest):
                 self.assertEqual([Gdk.DragAction(0)], self._drop(data))
         self.opened.assert_not_called()
 
+    def test_the_targets_own_formats_are_left_to_it(self):
+        """Before GTK 4.22 a call to get_formats() of this target took
+        from it formats it went on using: the process aborted."""
+        with unittest.mock.patch.object(Gtk.DropTargetAsync, 'get_formats',
+                                        autospec=True) as get_formats:
+            self.assertTrue(self._accepts(_BooksDrop()))
+        get_formats.assert_not_called()
+
     def test_books_of_other_windows_are_taken_and_its_own_are_not(self):
         self.assertTrue(self._accepts(_BooksDrop()))
         own = object()
