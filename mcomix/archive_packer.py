@@ -19,12 +19,14 @@ from typing import BinaryIO, TYPE_CHECKING
 from mcomix import archive_tools
 from mcomix import comicinfo
 from mcomix import constants
+from mcomix import i18n
 from mcomix import log
 from mcomix import page_shrink
 from mcomix import portability
 from mcomix import process
 from mcomix import tools
 from mcomix.i18n import _
+from mcomix.preferences import prefs
 
 if TYPE_CHECKING:
     from PIL import Image
@@ -611,6 +613,8 @@ def write_archive(archive_path: str, image_files: Sequence[str],
     for it is asked for first.  <permissions_from>, where it names a
     file that is there, is the file the new archive takes its mode from,
     so that replacing an archive does not change who may read it.
+    With the preference 'keep dates when saving' it takes that file's
+    modification and access dates as well.
 
     A ComicInfo.xml goes in as well, so that what MComix writes is a
     comic archive to every other reader and not merely a ZIP of
@@ -706,7 +710,10 @@ def write_archive(archive_path: str, image_files: Sequence[str],
             raise OSError('the archive could not be packed')
 
         if permissions_from is not None and os.path.exists(permissions_from):
-            mode = os.stat(permissions_from).st_mode
+            original = os.stat(permissions_from)
+            mode = original.st_mode
+            if prefs['keep dates when saving']:
+                _set_dates(tmp_path, original)
         else:
             mode = os.stat(tmp_path).st_mode
 
@@ -735,6 +742,16 @@ def write_archive(archive_path: str, image_files: Sequence[str],
             except OSError as error:
                 log.error(_('! Could not remove %(file)s: %(error)s'),
                           {'file': leftover, 'error': error})
+
+
+def _set_dates(path: str, original: os.stat_result) -> None:
+    """Give the file at <path> the dates of <original>.  A book whose
+    dates the file system will not take is saved without them."""
+    try:
+        os.utime(path, ns=(original.st_atime_ns, original.st_mtime_ns))
+    except OSError as error:
+        log.warning('Could not keep the dates of "%s": %s',
+                    i18n.to_display_string(path), error)
 
 
 class _Writer:

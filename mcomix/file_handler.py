@@ -1112,6 +1112,9 @@ class FileHandler:
 
     def archive_written(self) -> None:
         """Say that MComix has just written the open archive itself."""
+        # Its pages are called something else in it now, and the stamp
+        # need not tell: a save may keep the file's date.
+        self._pages_as_unpacked = False
         if self._archive_stamp is not None:
             before = self._written_stamp or self._archive_stamp
             self._written_stamp = self._stamp(self._archive_stamp[0])

@@ -100,6 +100,16 @@ class _BookTest(MComixTest):
 
 class ConvertTest(_BookTest):
 
+    def test_a_converted_book_keeps_its_date_where_asked(self):
+        for keep in (True, False):
+            with self.subTest(keep=keep):
+                prefs['keep dates when saving'] = keep
+                path = self.zip_book({'01.png': line_art_png()})
+                os.utime(path, (1_000_000_000, 1_100_000_000))
+                self.convert(path)
+                self.assertEqual(
+                    keep, int(os.stat(path).st_mtime) == 1_100_000_000)
+
     def _contents(self, path):
         with zipfile.ZipFile(path) as book:
             return {name: book.read(name) for name in book.namelist()}

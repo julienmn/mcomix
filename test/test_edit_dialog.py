@@ -29,6 +29,7 @@ from mcomix import thumbnail_list
 from mcomix import widgets
 from mcomix import message_dialog
 from mcomix.dialog import Response
+from mcomix.library import backend
 from mcomix.preferences import prefs
 
 
@@ -1574,6 +1575,27 @@ class SavedArchiveContentsTest(MainWindowLaterTest):
                          self.window.filehandler.page_member(2))
         self.assertFalse(page_marks.any_marked(
             os.path.join(self.tmp_dir, 'Saved.cbz'), page_marks.SKIP))
+
+    def test_saved_over_another_book_the_library_is_told(self):
+        """That book's cover and size are no longer what they were."""
+        with unittest.mock.patch.object(backend.LibraryBackend(),
+                                        'book_rewritten') as told:
+            self._saved()
+        told.assert_called_once_with(
+            os.path.join(self.tmp_dir, 'Saved.cbz'))
+
+    def test_saved_with_its_date_kept_the_open_book_is_not_taken_for_changed(
+            self):
+        prefs['keep dates when saving'] = True
+        os.utime(self.source, (1_000_000_000, 1_100_000_000))
+        self.window.filehandler._archive_stamp = \
+            self.window.filehandler._stamp(self.source)
+        self.dialog._pack_archive(self.source)
+        pump()
+        self.assertEqual(1_100_000_000, int(os.stat(self.source).st_mtime))
+        self.assertFalse(self.window.filehandler.archive_changed_outside())
+        # What was unpacked is under the old names, and is not kept.
+        self.assertFalse(self.window.filehandler._pages_as_unpacked)
 
     def test_the_pages_are_there_under_the_names_the_editor_gives_them(self):
         self.assertEqual([name for name in self._saved()

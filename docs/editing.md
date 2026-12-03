@@ -80,6 +80,9 @@ The archive on disk is untouched until the changes are written.
   - Other formats are left as they are. A GIF's comment is not carried over.
   - The pages are converted on all processors at once, as far as memory allows, and the save's progress counts them.
   - Some other comic readers and older devices cannot show WebP.
+- With "Keep the original dates when saving an archive", the saved file gets the modification and access dates of the archive it was made from, instead of the time of saving.
+  - This also holds for "Save As" in the archive editor, and for the library's commands that write books again. A book made from a folder of images has no original archive, and gets the time of saving. The date a file was created is not kept.
+  - Backup and sync programs that look only at a file's size and date may miss a book saved this way, and other programs may go on showing its old thumbnail.
 
 ## The format a save is written in
 

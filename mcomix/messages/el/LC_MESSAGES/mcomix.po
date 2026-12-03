@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-03 16:10+0100\n"
+"POT-Creation-Date: 2026-12-03 22:33+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -46,25 +46,25 @@ msgid "! Extraction error: %s"
 msgstr "! Σφάλμα αποσυμπίεσης: %s"
 
 #: mcomix/archive_extractor.py:460 mcomix/archive_tools.py:255
-#: mcomix/book_store.py:66 mcomix/edit_dialog.py:449
+#: mcomix/book_store.py:66 mcomix/edit_dialog.py:453
 #: mcomix/edit_image_area.py:277 mcomix/image_tools.py:521
 #, python-format
 msgid "! Could not read %s"
 msgstr "! Δεν ήταν δυνατή η ανάγνωση του %s"
 
 #
-#: mcomix/archive_packer.py:736 mcomix/file_actions.py:1595
-#: mcomix/library/book_area.py:1538
+#: mcomix/archive_packer.py:743 mcomix/file_actions.py:1595
+#: mcomix/library/book_area.py:1561
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
 msgstr "! Δεν ήταν δυνατή η αφαίρεση του %(file)s: %(error)s"
 
-#: mcomix/archive_packer.py:1329 mcomix/archive_packer.py:1364
+#: mcomix/archive_packer.py:1346 mcomix/archive_packer.py:1381
 #, python-format
 msgid "! Could not create archive at path \"%s\""
 msgstr "! Δεν ήταν δυνατή η δημιουργία αρχείου στη διαδρομή «%s»"
 
-#: mcomix/archive_packer.py:1354
+#: mcomix/archive_packer.py:1371
 #, python-format
 msgid ""
 "! Could not add file %(sourcefile)s to archive %(archivefile)s, aborting..."
@@ -89,17 +89,17 @@ msgstr ""
 msgid "Non-supported archive format: %s"
 msgstr "Μη υποστηριζόμενη μορφή αρχείου: %s"
 
-#: mcomix/bookmark_backend.py:400
-#, python-format
-msgid "! Could not parse bookmarks file %s"
-msgstr "! Δεν ήταν δυνατή η ανάλυση του αρχείου σελιδοδεικτών %s"
-
-#: mcomix/bookmark_backend.py:497 mcomix/book_store.py:83
+#: mcomix/book_store.py:83 mcomix/bookmark_backend.py:497
 #: mcomix/file_actions.py:1357
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr ""
 "! Δεν ήταν δυνατή η αποθήκευση του %(file)s στο %(directory)s: %(error)s"
+
+#: mcomix/bookmark_backend.py:400
+#, python-format
+msgid "! Could not parse bookmarks file %s"
+msgstr "! Δεν ήταν δυνατή η ανάλυση του αρχείου σελιδοδεικτών %s"
 
 #: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1367
 #: mcomix/webp_dialog.py:589
@@ -116,7 +116,7 @@ msgstr "_Ναι"
 msgid "_No"
 msgstr "Ό_χι"
 
-#: mcomix/bookmark_backend.py:520 mcomix/edit_dialog.py:66
+#: mcomix/bookmark_backend.py:520 mcomix/edit_dialog.py:67
 #: mcomix/file_actions.py:944 mcomix/file_actions.py:1408
 #: mcomix/file_actions.py:1581 mcomix/file_actions.py:1954
 #: mcomix/file_chooser_base_dialog.py:237
@@ -175,8 +175,8 @@ msgstr "Επεξεργασία σελιδοδεικτών"
 msgid "C_lear bookmarks..."
 msgstr "Εκκα_θάριση σελιδοδεικτών..."
 
-#: mcomix/bookmark_dialog.py:33 mcomix/main.py:1566 mcomix/openwith.py:429
-#: mcomix/library/collection_area.py:141
+#: mcomix/bookmark_dialog.py:33 mcomix/main.py:1570 mcomix/openwith.py:429
+#: mcomix/library/collection_area.py:142
 #: mcomix/library/duplicates_dialog.py:280 mcomix/library/watchlist.py:69
 msgid "_Remove"
 msgstr "Α_φαίρεση"
@@ -206,7 +206,7 @@ msgstr "Όνομα"
 
 #
 # File: src/bookmark.py, line: 256
-#: mcomix/bookmark_dialog.py:65 mcomix/main.py:2766 mcomix/ui.py:548
+#: mcomix/bookmark_dialog.py:65 mcomix/main.py:2770 mcomix/ui.py:548
 #: mcomix/library/book_properties.py:107 mcomix/library/control_area.py:158
 msgid "Page"
 msgstr "Σελίδα"
@@ -267,7 +267,7 @@ msgstr "Σχόλια"
 #
 # File: src/comment.py, line: 53
 #: mcomix/comment_dialog.py:132 mcomix/file_handler.py:664
-#: mcomix/file_handler.py:1256
+#: mcomix/file_handler.py:1259
 #, python-format
 msgid "Could not read %s"
 msgstr "Δεν ήταν δυνατή η ανάγνωση του %s"
@@ -328,35 +328,35 @@ msgstr "Δώστε ένα νέο όνομα για αυτό το αρχείο."
 
 #
 # File: src/edit.py, line: 28
-#: mcomix/edit_dialog.py:60 mcomix/keybindings.py:173
+#: mcomix/edit_dialog.py:61 mcomix/keybindings.py:173
 msgid "Edit archive"
 msgstr "Επεξεργασία αρχείου"
 
-#: mcomix/edit_dialog.py:64
+#: mcomix/edit_dialog.py:65
 msgid "_Import"
 msgstr "Ει_σαγωγή"
 
-#: mcomix/edit_dialog.py:67
+#: mcomix/edit_dialog.py:68
 msgid "Save _As"
 msgstr "Αποθήκευση _ως"
 
-#: mcomix/edit_dialog.py:68
+#: mcomix/edit_dialog.py:69
 msgid "A_pply"
 msgstr "_Εφαρμογή"
 
 #
 # File: src/edit.py, line: 50
-#: mcomix/edit_dialog.py:112 mcomix/preferences_dialog.py:472
+#: mcomix/edit_dialog.py:113 mcomix/preferences_dialog.py:477
 msgid "Images"
 msgstr "Εικόνες"
 
 #
-#: mcomix/edit_dialog.py:113
+#: mcomix/edit_dialog.py:114
 msgid "Comment files"
 msgstr "Αρχεία σχολίων"
 
 #
-#: mcomix/edit_dialog.py:328 mcomix/file_actions.py:1029
+#: mcomix/edit_dialog.py:332 mcomix/file_actions.py:1029
 #: mcomix/webp_dialog.py:335
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
@@ -364,27 +364,27 @@ msgstr "! Δεν ήταν δυνατή η αποθήκευση του αρχεί
 
 #
 # File: src/edit.py, line: 99
-#: mcomix/edit_dialog.py:341 mcomix/file_actions.py:1034
+#: mcomix/edit_dialog.py:345 mcomix/file_actions.py:1034
 msgid "The new archive could not be saved!"
 msgstr "Δεν ήταν δυνατή η αποθήκευση του νέου αρχείου!"
 
 #
 # File: src/edit.py, line: 101
-#: mcomix/edit_dialog.py:342 mcomix/file_actions.py:1035
+#: mcomix/edit_dialog.py:346 mcomix/file_actions.py:1035
 msgid "The original files have not been removed."
 msgstr "Τα αρχικά αρχεία δεν αφαιρέθηκαν."
 
 #
 # File: src/edit.py, line: 115
-#: mcomix/edit_dialog.py:477
+#: mcomix/edit_dialog.py:481
 msgid "Archives are stored as ZIP files."
 msgstr "Τα αρχεία αποθηκεύονται ως αρχεία ZIP."
 
-#: mcomix/edit_dialog.py:562
+#: mcomix/edit_dialog.py:566
 msgid "Close the book the archive editor is working on?"
 msgstr "Κλείσιμο του βιβλίου στο οποίο εργάζεται ο επεξεργαστής αρχείου;"
 
-#: mcomix/edit_dialog.py:563
+#: mcomix/edit_dialog.py:567
 msgid ""
 "The editor holds changes that have not been applied or saved. They go with "
 "the book."
@@ -392,11 +392,11 @@ msgstr ""
 "Ο επεξεργαστής έχει αλλαγές που δεν εφαρμόστηκαν ούτε αποθηκεύτηκαν. "
 "Χάνονται μαζί με το βιβλίο."
 
-#: mcomix/edit_dialog.py:567
+#: mcomix/edit_dialog.py:571
 msgid "_Go on editing"
 msgstr "_Συνέχεια επεξεργασίας"
 
-#: mcomix/edit_dialog.py:568
+#: mcomix/edit_dialog.py:572
 msgid "_Close the book"
 msgstr "_Κλείσιμο του βιβλίου"
 
@@ -554,7 +554,7 @@ msgstr ""
 "απώλειες. Μόνο ο προσανατολισμός Exif θα μπορούσε να περιστραφεί, τον οποίο "
 "το MComix δεν ακολουθεί όσο το «%s» είναι ανενεργό."
 
-#: mcomix/file_actions.py:591 mcomix/preferences_dialog.py:475
+#: mcomix/file_actions.py:591 mcomix/preferences_dialog.py:480
 msgid "Automatically rotate images according to their metadata"
 msgstr "Αυτόματη περιστροφή των εικόνων σύμφωνα με τα μεταδεδομένα τους"
 
@@ -647,11 +647,11 @@ msgstr "Το αρχείο μετακινείται στα απορρίμματα
 msgid "_Move to Trash"
 msgstr "_Μετακίνηση στα Απορρίμματα"
 
-#: mcomix/file_actions.py:1439 mcomix/library/book_area.py:1461
+#: mcomix/file_actions.py:1439 mcomix/library/book_area.py:1484
 msgid "It does not go to the trash and cannot be restored."
 msgstr "Δεν μετακινείται στα απορρίμματα και δεν θα μπορεί να ανακτηθεί."
 
-#: mcomix/file_actions.py:1447 mcomix/library/book_area.py:1453
+#: mcomix/file_actions.py:1447 mcomix/library/book_area.py:1476
 #, python-format
 msgid "Delete \"%s\" permanently?"
 msgstr "Οριστική διαγραφή του «%s»;"
@@ -661,7 +661,7 @@ msgstr "Οριστική διαγραφή του «%s»;"
 msgid "Could not move \"%s\" to the trash"
 msgstr "Δεν ήταν δυνατή η μετακίνηση του «%s» στα απορρίμματα"
 
-#: mcomix/file_actions.py:1558 mcomix/library/book_area.py:1552
+#: mcomix/file_actions.py:1558 mcomix/library/book_area.py:1575
 #, python-format
 msgid "%d book could not be moved to the trash."
 msgid_plural "%d books could not be moved to the trash."
@@ -715,7 +715,7 @@ msgstr "Μετονομασία αρχείου;"
 msgid "Please enter a new name for this archive."
 msgstr "Δώστε ένα νέο όνομα για αυτό το αρχείο."
 
-#: mcomix/file_actions.py:1955 mcomix/library/collection_area.py:137
+#: mcomix/file_actions.py:1955 mcomix/library/collection_area.py:138
 msgid "Re_name"
 msgstr "Μετ_ονομασία"
 
@@ -745,7 +745,7 @@ msgstr[1] "%d σελίδες"
 msgid "Open"
 msgstr "Άνοιγμα"
 
-#: mcomix/file_chooser_base_dialog.py:238 mcomix/library/book_area.py:328
+#: mcomix/file_chooser_base_dialog.py:238 mcomix/library/book_area.py:339
 msgid "_Open"
 msgstr "Άν_οιγμα"
 
@@ -816,7 +816,7 @@ msgstr "! Αδυναμία αποσυμπίεσης στο %s· χρησιμοπ
 
 #
 # File: src/filehandler.py, line: 285
-#: mcomix/file_handler.py:713 mcomix/library/backend.py:793
+#: mcomix/file_handler.py:713 mcomix/library/backend.py:815
 #, python-format
 msgid "No images in '%s'"
 msgstr "Δεν υπάρχουν εικόνες στο «%s»"
@@ -836,17 +836,17 @@ msgstr "Δεν ήταν δυνατό το άνοιγμα του %s: δεν υπ�
 msgid "Could not open %s: Permission denied."
 msgstr "Δεν ήταν δυνατό το άνοιγμα του %s: δεν επιτρέπεται η πρόσβαση."
 
-#: mcomix/file_handler.py:1270
+#: mcomix/file_handler.py:1273
 #, python-format
 msgid "There is no room left to unpack the pages in %s."
 msgstr "Δεν υπάρχει πλέον χώρος για την αποσυμπίεση των σελίδων στο %s."
 
-#: mcomix/file_handler.py:1359
+#: mcomix/file_handler.py:1362
 #, python-format
 msgid "Continue reading from page %d?"
 msgstr "Συνέχεια ανάγνωσης από τη σελίδα %d;"
 
-#: mcomix/file_handler.py:1360
+#: mcomix/file_handler.py:1363
 #, python-format
 msgid ""
 "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
@@ -857,7 +857,7 @@ msgstr ""
 "ανάγνωση θα συνεχιστεί στη σελίδα %(page)d. Αλλιώς θα φορτωθεί η πρώτη "
 "σελίδα."
 
-#: mcomix/file_handler.py:1951
+#: mcomix/file_handler.py:1954
 #, python-format
 msgid ""
 "! Corrupt file \"%s\", deleting it; the last file read will not be reopened."
@@ -875,11 +875,6 @@ msgstr "Μη έγκυρη διαδρομή: «%s»"
 #: mcomix/image_tools.py:1690
 msgid "Unknown filetype"
 msgstr "Άγνωστος τύπος αρχείου"
-
-#: mcomix/keybindings_editor.py:54
-#, python-format
-msgid "Key %d"
-msgstr "Πλήκτρο %d"
 
 #
 # File: src/ui.py, line: 284
@@ -1026,7 +1021,7 @@ msgstr "Στοίχιση κάτω αριστερά"
 #: mcomix/keybindings.py:83 mcomix/keybindings.py:84 mcomix/keybindings.py:85
 #: mcomix/keybindings.py:87 mcomix/keybindings.py:88 mcomix/keybindings.py:89
 #: mcomix/keybindings.py:90 mcomix/keybindings.py:92 mcomix/keybindings.py:93
-#: mcomix/keybindings.py:117 mcomix/preferences_dialog.py:299
+#: mcomix/keybindings.py:117 mcomix/preferences_dialog.py:304
 msgid "Scroll"
 msgstr "Κύλιση"
 
@@ -1164,7 +1159,7 @@ msgstr "Αυτόματη περιστροφή καθ’ ύψος"
 #
 # File: src/preferences.py, line: 177
 # File: src/ui.py, line: 296
-#: mcomix/keybindings.py:113 mcomix/preferences_dialog.py:425 mcomix/ui.py:559
+#: mcomix/keybindings.py:113 mcomix/preferences_dialog.py:430 mcomix/ui.py:559
 msgid "Double page mode"
 msgstr "Προβολή διπλής σελίδας"
 
@@ -1190,7 +1185,7 @@ msgstr "Σελίδα τίτλου μόνη"
 msgid "Manga mode"
 msgstr "Προβολή Magna"
 
-#: mcomix/keybindings.py:116 mcomix/preferences_dialog.py:443 mcomix/ui.py:577
+#: mcomix/keybindings.py:116 mcomix/preferences_dialog.py:448 mcomix/ui.py:577
 msgid "Continuous mode"
 msgstr "Συνεχής προβολή"
 
@@ -1200,7 +1195,7 @@ msgstr "Αντιστροφή έξυπνης κύλισης"
 
 #
 # File: src/ui.py, line: 298
-#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:491 mcomix/ui.py:586
+#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:496 mcomix/ui.py:586
 msgid "Magnifying lens"
 msgstr "Μεγεθυντικός φακός"
 
@@ -1356,7 +1351,7 @@ msgstr "Διαγραφή"
 msgid "File"
 msgstr "Αρχείο"
 
-#: mcomix/keybindings.py:156 mcomix/ui.py:455 mcomix/library/book_area.py:347
+#: mcomix/keybindings.py:156 mcomix/ui.py:455 mcomix/library/book_area.py:358
 #: mcomix/library/duplicates_dialog.py:73
 msgid "Delete permanently"
 msgstr "Οριστική διαγραφή"
@@ -1427,7 +1422,7 @@ msgid "Preferences"
 msgstr "Προτιμήσεις"
 
 #: mcomix/keybindings.py:174 mcomix/ui.py:457 mcomix/ui.py:460
-#: mcomix/library/book_area.py:351
+#: mcomix/library/book_area.py:362
 msgid "Open containing folder"
 msgstr "Άνοιγμα του καταλόγου που το περιέχει"
 
@@ -1454,6 +1449,8 @@ msgstr "Προσθήκη σελιδοδείκτη"
 #
 # File: src/ui.py, line: 64
 #: mcomix/keybindings.py:182 mcomix/keybindings.py:183
+#: mcomix/library/backend.py:676 mcomix/library/backend_types.py:494
+#: mcomix/library/collection_area.py:208 mcomix/library/shelf.py:235
 msgid "Bookmarks"
 msgstr "Σελιδοδείκτες"
 
@@ -1483,19 +1480,24 @@ msgstr ""
 msgid "Couldn't load keybindings: %s"
 msgstr "Δεν ήταν δυνατή η φόρτωση των συντομεύσεων: %s"
 
+#: mcomix/keybindings_editor.py:54
+#, python-format
+msgid "Key %d"
+msgstr "Πλήκτρο %d"
+
 #: mcomix/last_read_page.py:241 mcomix/thumbnail_tools.py:359
 #, python-format
 msgid "! Could not remove file \"%s\""
 msgstr "! Δεν ήταν δυνατή η αφαίρεση του αρχείου «%s»"
 
-#: mcomix/main.py:1557
+#: mcomix/main.py:1561
 #, python-format
 msgid "Remove the page picked out of \"%s\"?"
 msgid_plural "Remove the pages picked out of \"%s\"?"
 msgstr[0] "Αφαίρεση της επιλεγμένης σελίδας από το «%s»;"
 msgstr[1] "Αφαίρεση των επιλεγμένων σελίδων από το «%s»;"
 
-#: mcomix/main.py:1560
+#: mcomix/main.py:1564
 msgid ""
 "They are taken out of the archive on disk, which is written again at once. "
 "Leaving the book without removing them forgets which pages they were."
@@ -1503,18 +1505,18 @@ msgstr ""
 "Αφαιρούνται από το αρχείο στον δίσκο, το οποίο γράφεται ξανά αμέσως. Αν "
 "φύγετε από το βιβλίο χωρίς να τις αφαιρέσετε, ξεχνιέται ποιες σελίδες ήταν."
 
-#: mcomix/main.py:1565
+#: mcomix/main.py:1569
 msgid "_Keep them"
 msgstr "_Διατήρηση"
 
-#: mcomix/main.py:1785
+#: mcomix/main.py:1789
 #, python-format
 msgid "Animation speed: %s"
 msgstr "Ταχύτητα κινούμενης εικόνας: %s"
 
 #
 # File: src/main.py, line: 666
-#: mcomix/main.py:2464
+#: mcomix/main.py:2468
 msgid "SLIDESHOW"
 msgstr "ΠΡΟΒΟΛΗ ΕΝΑΛΛΑΓΗΣ"
 
@@ -1619,12 +1621,6 @@ msgstr "Άλλος κατάλογος..."
 #: mcomix/move_menu.py:197
 msgid "Move to folder"
 msgstr "Μετακίνηση σε κατάλογο"
-
-#
-# File: src/bookmark.py, line: 229
-#: mcomix/openwith_menu.py:95
-msgid "_Edit commands"
-msgstr "_Επεξεργασία εντολών"
 
 #: mcomix/openwith.py:164
 #, python-format
@@ -1743,6 +1739,12 @@ msgid ""
 msgstr ""
 "Υπάρχουν μη αποθηκευμένες αλλαγές στη λίστα εξωτερικών εντολών. Πατήστε "
 "«Ναι» για να τις αποθηκεύσετε όλες ή «Όχι» για να τις απορρίψετε."
+
+#
+# File: src/bookmark.py, line: 229
+#: mcomix/openwith_menu.py:95
+msgid "_Edit commands"
+msgstr "_Επεξεργασία εντολών"
 
 #
 #: mcomix/page_image.py:279
@@ -2002,20 +2004,32 @@ msgstr ""
 "έτσι γίνεται μικρότερη και διατηρεί κάθε εικονοστοιχείο. Ορισμένα άλλα "
 "προγράμματα ανάγνωσης κόμικ δεν μπορούν να εμφανίσουν WebP."
 
-#: mcomix/preferences_dialog.py:280
+#: mcomix/preferences_dialog.py:281
+msgid "Keep the original dates when saving an archive"
+msgstr "Διατήρηση των αρχικών ημερομηνιών κατά την αποθήκευση αρχείου"
+
+#: mcomix/preferences_dialog.py:283
+msgid ""
+"A saved archive gets the modification and access dates of the archive it was "
+"made from, instead of the time of saving."
+msgstr ""
+"Ένα αποθηκευμένο αρχείο παίρνει τις ημερομηνίες τροποποίησης και πρόσβασης "
+"του αρχείου από το οποίο προήλθε, αντί για την ώρα αποθήκευσης."
+
+#: mcomix/preferences_dialog.py:285
 msgid "Comment file extensions:"
 msgstr "Καταλήξεις αρχείων σχολίων:"
 
-#: mcomix/preferences_dialog.py:283
+#: mcomix/preferences_dialog.py:288
 msgid "Prompts answered for good"
 msgstr "Ερωτήσεις που απαντήθηκαν οριστικά"
 
 #
-#: mcomix/preferences_dialog.py:302
+#: mcomix/preferences_dialog.py:307
 msgid "Use smart scrolling"
 msgstr "Χρήση έξυπνης κύλισης"
 
-#: mcomix/preferences_dialog.py:304
+#: mcomix/preferences_dialog.py:309
 msgid ""
 "With this preference set, the space key and mouse wheel do not only scroll "
 "down or up, but also sideways and so try to follow the natural reading order "
@@ -2025,27 +2039,27 @@ msgstr ""
 "ποντικιού δεν κυλούν μόνο πάνω και κάτω αλλά και πλάγια, ώστε να ακολουθούν "
 "τη φυσική σειρά ανάγνωσης του κόμικ."
 
-#: mcomix/preferences_dialog.py:308
+#: mcomix/preferences_dialog.py:313
 msgid "Arrow key step (in pixels):"
 msgstr "Εικονοστοιχεία κύλισης ανά πάτημα βέλους:"
 
-#: mcomix/preferences_dialog.py:312
+#: mcomix/preferences_dialog.py:317
 msgid "Set the number of pixels to scroll on a page when using the arrow keys."
 msgstr "Ορίζει πόσα εικονοστοιχεία κυλά η σελίδα με τα πλήκτρα βελών."
 
-#: mcomix/preferences_dialog.py:314
+#: mcomix/preferences_dialog.py:319
 msgid "Mouse wheel step (in pixels):"
 msgstr "Εικονοστοιχεία κύλισης ανά στροφή της ροδέλας:"
 
-#: mcomix/preferences_dialog.py:318
+#: mcomix/preferences_dialog.py:323
 msgid "Set the number of pixels to scroll on a page when using a mouse wheel."
 msgstr "Ορίζει πόσα εικονοστοιχεία κυλά η σελίδα με τη ροδέλα του ποντικιού."
 
-#: mcomix/preferences_dialog.py:320
+#: mcomix/preferences_dialog.py:325
 msgid "Space key step (in percent of the page):"
 msgstr "Τμήμα της σελίδας ανά πάτημα διαστήματος (επί τοις εκατό):"
 
-#: mcomix/preferences_dialog.py:324
+#: mcomix/preferences_dialog.py:329
 msgid ""
 "Sets the percentage by which the page will be scrolled down or up when the "
 "space key is pressed."
@@ -2053,16 +2067,16 @@ msgstr ""
 "Ορίζει το ποσοστό κατά το οποίο κυλά η σελίδα πάνω ή κάτω με το πλήκτρο "
 "διαστήματος."
 
-#: mcomix/preferences_dialog.py:327
+#: mcomix/preferences_dialog.py:332
 msgid "Page turning"
 msgstr "Αλλαγή σελίδας"
 
-#: mcomix/preferences_dialog.py:330
+#: mcomix/preferences_dialog.py:335
 msgid "Turn the page when scrolling past its edge"
 msgstr "Αλλαγή σελίδας όταν η κύλιση περνά τα άκρα της σελίδας"
 
 #
-#: mcomix/preferences_dialog.py:332
+#: mcomix/preferences_dialog.py:337
 msgid ""
 "Flip pages when scrolling \"off the page\" with the scroll wheel or with the "
 "arrow keys. It takes n consecutive \"steps\" with the scroll wheel or the "
@@ -2072,11 +2086,11 @@ msgstr ""
 "Χρειάζονται n διαδοχικά «βήματα» με τη ροδέλα ή τα βέλη για να αλλάξει η "
 "σελίδα."
 
-#: mcomix/preferences_dialog.py:334
+#: mcomix/preferences_dialog.py:339
 msgid "Steps past the edge before the page turns:"
 msgstr "Αριθμός «βημάτων» πριν την αλλαγή σελίδας:"
 
-#: mcomix/preferences_dialog.py:338
+#: mcomix/preferences_dialog.py:343
 msgid ""
 "Set the number of \"steps\" needed to flip to the next or previous page.  "
 "Less steps will allow for very fast page turning but you might find yourself "
@@ -2086,11 +2100,11 @@ msgstr ""
 "σελίδα. Με λιγότερα βήματα αλλάζετε σελίδα πολύ γρήγορα, αλλά και πιο εύκολα "
 "κατά λάθος."
 
-#: mcomix/preferences_dialog.py:341
+#: mcomix/preferences_dialog.py:346
 msgid "Count the steps also when the page fits"
 msgstr "Μέτρηση βημάτων και όταν η σελίδα χωρά"
 
-#: mcomix/preferences_dialog.py:343
+#: mcomix/preferences_dialog.py:348
 msgid ""
 "A page that fits the window turns on the first step past it. With this, it "
 "takes as many steps as above."
@@ -2098,23 +2112,23 @@ msgstr ""
 "Μια σελίδα που χωρά στο παράθυρο αλλάζει με το πρώτο βήμα πέρα από αυτήν. Με "
 "αυτό, χρειάζονται τόσα βήματα όσα παραπάνω."
 
-#: mcomix/preferences_dialog.py:345
+#: mcomix/preferences_dialog.py:350
 msgid "Wheel pause after a page turn (in milliseconds):"
 msgstr ""
 "Χιλιοστά του δευτερολέπτου που αγνοείται η ροδέλα μετά από αλλαγή σελίδας:"
 
-#: mcomix/preferences_dialog.py:349
+#: mcomix/preferences_dialog.py:354
 msgid ""
 "Keeps a fast wheel from turning several pages at once. 0 ignores nothing."
 msgstr ""
 "Εμποδίζει μια γρήγορη ροδέλα να αλλάξει πολλές σελίδες μαζί. Το 0 δεν αγνοεί "
 "τίποτα."
 
-#: mcomix/preferences_dialog.py:352
+#: mcomix/preferences_dialog.py:357
 msgid "Flip pages with a left click"
 msgstr "Αλλαγή σελίδας με αριστερό κλικ"
 
-#: mcomix/preferences_dialog.py:354
+#: mcomix/preferences_dialog.py:359
 msgid ""
 "A left click on the page turns to the next one. Clicks with SHIFT or ALT "
 "turn pages either way."
@@ -2122,15 +2136,15 @@ msgstr ""
 "Ένα αριστερό κλικ στη σελίδα πηγαίνει στην επόμενη. Τα κλικ με SHIFT ή ALT "
 "αλλάζουν σελίδα σε κάθε περίπτωση."
 
-#: mcomix/preferences_dialog.py:356
+#: mcomix/preferences_dialog.py:361
 msgid "Where a click lands:"
 msgstr "Πού πέφτει το κλικ:"
 
-#: mcomix/preferences_dialog.py:360
+#: mcomix/preferences_dialog.py:365
 msgid "Skip pages that cannot be shown"
 msgstr "Παράλειψη σελίδων που δεν μπορούν να εμφανιστούν"
 
-#: mcomix/preferences_dialog.py:362
+#: mcomix/preferences_dialog.py:367
 msgid ""
 "Turn past a page whose image is damaged or cannot be read, instead of "
 "showing the broken-image icon in its place."
@@ -2139,15 +2153,15 @@ msgstr ""
 "να διαβαστεί, αντί να εμφανίζεται στη θέση της το εικονίδιο κατεστραμμένης "
 "εικόνας."
 
-#: mcomix/preferences_dialog.py:364
+#: mcomix/preferences_dialog.py:369
 msgid "Between books"
 msgstr "Μεταξύ βιβλίων"
 
-#: mcomix/preferences_dialog.py:367
+#: mcomix/preferences_dialog.py:372
 msgid "Open the next book past the last page"
 msgstr "Αυτόματο άνοιγμα του επόμενου αρχείου"
 
-#: mcomix/preferences_dialog.py:369
+#: mcomix/preferences_dialog.py:374
 msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
@@ -2155,11 +2169,11 @@ msgstr ""
 "Ανοίγει αυτόματα το επόμενο αρχείο του καταλόγου όταν περνάτε την τελευταία "
 "σελίδα, ή το προηγούμενο όταν γυρίζετε πριν την πρώτη."
 
-#: mcomix/preferences_dialog.py:372
+#: mcomix/preferences_dialog.py:377
 msgid "Go on into the next folder"
 msgstr "Αυτόματο άνοιγμα του επόμενου καταλόγου"
 
-#: mcomix/preferences_dialog.py:374
+#: mcomix/preferences_dialog.py:379
 msgid ""
 "Automatically open the first file in the next sibling directory when "
 "flipping past the last page of the last file in a directory, or the previous "
@@ -2169,31 +2183,31 @@ msgstr ""
 "περνάτε την τελευταία σελίδα του τελευταίου αρχείου ενός καταλόγου, ή τον "
 "προηγούμενο κατάλογο όταν γυρίζετε πριν την πρώτη σελίδα του πρώτου αρχείου."
 
-#: mcomix/preferences_dialog.py:377
+#: mcomix/preferences_dialog.py:382
 msgid "Open the previous book at its first page"
 msgstr "Άνοιγμα του πρώτου αρχείου κατά τη μετάβαση στο προηγούμενο αρχείο"
 
-#: mcomix/preferences_dialog.py:379
+#: mcomix/preferences_dialog.py:384
 msgid "Open the previous book at its first page rather than at its last."
 msgstr ""
 "Κατά τη μετάβαση στο προηγούμενο αρχείο ανοίγει αυτόματα το πρώτο του αρχείο "
 "αντί για το τελευταίο."
 
-#: mcomix/preferences_dialog.py:382
+#: mcomix/preferences_dialog.py:387
 msgid "Open the previous folder at its first page"
 msgstr "Άνοιγμα του πρώτου αρχείου κατά τη μετάβαση στον προηγούμενο κατάλογο"
 
-#: mcomix/preferences_dialog.py:384
+#: mcomix/preferences_dialog.py:389
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
 "Κατά τη μετάβαση στον προηγούμενο κατάλογο ανοίγει αυτόματα το πρώτο του "
 "αρχείο αντί για το τελευταίο."
 
-#: mcomix/preferences_dialog.py:387
+#: mcomix/preferences_dialog.py:392
 msgid "Open a folder with the folders in it as one book"
 msgstr "Άνοιγμα φακέλου μαζί με τους φακέλους του ως ένα βιβλίο"
 
-#: mcomix/preferences_dialog.py:389
+#: mcomix/preferences_dialog.py:394
 msgid ""
 "The files of the folders in a folder, two levels down, follow its own. The "
 "next directory is then the one beside it."
@@ -2201,35 +2215,35 @@ msgstr ""
 "Τα αρχεία των φακέλων μέσα σε έναν φάκελο, έως δύο επίπεδα κάτω, ακολουθούν "
 "τα δικά του. Ο επόμενος κατάλογος είναι τότε ο διπλανός του."
 
-#: mcomix/preferences_dialog.py:391
+#: mcomix/preferences_dialog.py:396
 msgid "File order"
 msgstr "Σειρά αρχείων"
 
-#: mcomix/preferences_dialog.py:393
+#: mcomix/preferences_dialog.py:398
 msgid "Sort files in a folder by:"
 msgstr "Ταξινόμηση αρχείων και καταλόγων κατά:"
 
-#: mcomix/preferences_dialog.py:396
+#: mcomix/preferences_dialog.py:401
 msgid "Sort pages inside an archive by:"
 msgstr "Ταξινόμηση σελίδων μέσα σε αρχείο κατά:"
 
 #
 # File: src/preferences.py, line: 279
-#: mcomix/preferences_dialog.py:399 mcomix/slideshow.py:26
+#: mcomix/preferences_dialog.py:404 mcomix/slideshow.py:26
 msgid "Slideshow"
 msgstr "Προβολή εναλλαγής εικόνων"
 
 #
-#: mcomix/preferences_dialog.py:401
+#: mcomix/preferences_dialog.py:406
 msgid "Slideshow delay (in seconds):"
 msgstr "Καθυστέρηση προβολής εναλλαγής (σε δευτερόλεπτα):"
 
 #
-#: mcomix/preferences_dialog.py:406
+#: mcomix/preferences_dialog.py:411
 msgid "Slideshow step (in pixels):"
 msgstr "Βήμα προβολής εναλλαγής (σε εικονοστοιχεία):"
 
-#: mcomix/preferences_dialog.py:410
+#: mcomix/preferences_dialog.py:415
 msgid ""
 "Specify the number of pixels to scroll while in slideshow mode. A positive "
 "value will scroll forward, a negative value will scroll backwards, and a "
@@ -2239,46 +2253,46 @@ msgstr ""
 "μπροστά, αρνητική πίσω, και η τιμή 0 κάνει την προβολή να αλλάζει πάντα "
 "σελίδα."
 
-#: mcomix/preferences_dialog.py:413
+#: mcomix/preferences_dialog.py:418
 msgid "Let the slideshow go on to the next book"
 msgstr "Κατά την προβολή εναλλαγής αυτόματο άνοιγμα του επόμενου αρχείου"
 
-#: mcomix/preferences_dialog.py:415
+#: mcomix/preferences_dialog.py:420
 msgid "Past the last page during a slideshow, open the next book."
 msgstr ""
 "Επιτρέπει στη λειτουργία προβολής εναλλαγής να ανοίγει αυτόματα το επόμενο "
 "αρχείο."
 
-#: mcomix/preferences_dialog.py:428
+#: mcomix/preferences_dialog.py:433
 msgid "Turn two pages at a time"
 msgstr "Αλλαγή δύο σελίδων στη λειτουργία διπλής σελίδας"
 
 #
 # File: src/preferences.py, line: 184
-#: mcomix/preferences_dialog.py:430
+#: mcomix/preferences_dialog.py:435
 msgid ""
 "Flip two pages, instead of one, each time we flip pages in double page mode."
 msgstr ""
 "Αλλάζει δύο σελίδες αντί για μία κάθε φορά στη λειτουργία διπλής σελίδας."
 
-#: mcomix/preferences_dialog.py:432
+#: mcomix/preferences_dialog.py:437
 msgid "Show a page alone:"
 msgstr "Εμφάνιση μόνο μίας σελίδας όπου αρμόζει:"
 
-#: mcomix/preferences_dialog.py:435
+#: mcomix/preferences_dialog.py:440
 msgid "Page auto-resizing:"
 msgstr "Αυτόματη αλλαγή μεγέθους σελίδων:"
 
 #
-#: mcomix/preferences_dialog.py:438
+#: mcomix/preferences_dialog.py:443
 msgid "Space between two pages (in pixels):"
 msgstr "Απόσταση μεταξύ δύο σελίδων (σε εικονοστοιχεία):"
 
-#: mcomix/preferences_dialog.py:446
+#: mcomix/preferences_dialog.py:451
 msgid "Open long strips in continuous mode"
 msgstr "Άνοιγμα μακριών λωρίδων σε συνεχή προβολή"
 
-#: mcomix/preferences_dialog.py:448
+#: mcomix/preferences_dialog.py:453
 msgid ""
 "A book most of whose first pages are at least twice as high as wide is shown "
 "in continuous mode. The View menu turns it off for that book."
@@ -2288,36 +2302,36 @@ msgstr ""
 "απενεργοποιεί για αυτό το βιβλίο."
 
 #
-#: mcomix/preferences_dialog.py:450 mcomix/ui.py:599
+#: mcomix/preferences_dialog.py:455 mcomix/ui.py:599
 msgid "Fit to size mode"
 msgstr "Λειτουργία προσαρμογής στο μέγεθος"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:452
+#: mcomix/preferences_dialog.py:457
 msgid "Fixed width for wide pages:"
 msgstr "Σταθερό πλάτος για τις πλατιές σελίδες:"
 
 #
 # File: src/preferences.py, line: 264
 # File: src/ui.py, line: 292
-#: mcomix/preferences_dialog.py:457
+#: mcomix/preferences_dialog.py:462
 msgid "Fixed height for wide pages:"
 msgstr "Σταθερό ύψος για τις πλατιές σελίδες:"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:462
+#: mcomix/preferences_dialog.py:467
 msgid "Fixed width for other pages:"
 msgstr "Σταθερό πλάτος για τις υπόλοιπες σελίδες:"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:467
+#: mcomix/preferences_dialog.py:472
 msgid "Fixed height for other pages:"
 msgstr "Σταθερό ύψος για τις υπόλοιπες σελίδες:"
 
-#: mcomix/preferences_dialog.py:477
+#: mcomix/preferences_dialog.py:482
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
 "metadata, such as in an Exif tag."
@@ -2325,29 +2339,29 @@ msgstr ""
 "Περιστρέφει αυτόματα τις εικόνες όταν τα μεταδεδομένα τους ορίζουν "
 "προσανατολισμό, για παράδειγμα σε ετικέτα Exif."
 
-#: mcomix/preferences_dialog.py:479
+#: mcomix/preferences_dialog.py:484
 msgid "Animation mode:"
 msgstr "Λειτουργία κίνησης:"
 
-#: mcomix/preferences_dialog.py:482
+#: mcomix/preferences_dialog.py:487
 msgid "Scaling quality:"
 msgstr "Λειτουργία κλιμάκωσης:"
 
-#: mcomix/preferences_dialog.py:485
+#: mcomix/preferences_dialog.py:490
 msgid "Screen colour profile:"
 msgstr "Χρωματική κατατομή οθόνης:"
 
-#: mcomix/preferences_dialog.py:488
+#: mcomix/preferences_dialog.py:493
 msgid "Rendering intent:"
 msgstr "Στόχος χρωματικής απόδοσης:"
 
-#: mcomix/preferences_dialog.py:493
+#: mcomix/preferences_dialog.py:498
 msgid "Lens size (in pixels):"
 msgstr "Μέγεθος μεγεθυντικού φακού (σε εικονοστοιχεία):"
 
 #
 # File: src/preferences.py, line: 131
-#: mcomix/preferences_dialog.py:497
+#: mcomix/preferences_dialog.py:502
 msgid ""
 "Set the size of the magnifying lens. It is a square with a side of this many "
 "pixels."
@@ -2356,25 +2370,25 @@ msgstr ""
 "εικονοστοιχεία."
 
 #
-#: mcomix/preferences_dialog.py:499
+#: mcomix/preferences_dialog.py:504
 msgid "Magnification factor:"
 msgstr "Συντελεστής μεγέθυνσης:"
 
 #
 # File: src/preferences.py, line: 140
-#: mcomix/preferences_dialog.py:503
+#: mcomix/preferences_dialog.py:508
 msgid "Set the magnification factor of the magnifying lens."
 msgstr "Ορίζει τον συντελεστή μεγέθυνσης του μεγεθυντικού φακού."
 
-#: mcomix/preferences_dialog.py:513
+#: mcomix/preferences_dialog.py:518
 msgid "Extraction and cache"
 msgstr "Αποσυμπίεση και λανθάνουσα μνήμη"
 
-#: mcomix/preferences_dialog.py:521
+#: mcomix/preferences_dialog.py:526
 msgid "Extraction threads:"
 msgstr "Μέγιστος αριθμός ταυτόχρονων νημάτων αποσυμπίεσης:"
 
-#: mcomix/preferences_dialog.py:525
+#: mcomix/preferences_dialog.py:530
 msgid ""
 "Set the maximum number of concurrent threads for formats that support it. A "
 "value of 0 uses one thread for each processor. For PDFs, 0 also keeps within "
@@ -2384,11 +2398,11 @@ msgstr ""
 "υποστηρίζουν. Η τιμή 0 χρησιμοποιεί ένα νήμα για κάθε επεξεργαστή. Για τα "
 "PDF, το 0 περιορίζεται επίσης στο ένα δέκατο έκτο της μνήμης."
 
-#: mcomix/preferences_dialog.py:527
+#: mcomix/preferences_dialog.py:532
 msgid "Thumbnail threads:"
 msgstr "Μέγιστος αριθμός ταυτόχρονων νημάτων για τις προεπισκοπήσεις:"
 
-#: mcomix/preferences_dialog.py:531
+#: mcomix/preferences_dialog.py:536
 msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. A "
 "value of 0 uses one thread for each processor. Takes effect the next time "
@@ -2398,15 +2412,15 @@ msgstr ""
 "προεπισκοπήσεων. Η τιμή 0 χρησιμοποιεί ένα νήμα για κάθε επεξεργαστή. Ισχύει "
 "από την επόμενη εκκίνηση του MComix."
 
-#: mcomix/preferences_dialog.py:533
+#: mcomix/preferences_dialog.py:538
 msgid "Unpack books in:"
 msgstr "Αποσυμπίεση βιβλίων στο:"
 
-#: mcomix/preferences_dialog.py:536
+#: mcomix/preferences_dialog.py:541
 msgid "Pages to keep in the cache:"
 msgstr "Μέγιστος αριθμός σελίδων στη λανθάνουσα μνήμη:"
 
-#: mcomix/preferences_dialog.py:540
+#: mcomix/preferences_dialog.py:545
 msgid ""
 "Set the max number of pages to cache. A value of -1 will cache the entire "
 "archive."
@@ -2415,13 +2429,13 @@ msgstr ""
 "ολόκληρο το αρχείο."
 
 #
-#: mcomix/preferences_dialog.py:543
+#: mcomix/preferences_dialog.py:548
 msgid "Store thumbnails for opened files"
 msgstr "Αποθήκευση προεπισκοπήσεων για τα ανοιγμένα αρχεία"
 
 #
 # File: src/preferences.py, line: 227
-#: mcomix/preferences_dialog.py:545
+#: mcomix/preferences_dialog.py:550
 msgid ""
 "Store thumbnails for opened files according to the freedesktop.org "
 "specification. These thumbnails are shared by many other applications, such "
@@ -2431,20 +2445,20 @@ msgstr ""
 "freedesktop.org. Τις προεπισκοπήσεις αυτές χρησιμοποιούν και πολλές άλλες "
 "εφαρμογές, όπως οι περισσότεροι διαχειριστές αρχείων."
 
-#: mcomix/preferences_dialog.py:565
+#: mcomix/preferences_dialog.py:570
 msgid "_Reset keys"
 msgstr "_Επαναφορά πλήκτρων"
 
-#: mcomix/preferences_dialog.py:567
+#: mcomix/preferences_dialog.py:572
 msgid "Resets all keyboard shortcuts to their default values."
 msgstr ""
 "Επαναφέρει όλες τις συντομεύσεις πληκτρολογίου στις προεπιλεγμένες τιμές."
 
-#: mcomix/preferences_dialog.py:570
+#: mcomix/preferences_dialog.py:575
 msgid "Clear _dialog choices"
 msgstr "Εκκαθάριση επιλογών _διαλόγων"
 
-#: mcomix/preferences_dialog.py:572
+#: mcomix/preferences_dialog.py:577
 msgid ""
 "Clears all dialog choices that you have previously chosen not to be asked "
 "again."
@@ -2452,11 +2466,11 @@ msgstr ""
 "Καθαρίζει όλες τις απαντήσεις σε διαλόγους για τους οποίους είχατε επιλέξει "
 "να μην ερωτηθείτε ξανά."
 
-#: mcomix/preferences_dialog.py:614
+#: mcomix/preferences_dialog.py:619
 msgid "Ask every time"
 msgstr "Ερώτηση κάθε φορά"
 
-#: mcomix/preferences_dialog.py:619
+#: mcomix/preferences_dialog.py:624
 msgid ""
 "What MComix answers this prompt with instead of asking. This is what the "
 "prompt's \"Do not ask again\" box sets."
@@ -2464,27 +2478,27 @@ msgstr ""
 "Η απάντηση που δίνει το MComix σε αυτή την ερώτηση αντί να τη θέσει. Αυτό "
 "ορίζει το πλαίσιο «Να μην ερωτηθώ ξανά.» της ίδιας της ερώτησης."
 
-#: mcomix/preferences_dialog.py:641
+#: mcomix/preferences_dialog.py:646
 msgid "Auto-detect (Default)"
 msgstr "Αυτόματος εντοπισμός (προεπιλογή)"
 
-#: mcomix/preferences_dialog.py:683
+#: mcomix/preferences_dialog.py:688
 msgid "Follow the system"
 msgstr "Ακολουθία του συστήματος"
 
-#: mcomix/preferences_dialog.py:684
+#: mcomix/preferences_dialog.py:689
 msgid "Light"
 msgstr "Φωτεινό"
 
-#: mcomix/preferences_dialog.py:685
+#: mcomix/preferences_dialog.py:690
 msgid "Dark"
 msgstr "Σκοτεινό"
 
-#: mcomix/preferences_dialog.py:686
+#: mcomix/preferences_dialog.py:691
 msgid "Pitch black"
 msgstr "Κατάμαυρο"
 
-#: mcomix/preferences_dialog.py:692
+#: mcomix/preferences_dialog.py:697
 msgid ""
 "How MComix itself is painted, whatever the desktop asks for. Pitch black is "
 "the dark theme with black backgrounds, which a screen that lights its pixels "
@@ -2495,11 +2509,11 @@ msgstr ""
 "οθόνη η οποία ανάβει τα εικονοστοιχεία ένα προς ένα δείχνει χωρίς καθόλου "
 "φως."
 
-#: mcomix/preferences_dialog.py:729
+#: mcomix/preferences_dialog.py:734
 msgid "Restart MComix in the language you picked?"
 msgstr "Επανεκκίνηση του MComix στη γλώσσα που επιλέξατε;"
 
-#: mcomix/preferences_dialog.py:730
+#: mcomix/preferences_dialog.py:735
 msgid ""
 "MComix is translated as it starts, so most of the interface stays in the "
 "language it started in until it is started again. The book being read, its "
@@ -2510,24 +2524,24 @@ msgstr ""
 "ξανά. Το βιβλίο που διαβάζετε, η σελίδα του και το μέγεθος του παραθύρου "
 "διατηρούνται."
 
-#: mcomix/preferences_dialog.py:744 mcomix/preferences_dialog.py:938
-#: mcomix/preferences_dialog.py:993 mcomix/ui.py:605
+#: mcomix/preferences_dialog.py:749 mcomix/preferences_dialog.py:943
+#: mcomix/preferences_dialog.py:998 mcomix/ui.py:605
 msgid "Never"
 msgstr "Ποτέ"
 
-#: mcomix/preferences_dialog.py:745
+#: mcomix/preferences_dialog.py:750
 msgid "Only for title pages"
 msgstr "Μόνο για τις σελίδες τίτλου"
 
-#: mcomix/preferences_dialog.py:746
+#: mcomix/preferences_dialog.py:751
 msgid "Only for wide images"
 msgstr "Μόνο για τις πλατιές εικόνες"
 
-#: mcomix/preferences_dialog.py:747 mcomix/preferences_dialog.py:939
+#: mcomix/preferences_dialog.py:752 mcomix/preferences_dialog.py:944
 msgid "Always"
 msgstr "Πάντα"
 
-#: mcomix/preferences_dialog.py:754
+#: mcomix/preferences_dialog.py:759
 msgid ""
 "When showing the first page of an archive, or an image's width exceeds its "
 "height, only a single page will be displayed."
@@ -2537,46 +2551,46 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/preferences_dialog.py:772
+#: mcomix/preferences_dialog.py:777
 msgid "Prefer same scale"
 msgstr "Προτίμηση στην ίδια κλίμακα"
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/preferences_dialog.py:773
+#: mcomix/preferences_dialog.py:778
 msgid "Prefer same size"
 msgstr "Προτίμηση στο ίδιο μέγεθος"
 
 #
-#: mcomix/preferences_dialog.py:774
+#: mcomix/preferences_dialog.py:779
 msgid "Fit to same size"
 msgstr "Προσαρμογή στο ίδιο μέγεθος"
 
-#: mcomix/preferences_dialog.py:781
+#: mcomix/preferences_dialog.py:786
 msgid "Maintain relative size or fit to same size."
 msgstr "Διατηρεί το σχετικό μέγεθος ή προσαρμόζει στο ίδιο μέγεθος."
 
-#: mcomix/preferences_dialog.py:795 mcomix/preferences_dialog.py:807
+#: mcomix/preferences_dialog.py:800 mcomix/preferences_dialog.py:812
 msgid "No sorting"
 msgstr "Χωρίς ταξινόμηση"
 
-#: mcomix/preferences_dialog.py:796
+#: mcomix/preferences_dialog.py:801
 msgid "File name"
 msgstr "Όνομα αρχείου"
 
-#: mcomix/preferences_dialog.py:797
+#: mcomix/preferences_dialog.py:802
 msgid "File name (GLib)"
 msgstr "Όνομα αρχείου (GLib)"
 
-#: mcomix/preferences_dialog.py:798 mcomix/library/book_area.py:478
+#: mcomix/preferences_dialog.py:803 mcomix/library/book_area.py:489
 msgid "File size"
 msgstr "Μέγεθος αρχείου"
 
-#: mcomix/preferences_dialog.py:799
+#: mcomix/preferences_dialog.py:804
 msgid "Last modified"
 msgstr "Ώρα τροποποίησης"
 
-#: mcomix/preferences_dialog.py:801
+#: mcomix/preferences_dialog.py:806
 msgid ""
 "Files will be opened and displayed according to the sort order specified "
 "here. This option does not affect ordering within archives."
@@ -2584,19 +2598,19 @@ msgstr ""
 "Τα αρχεία θα ανοίγονται και θα εμφανίζονται με τη σειρά που ορίζεται εδώ. Η "
 "επιλογή αυτή δεν επηρεάζει τη σειρά μέσα στα αρχεία."
 
-#: mcomix/preferences_dialog.py:808
+#: mcomix/preferences_dialog.py:813
 msgid "Natural order"
 msgstr "Φυσική σειρά"
 
-#: mcomix/preferences_dialog.py:809
+#: mcomix/preferences_dialog.py:814
 msgid "Literal order"
 msgstr "Κατά γράμμα σειρά"
 
-#: mcomix/preferences_dialog.py:810
+#: mcomix/preferences_dialog.py:815
 msgid "GLib order"
 msgstr "Σειρά GLib"
 
-#: mcomix/preferences_dialog.py:812
+#: mcomix/preferences_dialog.py:817
 msgid ""
 "Files within archives will be sorted according to the order specified here. "
 "Natural order will sort numbered files based on their natural order, i.e. 1, "
@@ -2611,20 +2625,20 @@ msgstr ""
 "κλειδιά σύγκρισης που παράγει το GLib/GTK και που χρησιμοποιούν και πολλές "
 "άλλες εφαρμογές GTK."
 
-#: mcomix/preferences_dialog.py:829 mcomix/library/book_area.py:486
+#: mcomix/preferences_dialog.py:834 mcomix/library/book_area.py:497
 msgid "Ascending"
 msgstr "Αύξουσα"
 
-#: mcomix/preferences_dialog.py:830 mcomix/library/book_area.py:487
+#: mcomix/preferences_dialog.py:835 mcomix/library/book_area.py:498
 msgid "Descending"
 msgstr "Φθίνουσα"
 
 #
-#: mcomix/preferences_dialog.py:859
+#: mcomix/preferences_dialog.py:864
 msgid "Delete information about recently opened files?"
 msgstr "Διαγραφή των πληροφοριών για τα πρόσφατα ανοιγμένα αρχεία;"
 
-#: mcomix/preferences_dialog.py:860
+#: mcomix/preferences_dialog.py:865
 msgid ""
 "This will remove all entries from the \"Recent\" menu, and clear information "
 "about last read pages."
@@ -2632,29 +2646,29 @@ msgstr ""
 "Αυτό θα αφαιρέσει όλες τις καταχωρίσεις από το μενού «Πρόσφατα» και θα "
 "σβήσει τις πληροφορίες για τις τελευταίες σελίδες που διαβάστηκαν."
 
-#: mcomix/preferences_dialog.py:873
+#: mcomix/preferences_dialog.py:878
 msgid "Nearest (pixel art)"
 msgstr "Πλησιέστερος γείτονας (pixel art)"
 
 #
-#: mcomix/preferences_dialog.py:874
+#: mcomix/preferences_dialog.py:879
 msgid "Normal (fast)"
 msgstr "Κανονική (γρήγορη)"
 
 #
-#: mcomix/preferences_dialog.py:875
+#: mcomix/preferences_dialog.py:880
 msgid "Bilinear"
 msgstr "Διγραμμική"
 
-#: mcomix/preferences_dialog.py:876
+#: mcomix/preferences_dialog.py:881
 msgid "Bicubic"
 msgstr "Δικυβική"
 
-#: mcomix/preferences_dialog.py:877
+#: mcomix/preferences_dialog.py:882
 msgid "Lanczos (slow)"
 msgstr "Lanczos (αργή)"
 
-#: mcomix/preferences_dialog.py:883
+#: mcomix/preferences_dialog.py:888
 msgid ""
 "Changes how images are scaled. Slower algorithms result in higher quality "
 "resizing, but longer page loading times."
@@ -2662,19 +2676,19 @@ msgstr ""
 "Αλλάζει τον τρόπο κλιμάκωσης των εικόνων. Οι πιο αργοί αλγόριθμοι δίνουν "
 "καλύτερη ποιότητα, αλλά οι σελίδες φορτώνουν πιο αργά."
 
-#: mcomix/preferences_dialog.py:900
+#: mcomix/preferences_dialog.py:905
 msgid "Anywhere: the next page"
 msgstr "Οπουδήποτε: επόμενη σελίδα"
 
-#: mcomix/preferences_dialog.py:901
+#: mcomix/preferences_dialog.py:906
 msgid "Halves: back and forward"
 msgstr "Μισά: πίσω και μπροστά"
 
-#: mcomix/preferences_dialog.py:902
+#: mcomix/preferences_dialog.py:907
 msgid "Thirds: back, fullscreen, forward"
 msgstr "Τρίτα: πίσω, πλήρης οθόνη, μπροστά"
 
-#: mcomix/preferences_dialog.py:910
+#: mcomix/preferences_dialog.py:915
 msgid ""
 "With \"Flip pages with a left click\": the left half or third of the page "
 "turns back and the right one forward; the middle third enters or leaves "
@@ -2684,19 +2698,19 @@ msgstr ""
 "σελίδας γυρίζει πίσω και το δεξί μπροστά· το μεσαίο τρίτο μπαίνει ή βγαίνει "
 "από την πλήρη οθόνη. Σε λειτουργία manga αριστερά και δεξιά αλλάζουν θέση."
 
-#: mcomix/preferences_dialog.py:916
+#: mcomix/preferences_dialog.py:921
 msgid "A ZIP, where it is one; others through Save As"
 msgstr "ZIP, όπου είναι ήδη· τα άλλα με Αποθήκευση ως"
 
-#: mcomix/preferences_dialog.py:918
+#: mcomix/preferences_dialog.py:923
 msgid "The format it was opened in"
 msgstr "Η μορφή στην οποία άνοιξε"
 
-#: mcomix/preferences_dialog.py:920
+#: mcomix/preferences_dialog.py:925
 msgid "Always a ZIP, replacing other formats"
 msgstr "Πάντα ZIP, αντικαθιστώντας τις άλλες μορφές"
 
-#: mcomix/preferences_dialog.py:930
+#: mcomix/preferences_dialog.py:935
 msgid ""
 "Write an edited archive back as a ZIP, a tar, a 7z or a RAR, whichever it "
 "was read as. The last two need the 7z and rar programs, which MComix does "
@@ -2707,7 +2721,7 @@ msgstr ""
 "οποία δεν εγκαθιστά το MComix· μια μορφή που δεν μπορεί να γραφτεί "
 "αποθηκεύεται ως ZIP."
 
-#: mcomix/preferences_dialog.py:931
+#: mcomix/preferences_dialog.py:936
 msgid ""
 "Every archive is written as a ZIP, and a RAR, 7z or tar book saved in place "
 "is replaced by a ZIP of its name ending in .cbz or .zip."
@@ -2716,15 +2730,15 @@ msgstr ""
 "στη θέση του αντικαθίσταται από ένα ZIP με το όνομά του και κατάληξη .cbz "
 "ή .zip."
 
-#: mcomix/preferences_dialog.py:940
+#: mcomix/preferences_dialog.py:945
 msgid "For a few seconds after a page turn"
 msgstr "Για λίγα δευτερόλεπτα μετά την αλλαγή σελίδας"
 
-#: mcomix/preferences_dialog.py:945
+#: mcomix/preferences_dialog.py:950
 msgid "The pages on screen and the number of pages, in the lower right corner."
 msgstr "Οι σελίδες στην οθόνη και ο αριθμός σελίδων, στην κάτω δεξιά γωνία."
 
-#: mcomix/preferences_dialog.py:966
+#: mcomix/preferences_dialog.py:971
 msgid ""
 "The ICC profile of the screen, such as one made by calibrating it. Pages are "
 "converted into it from sRGB. Leave it empty where the desktop already "
@@ -2734,27 +2748,27 @@ msgstr ""
 "σελίδες μετατρέπονται σε αυτή από sRGB. Αφήστε το κενό όπου το περιβάλλον "
 "εργασίας ήδη μετατρέπει για την οθόνη."
 
-#: mcomix/preferences_dialog.py:967
+#: mcomix/preferences_dialog.py:972
 msgid "None"
 msgstr "Καμία"
 
-#: mcomix/preferences_dialog.py:973
+#: mcomix/preferences_dialog.py:978
 msgid "Perceptual"
 msgstr "Διαισθητική"
 
-#: mcomix/preferences_dialog.py:974
+#: mcomix/preferences_dialog.py:979
 msgid "Relative colorimetric"
 msgstr "Σχετική χρωματομετρία"
 
-#: mcomix/preferences_dialog.py:975
+#: mcomix/preferences_dialog.py:980
 msgid "Saturation"
 msgstr "Κορεσμός"
 
-#: mcomix/preferences_dialog.py:976
+#: mcomix/preferences_dialog.py:981
 msgid "Absolute colorimetric"
 msgstr "Απόλυτη χρωματομετρία"
 
-#: mcomix/preferences_dialog.py:987
+#: mcomix/preferences_dialog.py:992
 msgid ""
 "How colours the screen cannot show are brought within its range, when a "
 "screen colour profile is set. Perceptual keeps the colours in proportion; "
@@ -2765,15 +2779,15 @@ msgstr ""
 "χρώματα σε αναλογία· η σχετική χρωματομετρία κρατά ακριβή όσα η οθόνη μπορεί "
 "να δείξει."
 
-#: mcomix/preferences_dialog.py:994 mcomix/library/book_area.py:494
+#: mcomix/preferences_dialog.py:999 mcomix/library/book_area.py:505
 msgid "Normal"
 msgstr "Κανονική"
 
-#: mcomix/preferences_dialog.py:1000
+#: mcomix/preferences_dialog.py:1005
 msgid "Controls how animated images should be displayed."
 msgstr "Καθορίζει πώς εμφανίζονται οι κινούμενες εικόνες."
 
-#: mcomix/preferences_dialog.py:1042
+#: mcomix/preferences_dialog.py:1047
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "
 "disk. Empty, the system's temporary folder. Takes effect with the next book "
@@ -2783,13 +2797,13 @@ msgstr ""
 "RAM. Κενό: ο προσωρινός φάκελος του συστήματος. Ισχύει από το επόμενο βιβλίο "
 "που ανοίγει."
 
-#: mcomix/preferences_dialog.py:1043
+#: mcomix/preferences_dialog.py:1048
 msgid "The temporary folder"
 msgstr "Ο προσωρινός φάκελος"
 
 #
 # File: src/preferences.py, line: 295
-#: mcomix/preferences_dialog.py:1048
+#: mcomix/preferences_dialog.py:1053
 msgid ""
 "Treat all files found within archives, that have one of these file endings, "
 "as comments."
@@ -3435,7 +3449,7 @@ msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr ""
 "! Δεν ήταν δυνατή η αποθήκευση της προεπισκόπησης «%(thumbpath)s»: %(error)s"
 
-#: mcomix/ui.py:448 mcomix/library/book_area.py:350
+#: mcomix/ui.py:448 mcomix/library/book_area.py:361
 msgid "_Copy"
 msgstr "_Αντιγραφή"
 
@@ -3485,7 +3499,7 @@ msgstr ""
 msgid "Rename arc_hive..."
 msgstr "Μετονομασία αρχείο_υ..."
 
-#: mcomix/ui.py:471 mcomix/library/book_area.py:360
+#: mcomix/ui.py:471 mcomix/library/book_area.py:371
 msgid "Make pages smaller _without loss..."
 msgstr "Σμίκρυνσ_η σελίδων χωρίς απώλειες..."
 
@@ -4298,44 +4312,44 @@ msgstr "Βιβλία που προστέθηκαν:"
 msgid "Adding '%s'..."
 msgstr "Προσθήκη του «%s»..."
 
-#: mcomix/library/backend.py:437
+#: mcomix/library/backend.py:442
 #, python-format
 msgid "! Non-existent book #%i"
 msgstr "! Το βιβλίο #%i δεν υπάρχει"
 
-#: mcomix/library/backend.py:501
+#: mcomix/library/backend.py:506
 #, python-format
 msgid "! Could not get cover for book \"%s\""
 msgstr "! Δεν ήταν δυνατή η λήψη του εξωφύλλου του βιβλίου «%s»"
 
-#: mcomix/library/backend.py:629 mcomix/library/backend.py:646
-#: mcomix/library/backend.py:659 mcomix/library/backend.py:688
+#: mcomix/library/backend.py:645 mcomix/library/backend.py:662
+#: mcomix/library/backend.py:678 mcomix/library/backend.py:708
 msgid "Recent"
 msgstr "Πρόσφατα"
 
-#: mcomix/library/backend.py:768 mcomix/library/backend.py:781
-#: mcomix/library/backend.py:791 mcomix/library/backend.py:834
+#: mcomix/library/backend.py:790 mcomix/library/backend.py:803
+#: mcomix/library/backend.py:813 mcomix/library/backend.py:856
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
 msgstr "! Δεν ήταν δυνατή η προσθήκη του βιβλίου «%s» στη βιβλιοθήκη"
 
-#: mcomix/library/backend.py:865 mcomix/library/backend.py:948
+#: mcomix/library/backend.py:887 mcomix/library/backend.py:970
 #, python-format
 msgid "! Could not move book \"%s\" in the library"
 msgstr "! Δεν ήταν δυνατή η μετακίνηση του βιβλίου «%s» στη βιβλιοθήκη"
 
-#: mcomix/library/backend.py:998
+#: mcomix/library/backend.py:1020
 #, python-format
 msgid "! Could not add collection \"%s\""
 msgstr "! Δεν ήταν δυνατή η προσθήκη της συλλογής «%s»"
 
-#: mcomix/library/backend.py:1030
+#: mcomix/library/backend.py:1052
 #, python-format
 msgid "! Could not add book %(book)s to collection %(collection)s"
 msgstr ""
 "! Δεν ήταν δυνατή η προσθήκη του βιβλίου %(book)s στη συλλογή %(collection)s"
 
-#: mcomix/library/backend.py:1057
+#: mcomix/library/backend.py:1079
 #, python-format
 msgid "! Could not rename collection to \"%s\""
 msgstr "! Δεν ήταν δυνατή η μετονομασία της συλλογής σε «%s»"
@@ -4343,16 +4357,16 @@ msgstr "! Δεν ήταν δυνατή η μετονομασία της συλλ
 #
 # File: src/librarybackend.py, line: 272
 # File: src/librarybackend.py, line: 274
-#: mcomix/library/backend.py:1074 mcomix/library/backend.py:1076
+#: mcomix/library/backend.py:1096 mcomix/library/backend.py:1098
 msgid "(Copy)"
 msgstr "(αντίγραφο)"
 
-#: mcomix/library/backend.py:1506
+#: mcomix/library/backend.py:1528
 msgid "Could not determine library database version!"
 msgstr ""
 "Δεν ήταν δυνατός ο προσδιορισμός της έκδοσης της βάσης της βιβλιοθήκης!"
 
-#: mcomix/library/backend.py:1558
+#: mcomix/library/backend.py:1580
 #, python-format
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr ""
@@ -4360,185 +4374,185 @@ msgstr ""
 
 #
 # File: src/library.py, line: 202
-#: mcomix/library/backend_types.py:431 mcomix/library/book_area.py:506
-#: mcomix/library/collection_area.py:204 mcomix/library/control_area.py:95
+#: mcomix/library/backend_types.py:434 mcomix/library/book_area.py:517
+#: mcomix/library/collection_area.py:205 mcomix/library/control_area.py:95
 #: mcomix/library/shelf.py:234
 msgid "All books"
 msgstr "Όλα τα βιβλία"
 
-#: mcomix/library/backend_types.py:603 mcomix/library/backend_types.py:609
+#: mcomix/library/backend_types.py:647 mcomix/library/backend_types.py:653
 #, python-format
 msgid "! Could not scan for new books: %s"
 msgstr "! Δεν ήταν δυνατή η αναζήτηση νέων βιβλίων: %s"
 
-#: mcomix/library/book_area.py:329
+#: mcomix/library/book_area.py:340
 msgid "Open among its fol_der's books"
 msgstr "Άνοιγμα ανάμεσα στα βιβλία του κατα_λόγου του"
 
-#: mcomix/library/book_area.py:331
+#: mcomix/library/book_area.py:342
 msgid "Open _without closing library"
 msgstr "Άνοιγμα _χωρίς κλείσιμο της βιβλιοθήκης"
 
-#: mcomix/library/book_area.py:333
+#: mcomix/library/book_area.py:344
 msgid "Open in a new w_indow"
 msgstr "Άνοιγμα σε νέο παρά_θυρο"
 
-#: mcomix/library/book_area.py:335
+#: mcomix/library/book_area.py:346
 msgid "_Mark as read"
 msgstr "Σ_ήμανση ως αναγνωσμένο"
 
-#: mcomix/library/book_area.py:336
+#: mcomix/library/book_area.py:347
 msgid "Mark as u_nread"
 msgstr "Σήμα_νση ως μη αναγνωσμένο"
 
-#: mcomix/library/book_area.py:337 mcomix/library/collection_area.py:133
+#: mcomix/library/book_area.py:348 mcomix/library/collection_area.py:134
 msgid "_Add..."
 msgstr "_Προσθήκη..."
 
-#: mcomix/library/book_area.py:340
+#: mcomix/library/book_area.py:351
 msgid "Remove _from this collection"
 msgstr "Αφαίρεση από αυτή τη _συλλογή"
 
-#: mcomix/library/book_area.py:342 mcomix/library/duplicates_dialog.py:71
+#: mcomix/library/book_area.py:353 mcomix/library/duplicates_dialog.py:71
 msgid "Remove from the _library"
 msgstr "Αφαίρεση από τη _βιβλιοθήκη"
 
-#: mcomix/library/book_area.py:344 mcomix/library/duplicates_dialog.py:72
+#: mcomix/library/book_area.py:355 mcomix/library/duplicates_dialog.py:72
 msgid "_Remove and move to the trash"
 msgstr "Αφαίρεση και _μετακίνηση στα απορρίμματα"
 
-#: mcomix/library/book_area.py:349 mcomix/library/collection_area.py:139
+#: mcomix/library/book_area.py:360 mcomix/library/collection_area.py:140
 msgid "Clean _up"
 msgstr "_Καθαρισμός"
 
-#: mcomix/library/book_area.py:354
+#: mcomix/library/book_area.py:365
 msgid "R_ename"
 msgstr "Μ_ετονομασία"
 
-#: mcomix/library/book_area.py:357
+#: mcomix/library/book_area.py:368
 msgid "_Properties"
 msgstr "Ι_διότητες"
 
-#: mcomix/library/book_area.py:362
+#: mcomix/library/book_area.py:373
 msgid "Shrin_k oversized pages..."
 msgstr "Σμίκρυνση _υπερμεγέθων σελίδων..."
 
-#: mcomix/library/book_area.py:364
+#: mcomix/library/book_area.py:375
 msgid "Repack as _ZIP..."
 msgstr "Νέα συσκευασία ως _ZIP..."
 
-#: mcomix/library/book_area.py:367
+#: mcomix/library/book_area.py:378
 msgid "Find _duplicates..."
 msgstr "Εύ_ρεση διπλοτύπων..."
 
-#: mcomix/library/book_area.py:435
+#: mcomix/library/book_area.py:446
 msgid "Add to collection"
 msgstr "Προσθήκη σε συλλογή"
 
-#: mcomix/library/book_area.py:437
+#: mcomix/library/book_area.py:448
 msgid "Move to collection"
 msgstr "Μετακίνηση σε συλλογή"
 
-#: mcomix/library/book_area.py:443
+#: mcomix/library/book_area.py:454
 msgid "Move _to"
 msgstr "Μετακ_ίνηση σε"
 
-#: mcomix/library/book_area.py:447
+#: mcomix/library/book_area.py:458
 msgid "Library books"
 msgstr "Βιβλία της βιβλιοθήκης"
 
-#: mcomix/library/book_area.py:465 mcomix/library/duplicates_dialog.py:436
+#: mcomix/library/book_area.py:476 mcomix/library/duplicates_dialog.py:436
 msgid "Remove"
 msgstr "Αφαίρεση"
 
-#: mcomix/library/book_area.py:466
+#: mcomix/library/book_area.py:477
 msgid "Free up space"
 msgstr "Απελευθέρωση χώρου"
 
-#: mcomix/library/book_area.py:476
+#: mcomix/library/book_area.py:487
 msgid "Book name"
 msgstr "Όνομα βιβλίου"
 
-#: mcomix/library/book_area.py:477
+#: mcomix/library/book_area.py:488
 msgid "Full path"
 msgstr "Πλήρης διαδρομή"
 
-#: mcomix/library/book_area.py:479
+#: mcomix/library/book_area.py:490
 msgid "Pages"
 msgstr "Σελίδες"
 
-#: mcomix/library/book_area.py:480 mcomix/library/book_properties.py:102
+#: mcomix/library/book_area.py:491 mcomix/library/book_properties.py:102
 msgid "Date added"
 msgstr "Ημερομηνία προσθήκης"
 
-#: mcomix/library/book_area.py:481
+#: mcomix/library/book_area.py:492
 msgid "Date modified"
 msgstr "Ημερομηνία τροποποίησης"
 
-#: mcomix/library/book_area.py:482 mcomix/library/book_properties.py:106
+#: mcomix/library/book_area.py:493 mcomix/library/book_properties.py:106
 msgid "Last read"
 msgstr "Τελευταία ανάγνωση"
 
-#: mcomix/library/book_area.py:483
+#: mcomix/library/book_area.py:494
 msgid "By hand"
 msgstr "Χειροκίνητα"
 
-#: mcomix/library/book_area.py:492
+#: mcomix/library/book_area.py:503
 msgid "Huge"
 msgstr "Τεράστιο"
 
-#: mcomix/library/book_area.py:493
+#: mcomix/library/book_area.py:504
 msgid "Large"
 msgstr "Μεγάλο"
 
-#: mcomix/library/book_area.py:495
+#: mcomix/library/book_area.py:506
 msgid "Small"
 msgstr "Μικρό"
 
-#: mcomix/library/book_area.py:496
+#: mcomix/library/book_area.py:507
 msgid "Tiny"
 msgstr "Πολύ μικρό"
 
-#: mcomix/library/book_area.py:500
+#: mcomix/library/book_area.py:511
 msgid "Custom..."
 msgstr "Προσαρμοσμένο..."
 
-#: mcomix/library/book_area.py:508
+#: mcomix/library/book_area.py:519
 msgid "Books with no pages"
 msgstr "Βιβλία χωρίς σελίδες"
 
-#: mcomix/library/book_area.py:511
+#: mcomix/library/book_area.py:522
 msgid "Books whose file is not there"
 msgstr "Βιβλία των οποίων το αρχείο δεν υπάρχει εκεί"
 
-#: mcomix/library/book_area.py:513
+#: mcomix/library/book_area.py:524
 msgid "Books that cannot be read in full..."
 msgstr "Βιβλία που δεν διαβάζονται ολόκληρα..."
 
-#: mcomix/library/book_area.py:517
+#: mcomix/library/book_area.py:528
 msgid "Select books"
 msgstr "Επιλογή βιβλίων"
 
-#: mcomix/library/book_area.py:518
+#: mcomix/library/book_area.py:529
 msgid "_Sort"
 msgstr "_Ταξινόμηση"
 
-#: mcomix/library/book_area.py:519
+#: mcomix/library/book_area.py:530
 msgid "Cover si_ze"
 msgstr "Μέγεθος ε_ξωφύλλου"
 
-#: mcomix/library/book_area.py:1016
+#: mcomix/library/book_area.py:1039
 msgid "Set library cover size"
 msgstr "Ορίζει το μέγεθος των εξωφύλλων στη βιβλιοθήκη"
 
-#: mcomix/library/book_area.py:1324
+#: mcomix/library/book_area.py:1347
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
 msgstr[0] "Αφαιρέθηκε %(num)d βιβλίο από τη «%(collection)s»."
 msgstr[1] "Αφαιρέθηκαν %(num)d βιβλία από τη «%(collection)s»."
 
-#: mcomix/library/book_area.py:1353 mcomix/library/collection_area.py:271
+#: mcomix/library/book_area.py:1376 mcomix/library/collection_area.py:275
 #: mcomix/library/main_dialog.py:256
 #, python-format
 msgid "Removed %d book from the library."
@@ -4548,11 +4562,11 @@ msgstr[1] "Αφαιρέθηκαν %d βιβλία από τη βιβλιοθήκ
 
 #
 # File: src/library.py, line: 597
-#: mcomix/library/book_area.py:1394 mcomix/library/book_area.py:1416
+#: mcomix/library/book_area.py:1417 mcomix/library/book_area.py:1439
 msgid "Remove books from the library?"
 msgstr "Αφαίρεση βιβλίων από τη βιβλιοθήκη;"
 
-#: mcomix/library/book_area.py:1395
+#: mcomix/library/book_area.py:1418
 msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
@@ -4561,34 +4575,40 @@ msgstr ""
 "κατάλογο χωρίς απορρίμματα θα διαγραφούν οριστικά και δεν θα μπορούν να "
 "ανακτηθούν."
 
-#: mcomix/library/book_area.py:1417
+#: mcomix/library/book_area.py:1440
 msgid ""
 "The selected books will be removed from the library and moved to the trash."
 msgstr ""
 "Τα επιλεγμένα βιβλία θα αφαιρεθούν από τη βιβλιοθήκη και θα μετακινηθούν στα "
 "απορρίμματα."
 
-#: mcomix/library/book_area.py:1457
+#: mcomix/library/book_area.py:1480
 #, python-format
 msgid "Delete %d book permanently?"
 msgid_plural "Delete %d books permanently?"
 msgstr[0] "Οριστική διαγραφή %d βιβλίου;"
 msgstr[1] "Οριστική διαγραφή %d βιβλίων;"
 
-#: mcomix/library/book_area.py:1606
+#: mcomix/library/book_area.py:1629
 #, python-format
 msgid "Remove the bookmarks in the deleted book?"
 msgid_plural "Remove the bookmarks in the %(count)d deleted books?"
 msgstr[0] "Αφαίρεση των σελιδοδεικτών στο βιβλίο που διαγράφηκε;"
 msgstr[1] "Αφαίρεση των σελιδοδεικτών στα %(count)d βιβλία που διαγράφηκαν;"
 
-#: mcomix/library/book_area.py:1829
+#: mcomix/library/book_area.py:1852
 msgid "New collection..."
 msgstr "Νέα συλλογή..."
 
-#: mcomix/library/book_area.py:1911
+#: mcomix/library/book_area.py:1934
 msgid "Open with"
 msgstr "Άνοιγμα με"
+
+#
+# File: src/properties.py, line: 169
+#: mcomix/library/book_check.py:39
+msgid "damaged"
+msgstr "κατεστραμμένο"
 
 #: mcomix/library/book_check_dialog.py:50
 msgid "Books that cannot be read in full"
@@ -4640,12 +4660,6 @@ msgstr[0] "%d αρχείο δεν διαβάζεται"
 msgstr[1] "%d αρχεία δεν διαβάζονται"
 
 #
-# File: src/properties.py, line: 169
-#: mcomix/library/book_check.py:39
-msgid "damaged"
-msgstr "κατεστραμμένο"
-
-#
 # File: src/properties.py, line: 124
 # File: src/properties.py, line: 159
 #: mcomix/library/book_properties.py:111 mcomix/library/shelf.py:146
@@ -4677,23 +4691,23 @@ msgstr "τελευταία ανάγνωση στις %(date)s, %(time)s"
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "Ξεκινημένα: %(started)d, ολοκληρωμένα: %(finished)d"
 
-#: mcomix/library/collection_area.py:136
+#: mcomix/library/collection_area.py:137
 msgid "New"
 msgstr "Νέα"
 
-#: mcomix/library/collection_area.py:138
+#: mcomix/library/collection_area.py:139
 msgid "_Duplicate"
 msgstr "_Διπλότυπο"
 
-#: mcomix/library/collection_area.py:140
+#: mcomix/library/collection_area.py:141
 msgid "Relocate..."
 msgstr "Μετεγκατάσταση..."
 
-#: mcomix/library/collection_area.py:153
+#: mcomix/library/collection_area.py:154
 msgid "Library collections"
 msgstr "Συλλογές της βιβλιοθήκης"
 
-#: mcomix/library/collection_area.py:276
+#: mcomix/library/collection_area.py:280
 #, python-format
 msgid "Kept %d book whose folder is not there, as on a drive not connected."
 msgid_plural ""
@@ -4707,38 +4721,38 @@ msgstr[1] ""
 
 #
 # File: src/library.py, line: 251
-#: mcomix/library/collection_area.py:335
+#: mcomix/library/collection_area.py:338
 msgid "Rename collection?"
 msgstr "Μετονομασία συλλογής;"
 
 #
 # File: src/library.py, line: 253
-#: mcomix/library/collection_area.py:336
+#: mcomix/library/collection_area.py:339
 msgid "Please enter a new name for the selected collection."
 msgstr "Δώστε ένα νέο όνομα για την επιλεγμένη συλλογή."
 
 #
 # File: src/library.py, line: 271
-#: mcomix/library/collection_area.py:363
+#: mcomix/library/collection_area.py:366
 #, python-format
 msgid "Could not change the name to '%s'."
 msgstr "Δεν ήταν δυνατή η αλλαγή του ονόματος σε «%s»."
 
 #
 # File: src/library.py, line: 285
-#: mcomix/library/collection_area.py:381
+#: mcomix/library/collection_area.py:384
 msgid "Could not duplicate collection."
 msgstr "Δεν ήταν δυνατή η δημιουργία αντιγράφου της συλλογής."
 
 #
 # File: src/library.py, line: 382
-#: mcomix/library/collection_area.py:564
+#: mcomix/library/collection_area.py:575
 msgid "Root"
 msgstr "Ρίζα"
 
 #
 # File: src/library.py, line: 386
-#: mcomix/library/collection_area.py:567
+#: mcomix/library/collection_area.py:578
 #, python-format
 msgid ""
 "Put the collection '%(subcollection)s' in the collection "
@@ -4749,12 +4763,12 @@ msgstr ""
 
 #
 # File: src/library.py, line: 407
-#: mcomix/library/collection_area.py:583
+#: mcomix/library/collection_area.py:594
 #, python-format
 msgid "Add books to '%s'."
 msgstr "Προσθήκη βιβλίων στο «%s»."
 
-#: mcomix/library/collection_area.py:586
+#: mcomix/library/collection_area.py:597
 #, python-format
 msgid ""
 "Copy books from '%(source collection)s' to '%(destination collection)s'."
@@ -4764,7 +4778,7 @@ msgstr ""
 
 #
 # File: src/library.py, line: 411
-#: mcomix/library/collection_area.py:593
+#: mcomix/library/collection_area.py:604
 #, python-format
 msgid ""
 "Move books from '%(source collection)s' to '%(destination collection)s'."
@@ -4774,19 +4788,19 @@ msgstr ""
 
 #
 # File: src/library.py, line: 854
-#: mcomix/library/collection_area.py:648
+#: mcomix/library/collection_area.py:659
 msgid "Add new collection?"
 msgstr "Προσθήκη νέας συλλογής;"
 
 #
 # File: src/library.py, line: 856
-#: mcomix/library/collection_area.py:649
+#: mcomix/library/collection_area.py:660
 msgid "Please enter a name for the new collection."
 msgstr "Δώστε ένα όνομα για τη νέα συλλογή."
 
 #
 # File: src/library.py, line: 876
-#: mcomix/library/collection_area.py:685
+#: mcomix/library/collection_area.py:696
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "Δεν ήταν δυνατή η προσθήκη νέας συλλογής με το όνομα «%s»."
@@ -4794,7 +4808,7 @@ msgstr "Δεν ήταν δυνατή η προσθήκη νέας συλλογή
 #
 # File: src/library.py, line: 275
 # File: src/library.py, line: 881
-#: mcomix/library/collection_area.py:695
+#: mcomix/library/collection_area.py:706
 msgid "A collection by that name already exists."
 msgstr "Υπάρχει ήδη συλλογή με αυτό το όνομα."
 
@@ -4945,7 +4959,7 @@ msgstr[1] "Προστέθηκαν %(count)d νέα βιβλία από τον κ
 msgid "No new books found in folder '%s'."
 msgstr "Δεν βρέθηκαν νέα βιβλία στον κατάλογο «%s»."
 
-#: mcomix/library/main_dialog.py:367
+#: mcomix/library/main_dialog.py:366
 #, python-format
 msgid "Books relocated: %d"
 msgstr "Βιβλία που μετεγκαταστάθηκαν: %d"

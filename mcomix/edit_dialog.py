@@ -23,6 +23,7 @@ from mcomix import save_progress
 from mcomix import webp_books
 from mcomix.i18n import _
 from mcomix.dialog import Response
+from mcomix.library import backend
 
 from collections.abc import Callable
 from typing import TYPE_CHECKING, cast
@@ -319,6 +320,9 @@ class _EditArchiveDialog(Dialog):
                 # book, which starts with nothing kept for it.
                 self._window.file_actions.pages_written(book, written)
                 self.file_handler.archive_written()
+            else:
+                # Perhaps written over a book of the library.
+                backend.LibraryBackend().book_rewritten(archive_path)
         except archive_packer.Cancelled:
             # Stopped by the reader, who goes on editing: nothing went
             # wrong to tell them about.

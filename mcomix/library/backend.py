@@ -537,13 +537,24 @@ class _LibraryBackend:
 
     def book_rewritten(self, path: str) -> None:
         """The book at <path> was written again by MComix: keep the
-        size the library sorts it by."""
+        size the library sorts it by, and drop the cover and the
+        fingerprint made of the file as it was.  Each is told from a
+        stale one by the file's date, which a save may have kept."""
+        path = os.path.abspath(path)
         try:
             size = os.stat(path).st_size
         except OSError:
             return
-        self.execute('update Book set size = ? where path = ?',
-                     (size, os.path.abspath(path)))
+        if not backend_types.storable(path):
+            return
+        if not self.execute('update Book set size = ? where path = ?',
+                            (size, path)):
+            return
+        self.execute("""delete from fingerprint where book =
+                        (select id from Book where path = ?)""", (path,))
+        self._covers().delete(path)
+        pixbuf_cache.get_pixbuf_cache().invalidate(path)
+        self.book_cover_changed(path)
 
     def rename_last_read_member(self, path: str,
                                 renamed: "Mapping[str, str]") -> None:

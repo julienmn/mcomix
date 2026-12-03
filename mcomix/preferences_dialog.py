@@ -277,6 +277,11 @@ class _PreferencesDialog(Dialog):
             'png pages as webp when saving',
             _('Write each PNG or GIF page of an archive MComix saves as a lossless WebP, and each JPEG page with optimised tables, where that is smaller and keeps every pixel. Some other comic readers cannot show WebP.')))
 
+        page.add_row(self._create_pref_check_button(
+            _('Keep the original dates when saving an archive'),
+            'keep dates when saving',
+            _('A saved archive gets the modification and access dates of the archive it was made from, instead of the time of saving.')))
+
         page.add_row(Gtk.Label(label=_('Comment file extensions:')),
                      self._create_extensions_entry())
 

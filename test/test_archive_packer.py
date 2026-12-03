@@ -19,7 +19,7 @@ import unittest.mock
 import zipfile
 import xml.etree.ElementTree as ElementTree
 
-from . import (MComixTest, get_testfile_path, line_art_png, replace_held_once,
+from . import (NORMAL_ZIP, MComixTest, get_testfile_path, line_art_png, replace_held_once,
                sample_pages)
 
 from mcomix import archive_packer
@@ -28,6 +28,7 @@ from mcomix import constants
 from mcomix import jpeg_turn
 from mcomix import log
 from mcomix import tools
+from mcomix.preferences import prefs
 
 
 class PackerTest(MComixTest):
@@ -487,6 +488,44 @@ class WriteArchiveTest(_PackingTest):
         with zipfile.ZipFile(book) as packed:
             self.assertEqual(4, len(packed.namelist()))
         self.assertEqual(['book.cbz'], os.listdir(shelf))
+
+    def _dated(self):
+        """A file dated years ago, to write the archive in place of."""
+        original = os.path.join(self.tmp_dir, 'original.cbz')
+        shutil.copy(NORMAL_ZIP, original)
+        os.utime(original, (1_000_000_000, 1_100_000_000))
+        return original
+
+    def _modified(self, permissions_from):
+        archive_packer.write_archive(self.archive, self.pages, [],
+                                     permissions_from=permissions_from)
+        return int(os.stat(self.archive).st_mtime)
+
+    def test_a_save_is_dated_now_unless_asked_otherwise(self):
+        self.assertGreater(self._modified(self._dated()), 1_500_000_000)
+
+    def test_a_save_keeps_the_dates_of_the_original_where_asked(self):
+        prefs['keep dates when saving'] = True
+        original = self._dated()
+        with unittest.mock.patch.object(archive_packer.os, 'utime',
+                                        wraps=os.utime) as dated:
+            self.assertEqual(1_100_000_000, self._modified(original))
+        dated.assert_called_once_with(
+            unittest.mock.ANY,
+            ns=(1_000_000_000 * 10**9, 1_100_000_000 * 10**9))
+
+    def test_a_new_archive_with_no_original_is_dated_now(self):
+        prefs['keep dates when saving'] = True
+        self.assertGreater(self._modified(None), 1_500_000_000)
+
+    def test_dates_that_cannot_be_set_do_not_lose_the_save(self):
+        prefs['keep dates when saving'] = True
+        original = self._dated()
+        with unittest.mock.patch.object(archive_packer.os, 'utime',
+                                        side_effect=OSError('refused')), \
+                self.assertLogs('mcomix', level='WARNING'):
+            self.assertGreater(self._modified(original), 1_500_000_000)
+        self.assertIn('ComicInfo.xml', self._names())
 
     def test_what_a_comicinfo_said_is_kept_when_pages_become_webps(self):
         """It is written again for the WebPs' sizes, from the one the

@@ -1647,6 +1647,29 @@ class ChosenCoverTest(OpenLibraryTest):
         self.assertEqual('b.png', self._cover())
         self.assertEqual(1, len(os.listdir(constants.LIBRARY_COVERS_PATH)))
 
+    def test_a_book_written_again_under_its_old_date_gets_its_new_cover(self):
+        """A save may keep the file's date, by which a stored cover is
+        told from a stale one, and its size."""
+        self.assertEqual('a.png', self._cover())
+        pixbuf_cache.get_pixbuf_cache().add(
+            self.path, self.library.get_book_thumbnail(self.path))
+        before = os.stat(self.path)
+        with zipfile.ZipFile(self.path) as book:
+            pages = [book.read(name) for name in sorted(self.COLOURS)]
+        with zipfile.ZipFile(self.path, 'w') as book:
+            for name, page in zip(sorted(self.COLOURS), reversed(pages)):
+                book.writestr(name, page)
+        self.assertEqual(before.st_size, os.stat(self.path).st_size)
+        os.utime(self.path, ns=(before.st_atime_ns, before.st_mtime_ns))
+
+        with unittest.mock.patch.object(self.library,
+                                        'book_cover_changed') as changed:
+            self.library.book_rewritten(self.path)
+
+        changed.assert_called_once_with(self.path)
+        self.assertIsNone(pixbuf_cache.get_pixbuf_cache().get(self.path))
+        self.assertEqual('b.png', self._cover())
+
     def _kept_as_drawn(self):
         """Keep the book's cover as drawn 30 by 40, and answer the page
         whose colour the cover kept has, or None where none is kept."""
@@ -2810,6 +2833,12 @@ class FingerprintTableTest(OpenLibraryTest):
     def test_a_removed_book_takes_its_fingerprint_along(self):
         self.library.store_fingerprint(self.book, self.made)
         self.library.remove_book(self.book)
+        self.assertEqual({}, self.library.fingerprints())
+
+    def test_a_book_written_again_loses_its_fingerprint(self):
+        """Its date, which a save may keep, need not tell."""
+        self.library.store_fingerprint(self.book, self.made)
+        self.library.book_rewritten(NORMAL_ZIP)
         self.assertEqual({}, self.library.fingerprints())
 
     def test_one_read_after_its_book_was_removed_is_not_kept(self):
