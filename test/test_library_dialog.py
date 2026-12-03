@@ -848,6 +848,12 @@ class FolderWatcherRootTest(MComixTest):
         watcher._changed(None, Gio.File.new_for_path(arrived), None,
                          Gio.FileMonitorEvent.CREATED)
         self.assertEqual([arrived], watched)
+        # A trash made there is not: what is thrown away is not new.
+        trash = os.path.join(self.tmp_dir, '.Trash-1000')
+        os.mkdir(trash)
+        watcher._changed(None, Gio.File.new_for_path(trash), None,
+                         Gio.FileMonitorEvent.CREATED)
+        self.assertEqual([arrived], watched)
 
 
 class LibraryScanCursorTest(_LibraryWindowTest):

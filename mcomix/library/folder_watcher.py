@@ -17,6 +17,7 @@ from gi.repository import Gio, GLib
 
 from mcomix import archive_tools
 from mcomix import log
+from mcomix import tools
 from mcomix import widgets
 
 #: The most folders watched at once.  Each is an inotify watch on Linux,
@@ -100,7 +101,7 @@ class FolderWatcher:
             if not recursive:
                 folders.append(folder)
                 continue
-            for path, _subfolders, _files in os.walk(folder):
+            for path, _subfolders, _files in tools.walk_outside_trash(folder):
                 folders.append(path)
                 if len(folders) >= LIMIT:
                     break
@@ -136,13 +137,15 @@ class FolderWatcher:
             # An archive being written again comes and goes under a
             # name of its own, and arrives under its own name after.
             return
+        if tools.is_trash(path):
+            return
         if event in _APPEARED and os.path.isdir(path):
             # join(root, '') ends in one separator, also where the root
             # is one already: '/' or 'D:\\', whose subfolders root +
             # os.sep never matched.
             if any(path == root or path.startswith(os.path.join(root, ''))
                    for root in self._recursive):
-                for subfolder, _subfolders, _files in os.walk(path):
+                for subfolder, _subfolders, _files in tools.walk_outside_trash(path):
                     self._watch(subfolder)
                 # What was moved in with the folder is new as well.
                 self._later()

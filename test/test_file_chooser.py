@@ -892,8 +892,10 @@ class LibraryFileChooserTest(MainWindowLaterTest):
         """What adding a folder of books finds under <filter_name>."""
         folder = os.path.join(self.tmp_dir, 'books')
         os.makedirs(os.path.join(folder, 'deeper'))
+        os.makedirs(os.path.join(folder, '.Trash-1000'))
         for name in ('LOUD.CBZ', 'quiet.cbz', 'rar.cbr', 'seven.CB7',
-                     os.path.join('deeper', 'more.cbz'), 'notes.txt'):
+                     os.path.join('deeper', 'more.cbz'), 'notes.txt',
+                     os.path.join('.Trash-1000', 'thrown-away.cbz')):
             with open(os.path.join(folder, name), 'wb') as book:
                 book.write(b'PK\x03\x04')
         dialog = self._open()

@@ -235,6 +235,28 @@ def move_to_trash(path: str) -> None:
     Gio.File.new_for_path(path).trash(None)
 
 
+def is_trash(path: str) -> bool:
+    """Whether the folder at <path> is one that keeps what was moved to
+    the trash: the home trash, the ones at the top of other mounts,
+    .Trash and .Trash-1000 (freedesktop.org's trash specification), and
+    Windows' recycle bin."""
+    name = os.path.basename(path)
+    return (name == '.Trash' or name.startswith('.Trash-')
+            or name.upper() == '$RECYCLE.BIN'
+            or path == os.path.join(GLib.get_user_data_dir(), 'Trash'))
+
+
+def walk_outside_trash(folder: str) -> Iterator[
+        tuple[str, list[str], list[str]]]:
+    """os.walk() over <folder>, passing over any trash below it: a book
+    thrown away is an archive like any other, and a scan for new books
+    found it again."""
+    for path, folders, files in os.walk(folder):
+        folders[:] = [name for name in folders
+                      if not is_trash(os.path.join(path, name))]
+        yield path, folders, files
+
+
 def trash_refuses(path: str) -> bool:
     """Whether move_to_trash() is certain to refuse <path>, found out
     without trying.

@@ -392,6 +392,22 @@ class WatchListEntryTest(unittest.TestCase):
                 entry = backend_types._WatchListEntry(tmpdir, recursive, None)
                 self.assertEqual([book], entry.get_new_files([]))
 
+    def test_a_book_in_a_trash_is_nothing_new(self):
+        """The trash of a mount lies at its top, below a watched folder
+        that is the whole drive: a book thrown away came back at the
+        next scan."""
+        tmpdir = os.path.abspath(tempfile.mkdtemp(prefix='library_types.'))
+        self.addCleanup(shutil.rmtree, tmpdir)
+        for folder in ('.Trash/1000/files', '.Trash-1000/files',
+                       '$RECYCLE.BIN/S-1-5', 'data/Trash/files', 'Trash'):
+            os.makedirs(os.path.join(tmpdir, folder))
+            shutil.copy(NORMAL_ZIP, os.path.join(tmpdir, folder, 'book.cbz'))
+        entry = backend_types._WatchListEntry(tmpdir, True, None)
+        with mock.patch.object(backend_types.tools.GLib, 'get_user_data_dir',
+                               return_value=os.path.join(tmpdir, 'data')):
+            self.assertEqual([os.path.join(tmpdir, 'Trash', 'book.cbz')],
+                             entry.get_new_files([]))
+
     def test_new_files_come_in_the_order_they_are_numbered(self):
         """They are added to the library in this order, and "All books"
         shows the books in the order they were added: a set's order put

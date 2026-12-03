@@ -121,7 +121,7 @@ While no book is open, the main window shows the covers of "Recent" itself, or o
 
 ## Watched folders
 
-- "Watch list", at the bottom of the library window, names folders to look in for new books, each with its collection and whether subfolders are searched.
+- "Watch list", at the bottom of the library window, names folders to look in for new books, each with its collection and whether subfolders are searched. Trash folders among the subfolders are passed over.
 - "Remove", or Delete, takes the selected folder off the list. Its books stay in the library.
 - "Scan now" searches at once; closing an edited list searches too.
 - The status bar says how many books were added, and names those that could not be, such as a damaged archive. Later searches pass over those until the file changes or MComix starts again.

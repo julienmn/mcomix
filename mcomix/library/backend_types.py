@@ -698,7 +698,8 @@ class _WatchListEntry(_BackendObject):
             # binds to a frozenset: one of the two would have to answer
             # to append(), and a frozenset does not.
             found = []
-            for dirpath, dirnames, filenames in os.walk(self.directory):
+            for dirpath, dirnames, filenames in tools.walk_outside_trash(
+                    self.directory):
                 for filename in filter(archive_tools.is_archive_file, filenames):
                     found.append(os.path.join(dirpath, filename))
 

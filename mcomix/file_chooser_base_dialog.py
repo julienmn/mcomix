@@ -687,7 +687,7 @@ class _BaseFileChooserDialog(Dialog):
         Only the files directly in <path>, unless <recursive> is set.
         """
 
-        for root, dirs, files in os.walk(path):
+        for root, dirs, files in tools.walk_outside_trash(path):
             for file in files:
                 full_path = os.path.join(root, file)
                 if self._matches(filter, full_path):
