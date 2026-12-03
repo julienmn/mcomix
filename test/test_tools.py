@@ -642,8 +642,12 @@ class TestTrashRefuses(unittest.TestCase):
         self.assertTrue(self._refuses(glib))
         glib.mount_at.assert_called_once_with(self._mount_top())
         glib.mount_is_system_internal.assert_called_once_with(entry)
-        self.assertFalse(self._refuses(
-            self._glib(entry, old=True, internal=False)))
+        # The top of the mount may be one this user cannot write in, as
+        # "/" is: the file's folder stands in for it.
+        with unittest.mock.patch.object(tools, '_folders_up_the_mount',
+                                        return_value=[self.folder]):
+            self.assertFalse(self._refuses(
+                self._glib(entry, old=True, internal=False)))
         self.assertTrue(self._refuses(self._glib(None, old=True)))
 
     def test_without_gio_unix_nothing_is_foreseen(self):
