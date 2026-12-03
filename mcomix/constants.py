@@ -101,6 +101,10 @@ COLLECTION_RECENT = -2
 #: which they are instead.
 LIBRARY_DRAG_BOOKS = 'books'
 LIBRARY_DRAG_COLLECTION = 'collection'
+#: What dragged books are offered as to another MComix's window: their
+#: files' URIs, a line each.  A type of its own rather than a list of
+#: files, which a file manager would take, and move the books away.
+BOOKS_MIME_TYPE = 'application/x-mcomix-books'
 AUTOROTATE_NEVER, AUTOROTATE_WIDTH_90, AUTOROTATE_WIDTH_270, \
     AUTOROTATE_HEIGHT_90, AUTOROTATE_HEIGHT_270 = list(range(5))
 

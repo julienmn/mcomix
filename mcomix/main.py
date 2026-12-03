@@ -1173,6 +1173,10 @@ class MainWindow(Gtk.Window):
         return (self._shelf is not None and self._shelf.get_visible()
                 and focus is not None and focus.is_ancestor(self._shelf))
 
+    def shelf_drag(self) -> 'Gdk.Drag | None':
+        """The drag of the covers over the page area in the air, or None."""
+        return self._shelf.book_area.drag if self._shelf is not None else None
+
     def search_shelf(self) -> None:
         """Open the search field over the library's covers, where the
         window shows them."""

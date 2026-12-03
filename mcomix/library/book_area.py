@@ -261,8 +261,9 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         # so the view carries a class for the rule to single it out.
         self._covers.add_css_class(self._BLACK_CSS_CLASS)
         _paint_black(self._covers.get_display(), self._BLACK_CSS_CLASS)
+        self._let_books_be_dragged()
         if library.manages:
-            self._take_drags_and_drops()
+            self._take_drops()
         self.set_child(self._covers)
 
         self._popup_actions = Gio.SimpleActionGroup()
@@ -271,22 +272,28 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             self._recent_paths)
         self._book_menu = self._create_popup_menu()
 
-    def _take_drags_and_drops(self) -> None:
-        """Let books be dragged out and files and books be dropped in:
-        for the library window, which has collections to drag between
-        and adds what is dropped."""
-        # Books drag out to the collection area, and files drop in from
-        # a file manager.  GTK4 has neither a model drag source nor a
-        # model drag destination; controllers do both, and a drop target
-        # answers for one type - so the files come to one of their own.
+    def _let_books_be_dragged(self) -> None:
+        """Let books be dragged out: to a main window, which opens them,
+        and in the library window to the collection area."""
         drag = Gtk.DragSource()
         # CTRL while dragging copies the books into a collection rather
         # than moving them there; GTK narrows the actions to COPY then.
-        drag.set_actions(Gdk.DragAction.MOVE | Gdk.DragAction.COPY)
+        # Opening a book is a copy always.
+        drag.set_actions(Gdk.DragAction.MOVE | Gdk.DragAction.COPY
+                         if self._library.manages else Gdk.DragAction.COPY)
         drag.connect('prepare', self._drag_prepare)
         drag.connect('drag-begin', self._drag_begin)
+        drag.connect('drag-end', self._drag_end)
         self._covers.add_controller(drag)
+        #: The drag of these covers in the air, or None.
+        self.drag: Gdk.Drag | None = None
 
+    def _take_drops(self) -> None:
+        """Let files and books be dropped in: for the library window,
+        which adds what is dropped and keeps orders by hand."""
+        # GTK4 has no model drag destination; controllers do it, and a
+        # drop target answers for one type - so the files come to one of
+        # their own.
         drop = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
         drop.connect('drop', self._drag_data_received)
         self._covers.add_controller(drop)
@@ -2221,7 +2228,9 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
 
     def _drag_prepare(self, source: Gtk.DragSource, x: float,
                       y: float) -> "Gdk.ContentProvider | None":
-        """Offer the books being dragged, as the positions of their covers.
+        """Offer the books being dragged, as their files for a main
+        window to open and, where there are collections to drag them to,
+        as the positions of their covers.
 
         A drag that begins on a cover outside the selection is of that
         cover, which it selects, as a right click on it does: GTK
@@ -2235,9 +2244,17 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         positions = self._covers.get_selected_positions()
         if not positions:
             return None
-        return Gdk.ContentProvider.new_for_value(
-            '%s:%s' % (constants.LIBRARY_DRAG_BOOKS,
-                       ','.join(str(position) for position in positions)))
+        uris = '\n'.join(Gio.File.new_for_path(path).get_uri()
+                         for path in self._selected_paths())
+        files = Gdk.ContentProvider.new_for_bytes(
+            constants.BOOKS_MIME_TYPE, GLib.Bytes.new(uris.encode('ascii')))
+        if not self._library.manages:
+            return files
+        return Gdk.ContentProvider.new_union([
+            Gdk.ContentProvider.new_for_value(
+                '%s:%s' % (constants.LIBRARY_DRAG_BOOKS,
+                           ','.join(str(position) for position in positions))),
+            files])
 
     def _drag_begin(self, source: Gtk.DragSource, drag: Gdk.Drag) -> None:
         """Create a cursor image for drag-n-drop from the library.
@@ -2248,6 +2265,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         produce bad looking output (e.g. non-centered text).
 
         """
+        self.drag = drag
         selected = self._selected_items()
         if not selected:
             return
@@ -2298,6 +2316,10 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             pointer = cover
 
         source.set_icon(image_tools.pixbuf_to_texture(pointer), -5, -5)
+
+    def _drag_end(self, source: Gtk.DragSource, drag: Gdk.Drag,
+                  delete_data: bool) -> None:
+        self.drag = None
 
     def _drag_data_received(self, target: Gtk.DropTarget, value: Gdk.FileList,
                             x: float, y: float) -> bool:

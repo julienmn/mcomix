@@ -735,7 +735,8 @@ def autoscroll_step(y: float, height: int) -> float:
     return 0.0
 
 
-def formats_match(target: Gtk.DropTarget, drop: Gdk.Drop) -> bool:
+def formats_match(target: Gtk.DropTarget | Gtk.DropTargetAsync,
+                  drop: Gdk.Drop) -> bool:
     """Whether <drop> carries something <target> takes."""
     formats = target.get_formats()
     return formats is not None and formats.match(drop.get_formats())

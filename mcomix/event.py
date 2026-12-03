@@ -1,12 +1,14 @@
 """event.py - Event handling (keyboard, mouse, etc.) for the main window.
 """
 
-from gi.repository import Gdk, Gtk
+from gi.repository import Gdk, Gio, GLib, Gtk
 
 from mcomix.preferences import prefs
 from mcomix import constants
 from mcomix import keybindings
+from mcomix import log
 from mcomix import openwith
+from mcomix import widgets
 
 from typing import TYPE_CHECKING
 
@@ -119,6 +121,14 @@ class EventHandler:
         drop = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
         drop.connect('drop', self.drag_n_drop_event)
         drop_area.add_controller(drop)
+        # Books dragged from a library's covers are no list of files, so
+        # that no file manager takes them; they are read as bytes.
+        books = Gtk.DropTargetAsync.new(
+            Gdk.ContentFormats.new([constants.BOOKS_MIME_TYPE]),
+            Gdk.DragAction.COPY)
+        books.connect('accept', self._accepts_books)
+        books.connect('drop', self._books_dropped)
+        drop_area.add_controller(books)
 
     def pinch_begin_event(self, gesture: Gtk.GestureZoom,
                           _sequence: "Gdk.EventSequence | None") -> None:
@@ -1037,12 +1047,74 @@ class EventHandler:
         if not paths:
             return False
 
+        self._open_dropped(paths)
+        return True
+
+    def _open_dropped(self, paths: list[str]) -> None:
+        """Open what was dropped, several as one book of their pages."""
         if len(paths) > 1:
             self._window.filehandler.open_file(paths)
         else:
             self._window.filehandler.open_file(paths[0])
 
+    def _accepts_books(self, target: Gtk.DropTargetAsync,
+                       drop: Gdk.Drop) -> bool:
+        """Whether <drop> is books from another window's covers: a
+        library window's or another MComix's, not those of this window,
+        where a click that slid a little would open a book."""
+        # A drag's surface does not tell: X11 names one of its own.
+        drag = drop.get_drag()
+        if drag is not None and drag == self._window.shelf_drag():
+            return False
+        return widgets.formats_match(target, drop)
+
+    def _books_dropped(self, target: Gtk.DropTargetAsync, drop: Gdk.Drop,
+                       x: float, y: float) -> bool:
+        """Open the books dropped, once they have been read."""
+        memory = Gio.MemoryOutputStream.new_resizable()
+
+        def give_up(error: GLib.Error) -> None:
+            log.warning('%s', error)
+            drop.finish(Gdk.DragAction(0))
+
+        def read(_drop: Gdk.Drop, result: Gio.AsyncResult) -> None:
+            try:
+                stream, _mime = drop.read_finish(result)
+            except GLib.Error as error:
+                give_up(error)
+                return
+            assert stream is not None, 'the drop was read into nothing'
+            memory.splice_async(
+                stream, Gio.OutputStreamSpliceFlags.CLOSE_SOURCE
+                | Gio.OutputStreamSpliceFlags.CLOSE_TARGET,
+                GLib.PRIORITY_DEFAULT, None, spliced, None)
+
+        def spliced(_memory: Gio.OutputStream, result: Gio.AsyncResult,
+                    _data: object) -> None:
+            try:
+                memory.splice_finish(result)
+            except GLib.Error as error:
+                give_up(error)
+                return
+            paths = self._paths_of(memory.steal_as_bytes().get_data() or b'')
+            # Finished before the books are opened: a question about
+            # unsaved changes must not keep the drag waiting.
+            drop.finish(Gdk.DragAction.COPY if paths
+                        else Gdk.DragAction(0))
+            if paths and self._window.get_realized():
+                self._open_dropped(paths)
+
+        drop.read_async([constants.BOOKS_MIME_TYPE], GLib.PRIORITY_DEFAULT,
+                        None, read)
         return True
+
+    @staticmethod
+    def _paths_of(data: bytes) -> list[str]:
+        """The files whose URIs are the lines of <data>."""
+        return [path for path in
+                (Gio.File.new_for_uri(line).get_path()
+                 for line in data.decode('utf-8', 'replace').splitlines())
+                if path is not None]
 
     def scroll_with_flipping(self, x: float, y: float) -> bool:
         """Handle scrolling with the scroll wheel or the arrow keys, for which

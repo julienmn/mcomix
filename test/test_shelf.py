@@ -230,13 +230,13 @@ class ShelfTest(_ShelfWindowTest):
             self.window.update_shelf()
         again.assert_not_called()
 
-    def test_nothing_is_dragged_dropped_or_added_here(self):
+    def test_books_are_dragged_out_and_nothing_is_dropped_or_added_here(self):
         backend.LibraryBackend().add_book(self.books[0])
         self._window()
         area = self._shown().book_area
         controllers = list(area._covers.observe_controllers())
-        self.assertEqual([], [
-            controller for controller in controllers
+        self.assertEqual([Gdk.DragAction.COPY], [
+            controller.get_actions() for controller in controllers
             if isinstance(controller, (Gtk.DragSource, Gtk.DropTarget))])
         area._covers.get_model().select_item(0, True)
         area._popup_book_menu()

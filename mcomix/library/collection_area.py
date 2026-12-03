@@ -90,6 +90,7 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         drop_target = Gtk.DropTarget.new(
             str, Gdk.DragAction.MOVE | Gdk.DragAction.COPY)
         drop_target.set_preload(True)
+        drop_target.connect('accept', self._accepts)
         drop_target.connect('motion', self._drag_motion)
         drop_target.connect('drop', self._drag_data_received)
         self._list.add_controller(drop_target)
@@ -445,6 +446,14 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         row = self._list.get_row(position)
         if row is not None:
             self._list.toggle_expanded(row)
+
+    @staticmethod
+    def _accepts(target: Gtk.DropTarget, drop: Gdk.Drop) -> bool:
+        """Whether <drop> can be books or a collection of this library:
+        only a drag that began in this MComix is.  Another one's books
+        are named by where their covers are in its own window."""
+        return drop.get_drag() is not None \
+            and widgets.formats_match(target, drop)
 
     def _drag_data_received(self, target: Gtk.DropTarget, value: str,
                             x: float, y: float) -> bool:

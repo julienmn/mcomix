@@ -631,6 +631,13 @@ class CollectionAreaTest(MComixTest):
         self.assertEqual(0, self.area._drag_motion(
             payload, *self._middle_of(constants.COLLECTION_RECENT)))
 
+    def test_only_a_drag_from_this_program_is_taken(self):
+        """Another MComix's books are named by where their covers are in
+        its own window, which are other books here."""
+        target = Gtk.DropTarget.new(str, Gdk.DragAction.MOVE)
+        self.assertTrue(self.area._accepts(target, _ForeignDrop(object())))
+        self.assertFalse(self.area._accepts(target, _ForeignDrop(None)))
+
     def test_a_drag_of_something_else_is_left_alone(self):
         self.assertEqual(0, self.area._drag_motion(_StubDrop(None), 0.0, 0.0))
 
@@ -739,6 +746,21 @@ class _StubDragSource:
 
     def set_icon(self, paintable, x, y):
         self.icons.append((paintable, x, y))
+
+
+class _ForeignDrop:
+
+    """Stands in for the Gdk.Drop of text dragged from <drag>, None for
+    another program."""
+
+    def __init__(self, drag):
+        self._drag = drag
+
+    def get_drag(self):
+        return self._drag
+
+    def get_formats(self):
+        return Gdk.ContentFormats.new_for_gtype(str)
 
 
 class _StubDrop:

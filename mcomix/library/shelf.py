@@ -69,7 +69,7 @@ class Shelf(Gtk.Box):
     for the list of collections and for the search field at once.
     """
 
-    #: Nothing is dragged, dropped or added here, and a letter typed
+    #: Nothing is dropped, moved or added here, and a letter typed
     #: over the covers is the window's shortcut, not a search.
     manages = False
     #: Every book of the collection is shown, whatever was last read.

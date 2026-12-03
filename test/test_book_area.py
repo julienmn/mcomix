@@ -1549,6 +1549,47 @@ class DragIconTest(MComixTest):
         area._covers.selection.unselect_all()
         self.assertIsNone(area._drag_prepare(None, 0.0, 0.0))
 
+    def test_the_drag_offers_the_books_to_other_windows(self):
+        """By a type of its own, and as no list of files: a file manager
+        would take that, and move the books away."""
+        area = self._area(2)
+        area._covers.select_only(0)
+        area._covers.selection.select_item(1, False)
+        with unittest.mock.patch.object(
+                Gdk.ContentProvider, 'new_for_bytes',
+                wraps=Gdk.ContentProvider.new_for_bytes) as made:
+            formats = area._drag_prepare(None, 0.0, 0.0).ref_formats()
+        mime, data = made.call_args.args
+        self.assertEqual(constants.BOOKS_MIME_TYPE, mime)
+        self.assertEqual(
+            [Gio.File.new_for_path(path).get_path()
+             for path in area._selected_paths()],
+            [Gio.File.new_for_uri(uri).get_path()
+             for uri in data.get_data().decode('ascii').split('\n')])
+        self.assertTrue(formats.contain_mime_type(mime))
+        self.assertNotIn('text/uri-list',
+                         formats.union_serialize_mime_types().to_string())
+
+    def test_the_drag_in_the_air_is_known_until_it_ends(self):
+        """The main window opens no book dragged from its own covers."""
+        area = self._area(1)
+        area._covers.select_only(0)
+        self.assertIsNone(area.drag)
+        drag = object()
+        area._drag_begin(unittest.mock.Mock(), drag)
+        self.assertIs(drag, area.drag)
+        area._drag_end(None, drag, False)
+        self.assertIsNone(area.drag)
+
+    def test_covers_without_collections_offer_the_books_alone(self):
+        area = self._area(1)
+        area._covers.select_only(0)
+        area._library.manages = False
+        formats = area._drag_prepare(None, 0.0, 0.0).ref_formats()
+        self.assertEqual([constants.BOOKS_MIME_TYPE],
+                         formats.get_mime_types())
+        self.assertFalse(formats.contain_gtype(str))
+
     def _dragged_from(self, area, position):
         """What a drag beginning over the cover at <position> offers,
         or None if it offers nothing."""
