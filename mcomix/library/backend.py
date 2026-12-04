@@ -15,8 +15,9 @@ import contextlib
 import os
 import stat
 import threading
+import time
 
-from collections.abc import Iterable, Iterator, Mapping, Sequence
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from typing import Any, TYPE_CHECKING
 
 from mcomix import archive_tools
@@ -900,6 +901,66 @@ class _LibraryBackend:
         book_added(), the body is empty and the listeners are the
         point."""
         pass
+
+    def sweep_covers(self) -> Callable[[], int] | None:
+        """What takes away the stored covers that belong to no book of
+        the library, as a function to run on another thread, which says
+        how many files went; None where the last sweep was less than a
+        day ago.
+
+        Once a day at most, whichever MComix starts first: a book's
+        covers go with it as it leaves the library, and what is left
+        over is left by older versions, or by a book taken out while
+        its cover was being made, which a day does not make worse; and
+        MComix starts once per window.  A file in the cache folder
+        records when.
+
+        The books are read here, on the calling thread; the files are
+        looked at by the function.  It takes as well what an MComix
+        before 26.12 kept of drawn covers in the data folder, which
+        moved to the cache folder then and was left behind, where the
+        two are not the same folder (on Windows they are).
+        """
+        now = time.time()
+        stamp = os.path.join(
+            os.path.dirname(constants.LIBRARY_COVERS_SIZED_PATH),
+            'library_covers_swept')
+        try:
+            if now - os.stat(stamp).st_mtime < thumbnail_tools.SWEEP_AFTER:
+                return None
+        except OSError:
+            pass
+        try:
+            os.makedirs(os.path.dirname(stamp), 0o700, exist_ok=True)
+            # Stamped now, before the sweep: another MComix started in
+            # the meantime has no need to sweep as well.
+            with open(stamp, 'w'):
+                pass
+        except OSError:
+            # Unstamped, every start would sweep; better none.
+            return None
+        # One column, so each row is the path itself (fetchone()).
+        kept: list[str] = self.fetchall('select path from book')
+        before = now - thumbnail_tools.SWEEP_AFTER
+        covers = self._covers()
+        left = os.path.join(constants.DATA_DIR, 'library_covers_sized')
+        obsolete = (None if os.path.normcase(os.path.abspath(left))
+                    == os.path.normcase(os.path.abspath(
+                        constants.LIBRARY_COVERS_SIZED_PATH)) else left)
+
+        def sweep() -> int:
+            removed = covers.sweep(kept, before)
+            if obsolete is not None:
+                # Every file in it, whatever its age: nothing reads it.
+                removed += thumbnail_tools.Thumbnailer(
+                    dst_dir=obsolete, sized_dir=obsolete).sweep(
+                        (), float('inf'))
+                with contextlib.suppress(OSError):
+                    os.rmdir(obsolete)
+            if removed:
+                log.debug('Removed %d stored covers no book has.', removed)
+            return removed
+        return sweep
 
     @staticmethod
     def _covers() -> thumbnail_tools.Thumbnailer:

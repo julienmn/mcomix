@@ -3,6 +3,7 @@ import argparse
 import os
 import signal
 import sys
+import threading
 import time
 import types
 from typing import TYPE_CHECKING
@@ -256,6 +257,26 @@ def make_directories() -> None:
         os.makedirs(directory, 0o700, exist_ok=True)
 
 
+def sweep_covers() -> None:
+    """Take away the stored library covers that belong to no book, on a
+    thread of its own, once MComix has started, where no MComix has in
+    the last day (LibraryBackend.sweep_covers()).
+
+    A daemon: it only removes files, each at once, and one cut short
+    as MComix quits leaves the rest for the next start.
+    """
+    from mcomix.library import backend
+    try:
+        sweep = backend.LibraryBackend().sweep_covers()
+    except Exception:
+        log.debug('The library could not be read to sweep its covers.',
+                  exc_info=True)
+        return
+    if sweep is not None:
+        threading.Thread(target=sweep, name='cover sweep',
+                         daemon=True).start()
+
+
 def run() -> None:
     """Run the program."""
 
@@ -359,6 +380,7 @@ def run() -> None:
 
     def started() -> bool:
         log.debug('Started (%.1f s of CPU so far)', time.process_time())
+        sweep_covers()
         return GLib.SOURCE_REMOVE
 
     GLib.idle_add(started)

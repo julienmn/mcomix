@@ -9,6 +9,7 @@ import re
 import shutil
 import tempfile
 import threading
+import time
 import unittest
 import unittest.mock
 import zipfile
@@ -242,6 +243,108 @@ class OpenLibraryTest(LibraryDatabaseTest):
             return call(), statements
         finally:
             self.library._con.set_trace_callback(None)
+
+
+class CoverSweepTest(OpenLibraryTest):
+
+    """The stored covers of no book are taken away once a day.
+
+    A book's covers go with it when it leaves the library, but what an
+    older MComix stored, or what was stored for a book taken out while
+    its cover was being made, stayed for good: a library of 12,000
+    books held 2,700 drawn covers in a folder no MComix read any more.
+    """
+
+    #: Older than a sweep leaves alone.
+    _OLD = 2 * 24 * 60 * 60
+
+    def setUp(self):
+        super().setUp()
+        self.book = os.path.join(self.tmp_dir, 'book.zip')
+        shutil.copy(NORMAL_ZIP, self.book)
+        self.assertTrue(self.library.add_book(self.book))
+        self.covers = self.library._covers()
+
+    def _stored(self, path, *, sized=False, ending='', age=_OLD):
+        """A file as the store keeps for <path>, plus <ending>, last
+        changed <age> seconds ago."""
+        name = (self.covers._path_to_sizedpath(path) if sized
+                else self.covers._stored_paths(path)[0]) + ending
+        os.makedirs(os.path.dirname(name), exist_ok=True)
+        with open(name, 'wb') as file:
+            file.write(b'kept')
+        then = time.time() - age
+        os.utime(name, (then, then))
+        return name
+
+    def _sweep(self):
+        sweep = self.library.sweep_covers()
+        self.assertIsNotNone(sweep)
+        return sweep()
+
+    def test_what_no_book_has_goes_and_the_books_own_stays(self):
+        gone = os.path.join(self.tmp_dir, 'gone.zip')
+        orphans = [self._stored(gone), self._stored(gone, sized=True)]
+        own = [self._stored(self.book), self._stored(self.book, sized=True)]
+        self.assertEqual(2, self._sweep())
+        self.assertEqual([False, False], list(map(os.path.exists, orphans)))
+        self.assertEqual([True, True], list(map(os.path.exists, own)))
+
+    def test_temporary_files_left_behind_go(self):
+        left = [self._stored(self.book, ending='.x1y2.tmp'),
+                self._stored(self.book, sized=True, ending='.x1y2.tmp')]
+        self.assertEqual(2, self._sweep())
+        self.assertEqual([False, False], list(map(os.path.exists, left)))
+
+    def test_what_is_new_stays(self):
+        """Another MComix may have just added the book, or be writing
+        the file."""
+        gone = os.path.join(self.tmp_dir, 'gone.zip')
+        new = [self._stored(gone, age=60),
+               self._stored(self.book, ending='.x1y2.tmp', age=60)]
+        self.assertEqual(0, self._sweep())
+        self.assertEqual([True, True], list(map(os.path.exists, new)))
+
+    def test_files_not_named_as_covers_stay(self):
+        other = os.path.join(constants.LIBRARY_COVERS_PATH, 'notes.txt')
+        os.makedirs(constants.LIBRARY_COVERS_PATH, exist_ok=True)
+        with open(other, 'w'):
+            pass
+        os.utime(other, (0, 0))
+        self.assertEqual(0, self._sweep())
+        self.assertTrue(os.path.exists(other))
+
+    def test_the_folder_older_versions_kept_drawn_covers_in_goes(self):
+        """It moved from the data folder to the cache folder, and was
+        left where it was, whatever its covers' age."""
+        left = os.path.join(constants.DATA_DIR, 'library_covers_sized')
+        os.makedirs(left)
+        name = os.path.join(left, os.path.basename(
+            self.covers._path_to_sizedpath(self.book)))
+        with open(name, 'wb'):
+            pass
+        self.assertEqual(1, self._sweep())
+        self.assertFalse(os.path.exists(left))
+
+    def test_where_that_folder_is_the_one_in_use_it_stays(self):
+        """On Windows the data folder and the cache folder are one."""
+        constants.LIBRARY_COVERS_SIZED_PATH = os.path.join(
+            constants.DATA_DIR, 'library_covers_sized')
+        self.covers = self.library._covers()
+        own = self._stored(self.book, sized=True)
+        self.assertEqual(0, self._sweep())
+        self.assertTrue(os.path.exists(own))
+
+    def test_once_a_day(self):
+        """MComix starts once per window, many times a day."""
+        self.assertIsNotNone(self.library.sweep_covers())
+        self.assertIsNone(self.library.sweep_covers())
+        stamp = os.path.join(
+            os.path.dirname(constants.LIBRARY_COVERS_SIZED_PATH),
+            'library_covers_swept')
+        then = time.time() - self._OLD
+        os.utime(stamp, (then, then))
+        self.assertIsNotNone(self.library.sweep_covers())
 
 
 class RedirectedPathsTest(LibraryDatabaseTest):

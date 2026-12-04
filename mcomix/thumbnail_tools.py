@@ -64,6 +64,16 @@ _STORED = 'mcomix_stored_as'
 #: The first line of a file Thumbnailer.keep_sized() writes.
 _SIZED_MAGIC = b'MComix sized thumbnail 1\n'
 
+#: The names a Thumbnailer gives what it stores, and what it writes
+#: before it is in place: the MD5 of the file's URI, then the extension,
+#: none for what keep_sized() keeps, and a temporary file's own ending.
+_STORED_NAME = re.compile(r'([0-9a-f]{32})(?:\.(?:png|webp))?(\..+\.tmp)?')
+
+#: How long a stored picture no book has, or a temporary file, is left
+#: before sweep() takes it: one may be another MComix' at work, which
+#: stores a book's cover just after it adds the book.
+SWEEP_AFTER = 24 * 60 * 60
+
 #: The folders of the store every program shares, each with the size
 #: its thumbnails fit in, as the specification names them.  MComix
 #: stored every size in "normal", whose thumbnails are no larger than
@@ -346,6 +356,41 @@ class Thumbnailer:
         resulting thumbnail. """
 
         pass
+
+    def sweep(self, kept: Iterable[str], before: float) -> int:
+        """Remove what this store holds of files other than <kept>, and
+        temporary files left behind, last changed before <before> (as
+        time.time() gives it), and say how many files went.
+
+        Only what is named as this store names it goes, so that a store
+        shared with something else loses nothing of that.  What is kept
+        for a file goes with it (delete()), but a cover stored by an
+        older MComix, or for a book taken out of the library while the
+        cover was being made, or under another name since, stayed for
+        good.
+        """
+        names = {os.path.basename(os.path.splitext(
+            self._path_to_thumbpath(path))[0]) for path in kept}
+        removed = 0
+        sized = os.path.dirname(self._path_to_sizedpath(''))
+        for directory in dict.fromkeys((self.dst_dir, sized)):
+            try:
+                entries = list(os.scandir(directory))
+            except OSError:
+                continue
+            for entry in entries:
+                match = _STORED_NAME.fullmatch(entry.name)
+                if match is None or (match.group(1) in names
+                                     and not match.group(2)):
+                    continue
+                try:
+                    if entry.stat().st_mtime >= before:
+                        continue
+                    os.remove(entry.path)
+                except OSError:
+                    continue
+                removed += 1
+        return removed
 
     def delete(self, filepath: str) -> None:
         """ Deletes the thumbnail for <filepath> (if it exists), and

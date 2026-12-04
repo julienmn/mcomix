@@ -79,6 +79,8 @@ Library covers as last drawn, to show them sooner | `~/.cache/mcomix` | `%APPDAT
 
 On Linux, `XDG_CONFIG_HOME`, `XDG_DATA_HOME` and `XDG_CACHE_HOME` move these.
 
+A book's covers go when it leaves the library. Once a day, as MComix starts, it also removes the covers that belong to no book and are more than a day old, and the `library_covers_sized` folder older versions left in `~/.local/share/mcomix`.
+
 Preferences MComix cannot read (`preferences.conf`) are renamed `preferences.conf.broken`, and the defaults are used.
 Preferences from an older version are copied to `preferences.conf.v<N>` before they are converted, `<N>` being the old format's number.
 
