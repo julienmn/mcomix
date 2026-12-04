@@ -12,7 +12,7 @@ F12 opens the dialog. Six tabs: Appearance, Behaviour, Navigation, Display, Adva
 Option | Explanation
 -------|------------
 Language (needs restart) | "Auto-detect (Default)" follows the system.
-Theme | "Follow the system" takes the desktop's colour scheme; "Light" or "Dark" picks one; "Pitch black" is dark with black backgrounds, for OLED screens.
+Theme | "Follow the system" takes the desktop's colour scheme; "Light" or "Dark" picks one; "Pitch black" is dark with black backgrounds, for OLED screens. The library's covers are shown on the scheme's ground.
 Hide the pointer after (in seconds) | Once the mouse rests over the page, in a window or fullscreen. The Leave fullscreen button goes with it. 2 by default; 0 keeps both.
 Use this colour as background | The colour behind the page.
 Use dynamic background colour | A colour taken from the page's edges instead: a page with a white border is shown on white. The default, for the page and for the thumbnails.
@@ -20,7 +20,7 @@ Use checkered background for transparent images | A grey checkerboard behind tra
 Use this colour as the thumbnail background | The colour behind the sidebar's thumbnails.
 Show page numbers on thumbnails |
 Thumbnail size (in pixels) | 80 by default.
-Thumbnail border width (in pixels) | The frame round the sidebar's thumbnails (black) and the library's covers (white), 1 by default; 0 draws none.
+Thumbnail border width (in pixels) | The frame round the sidebar's thumbnails (black) and the library's covers (light on a dark ground, dark on a light one), 1 by default; 0 draws none.
 Start in fullscreen |
 Automatically hide all toolbars in fullscreen | Menu bar, toolbar, status bar, thumbnails and scrollbars go away in fullscreen.
 Page number in fullscreen | The pages on screen and the number of pages, in the lower right corner: "Never" (the default), "Always", or "For a few seconds after a page turn", three seconds.

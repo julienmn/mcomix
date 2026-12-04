@@ -35,10 +35,10 @@ _CSS_CLASS = 'mcomix-shelf'
 
 
 @functools.cache
-def _paint_black(display: Gdk.Display) -> None:
+def _paint_ground(display: Gdk.Display) -> None:
     """Give <display> the rule that paints the Shelf as the library
-    paints its covers' ground, with writing that shows on it, once: the
-    provider stays with the display.
+    paints its covers' ground, in the colour scheme's colours of a view,
+    once: the provider stays with the display.
 
     The search field floats over the top of the covers: the bar a
     search field is put in otherwise would lay a strip of the theme's
@@ -49,7 +49,7 @@ def _paint_black(display: Gdk.Display) -> None:
     on black and on the covers' tops."""
     provider = Gtk.CssProvider()
     provider.load_from_string(
-        '.%s { background-color: black; color: white; }'
+        '.%s { background-color: @view_bg_color; color: @view_fg_color; }'
         '.%s searchbar > revealer > box { background: none;'
         ' border-style: none; box-shadow: none; }'
         '.%s searchbar .close { color: inherit; }'
@@ -87,7 +87,7 @@ class Shelf(Gtk.Box):
         # Whatever colour the pages' ground has, and whatever the theme
         # writes in.
         self.add_css_class(_CSS_CLASS)
-        _paint_black(self.get_display())
+        _paint_ground(self.get_display())
 
         # The search field lies over the covers, so that opening it
         # moves nothing under it.  No line above them says whether they

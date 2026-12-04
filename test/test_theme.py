@@ -24,6 +24,7 @@ from mcomix import image_tools
 from mcomix import thumbnail_list
 from mcomix.preferences import prefs
 from mcomix.library import book_area
+from mcomix.library import shelf
 
 
 def _painted(window, kind, done):
@@ -555,12 +556,33 @@ class ViewColourTest(MComixTest):
         for scheme, colour in self._painted(view).items():
             self.assertEqual(colour, 'rgb(1,2,3)', scheme)
 
-    def test_the_library_covers_stay_on_black_whatever_the_scheme(self):
+    def test_the_library_covers_follow_the_scheme(self):
+        """The covers were on black in every scheme, a black slab in the
+        light one."""
         view = thumbnail_list.ThumbnailGridView()
-        view.add_css_class(book_area._BookArea._BLACK_CSS_CLASS)
-        book_area._paint_black(view.get_display(),
-                               book_area._BookArea._BLACK_CSS_CLASS)
-        for scheme, colour in self._painted(view).items():
-            self.assertEqual(colour, 'rgb(0,0,0)', scheme)
+        view.add_css_class(book_area._BookArea._COVERS_CSS_CLASS)
+        book_area._paint_ground(view.get_display(),
+                                book_area._BookArea._COVERS_CSS_CLASS)
+        self._follows_the_scheme(self._painted(view))
+
+    def test_the_shelf_follows_the_scheme(self):
+        """The covers the main window shows while no book is open, which
+        were on black in every scheme too."""
+        view = Gtk.Box()
+        view.add_css_class(shelf._CSS_CLASS)
+        shelf._paint_ground(view.get_display())
+        self._follows_the_scheme(self._painted(view))
+
+    def _follows_the_scheme(self, painted):
+        """Whether <painted>, by _painted(), is light in the light
+        scheme, darker in the dark one and black in pitch black."""
+        self.assertEqual('rgb(0,0,0)', painted[theme.BLACK])
+        grounds = []
+        for scheme in (theme.LIGHT, theme.DARK, theme.BLACK):
+            colour = Gdk.RGBA()
+            self.assertTrue(colour.parse(painted[scheme] or ''), painted)
+            grounds.append(colour.red + colour.green + colour.blue)
+        self.assertGreater(grounds[0], grounds[1], painted)
+        self.assertGreater(grounds[1], grounds[2], painted)
 
 # vim: expandtab:sw=4:ts=4

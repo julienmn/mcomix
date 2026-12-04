@@ -107,8 +107,8 @@ picture.mcomix-marked-page {
 '''
 
 #: The colours MComix' own rules name, for a theme that does not
-#: define them: plain GTK4's own theme defines neither, only
-#: libadwaita's does.  Stating a colour twice, a fixed one and then the
+#: define them: plain GTK4's own theme defines none of them, only
+#: libadwaita's does; the view's it states under older names.  Stating a colour twice, a fixed one and then the
 #: named one, does not cover that: a name no provider defines does not
 #: leave its declaration unparsed, so that the fixed one would stand;
 #: it parses, overrides the fixed one, and then paints nothing.  Without
@@ -116,10 +116,13 @@ picture.mcomix-marked-page {
 #: and the outline round a page picked out or marked to swap were not
 #: drawn at all.  Defined below every theme, so that a theme's own
 #: colours still win.
+_FALLBACK_ACCENT = 'rgb(53, 132, 228)'
 _FALLBACK_COLOURS = '''
-@define-color accent_bg_color rgb(53, 132, 228);
+@define-color accent_bg_color %s;
 @define-color destructive_bg_color rgb(224, 27, 36);
-'''
+@define-color view_bg_color @theme_base_color;
+@define-color view_fg_color @theme_text_color;
+''' % _FALLBACK_ACCENT
 
 
 @functools.cache
@@ -426,6 +429,19 @@ def _style_manager() -> Any:  # type: ignore[explicit-any]  # libadwaita is opti
         return None
     from gi.repository import Adw
     return Adw.StyleManager.get_default()
+
+
+def accent_colour() -> Gdk.RGBA:
+    """The accent colour a selection is marked in: libadwaita's, the
+    desktop's own where it says one from libadwaita 1.6 on, and the
+    default blue otherwise, as _FALLBACK_COLOURS states it."""
+    manager = _style_manager()
+    if manager is not None and hasattr(manager, 'get_accent_color_rgba'):
+        colour: Gdk.RGBA = manager.get_accent_color_rgba()
+        return colour
+    colour = Gdk.RGBA()
+    colour.parse(_FALLBACK_ACCENT)
+    return colour
 
 
 def _start_libadwaita() -> bool:

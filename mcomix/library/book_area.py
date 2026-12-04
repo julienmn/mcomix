@@ -74,34 +74,32 @@ def _faded(pixbuf: GdkPixbuf.Pixbuf) -> GdkPixbuf.Pixbuf:
 
 
 @functools.cache
-def _paint_black(display: Gdk.Display, css_class: str) -> None:
-    """Give <display> the rule that paints <css_class> black, once.
+def _paint_ground(display: Gdk.Display, css_class: str) -> None:
+    """Give <display> the rule that paints <css_class>, the covers, in
+    the colours of a view in the colour scheme in force, once.
 
     The provider stays with the display for as long as the display
     lasts, and every library window opened after the first finds it
     there; one per window would pile up, closed windows' and all.
 
-    A selected cover is marked in white round it and a line of the
-    accent colour over its edge.  libadwaita marks a selected cell in a
-    quarter of the accent colour, which is meant for a light or grey
-    list: on black that is rgb(13, 33, 57), 1.3 to 1 against it, where a
-    part of the interface wants 3 to 1 (WCAG 2.1, 1.4.11).  Even in the
-    whole accent colour, the cell's ground shows only as the three
-    pixels round the cover, which beside a cover of a like colour, and
-    at the Small and Tiny sizes, was hard to find at a glance.  White
-    against black is 21 to 1, and a cover's own frame is only one pixel
-    of it; the accent line is an outline, which GTK draws over the
-    cell's content, so the mark takes no room and the covers stay where
-    they are.  A theme without an accent colour, such as plain GTK4's,
-    is given the default blue (theme.define_fallback_colours()).
+    The covers' frame and the mark of a selected one are drawn by the
+    covers themselves (thumbnail_list._CoverPicture), in the colour of
+    the view's writing, which shows on its ground.  The theme's own
+    mark, the cell's ground in a tint of the accent colour, is taken
+    away: it fills the room round a cover narrower or lower than its
+    cell, and on black was rgb(13, 33, 57), 1.3 to 1 against it.  So is
+    the writing's colour plain GTK gives a selected cell, white, which
+    would draw the mark white on the light scheme's white.  A
+    theme without these colours, such as plain GTK4's, is given its own
+    under their names (theme.define_fallback_colours()).
     """
     theme.define_fallback_colours(display)
     provider = Gtk.CssProvider()
     provider.load_from_string(
-        '.%(name)s { background-color: black; }'
-        '.%(name)s > child:selected {'
-        ' background-color: white;'
-        ' outline: 2px solid @accent_bg_color; outline-offset: -5px; }'
+        '.%(name)s { background-color: @view_bg_color;'
+        ' color: @view_fg_color; }'
+        '.%(name)s > child:selected { background-color: transparent;'
+        ' color: inherit; }'
         % {'name': css_class})
     Gtk.StyleContext.add_provider_for_display(
         display, provider, theme.VIEW_COLOUR_PRIORITY)
@@ -192,8 +190,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
     covers are displayed.
     """
 
-    #: The class the covers' black background is written against.
-    _BLACK_CSS_CLASS = 'mcomix-library-covers'
+    #: The class the covers' ground is written against.
+    _COVERS_CSS_CLASS = 'mcomix-library-covers'
 
     def __init__(self, library: 'main_dialog._LibraryDialog') -> None:
         super().__init__()
@@ -240,6 +238,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         # takes; the rest of what the sorters compare rides along on the
         # item.
         self._covers = thumbnail_list.ThumbnailGridView()
+        self._covers.covers_marked = True
         self._covers.generate_thumbnail = self._get_pixbuf
         self._covers.thumbnail_at_hand = self._cover_at_hand
         #: The finished-book tick at each scale other than 1 it was
@@ -272,11 +271,12 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         keys = Gtk.EventControllerKey()
         keys.connect('key-pressed', self._key_press)
         self._covers.add_controller(keys)
-        # Covers are shown on black, whatever base colour the theme has.
-        # A style provider belongs to a display rather than to a widget,
-        # so the view carries a class for the rule to single it out.
-        self._covers.add_css_class(self._BLACK_CSS_CLASS)
-        _paint_black(self._covers.get_display(), self._BLACK_CSS_CLASS)
+        # Covers are shown on a view's ground, and draw their frame and
+        # the mark of a selected one themselves.  A style provider
+        # belongs to a display rather than to a widget, so the view
+        # carries a class for the rule to single it out.
+        self._covers.add_css_class(self._COVERS_CSS_CLASS)
+        _paint_ground(self._covers.get_display(), self._COVERS_CSS_CLASS)
         self._let_books_be_dragged()
         if library.manages:
             self._take_drops()
@@ -1296,18 +1296,19 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
 
     def _framed(self, book: 'backend_types._Book',
                 pixbuf: GdkPixbuf.Pixbuf, scale: float) -> GdkPixbuf.Pixbuf:
-        """<book>'s cover <pixbuf> enhanced, framed in white as wide as
-        the thumbnails' frame, and ticked if the book was read to the
-        end.
+        """<book>'s cover <pixbuf> enhanced, with room round it for a
+        frame as wide as the thumbnails' frame, and ticked if the book
+        was read to the end.
 
-        The frame can be none: a white one round each cover stands out
-        on the black the covers are shown on, which the main window
-        shows them on too.
+        The room is left clear: the view draws the frame over it, in a
+        colour that shows on the ground of the colour scheme in force
+        (thumbnail_list._CoverPicture), so that a change of scheme
+        draws no cover again.  The frame can be none.
         """
         pixbuf = self._library.main_window.enhancer.enhance(pixbuf)
         frame = _frame_width(scale)
         if frame:
-            pixbuf = image_tools.add_border(pixbuf, frame, 0xFFFFFFFF)
+            pixbuf = image_tools.add_border(pixbuf, frame, 0x00000000)
 
         # Display indicator of having finished reading the book.
         # This information isn't cached in the pixbuf cache, as it changes frequently.

@@ -30,6 +30,7 @@ from mcomix import process
 from mcomix import image_tools
 from mcomix import preview
 from mcomix import thumbnail_list
+from mcomix import theme
 from mcomix import thumbnail_tools
 from mcomix.dialog import Response
 from mcomix.library import backend, backend_types
@@ -37,17 +38,21 @@ from mcomix.library import book_area
 from mcomix.preferences import prefs
 
 
-def _contrast_with_black(colour):
-    """How far <colour>, laid over black, stands out from it: the WCAG
-    contrast ratio of the two, from 1 to 21."""
-    def linear(channel):
-        channel *= colour.alpha
-        if channel <= 0.04045:
-            return channel / 12.92
-        return ((channel + 0.055) / 1.055) ** 2.4
-    luminance = (0.2126 * linear(colour.red) + 0.7152 * linear(colour.green)
-                 + 0.0722 * linear(colour.blue))
-    return (luminance + 0.05) / 0.05
+def _contrast(one, other):
+    """How far the colours <one> and <other>, each (r, g, b) from 0 to
+    255, stand out from each other: their WCAG contrast ratio, from 1 to
+    21.  A part of the interface wants 3 to 1 (WCAG 2.1, 1.4.11)."""
+    def luminance(colour):
+        def linear(channel):
+            channel /= 255
+            if channel <= 0.04045:
+                return channel / 12.92
+            return ((channel + 0.055) / 1.055) ** 2.4
+        red, green, blue = (linear(channel) for channel in colour[:3])
+        return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+    lighter, darker = sorted((luminance(one), luminance(other)),
+                             reverse=True)
+    return (lighter + 0.05) / (darker + 0.05)
 
 
 class _Event:
@@ -182,9 +187,10 @@ class _LibraryWindow(Gtk.Window):
         self.messages.append(message)
 
 
-class BlackBackgroundTest(MComixTest):
+class CoversGroundTest(MComixTest):
 
-    """Covers are shown on black whatever the theme's base colour is.
+    """Covers are shown on the ground of the colour scheme, and a selected
+    one is marked round the cover itself.
 
     A style provider belongs to a display in GTK4 rather than to a
     widget, so the rule reaches this view through a class rather than by
@@ -194,6 +200,7 @@ class BlackBackgroundTest(MComixTest):
 
     def setUp(self):
         super().setUp()
+        self.addCleanup(theme.apply_colour_scheme, theme.SYSTEM)
         # Held here: an area holds its library window only weakly.
         self.library = _Library()
         self.area = book_area._BookArea(self.library)
@@ -207,17 +214,16 @@ class BlackBackgroundTest(MComixTest):
         self.window.destroy()
         super().tearDown()
 
-    def test_the_covers_are_painted_on_black(self):
-        self.window.present()
-        self.assertTrue(wait_for(lambda: self.area._covers.get_width() > 0))
-        self.assertEqual('rgb(0,0,0)', background_of(self.area._covers))
-
-    def test_a_selected_cover_stands_out_from_the_black(self):
-        """The theme marks a selected cell with a quarter of its accent
-        colour, which is meant for the light or grey ground of a list:
-        on black it was rgb(13,33,57), 1.3 to 1 against it, and the book
-        picked out was hard to find.  A part of the interface wants 3 to
-        1 (WCAG 2.1, 1.4.11)."""
+    def _covers(self, *sizes):
+        """A view of the covers' class showing red covers of <sizes>,
+        64 pixels the cover size, drawn and on screen."""
+        # The theme's transition would have a mark only partly drawn by
+        # the time it is looked at.
+        settings = Gtk.Settings.get_default()
+        animations = settings.get_property('gtk-enable-animations')
+        settings.set_property('gtk-enable-animations', False)
+        self.addCleanup(settings.set_property, 'gtk-enable-animations',
+                        animations)
         # libadwaita's rule, which the suite's plain GTK does not load:
         # plain GTK marks the cell in the solid accent colour.
         libadwaita = Gtk.CssProvider()
@@ -232,87 +238,132 @@ class BlackBackgroundTest(MComixTest):
         # The rule the area gave the display, on a view of the covers'
         # class with no library behind it to tell about the selection.
         covers = thumbnail_list.ThumbnailGridView()
+        covers.covers_marked = True
         self.addCleanup(covers.stop_update)
-        covers.add_css_class(book_area._BookArea._BLACK_CSS_CLASS)
+        covers.add_css_class(book_area._BookArea._COVERS_CSS_CLASS)
         covers.set_thumbnail_size(64)
-        covers.generate_thumbnail = lambda uid: None
-        self.window.set_child(covers)
-        covers.set_items([thumbnail_list.ThumbnailItem(1)])
-        self.window.present()
-        self.assertTrue(wait_for(
-            lambda: next(covers._each_cell(), None) is not None))
-        covers.select_positions([0])
-        painted = background_of(next(covers._each_cell()).get_parent())
-        colour = Gdk.RGBA()
-        self.assertTrue(colour.parse(painted or ''), painted)
-        self.assertGreaterEqual(_contrast_with_black(colour), 3, painted)
-
-    def test_a_selected_cover_is_marked_over_its_edge(self):
-        """The cell's ground shows only as a thin band round the cover,
-        which beside a cover of a like colour, at the small sizes, was
-        hard to find.  A line of the accent colour is drawn over the
-        cover's edge as well, and the cell keeps its size."""
-        skip_without_render_nodes()
-        # The theme's transition would have the mark only partly drawn
-        # by the time it is looked at.
-        settings = Gtk.Settings.get_default()
-        animations = settings.get_property('gtk-enable-animations')
-        settings.set_property('gtk-enable-animations', False)
-        self.addCleanup(settings.set_property, 'gtk-enable-animations',
-                        animations)
-        covers = thumbnail_list.ThumbnailGridView()
-        self.addCleanup(covers.stop_update)
-        covers.add_css_class(book_area._BookArea._BLACK_CSS_CLASS)
-        covers.set_thumbnail_size(64)
-        # Red, which is neither the accent colour nor white.
+        # Red, which is neither the accent colour nor a ground.
         covers.generate_thumbnail = \
-            lambda uid: solid_pixbuf(64, 96, 0xff0000ff)
+            lambda uid: solid_pixbuf(*sizes[uid], 0xff0000ff)
         self.window.set_child(covers)
-        covers.set_items([thumbnail_list.ThumbnailItem(1)])
+        covers.set_items([thumbnail_list.ThumbnailItem(uid)
+                          for uid in range(len(sizes))])
         self.window.present()
         self.assertTrue(wait_for(
-            lambda: next(covers._each_cell(), None) is not None
-            and next(covers._each_cell()).picture.get_paintable()
-            is not None))
+            lambda: len(list(covers._each_cell())) == len(sizes)
+            and all(cell.picture.get_paintable() is not None
+                    for cell in covers._each_cell())))
         self.assertTrue(wait_frames(self.window))
-        child = next(covers._each_cell()).get_parent()
+        return covers
 
-        def row():
-            """The child's size in the window, and the pixels down
-            the middle of it."""
-            self.assertTrue(wait_frames(self.window))
-            ok, bounds = child.compute_bounds(self.window)
-            self.assertTrue(ok)
-            snapshot = Gtk.Snapshot()
-            Gtk.WidgetPaintable.new(self.window).snapshot(
-                snapshot, self.window.get_width(), self.window.get_height())
-            texture = self.window.get_renderer().render_texture(
-                snapshot.to_node(), None)
-            picture = PIL.Image.open(io.BytesIO(
-                texture.save_to_png_bytes().get_data())).convert('RGB')
-            # Down the middle: a cover is as tall as its cell, less the
-            # cell's padding, and as wide only where the window is.
-            x = round(bounds.get_x() + bounds.get_width() / 2)
-            top = round(bounds.get_y())
-            return ((bounds.get_width(), bounds.get_height()),
-                    [picture.getpixel((x, y)) for y in range(
-                        top, top + round(bounds.get_height()))])
+    def _column(self, widget, x):
+        """<widget>'s size in the window, and the pixels of the window
+        down <widget> at <x> from the middle of it."""
+        self.assertTrue(wait_frames(self.window))
+        ok, bounds = widget.compute_bounds(self.window)
+        self.assertTrue(ok)
+        snapshot = Gtk.Snapshot()
+        Gtk.WidgetPaintable.new(self.window).snapshot(
+            snapshot, self.window.get_width(), self.window.get_height())
+        texture = self.window.get_renderer().render_texture(
+            snapshot.to_node(), None)
+        picture = PIL.Image.open(io.BytesIO(
+            texture.save_to_png_bytes().get_data())).convert('RGB')
+        x = round(bounds.get_x() + bounds.get_width() / 2 + x)
+        top = round(bounds.get_y())
+        return ((bounds.get_width(), bounds.get_height()),
+                [picture.getpixel((x, y)) for y in range(
+                    top, top + round(bounds.get_height()))])
 
-        size, plain = row()
-        edge = plain.index((255, 0, 0))
+    def test_the_covers_are_painted_on_black_in_pitch_black(self):
+        theme.apply_colour_scheme(theme.BLACK)
+        self.window.present()
+        self.assertTrue(wait_for(lambda: self.area._covers.get_width() > 0))
+        self.assertEqual('rgb(0,0,0)', background_of(self.area._covers))
+
+    def test_the_theme_fills_no_selected_cell(self):
+        """The theme marks a selected cell by filling it with a quarter
+        of its accent colour, which on black was rgb(13,33,57), 1.3 to 1
+        against it, and which fills the room round a cover narrower or
+        lower than its cell."""
+        covers = self._covers((64, 96))
         covers.select_positions([0])
-        selected_size, selected = row()
-        self.assertEqual(size, selected_size)
-        self.assertEqual((255, 255, 255), selected[0])
-        self.assertNotIn(selected[edge], ((255, 0, 0), (255, 255, 255),
-                                          (0, 0, 0)),
-                         'the cover\'s edge is not marked')
-        accent = selected[edge]
-        self.assertGreater(accent[2], accent[0], accent)
+        self.assertTrue(wait_frames(self.window))
+        painted = background_of(next(covers._each_cell()).get_parent())
+        self.assertIn(painted, (None, 'rgba(0,0,0,0)'))
+
+    def test_a_selected_cover_is_marked_round_its_own_edge(self):
+        """A wide cover beside a tall one has room above and below it in
+        its cell.  The mark is drawn round the cover: a ring in a colour
+        that stands out from the ground, in the cover's padding, and a
+        line of the accent colour over the cover's edge, and the cell
+        keeps its size.  In the light scheme as in pitch black."""
+        skip_without_render_nodes()
+        for scheme in (theme.BLACK, theme.LIGHT):
+            with self.subTest(scheme=scheme):
+                theme.apply_colour_scheme(scheme)
+                prefs['thumbnail border width'] = 0
+                covers = self._covers((64, 96), (64, 32))
+                child = [cell for cell in covers._each_cell()
+                         if cell.position == 1][0].get_parent()
+                size, plain = self._column(child, 0)
+                ground = plain[0]
+                top = plain.index((255, 0, 0))
+                self.assertGreater(top, 2 * thumbnail_list._CoverPicture.MARK,
+                                   'the wide cover has no room above it')
+                covers.select_positions([1])
+                selected_size, selected = self._column(child, 0)
+                self.assertEqual(size, selected_size)
+                mark = thumbnail_list._CoverPicture.MARK
+                # Above the ring, the cell is the ground still.
+                self.assertEqual(ground, selected[0])
+                self.assertEqual(ground, selected[top - mark - 1])
+                ring = selected[top - 1]
+                self.assertGreaterEqual(_contrast(ring, ground), 3,
+                                        (ring, ground))
+                accent = selected[top]
+                self.assertNotIn(accent, ((255, 0, 0), ring, ground))
+                self.assertGreater(accent[2], accent[0], accent)
+                self.assertEqual((255, 0, 0), selected[top + mark])
+                covers.unselect_all()
+                self.assertEqual(plain, self._column(child, 0)[1])
+                # A cover as large as its picture has its ring in the
+                # cell's padding all the same.
+                child = [cell for cell in covers._each_cell()
+                         if cell.position == 0][0].get_parent()
+                plain = self._column(child, 0)[1]
+                top = plain.index((255, 0, 0))
+                covers.select_positions([0])
+                selected = self._column(child, 0)[1]
+                self.assertGreaterEqual(_contrast(selected[top - 1], ground),
+                                        3, (selected[top - 1], ground))
+                covers.unselect_all()
+
+    def test_the_frame_is_drawn_round_the_cover_in_the_writings_colour(self):
+        """The frame round a cover was white, baked into the cover, which
+        on the light scheme's ground hardly showed."""
+        skip_without_render_nodes()
+        for scheme in (theme.BLACK, theme.LIGHT):
+            with self.subTest(scheme=scheme):
+                theme.apply_colour_scheme(scheme)
+                prefs['thumbnail border width'] = 2
+                covers = self._covers((64, 32), (64, 96))
+                child = next(cell for cell in covers._each_cell()
+                             if cell.position == 0).get_parent()
+                plain = self._column(child, 0)[1]
+                ground = plain[0]
+                top = next(y for y, pixel in enumerate(plain)
+                           if pixel != ground)
+                self.assertGreaterEqual(_contrast(plain[top], ground), 3,
+                                        (plain[top], ground))
+                self.assertNotEqual((255, 0, 0), plain[top])
+                self.assertEqual(plain[top], plain[top + 1])
+                self.assertEqual((255, 0, 0), plain[top + 2])
 
     def test_the_view_carries_the_class_the_rule_is_written_against(self):
         self.assertTrue(self.area._covers.has_css_class(
-            book_area._BookArea._BLACK_CSS_CLASS))
+            book_area._BookArea._COVERS_CSS_CLASS))
+        self.assertTrue(self.area._covers.covers_marked)
 
     def test_the_rule_goes_to_the_display_once(self):
         """Every library window opened added a provider of its own to the
@@ -693,12 +744,14 @@ class UnreadableCoverTest(_CoverAreaTest):
             (1, 1, icon.get_width() + 1, icon.get_height() + 1))
         self.assertEqual(image_tools.pixbuf_to_pil(icon).tobytes(),
                          drawn.tobytes())
-        self.assertEqual((255, 255, 255, 255),
+        # Left clear, for the view to draw the frame over in the colour
+        # of the scheme.
+        self.assertEqual((0, 0, 0, 0),
                          image_tools.pixbuf_to_pil(cover).getpixel((0, 0)))
 
     def test_the_frame_is_as_wide_as_the_thumbnails_frame(self):
-        """The white frame round each cover stood out on the black they
-        are shown on; it is the thumbnails' frame, which can be none."""
+        """The room for the frame round each cover is the thumbnails'
+        frame, which can be none."""
         prefs['library cover size'] = constants.SIZE_NORMAL
         width, height = self.area._pixbuf_size(framed=False)
         icon = image_tools.missing_image_icon(width, height)

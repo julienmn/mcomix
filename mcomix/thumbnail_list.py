@@ -1,6 +1,6 @@
 """thumbnail_list.py - Thumbnails that are made as their rows come on screen."""
 
-from gi.repository import Gdk, GdkPixbuf, Gio, GLib, GObject, Graphene, Gtk, Pango
+from gi.repository import Gdk, GdkPixbuf, Gio, GLib, GObject, Graphene, Gsk, Gtk, Pango
 
 from mcomix import image_tools
 from mcomix import theme
@@ -99,6 +99,86 @@ def _shown(item: ThumbnailItem) -> Gdk.Paintable | None:
     return _Badged(thumbnail, badge)
 
 
+class _CoverPicture(Gtk.Picture):
+
+    """A thumbnail that draws its own frame, and a mark while the entry
+    it shows is selected, round the picture as it is drawn.
+
+    The picture is as wide as its cell, and as tall as the row, so a
+    cover narrower or lower than that leaves room round it, which a mark
+    drawn round the cell, as GTK draws one, fills: a white ground below
+    and above a wide cover.  Drawn here, frame and mark follow the
+    cover's own edge, take no room, and are in the colour the stylesheet
+    gives the picture, which follows the colour scheme without the
+    cover being made again.
+
+    The frame is as wide as the thumbnails' frame and is drawn over the
+    room its owner leaves round the cover for it.  The mark is a ring of
+    the same colour, three pixels wide, round the cover, where the cell
+    has as much room, and three pixels of the accent colour over the
+    cover's edge, inside it.
+    """
+
+    __gtype_name__ = 'MComixCoverPicture'
+
+    #: How wide each of the two halves of the mark is.
+    MARK = 3
+
+    def __init__(self) -> None:
+        super().__init__()
+        #: The cell's list item, which knows whether it is selected.
+        self.list_item: Gtk.ListItem | None = None
+        # A picture clips what it draws to itself, and a cover as large
+        # as the picture would have its ring cut off: the ring lies in
+        # the cell's padding.
+        self.set_overflow(Gtk.Overflow.VISIBLE)
+
+    def drawn(self) -> Graphene.Rect | None:
+        """Where the picture is drawn within this widget, as
+        Gtk.Picture places it with ContentFit.SCALE_DOWN: as large as it
+        is, or scaled down to fit, in the middle."""
+        paintable = self.get_paintable()
+        width, height = self.get_width(), self.get_height()
+        if paintable is None or width <= 0 or height <= 0:
+            return None
+        intrinsic_width = paintable.get_intrinsic_width()
+        intrinsic_height = paintable.get_intrinsic_height()
+        if intrinsic_width <= 0 or intrinsic_height <= 0:
+            return None
+        fit = min(1.0, width / intrinsic_width, height / intrinsic_height)
+        drawn_width = math.ceil(intrinsic_width * fit)
+        drawn_height = math.ceil(intrinsic_height * fit)
+        return Graphene.Rect().init((width - drawn_width) / 2,
+                                    math.floor((height - drawn_height) / 2),
+                                    drawn_width, drawn_height)
+
+    def do_snapshot(self, snapshot: Gtk.Snapshot) -> None:
+        Gtk.Picture.do_snapshot(self, snapshot)
+        drawn = self.drawn()
+        if drawn is None:
+            return
+        colour = self.get_color()
+        frame = prefs['thumbnail border width']
+        if frame > 0:
+            _border(snapshot, drawn, frame, colour)
+        if self.list_item is None or not self.list_item.get_selected():
+            return
+        ring = Graphene.Rect().init(
+            drawn.get_x() - self.MARK, drawn.get_y() - self.MARK,
+            drawn.get_width() + 2 * self.MARK,
+            drawn.get_height() + 2 * self.MARK)
+        _border(snapshot, ring, self.MARK, colour)
+        _border(snapshot, drawn, self.MARK, theme.accent_colour())
+
+
+def _border(snapshot: Gtk.Snapshot, rect: Graphene.Rect, width: float,
+            colour: Gdk.RGBA) -> None:
+    """Draw a line <width> wide just inside the edge of <rect>."""
+    outline = Gsk.RoundedRect()
+    outline.init_from_rect(rect, 0)
+    snapshot.append_border(outline, [width] * 4, [colour] * 4)
+
+
 class _ThumbnailCell(Gtk.Box):
 
     """The widget one entry of a thumbnail view is built out of.
@@ -111,11 +191,12 @@ class _ThumbnailCell(Gtk.Box):
 
     __gtype_name__ = 'MComixThumbnailCell'
 
-    def __init__(self, orientation: Gtk.Orientation) -> None:
+    def __init__(self, orientation: Gtk.Orientation,
+                 picture: Gtk.Picture | None = None) -> None:
         super().__init__(orientation=orientation)
         self.label = Gtk.Label()
         self.label.set_ellipsize(Pango.EllipsizeMode.END)
-        self.picture = Gtk.Picture()
+        self.picture = picture or Gtk.Picture()
         # Never larger than it is: a thumbnail is made at the size it is
         # shown at, and one smaller than that is a picture that small,
         # which CONTAIN blew up to fill the cell - a 3 by 3 page drawn
@@ -196,6 +277,10 @@ class _ThumbnailViewBase(widgets.Releasable):
         #: picture and the row it shows whenever the cell is bound, and
         #: by restyle().
         self.style_cell: "Callable[[Gtk.Picture, int], None] | None" = None
+        #: Whether the cells draw their thumbnails' frame and the mark
+        #: of a selected entry themselves (_CoverPicture), as the
+        #: library's covers do.  Set before the view builds a cell.
+        self.covers_marked = False
         #: How many of the screen's pixels there are to each of the
         #: window's, which an owner that makes thumbnails at that many
         #: sets; a thumbnail made then is drawn at 1/device_scale its
@@ -252,8 +337,15 @@ class _ThumbnailViewBase(widgets.Releasable):
     def _setup_cell(self, factory: Gtk.SignalListItemFactory,
                     list_item: Gtk.ListItem) -> None:
         """Build an empty cell: a label, and the thumbnail itself."""
-        cell = _ThumbnailCell(self.CELL_ORIENTATION)
+        cover = _CoverPicture() if self.covers_marked else None
+        cell = _ThumbnailCell(self.CELL_ORIENTATION, cover)
         cell.list_item = list_item
+        if cover is not None:
+            cover.list_item = list_item
+            # GTK changes the list item's state, not the picture's, and
+            # the picture is drawn again only when asked.
+            list_item.connect('notify::selected',
+                              lambda *args: cover.queue_draw())
         self._cells.add(cell)
         self._size_cell(cell)
         self._decorate_cell(cell)
