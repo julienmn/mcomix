@@ -227,8 +227,26 @@ def close_a_main_window(window, rounds=4000):
             'now: %s' % (QUIT_JOIN_SECONDS, ', '.join(stuck)))
 
 
+#: How long a test's threads, stopped, are given to end before the test
+#: is failed for leaving them running.
+THREAD_END_SECONDS = 2.0
+
 #: How long close_a_main_window() lets quitting wait for one thread.
 QUIT_JOIN_SECONDS = 20
+
+
+def _where_it_waits(thread):
+    """The innermost frames of <thread>'s stack, as file:line function,
+    so that a thread quitting waited for in vain says what holds it:
+    one test's leftover fails another, and the run that showed it may
+    not show it again."""
+    frame = sys._current_frames().get(thread.ident)
+    if frame is None:
+        return 'nothing: it has ended'
+    return ' < '.join(
+        '%s:%d %s' % (os.path.basename(entry.filename), entry.lineno,
+                      entry.name)
+        for entry in reversed(traceback.extract_stack(frame)[-6:]))
 
 
 def _quit_without_waiting_for_good(window):
@@ -255,7 +273,8 @@ def _quit_without_waiting_for_good(window):
             return join(thread, timeout)
         join(thread, max(0.0, deadline - time.monotonic()))
         if thread.is_alive():
-            stuck.append(thread.name)
+            stuck.append('%s, waiting in %s' % (
+                thread.name, _where_it_waits(thread)))
             pool = getattr(getattr(thread, '_target', None), '__self__', None)
             if isinstance(pool, WorkerThread):
                 pool.retire()
@@ -924,6 +943,8 @@ class MComixTest(unittest.TestCase):
         self.addCleanup(self._nothing_raised_in_a_callback)
         # Registered after _restore so that it runs before it, once the
         # test's own tearDown and cleanups have closed what they opened.
+        self.addCleanup(self._no_thread_left_running,
+                        set(threading.enumerate()))
         self.addCleanup(self._no_window_left_on_screen)
         self.addCleanup(self._no_library_left_open)
         # The recent files store is one for the process, so what a test
@@ -1153,6 +1174,33 @@ class MComixTest(unittest.TestCase):
         if left:
             self.fail('left on screen: %s'
                       % ', '.join(type(window).__name__ for window in left))
+
+    def _no_thread_left_running(self, before):
+        """Fail the test that leaves a thread running that is not a
+        daemon, rather than a later one.
+
+        Such a thread - a pool of workers never stopped, a job that
+        never ends - keeps MComix from quitting, and the next test on
+        the same worker to close a main window waited for it and failed
+        over a thread it never started.  One stopped but not yet ended
+        is given a moment to end.
+        """
+        from mcomix.worker_thread import WorkerThread
+        deadline = time.monotonic() + THREAD_END_SECONDS
+        left = []
+        for thread in threading.enumerate():
+            if thread in before or thread.daemon:
+                continue
+            thread.join(max(0.0, deadline - time.monotonic()))
+            if thread.is_alive():
+                left.append('%s, waiting in %s'
+                            % (thread.name, _where_it_waits(thread)))
+                pool = getattr(getattr(thread, '_target', None),
+                               '__self__', None)
+                if isinstance(pool, WorkerThread):
+                    pool.retire()
+        if left:
+            self.fail('left running: %s' % '; '.join(left))
 
     def _callback_raised(self, kind, value, trace):
         """Keep what PyGObject would have printed and gone on from."""

@@ -152,9 +152,53 @@ class MainWindowClosedTest(MComixTest):
             close_a_main_window(window)
         self.assertLess(time.monotonic() - started, 1.5)
 
+    def test_a_quit_waited_for_in_vain_says_where_the_thread_waits(self):
+        """The thread is often not the failing test's own, and the run
+        that showed it may not show it again: the message has to say
+        what holds it."""
+        window = self.open_main_window()
+        pool = worker_thread.WorkerThread(lambda order: None, name='left')
+        pool.append_order(1)
+        self.assertTrue(wait_for(lambda: pool._threads
+                                 and pool._in_hand == 0))
+        with unittest.mock.patch(__package__ + '.QUIT_JOIN_SECONDS', 0.1), \
+                self.assertRaisesRegex(AssertionError,
+                                       r'left, waiting in .*wait .*_run'):
+            close_a_main_window(window)
+
     def _no_worker_thread_left(self, before):
         self.assertEqual(
             [thread.name for thread in threading.enumerate()
              if thread not in before and not thread.daemon], [])
+
+
+class ThreadLeftRunningTest(MComixTest):
+
+    """A test that leaves a thread running fails itself, as one that
+    leaves a window up does: the next test on the same worker to close
+    a main window waited for it, and failed over a thread it never
+    started."""
+
+    def test_a_pool_left_running_fails_the_test_that_started_it(self):
+        before = set(threading.enumerate())
+        pool = worker_thread.WorkerThread(lambda order: None, name='left')
+        pool.append_order(1)
+        self.assertTrue(wait_for(lambda: pool._threads
+                                 and pool._in_hand == 0))
+        threads = list(pool._threads)
+        with unittest.mock.patch(__package__ + '.THREAD_END_SECONDS', 0.1), \
+                self.assertRaisesRegex(AssertionError,
+                                       r'left running: .*-left, waiting in'):
+            self._no_thread_left_running(before)
+        # And it is stopped, so that it fails no later test.
+        for thread in threads:
+            thread.join(5)
+            self.assertFalse(thread.is_alive())
+
+    def test_a_thread_about_to_end_is_given_time_to(self):
+        before = set(threading.enumerate())
+        threading.Thread(target=time.sleep, args=(0.2,),
+                         name='ending').start()
+        self._no_thread_left_running(before)
 
 # vim: expandtab:sw=4:ts=4

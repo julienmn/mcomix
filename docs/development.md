@@ -105,6 +105,8 @@ Waiting:
 
 A test that leaves a window on screen fails with "left on screen". Destroy what you present, or use `self.window_holding()`.
 
+A test that leaves a thread running that is not a daemon fails with "left running", naming where the thread waits: stop every pool of worker threads it starts (a `_BookArea` with `close()`, a main window with `self.close_main_window()`). Such a thread kept the next test that closed a main window waiting.
+
 ## Writing code
 
 What the refactors and speed-ups of the program taught, so it is not written again:
