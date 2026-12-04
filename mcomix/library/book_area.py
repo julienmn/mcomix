@@ -214,6 +214,13 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         #: The natural-order keys of the books' paths and names made
         #: while the window is open, for the entries made for them again.
         self._keys: dict[str, tools.NaturalKey] = {}
+        #: The book open in the main window, as book_identity() names
+        #: it, whose cover is selected wherever covers are shown until
+        #: the reader selects others: see select_open_book().
+        self._open_book: str | None = None
+        #: Set while the selection is changed here rather than by the
+        #: reader, which leaves _open_book as it is.
+        self._selecting = False
 
         self._library.backend.book_added += self._new_book_in_library
         self._library.backend.book_added_to_collection += self._new_book_added
@@ -625,14 +632,19 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             item.read = read.get(item.uid)
             items.append(item)
         self._place(items, collection_id)
-        # An entry shown again would stay selected.
-        self._covers.unselect_all()
-        self._covers.set_items(self._in_order(items))
+        self._selecting = True
+        try:
+            # An entry shown again would stay selected.
+            self._covers.unselect_all()
+            self._covers.set_items(self._in_order(items))
+        finally:
+            self._selecting = False
         if items:
             # GTK keeps the place of the entry it was scrolled to, kept
             # as well, and a search that left it further down showed the
             # covers from there: the adjustment set above is not enough.
             self._covers.scroll_to(0, Gtk.ListScrollFlags.NONE, None)
+            self._select_open_book()
         for item in redraw:
             self._covers.redraw_item(item)
         self._look_for_files(items)
@@ -787,6 +799,36 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
     def shown_paths(self) -> list[str]:
         """The path of every book shown, in the order shown."""
         return [item.path for item in self._each_item()]
+
+    def select_open_book(self) -> None:
+        """Select the cover of the book open in the main window, alone,
+        scroll to it and give it the keyboard focus, as the library
+        opens or is shown again: the reader finds the book being read
+        among the others, and the keys go on from there.
+
+        So it stays while the covers are shown again - the window's
+        first covers are shown from the idle queue, and again once the
+        screen's scale is known - until the reader selects others.  A
+        book not among the covers on show, or none open, changes
+        nothing.
+        """
+        self._open_book = \
+            self._library.main_window.filehandler.book_identity()
+        self._select_open_book()
+
+    def _select_open_book(self) -> None:
+        """Select the cover of the book select_open_book() was asked to,
+        where it is on show."""
+        if self._open_book is None:
+            return
+        for position, item in enumerate(self._each_item()):
+            if os.path.abspath(item.path) == self._open_book:
+                self._selecting = True
+                try:
+                    self._covers.select_and_focus(position)
+                finally:
+                    self._selecting = False
+                return
 
     def focus_covers(self) -> None:
         """Give the keyboard to the covers."""
@@ -1309,8 +1351,10 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
     def _selection_changed(self, selection: Gtk.MultiSelection,
                            position: int, count: int) -> None:
         """Update the displayed info in the _ControlArea when a new book
-        is selected.
+        is selected.  One the reader selects ends select_open_book()'s.
         """
+        if not self._selecting:
+            self._open_book = None
         self._library.control_area.update_info(
             self._covers.get_selected_positions())
 

@@ -1919,6 +1919,77 @@ class OpenFromLibraryTest(_LibraryWindowTest):
         self._open_while_drawing(open_selected)
 
 
+class OpenBookSelectedTest(_LibraryWindowTest):
+
+    """The library opens with the cover of the book being read selected,
+    and so does the library hidden and shown again."""
+
+    def _books(self):
+        """The library holding the open book between two others, its
+        window closed again; the open book's path and the others'."""
+        dialog = self._open_all()
+        others = []
+        for name in ('a.zip', 'z.zip'):
+            path = os.path.join(self.tmp_dir, name)
+            shutil.copy(NORMAL_ZIP, path)
+            others.append(path)
+        for path in (others[0], NORMAL_ZIP, others[1]):
+            self.assertTrue(dialog.backend.add_book(path))
+        main_dialog._close_dialog()
+        return NORMAL_ZIP, others
+
+    def _selected_paths(self, dialog):
+        covers = dialog.book_area._covers
+        return [covers.get_item(position).path
+                for position in covers.get_selected_positions()]
+
+    def _shown(self, dialog):
+        covers = dialog.book_area._covers
+        self.assertTrue(wait_for(
+            lambda: covers.model.get_n_items() == 3))
+        pump()
+
+    def test_selected_as_the_library_opens(self):
+        open_book, others = self._books()
+        dialog = self._open_all()
+        self._shown(dialog)
+        self.assertEqual([open_book], self._selected_paths(dialog))
+        # The covers shown again, as a change of the screen's scale
+        # shows them, keep it selected.
+        dialog.book_area.load_covers()
+        pump()
+        self.assertEqual([open_book], self._selected_paths(dialog))
+
+    def test_a_cover_the_reader_selects_ends_it(self):
+        open_book, others = self._books()
+        dialog = self._open_all()
+        self._shown(dialog)
+        dialog.book_area._covers.select_only(
+            dialog.book_area.shown_paths().index(others[0]))
+        dialog.book_area.display_covers(constants.COLLECTION_ALL)
+        self.assertEqual([], self._selected_paths(dialog))
+
+    def test_selected_as_the_library_is_shown_again(self):
+        open_book, others = self._books()
+        dialog = self._open_all()
+        self._shown(dialog)
+        dialog.book_area._covers.select_only(
+            dialog.book_area.shown_paths().index(others[1]))
+        dialog.set_visible(False)
+        main_dialog.open_dialog(None, self.window)
+        pump()
+        self.assertIs(main_dialog._dialog, dialog)
+        self.assertEqual([open_book], self._selected_paths(dialog))
+
+    def test_no_book_open_selects_nothing(self):
+        open_book, others = self._books()
+        self.window.filehandler.close_file()
+        pump()
+        dialog = self._open_all()
+        self._shown(dialog)
+        self.assertEqual([], self._selected_paths(dialog))
+
+
 class OpenAsByHandTest(_OneBookTest):
 
     """CTRL+Enter opens a book as one opened by hand is opened."""

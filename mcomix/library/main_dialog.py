@@ -124,6 +124,7 @@ class _LibraryDialog(Gtk.Window):
             grid.attach(self._statusbar, 0, 2, 2, 1)
 
         self.set_child(grid)
+        self.book_area.select_open_book()
         self.set_visible(True)
         self.present()
 
@@ -412,6 +413,7 @@ def open_dialog(action: Gio.SimpleAction, window: "main.MainWindow") -> None:
     if _dialog is None:
         _dialog = _LibraryDialog(window, window.filehandler)
     else:
+        _dialog.book_area.select_open_book()
         _dialog.present()
 
     if prefs['scan for new books on library startup']:
