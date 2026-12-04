@@ -40,6 +40,17 @@ def check_room_for(path: str, directory: str) -> None:
         raise OSError(errno.ENOSPC, os.strerror(errno.ENOSPC), directory)
 
 
+def lies_in(path: str, directory: str) -> bool:
+    """Whether the file at <path> is in <directory> already, by
+    whatever path either is reached: moving it there would find its own
+    name taken by itself."""
+    try:
+        return os.path.samefile(os.path.dirname(os.path.abspath(path)),
+                                directory)
+    except OSError:
+        return False
+
+
 def can_replace(taken: "list[tuple[str, str]]") -> bool:
     """Whether a move may write over every file in <taken>, as taken()
     lists them: each a file, and not the volume moving to it.

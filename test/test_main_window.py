@@ -4505,6 +4505,40 @@ class MainWindowTest(MComixTest):
         self.assertIsNotNone(library.get_book_by_path(
             os.path.join(destination, 'Movable.cbz')))
 
+    def test_a_book_moved_to_the_folder_it_is_in_stays_and_says_nothing(self):
+        """Other folder... offers the folder the book is in, which the
+        menu does not, and the move was refused there: "A file of that
+        name is there already", the book's own file."""
+        source = self._movable_book()
+        self.window.set_page(3)
+        self._pump()
+        # By another path to the same folder.
+        folder = os.path.join(os.path.dirname(source), '.')
+
+        self.window.file_actions.move_current_file(folder)
+        self._pump()
+
+        self.assertEqual([], prompts_over(self.window))
+        self.assertTrue(os.path.isfile(source))
+        self.assertEqual(source, self.window.filehandler.get_path_to_base())
+        self.assertEqual(3, self.window.imagehandler.get_current_page())
+        self.assertEqual(prefs['recent move destinations'], [])
+
+    def test_the_library_leaves_a_book_in_the_folder_it_is_moved_to(self):
+        """And moves the others."""
+        shelf = os.path.join(self.tmp_dir, 'shelf')
+        os.makedirs(shelf)
+        books = [os.path.join(shelf, 'Here.cbz'),
+                 os.path.join(self.tmp_dir, 'There.cbz')]
+        for book in books:
+            shutil.copy(NORMAL_ZIP, book)
+
+        self.window.file_actions.move_books(books, shelf, self.window)
+        self._pump()
+
+        self.assertEqual([], prompts_over(self.window))
+        self.assertEqual(['Here.cbz', 'There.cbz'], sorted(os.listdir(shelf)))
+
     def test_a_name_that_is_taken_stops_the_move_and_says_so(self):
         source = self._movable_book()
         destination = self._destination()

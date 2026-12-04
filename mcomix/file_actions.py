@@ -1680,8 +1680,14 @@ class FileActions:
         wrote a new archive at the path it had left, and the archive
         that moved kept the pages as they were.
         """
-        if self._window.imagehandler.get_real_path() is None:
+        current_file = self._window.imagehandler.get_real_path()
+        if current_file is None:
             # The menu entries are insensitive without a file open.
+            return
+        if file_mover.lies_in(current_file, directory):
+            # It is where it was asked to go.  The menu does not offer
+            # the folder, but Other folder... does, and the move was
+            # refused as a name that is taken, by the book itself.
             return
         self.before_closing(lambda: self._move_now(directory))
 
@@ -1725,11 +1731,15 @@ class FileActions:
         rest only logged, rather than a message for each of many books.
         Where one alone stayed, for a name that is taken, the message
         offers to move it again: under another <name>, or with <replace>.
+        A book that is in <directory> already stays, and says nothing.
         """
         failed: list[tuple[str, OSError]] = []
         is_open = None
         went = False
         for path in paths:
+            if name is None and file_mover.lies_in(path, directory):
+                # Where it was asked to go already (move_current_file()).
+                continue
             if self._is_open_book(path):
                 is_open = path
                 continue
