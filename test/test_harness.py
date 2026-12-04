@@ -172,6 +172,23 @@ class MainWindowClosedTest(MComixTest):
              if thread not in before and not thread.daemon], [])
 
 
+class WindowLeftOnScreenTest(MComixTest):
+
+    def test_a_window_left_up_is_named_with_what_it_says(self):
+        """A dialog that shows up only now and then is told by its
+        text: its class alone left the cause of a failure unknown."""
+        from mcomix import message_dialog
+        dialog = message_dialog.MessageDialog()
+        dialog.set_text('A question only this test asks')
+        dialog.present()
+        with self.assertRaisesRegex(
+                AssertionError,
+                "left on screen: MessageDialog '.*A question only this "
+                "test asks"):
+            self._no_window_left_on_screen()
+        self.assertFalse(dialog.get_visible())
+
+
 class ThreadLeftRunningTest(MComixTest):
 
     """A test that leaves a thread running fails itself, as one that

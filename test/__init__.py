@@ -1167,13 +1167,18 @@ class MComixTest(unittest.TestCase):
         pump()
         left = [window for window in Gtk.Window.list_toplevels()
                 if window.get_visible()]
+        # What each says, read before it goes: a dialog that shows up
+        # only now and then is told by its text, not its class.
+        named = ['%s %r' % (type(window).__name__,
+                            ' / '.join(text for text in label_texts(window)
+                                       if text)[:200])
+                 for window in left]
         for window in left:
             window.destroy()
         pump()
         _collect_garbage_now_and_then()
         if left:
-            self.fail('left on screen: %s'
-                      % ', '.join(type(window).__name__ for window in left))
+            self.fail('left on screen: %s' % ', '.join(named))
 
     def _no_thread_left_running(self, before):
         """Fail the test that leaves a thread running that is not a
