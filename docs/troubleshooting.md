@@ -23,6 +23,7 @@ On Windows, in PowerShell (the installer puts MComix in `C:\Program Files\MComix
 
 - RAR, 7z, LHA and PDF need a helper program or library: see [Install](install.md#requirements). The Windows packages carry them.
 - MComix does not use `unrar-free`.
+- A PDF that will not open although PyMuPDF is installed: PyMuPDF may fail to load, such as after a system update replaced a library it was built against. MComix then logs a warning saying why, and opens PDFs with `mutool` where that works. Reinstall or update PyMuPDF.
 - Every page missing, and the status bar saying there is no room left to unpack: the folder books are unpacked in is full. Free room there, or choose another folder under "Unpack books in" on the preferences' Advanced tab.
 - Otherwise, run MComix with a log as above, open the book, and attach the log to a bug report.
 

@@ -53,13 +53,21 @@ class WorkerProxy(BaseProxy):
     filename: str | None = None
 
     @classmethod
-    def _open(cls, filename: str) -> None:
-        """Remember which document the calls below are about.
+    def _open(cls, filename: str) -> str | None:
+        """Remember which document the calls below are about, and load
+        PyMuPDF: why it cannot be loaded, or None.
 
         The worker process holds this for as long as it lives, so the
-        document is named once rather than with every call.
+        document is named once rather than with every call.  A PyMuPDF
+        that is installed can still fail to load, such as one built
+        against a library a system update replaced.
         """
         cls.filename = filename
+        try:
+            from .child import FitzWorker  # noqa: F401
+        except ImportError as ex:
+            return str(ex)
+        return None
 
     @classmethod
     def _count_pages(cls) -> int:
@@ -103,7 +111,7 @@ class FitzManager(BaseManager):
     """
 
     if TYPE_CHECKING:
-        def open(self, filename: str) -> None: ...
+        def open(self, filename: str) -> BaseProxy: ...
         def page_count(self) -> BaseProxy: ...
         def table_of_contents(self) -> BaseProxy: ...
         def iter_contents(self) -> Iterator[str]: ...
@@ -128,7 +136,9 @@ class FitzProcessWrangler(threading.local):
     def __init__(self, filename: str, log_level: int | None) -> None:
         self.mgr = FitzManager(ctx=worker_context())
         self.mgr.start()
-        self.mgr.open(filename)
+        #: Why the worker cannot load PyMuPDF, or None.
+        self.cannot_load = cast(str | None,
+                                self.mgr.open(filename)._getvalue())
         self.log = mp.get_logger()
         if log_level is not None:
             self.log.setLevel(log_level)

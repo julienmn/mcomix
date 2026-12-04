@@ -52,6 +52,12 @@ def zip_member_date(info: zipfile.ZipInfo) -> float | None:
         return None
 
 
+class HandlerUnusable(Exception):
+    """Raised by a handler that is installed but, on opening an archive,
+    turns out not to work at all.  The handler reports itself unavailable
+    from then on, and archive_tools tries the next one for the format."""
+
+
 #: The longest name a file can have, in bytes of UTF-8: what Linux' file
 #: systems allow, and never more than Windows' 255 UTF-16 units.
 _LONGEST_NAME = 255

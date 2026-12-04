@@ -5,6 +5,7 @@ import os
 import threading
 
 from mcomix import comicinfo
+from mcomix import log
 from mcomix.archive import archive_base
 from mcomix.archive.native_pdf.manager import FitzProcessWrangler
 from mcomix.log import getLevel
@@ -22,12 +23,30 @@ class FitzArchive(archive_base.BaseArchive):
     # FitzProcessWrangler), and one with PyMuPDF loaded and a book open
     # came to about 125 MB (proportional set size, at 44451e29).
     extraction_thread_memory = 130 * 2**20
+    #: Why PyMuPDF, though installed, cannot be loaded, once a worker
+    #: has found it so; None until then.
+    cannot_load: str | None = None
+
+    @classmethod
+    def is_available(cls) -> bool:
+        """Whether PyMuPDF has not been found to fail on loading."""
+        return cls.cannot_load is None
 
     def __init__(self, archive: str) -> None:
-        """Initialize the object, first as a BaseArchive."""
+        """Initialize the object, first as a BaseArchive.
+
+        Raises HandlerUnusable where the worker cannot load PyMuPDF.
+        """
         super().__init__(archive)
         self.log = mp.get_logger()
         self.log.setLevel(getLevel())
+        problem = self.mgr.cannot_load
+        if problem is not None:
+            self.close()
+            FitzArchive.cannot_load = problem
+            log.warning('PyMuPDF is installed but cannot be loaded, so PDFs '
+                        'are opened without it: %s', problem)
+            raise archive_base.HandlerUnusable(problem)
         self.log.debug("PDF contains %d pages", self.mgr.page_count())
         # The ComicInfo.xml of the outline's chapters, made once, by
         # whichever thread lists or extracts first.

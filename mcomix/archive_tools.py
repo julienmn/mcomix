@@ -645,12 +645,17 @@ def get_archive_handler(path: str, mimetype: int | None = None) -> archive_base.
             return None
 
     handler = _get_handler(mimetype)
-    if handler is None:
-        return None
-
-    log.debug('Archive handler %(handler)s for archive "%(archivename)s" was selected.',
-              {'handler': handler.__name__, 'archivename': os.path.split(path)[1]})
-    return handler(path)
+    tried = set()
+    while handler is not None and handler not in tried:
+        log.debug('Archive handler %(handler)s for archive "%(archivename)s" was selected.',
+                  {'handler': handler.__name__, 'archivename': os.path.split(path)[1]})
+        try:
+            return handler(path)
+        except archive_base.HandlerUnusable:
+            # It has logged why, and reports itself unavailable now.
+            tried.add(handler)
+            handler = _get_handler(mimetype)
+    return None
 
 
 #: The errors of unpacking that say the disk or the system failed, and

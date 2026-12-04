@@ -500,4 +500,67 @@ class FitzArchiveTest(MComixTest):
         prefs['auto rotate from exif'] = False
         self.assertEqual(((200, 300), 90), self._extracted())
 
+class PyMuPdfThatCannotLoadTest(MComixTest):
+
+    """A PyMuPDF that is installed but fails to load, such as one built
+    against a library a system update replaced: the native handler was
+    chosen by the version installed, and every PDF failed to open even
+    with MuPDF's mutool there to read it."""
+
+    def test_the_worker_says_why_pymupdf_cannot_be_loaded(self):
+        from mcomix.archive.native_pdf import manager
+        with mock.patch.dict(sys.modules), \
+                mock.patch.object(manager.WorkerProxy, 'filename', None):
+            sys.modules.pop('mcomix.archive.native_pdf.child', None)
+            sys.modules['pymupdf'] = sys.modules['fitz'] = None
+            problem = manager.WorkerProxy._open('book.pdf')
+        self.assertIsInstance(problem, str)
+        self.assertIn('fitz', problem)
+
+    @unittest.skipIf(pdf_multi.PdfMultiArchive.__name__ != 'FitzArchive',
+                     'no PyMuPDF installed to fail')
+    def test_a_pdf_opens_with_the_next_handler(self):
+        from mcomix import archive_tools, constants
+        from mcomix.archive import pdf_external
+        from mcomix.archive.native_pdf import parent
+        pdf = os.path.join(self.tmp_dir, 'book.pdf')
+        with open(pdf, 'wb') as book:
+            book.write(b'%PDF-1.4\n')
+        workers = []
+
+        def worker(filename, log_level):
+            workers.append(filename)
+            return types.SimpleNamespace(
+                cannot_load='libcmark-gfm.so: cannot open shared object file')
+
+        with mock.patch.object(parent, 'FitzProcessWrangler', worker), \
+                mock.patch.object(parent.FitzArchive, 'cannot_load', None), \
+                mock.patch.object(pdf_external.PdfArchive, 'is_available',
+                                  return_value=True):
+            first = archive_tools.get_archive_handler(pdf, constants.PDF)
+            self.assertFalse(parent.FitzArchive.is_available())
+            second = archive_tools.get_archive_handler(pdf, constants.PDF)
+            self.assertTrue(archive_tools.pdf_available())
+        self.assertIsInstance(first, pdf_external.PdfArchive)
+        self.assertIsInstance(second, pdf_external.PdfArchive)
+        # The second book is not tried with PyMuPDF again.
+        self.assertEqual([pdf], workers)
+        self.assertTrue(parent.FitzArchive.is_available())
+
+    @unittest.skipIf(pdf_multi.PdfMultiArchive.__name__ != 'FitzArchive',
+                     'no PyMuPDF installed to fail')
+    def test_without_another_handler_the_pdf_is_not_opened(self):
+        from mcomix import archive_tools, constants
+        from mcomix.archive import pdf_external
+        from mcomix.archive.native_pdf import parent
+        with mock.patch.object(parent, 'FitzProcessWrangler',
+                               lambda filename, log_level:
+                               types.SimpleNamespace(cannot_load='broken')), \
+                mock.patch.object(parent.FitzArchive, 'cannot_load', None), \
+                mock.patch.object(pdf_external.PdfArchive, 'is_available',
+                                  return_value=False):
+            self.assertIsNone(archive_tools.get_archive_handler(
+                os.path.join(self.tmp_dir, 'book.pdf'), constants.PDF))
+            self.assertFalse(archive_tools.pdf_available())
+
 # vim: expandtab:sw=4:ts=4
