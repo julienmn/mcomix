@@ -527,6 +527,7 @@ class PyMuPdfThatCannotLoadTest(MComixTest):
         with open(pdf, 'wb') as book:
             book.write(b'%PDF-1.4\n')
         workers = []
+        was = parent.FitzArchive.cannot_load
 
         def worker(filename, log_level):
             workers.append(filename)
@@ -545,7 +546,9 @@ class PyMuPdfThatCannotLoadTest(MComixTest):
         self.assertIsInstance(second, pdf_external.PdfArchive)
         # The second book is not tried with PyMuPDF again.
         self.assertEqual([pdf], workers)
-        self.assertTrue(parent.FitzArchive.is_available())
+        # As it was: where PyMuPDF does fail to load, an earlier test in
+        # the process has found so already.
+        self.assertEqual(was, parent.FitzArchive.cannot_load)
 
     @unittest.skipIf(pdf_multi.PdfMultiArchive.__name__ != 'FitzArchive',
                      'no PyMuPDF installed to fail')
