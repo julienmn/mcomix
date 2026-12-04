@@ -14,6 +14,8 @@
 
 ![The covers in MComix' main window while no book is open](https://raw.githubusercontent.com/twwn/mcomix/main/docs/images/mcomix-covers.png)
 
+<sub>Shown: the library's covers in the main window while no book is open, at the Normal size with one selected, in the "Pitch black" theme. The covers were drawn by a program for this picture.</sub>
+
 ## Highlights
 
 - **Opens everything** – images, folders, CBZ/ZIP, CBR/RAR (split volumes too), CB7/7z, CBT/tar, LHA, CBP/PDF, DjVu, EPUB, AZW3, KFX and TIFFs of several pages.

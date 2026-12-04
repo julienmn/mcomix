@@ -11,7 +11,7 @@ While no book is open, the main window shows the covers of "Recent" itself, or o
 
 ![The covers in the main window while no book is open](images/mcomix-covers.png)
 
-<sub>Covers drawn for this picture, in the pitch-black colour scheme.</sub>
+<sub>Covers drawn for this picture, one selected, in the pitch-black colour scheme.</sub>
 
 ## Collections
 
