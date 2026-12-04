@@ -273,10 +273,12 @@ def trash_refuses(path: str) -> bool:
     rule (g_local_file_trash()), read here through the same calls.  A
     refusal it does not foresee still raises from move_to_trash(); where
     the rule cannot be read - on Windows, or a GLib older than 2.80 -
-    nothing is foreseen.
+    nothing is foreseen.  Nor is it in a sandbox, where GLib hands the
+    file to the trash portal outside it, which follows the rule over the
+    mounts outside the sandbox rather than the ones read here.
     """
     gio_unix = _gio_unix()
-    if gio_unix is None:
+    if gio_unix is None or _trash_through_portal():
         return False
     try:
         device = os.lstat(path).st_dev
@@ -286,6 +288,16 @@ def trash_refuses(path: str) -> bool:
     except OSError:
         return False
     return _mount_has_no_trash(gio_unix, top) or not _can_hold_a_trash(top)
+
+
+def _trash_through_portal() -> bool:
+    """Whether GLib sends what is moved to the trash to the trash portal
+    rather than moving it itself: in a Flatpak, which /.flatpak-info
+    marks, where GIO_USE_PORTALS says 1, and possibly in a Snap, which
+    GLib asks snapctl about (glib_should_use_portal())."""
+    return (os.path.exists('/.flatpak-info')
+            or os.environ.get('GIO_USE_PORTALS', '').startswith('1')
+            or 'SNAP' in os.environ)
 
 
 def _folders_up_the_mount(path: str) -> list[str]:

@@ -576,11 +576,14 @@ class TestTrashRefuses(unittest.TestCase):
         return types.SimpleNamespace(
             mount_entry_at=unittest.mock.Mock(return_value=(entry, 0)))
 
-    def _refuses(self, glib, home='/proc'):
-        """Ask about the file with <glib> as GioUnix, and the home
-        folder at <home>: /proc is never the file's device."""
+    def _refuses(self, glib, home='/proc', portal=False):
+        """Ask about the file with <glib> as GioUnix, the home folder at
+        <home> (/proc is never the file's device) and GLib trashing
+        through the portal or not, as <portal> says."""
         with unittest.mock.patch.object(tools, '_gio_unix',
                                         return_value=glib), \
+                unittest.mock.patch.object(tools, '_trash_through_portal',
+                                           return_value=portal), \
                 unittest.mock.patch.object(tools.GLib, 'get_home_dir',
                                            return_value=home):
             return self.trash_refuses(self.path)
@@ -652,6 +655,32 @@ class TestTrashRefuses(unittest.TestCase):
 
     def test_without_gio_unix_nothing_is_foreseen(self):
         self.assertFalse(self._refuses(None))
+
+    def test_in_a_sandbox_the_portal_s_refusal_is_not_foreseen(self):
+        """In a Flatpak GLib trashes through the portal, outside the
+        sandbox, whose mounts are not the ones read here: a folder the
+        sandbox shows bind-mounted is a plain mount outside it."""
+        glib = self._glib(self._entry())
+        self.assertFalse(self._refuses(glib, portal=True))
+        glib.mount_entry_at.assert_not_called()
+
+    def test_glib_s_marks_of_a_sandbox_are_read_as_it_reads_them(self):
+        bare = {name: value for name, value in os.environ.items()
+                if name not in ('GIO_USE_PORTALS', 'SNAP')}
+        for flatpak, environ, portal in (
+                (False, {}, False),
+                (True, {}, True),
+                (False, {'GIO_USE_PORTALS': '1'}, True),
+                (False, {'GIO_USE_PORTALS': '0'}, False),
+                (False, {'SNAP': '/snap/mcomix/1'}, True)):
+            with self.subTest(flatpak=flatpak, environ=environ), \
+                    unittest.mock.patch.dict(os.environ, bare | environ,
+                                             clear=True), \
+                    unittest.mock.patch.object(
+                        tools.os.path, 'exists',
+                        lambda path, flatpak=flatpak:
+                        flatpak and path == '/.flatpak-info'):
+                self.assertEqual(portal, tools._trash_through_portal())
 
     def test_a_file_that_is_not_there_is_left_to_the_trash_to_refuse(self):
         self.path = os.path.join(self.folder, 'gone.cbz')
