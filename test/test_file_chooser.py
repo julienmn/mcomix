@@ -356,8 +356,9 @@ class FileChooserTest(MainWindowOpenTest):
         and the chooser selected its first file.  On GitHub's runners
         the preview went on to describe 01-JPG-Indexed.jpg, "1x1 px",
         for blue.png.  Once the right folder is shown and loaded,
-        set_file() selects at once, so a wrong selection there is
-        answered by asking again.
+        set_file() selects at once, so a wrong selection there, or none,
+        is answered by asking again: the race could also leave nothing
+        selected, which was waited out in vain (the CI's run 46486635238).
         """
         chooser = self.dialog.filechooser
         target = Gio.File.new_for_path(path)
@@ -367,8 +368,7 @@ class FileChooserTest(MainWindowOpenTest):
             if paths == [path]:
                 return True
             folder = chooser.get_current_folder()
-            if paths and folder is not None \
-                    and folder.equal(target.get_parent()):
+            if folder is not None and folder.equal(target.get_parent()):
                 chooser.set_file(target)
             return False
 
