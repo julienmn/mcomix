@@ -2,6 +2,7 @@
 
 import contextlib
 import datetime
+import io
 import os
 import shutil
 import sqlite3
@@ -16,7 +17,8 @@ from gi.repository import Gdk, Gio, GLib, Gtk
 
 from . import (MComixTest, NORMAL_ZIP, children, copy_rar_set,
                get_testfile_path, hold_open, menu_keys, prompts_over, pump,
-               solid_pixbuf, take_activation_from, wait_for)
+               skip_without_render_nodes, solid_pixbuf,
+               take_activation_from, wait_for, wait_frames)
 from .test_theme import background_of
 
 from mcomix import bookmark_backend
@@ -244,6 +246,69 @@ class BlackBackgroundTest(MComixTest):
         colour = Gdk.RGBA()
         self.assertTrue(colour.parse(painted or ''), painted)
         self.assertGreaterEqual(_contrast_with_black(colour), 3, painted)
+
+    def test_a_selected_cover_is_marked_over_its_edge(self):
+        """The cell's ground shows only as a thin band round the cover,
+        which beside a cover of a like colour, at the small sizes, was
+        hard to find.  A line of the accent colour is drawn over the
+        cover's edge as well, and the cell keeps its size."""
+        skip_without_render_nodes()
+        # The theme's transition would have the mark only partly drawn
+        # by the time it is looked at.
+        settings = Gtk.Settings.get_default()
+        animations = settings.get_property('gtk-enable-animations')
+        settings.set_property('gtk-enable-animations', False)
+        self.addCleanup(settings.set_property, 'gtk-enable-animations',
+                        animations)
+        covers = thumbnail_list.ThumbnailGridView()
+        self.addCleanup(covers.stop_update)
+        covers.add_css_class(book_area._BookArea._BLACK_CSS_CLASS)
+        covers.set_thumbnail_size(64)
+        # Red, which is neither the accent colour nor white.
+        covers.generate_thumbnail = \
+            lambda uid: solid_pixbuf(64, 96, 0xff0000ff)
+        self.window.set_child(covers)
+        covers.set_items([thumbnail_list.ThumbnailItem(1)])
+        self.window.present()
+        self.assertTrue(wait_for(
+            lambda: next(covers._each_cell(), None) is not None
+            and next(covers._each_cell()).picture.get_paintable()
+            is not None))
+        self.assertTrue(wait_frames(self.window))
+        child = next(covers._each_cell()).get_parent()
+
+        def row():
+            """The child's size in the window, and the pixels down
+            the middle of it."""
+            self.assertTrue(wait_frames(self.window))
+            ok, bounds = child.compute_bounds(self.window)
+            self.assertTrue(ok)
+            snapshot = Gtk.Snapshot()
+            Gtk.WidgetPaintable.new(self.window).snapshot(
+                snapshot, self.window.get_width(), self.window.get_height())
+            texture = self.window.get_renderer().render_texture(
+                snapshot.to_node(), None)
+            picture = PIL.Image.open(io.BytesIO(
+                texture.save_to_png_bytes().get_data())).convert('RGB')
+            # Down the middle: a cover is as tall as its cell, less the
+            # cell's padding, and as wide only where the window is.
+            x = round(bounds.get_x() + bounds.get_width() / 2)
+            top = round(bounds.get_y())
+            return ((bounds.get_width(), bounds.get_height()),
+                    [picture.getpixel((x, y)) for y in range(
+                        top, top + round(bounds.get_height()))])
+
+        size, plain = row()
+        edge = plain.index((255, 0, 0))
+        covers.select_positions([0])
+        selected_size, selected = row()
+        self.assertEqual(size, selected_size)
+        self.assertEqual((255, 255, 255), selected[0])
+        self.assertNotIn(selected[edge], ((255, 0, 0), (255, 255, 255),
+                                          (0, 0, 0)),
+                         'the cover\'s edge is not marked')
+        accent = selected[edge]
+        self.assertGreater(accent[2], accent[0], accent)
 
     def test_the_view_carries_the_class_the_rule_is_written_against(self):
         self.assertTrue(self.area._covers.has_css_class(

@@ -81,22 +81,27 @@ def _paint_black(display: Gdk.Display, css_class: str) -> None:
     lasts, and every library window opened after the first finds it
     there; one per window would pile up, closed windows' and all.
 
-    A selected cover is marked in three quarters of the accent colour.
-    libadwaita marks a selected cell in a quarter of it, which is meant
-    for a light or grey list: on black that is rgb(13, 33, 57), 1.3 to
-    1 against it, where a part of the interface wants 3 to 1 (WCAG 2.1,
-    1.4.11).  Three quarters of the default blue is 3.5 to 1.  A theme
-    without an accent colour, such as plain GTK4's, is given the default
-    blue (theme.define_fallback_colours()).
+    A selected cover is marked in white round it and a line of the
+    accent colour over its edge.  libadwaita marks a selected cell in a
+    quarter of the accent colour, which is meant for a light or grey
+    list: on black that is rgb(13, 33, 57), 1.3 to 1 against it, where a
+    part of the interface wants 3 to 1 (WCAG 2.1, 1.4.11).  Even in the
+    whole accent colour, the cell's ground shows only as the three
+    pixels round the cover, which beside a cover of a like colour, and
+    at the Small and Tiny sizes, was hard to find at a glance.  White
+    against black is 21 to 1, and a cover's own frame is only one pixel
+    of it; the accent line is an outline, which GTK draws over the
+    cell's content, so the mark takes no room and the covers stay where
+    they are.  A theme without an accent colour, such as plain GTK4's,
+    is given the default blue (theme.define_fallback_colours()).
     """
     theme.define_fallback_colours(display)
     provider = Gtk.CssProvider()
     provider.load_from_string(
         '.%(name)s { background-color: black; }'
         '.%(name)s > child:selected {'
-        ' background-color: alpha(@accent_bg_color, 0.75); }'
-        '.%(name)s > child:selected:hover {'
-        ' background-color: alpha(@accent_bg_color, 0.85); }'
+        ' background-color: white;'
+        ' outline: 2px solid @accent_bg_color; outline-offset: -5px; }'
         % {'name': css_class})
     Gtk.StyleContext.add_provider_for_display(
         display, provider, theme.VIEW_COLOUR_PRIORITY)
