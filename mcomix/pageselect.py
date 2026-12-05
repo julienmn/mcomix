@@ -251,7 +251,6 @@ class Pageselector(Dialog):
         """Go to the page typed, past the last page to the last one."""
         if keyval not in self._ENTER_KEYS:
             return Gdk.EVENT_PROPAGATE
-        self._page_spinner.update()
         self.response(Response.OK)
         return Gdk.EVENT_STOP
 
@@ -262,6 +261,11 @@ class Pageselector(Dialog):
     def _response(self, widget: Gtk.Widget, event: int,
                   *args: object) -> None:
         if event == Response.OK:
+            # A number typed is taken only when the field loses the
+            # focus or Enter is pressed: Go reached by its access key,
+            # Alt+G, does neither, and a number past the last page,
+            # which typing leaves alone, would have been dropped.
+            self._page_spinner.update()
             self._window.jump_to_page(int(self._selector_adjustment.props.value))
 
         self._window.imagehandler.page_available -= self._page_available

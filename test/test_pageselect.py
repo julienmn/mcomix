@@ -146,6 +146,15 @@ class PageselectTest(_WindowTest):
         set_page.assert_called_once_with(
             self.window.imagehandler.get_number_of_pages())
 
+    def test_go_by_its_access_key_goes_to_the_number_typed(self):
+        """Alt+G answers Go without taking the focus from the number,
+        which a spin button takes in only on losing it or on Enter."""
+        with mock.patch.object(self.window, 'set_page') as set_page:
+            self.dialog._page_spinner.set_text('99')
+            self.dialog.response(Response.OK)
+        set_page.assert_called_once_with(
+            self.window.imagehandler.get_number_of_pages())
+
     def test_other_keys_are_left_to_the_page_number(self):
         with mock.patch.object(self.window, 'set_page') as set_page:
             self.assertFalse(self._press(Gdk.KEY_Up))
