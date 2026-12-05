@@ -111,11 +111,45 @@ class PageselectTest(_WindowTest):
         self.assertEqual(3, self.dialog._thumbnail_page)
 
     def test_a_number_past_the_last_page_or_not_a_number_is_left(self):
+        self.dialog._selector_adjustment.set_value(2)
         for text in ('9', '0', 'x'):
             with self.subTest(text=text):
                 self._type(text)
                 self.assertEqual(
-                    1, self.dialog._selector_adjustment.get_value())
+                    2, self.dialog._selector_adjustment.get_value())
+
+    def test_the_last_page_typed_is_previewed_at_once(self):
+        last = self.window.imagehandler.get_number_of_pages()
+        self._type(str(last))
+        self.assertEqual(last, self.dialog._selector_adjustment.get_value())
+
+    def test_it_opens_ready_for_a_number_to_be_typed_over(self):
+        """The page number has the focus, all of it selected, so that
+        typing replaces it; Enter elsewhere in the dialog answers Go."""
+        spinner = self.dialog._page_spinner
+        self.assertTrue(spinner.has_focus() or spinner.get_first_child()
+                        and self.dialog.get_focus().is_ancestor(spinner))
+        self.assertEqual((0, len(spinner.get_text())),
+                         tuple(spinner.get_selection_bounds()))
+        self.assertIs(self.dialog.get_widget_for_response(Response.OK),
+                      self.dialog.get_default_widget())
+
+    def test_closing_lets_go_of_the_book_s_signals(self):
+        """A closed dialog asked about a page or a file made available
+        later reached widgets already destroyed."""
+        def listeners(signal):
+            return [ref() for ref, _function in
+                    signal._CallbackList__callbacks if ref is not None]
+        imagehandler = self.window.imagehandler
+        filehandler = self.window.filehandler
+        dialog = pageselect.Pageselector(self.window)
+        pump()
+        self.assertIn(dialog, listeners(imagehandler.page_available))
+        self.assertIn(dialog, listeners(filehandler.file_available))
+        dialog.response(Response.CANCEL)
+        pump()
+        self.assertNotIn(dialog, listeners(imagehandler.page_available))
+        self.assertNotIn(dialog, listeners(filehandler.file_available))
 
     def _press(self, keyval):
         """Press <keyval> in the page number, as GTK hands it over:
@@ -175,6 +209,20 @@ class PageselectTest(_WindowTest):
         labels = [child.get_label()
                   for child in children(self.dialog._button_row)]
         self.assertEqual(['_Cancel', '_Go'], labels)
+
+    def test_it_opens_at_the_size_remembered(self):
+        for remembered, asked in (((500, 600), (500, 600)),
+                                  ((0, 0), pageselect.Pageselector._DEFAULT_SIZE)):
+            with self.subTest(remembered=remembered):
+                prefs['pageselector width'], prefs['pageselector height'] = \
+                    remembered
+                dialog = pageselect.Pageselector(self.window)
+                try:
+                    self.assertEqual(tuple(asked), tuple(dialog.get_size_request()))
+                finally:
+                    dialog._stop_thumbnailing()
+                    dialog.destroy()
+                    pump()
 
     def test_the_size_it_is_given_is_remembered(self):
         self.dialog.set_default_size(420, 360)
