@@ -1319,6 +1319,68 @@ class _LibraryBackend:
 
         return deleted, kept
 
+    def same_file_books(
+            self, collection: int | None = None) -> list[list[int]]:
+        """The books the library holds more than once: for each file
+        with more than one row, the ids of its rows, first stored
+        first.  Rows lead to one file through symbolic links, or as
+        names of a hard link, as add_book() no longer stores them.
+        Only files one of whose rows is in <collection>, or every one
+        where it is None.
+
+        One statement reads the books whose size another book shares,
+        through the index on it, and only their files are looked at.
+        A file not there, or on a file system that numbers no file
+        (0), is left out.
+        """
+        rows = self.fetchall('''select id, path from Book
+            where size in (select size from Book
+                           group by size having count(*) > 1)
+            order by id''')
+        files: dict[tuple[int, int], list[int]] = {}
+        for book, path in rows:
+            try:
+                found = os.stat(path)
+            except OSError:
+                continue
+            if found.st_ino:
+                files.setdefault((found.st_dev, found.st_ino),
+                                 []).append(book)
+        twice = [books for books in files.values() if len(books) > 1]
+        if collection is None or not twice:
+            return twice
+        wanted = set(self._books_in_collection('id', collection))
+        return [books for books in twice if not wanted.isdisjoint(books)]
+
+    def join_books(self, books: Sequence[Sequence[int]]) -> int:
+        """Fold each group of <books>, ids as same_file_books() gives
+        them, into its first: that book joins the collections of the
+        others, takes the cover chosen for one where none was chosen
+        for it, and the page last read where that was set later than
+        its own; then the others leave the library.  Returns how many
+        left."""
+        joined = 0
+        with self.transaction():
+            for kept, *others in books:
+                for other in others:
+                    self.execute('''insert or ignore into Contain
+                        (collection, book, position)
+                        select collection, ?, position from Contain
+                        where book = ?''', (kept, other))
+                    self.execute('''update Book
+                        set cover = (select cover from Book where id = ?)
+                        where id = ? and cover is null''', (other, kept))
+                    self.execute('''insert or replace into Recent
+                        (book, page, time_set, member)
+                        select ?, page, time_set, member from Recent later
+                        where book = ? and not exists
+                            (select 1 from Recent where book = ?
+                             and time_set >= later.time_set)''',
+                                 (kept, other, kept))
+                    self.remove_book(other)
+                    joined += 1
+        return joined
+
     def books_missing_from(
             self, folder: str,
             recursive: bool) -> list[tuple[int, str, int, bool]]:

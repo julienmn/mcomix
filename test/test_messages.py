@@ -394,6 +394,7 @@ class DialogMnemonicTest(MComixTest):
         'preferences, other tabs': ('_Close', 'Clear _dialog choices'),
         'message dialog, yes/no': ('_No', '_Yes'),
         'message dialog, ok/cancel': ('_Cancel', '_OK'),
+        'join books': ('_Cancel', '_Join'),
         'bookmark menu': ('Add _bookmark', '_Edit bookmarks...',
                           'C_lear bookmarks...'),
         'WebP summary': ('_Save Log…', 'Select Books with _Errors',

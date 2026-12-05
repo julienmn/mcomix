@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-05 16:12+0100\n"
+"POT-Creation-Date: 2026-12-05 16:24+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -121,6 +121,7 @@ msgstr "_Non"
 #: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:167
 #: mcomix/shrink_dialog.py:346 mcomix/shrink_dialog.py:418
 #: mcomix/webp_dialog.py:137 mcomix/library/duplicates_dialog.py:279
+#: mcomix/library/join_dialog.py:39
 msgid "_Cancel"
 msgstr "_Annuler"
 
@@ -166,7 +167,7 @@ msgid "C_lear bookmarks..."
 msgstr "Effacer tous les _signets…"
 
 #: mcomix/bookmark_dialog.py:33 mcomix/main.py:1570 mcomix/openwith.py:429
-#: mcomix/library/collection_area.py:142
+#: mcomix/library/collection_area.py:143
 #: mcomix/library/duplicates_dialog.py:280 mcomix/library/watchlist.py:69
 msgid "_Remove"
 msgstr "_Effacer"
@@ -663,7 +664,7 @@ msgstr "Renommer l'archive ?"
 msgid "Please enter a new name for this archive."
 msgstr "Veuillez saisir un nouveau nom pour cette archive."
 
-#: mcomix/file_actions.py:1965 mcomix/library/collection_area.py:138
+#: mcomix/file_actions.py:1965 mcomix/library/collection_area.py:139
 msgid "Re_name"
 msgstr "_Renommer"
 
@@ -1285,7 +1286,7 @@ msgstr "Ajouter un signet"
 
 #: mcomix/keybindings.py:182 mcomix/keybindings.py:183
 #: mcomix/library/backend.py:717 mcomix/library/backend_types.py:494
-#: mcomix/library/collection_area.py:208 mcomix/library/shelf.py:235
+#: mcomix/library/collection_area.py:209 mcomix/library/shelf.py:236
 msgid "Bookmarks"
 msgstr "Signets"
 
@@ -3960,13 +3961,13 @@ msgstr "! Impossible de renommer la collection en \"%s\""
 msgid "(Copy)"
 msgstr "(Copie)"
 
-#: mcomix/library/backend.py:1643
+#: mcomix/library/backend.py:1705
 msgid "Could not determine library database version!"
 msgstr ""
 "Impossible de déterminer la version de la base de données de la "
 "bibliothèque !"
 
-#: mcomix/library/backend.py:1696
+#: mcomix/library/backend.py:1758
 #, python-format
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr ""
@@ -3974,8 +3975,8 @@ msgstr ""
 "%(from)d vers %(to)d."
 
 #: mcomix/library/backend_types.py:434 mcomix/library/book_area.py:529
-#: mcomix/library/collection_area.py:205 mcomix/library/control_area.py:95
-#: mcomix/library/shelf.py:234
+#: mcomix/library/collection_area.py:206 mcomix/library/control_area.py:95
+#: mcomix/library/shelf.py:235
 msgid "All books"
 msgstr "Tous les livres"
 
@@ -4004,7 +4005,7 @@ msgstr "_Marquer comme lu"
 msgid "Mark as u_nread"
 msgstr "Marquer comme non l_u"
 
-#: mcomix/library/book_area.py:360 mcomix/library/collection_area.py:134
+#: mcomix/library/book_area.py:360 mcomix/library/collection_area.py:135
 msgid "_Add..."
 msgstr "_Ajouter…"
 
@@ -4020,7 +4021,7 @@ msgstr "Effacer de la _bibliothèque…"
 msgid "_Remove and move to the trash"
 msgstr "_Effacer et mettre à la corbeille"
 
-#: mcomix/library/book_area.py:372 mcomix/library/collection_area.py:140
+#: mcomix/library/book_area.py:372 mcomix/library/collection_area.py:141
 msgid "Clean _up"
 msgstr "_Nettoyer"
 
@@ -4151,7 +4152,7 @@ msgid_plural "Removed %(num)d books from '%(collection)s'."
 msgstr[0] "Suppression de %(num)d livre de '%(collection)s'."
 msgstr[1] "Suppression de %(num)d livres de '%(collection)s'."
 
-#: mcomix/library/book_area.py:1426 mcomix/library/collection_area.py:275
+#: mcomix/library/book_area.py:1426 mcomix/library/collection_area.py:276
 #: mcomix/library/main_dialog.py:257
 #, python-format
 msgid "Removed %d book from the library."
@@ -4254,7 +4255,7 @@ msgid_plural "%d files cannot be read"
 msgstr[0] "%d fichier illisible"
 msgstr[1] "%d fichiers illisibles"
 
-#: mcomix/library/book_properties.py:111 mcomix/library/shelf.py:146
+#: mcomix/library/book_properties.py:111 mcomix/library/shelf.py:147
 #: mcomix/library/watchlist.py:53
 msgid "Collection"
 msgstr "Collection"
@@ -4283,23 +4284,23 @@ msgstr "dernière lecture le %(date)s, %(time)s"
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "Commencés : %(started)d, terminés : %(finished)d"
 
-#: mcomix/library/collection_area.py:137
+#: mcomix/library/collection_area.py:138
 msgid "New"
 msgstr "_Nouveau"
 
-#: mcomix/library/collection_area.py:139
+#: mcomix/library/collection_area.py:140
 msgid "_Duplicate"
 msgstr "Dupli_quer"
 
-#: mcomix/library/collection_area.py:141
+#: mcomix/library/collection_area.py:142
 msgid "Relocate..."
 msgstr "Relocaliser..."
 
-#: mcomix/library/collection_area.py:154
+#: mcomix/library/collection_area.py:155
 msgid "Library collections"
 msgstr "Collections de la bibliothèque"
 
-#: mcomix/library/collection_area.py:280
+#: mcomix/library/collection_area.py:281
 #, python-format
 msgid "Kept %d book whose folder is not there, as on a drive not connected."
 msgid_plural ""
@@ -4311,28 +4312,35 @@ msgstr[1] ""
 "%d livres conservés, dont les dossiers sont absents, comme sur un disque non "
 "connecté."
 
-#: mcomix/library/collection_area.py:338
+#: mcomix/library/collection_area.py:302
+#, python-format
+msgid "Joined %d book with the book of its file."
+msgid_plural "Joined %d books with the books of their files."
+msgstr[0] "%d livre fusionné avec le livre de son fichier."
+msgstr[1] "%d livres fusionnés avec les livres de leurs fichiers."
+
+#: mcomix/library/collection_area.py:354
 msgid "Rename collection?"
 msgstr "Renommer la collection ?"
 
-#: mcomix/library/collection_area.py:339
+#: mcomix/library/collection_area.py:355
 msgid "Please enter a new name for the selected collection."
 msgstr "Veuillez saisir un nouveau nom pour la collection sélectionnée."
 
-#: mcomix/library/collection_area.py:366
+#: mcomix/library/collection_area.py:382
 #, python-format
 msgid "Could not change the name to '%s'."
 msgstr "Impossible de changer le nom en '%s'."
 
-#: mcomix/library/collection_area.py:384
+#: mcomix/library/collection_area.py:400
 msgid "Could not duplicate collection."
 msgstr "Impossible de dupliquer la collection"
 
-#: mcomix/library/collection_area.py:575
+#: mcomix/library/collection_area.py:591
 msgid "Root"
 msgstr "Racine"
 
-#: mcomix/library/collection_area.py:578
+#: mcomix/library/collection_area.py:594
 #, python-format
 msgid ""
 "Put the collection '%(subcollection)s' in the collection "
@@ -4341,12 +4349,12 @@ msgstr ""
 "Déplacer la collection '%(subcollection)s' dans la collection "
 "'%(supercollection)s'."
 
-#: mcomix/library/collection_area.py:594
+#: mcomix/library/collection_area.py:610
 #, python-format
 msgid "Add books to '%s'."
 msgstr "Ajouter des livres à '%s'."
 
-#: mcomix/library/collection_area.py:597
+#: mcomix/library/collection_area.py:613
 #, python-format
 msgid ""
 "Copy books from '%(source collection)s' to '%(destination collection)s'."
@@ -4354,7 +4362,7 @@ msgstr ""
 "Copier les livres de '%(source collection)s' vers "
 "'%(destination collection)s'."
 
-#: mcomix/library/collection_area.py:604
+#: mcomix/library/collection_area.py:620
 #, python-format
 msgid ""
 "Move books from '%(source collection)s' to '%(destination collection)s'."
@@ -4362,20 +4370,20 @@ msgstr ""
 "Déplacer les livres de '%(source collection)s' vers "
 "'%(destination collection)s'."
 
-#: mcomix/library/collection_area.py:659
+#: mcomix/library/collection_area.py:675
 msgid "Add new collection?"
 msgstr "Ajouter une nouvelle collection ?"
 
-#: mcomix/library/collection_area.py:660
+#: mcomix/library/collection_area.py:676
 msgid "Please enter a name for the new collection."
 msgstr "Veuillez saisir un nom pour la nouvelle collection."
 
-#: mcomix/library/collection_area.py:696
+#: mcomix/library/collection_area.py:712
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "Impossible d'ajouter une nouvelle collection appelée '%s'."
 
-#: mcomix/library/collection_area.py:706
+#: mcomix/library/collection_area.py:722
 msgid "A collection by that name already exists."
 msgstr "Une collection de ce nom existe déjà."
 
@@ -4383,7 +4391,7 @@ msgstr "Une collection de ce nom existe déjà."
 msgid "_Search:"
 msgstr "_Rechercher :"
 
-#: mcomix/library/control_area.py:87 mcomix/library/shelf.py:107
+#: mcomix/library/control_area.py:87 mcomix/library/shelf.py:108
 msgid ""
 "Display only those books that have the specified text string in their full "
 "path. The search is not case sensitive."
@@ -4498,6 +4506,33 @@ msgstr "Tout _décocher"
 msgid "the copy to keep"
 msgstr "la copie à garder"
 
+#: mcomix/library/join_dialog.py:40
+msgid "_Join"
+msgstr "_Fusionner"
+
+#: mcomix/library/join_dialog.py:43
+msgid "Join books that are one file?"
+msgstr "Fusionner les livres qui sont un même fichier ?"
+
+#: mcomix/library/join_dialog.py:45
+#, python-format
+msgid ""
+"%d book is another path, through a link, to the file of a book the library "
+"holds. Joining keeps the path added first, with the collections of both and "
+"the later page read."
+msgid_plural ""
+"%d books are other paths, through links, to the files of books the library "
+"holds. Joining keeps the paths added first, with the collections of both and "
+"the later page read."
+msgstr[0] ""
+"%d livre est un autre chemin, par un lien, vers le fichier d'un livre de la "
+"bibliothèque. La fusion garde le chemin ajouté en premier, avec les "
+"collections des deux et la page lue le plus tard."
+msgstr[1] ""
+"%d livres sont d'autres chemins, par des liens, vers les fichiers de livres "
+"de la bibliothèque. La fusion garde les chemins ajoutés en premier, avec les "
+"collections des deux et la page lue le plus tard."
+
 #: mcomix/library/main_dialog.py:165
 msgid "Scanning for new books..."
 msgstr "Recherche de nouvelles archives…"
@@ -4552,7 +4587,7 @@ msgstr "Ils sont maintenant dans :"
 msgid "Select a Folder"
 msgstr "Choisir un répertoire"
 
-#: mcomix/library/shelf.py:150
+#: mcomix/library/shelf.py:151
 msgid "The library holds no books yet. Add some in the library window."
 msgstr ""
 "La bibliothèque ne contient encore aucun livre. Ajoutez-en dans la fenêtre "

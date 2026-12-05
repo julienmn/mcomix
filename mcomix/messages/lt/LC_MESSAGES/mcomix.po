@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-05 16:12+0100\n"
+"POT-Creation-Date: 2026-12-05 16:24+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -123,6 +123,7 @@ msgstr "_Ne"
 #: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:167
 #: mcomix/shrink_dialog.py:346 mcomix/shrink_dialog.py:418
 #: mcomix/webp_dialog.py:137 mcomix/library/duplicates_dialog.py:279
+#: mcomix/library/join_dialog.py:39
 msgid "_Cancel"
 msgstr "Atšau_kti"
 
@@ -167,7 +168,7 @@ msgid "C_lear bookmarks..."
 msgstr "Iš_valyti žymeles..."
 
 #: mcomix/bookmark_dialog.py:33 mcomix/main.py:1570 mcomix/openwith.py:429
-#: mcomix/library/collection_area.py:142
+#: mcomix/library/collection_area.py:143
 #: mcomix/library/duplicates_dialog.py:280 mcomix/library/watchlist.py:69
 msgid "_Remove"
 msgstr "Pa_šalinti"
@@ -659,7 +660,7 @@ msgstr "Pervadinti archyvą?"
 msgid "Please enter a new name for this archive."
 msgstr "Įveskite naują šio archyvo pavadinimą."
 
-#: mcomix/file_actions.py:1965 mcomix/library/collection_area.py:138
+#: mcomix/file_actions.py:1965 mcomix/library/collection_area.py:139
 msgid "Re_name"
 msgstr "Perva_dinti"
 
@@ -1279,7 +1280,7 @@ msgstr "Pridėti žymelę"
 
 #: mcomix/keybindings.py:182 mcomix/keybindings.py:183
 #: mcomix/library/backend.py:717 mcomix/library/backend_types.py:494
-#: mcomix/library/collection_area.py:208 mcomix/library/shelf.py:235
+#: mcomix/library/collection_area.py:209 mcomix/library/shelf.py:236
 msgid "Bookmarks"
 msgstr "Žymelės"
 
@@ -3920,18 +3921,18 @@ msgstr "! Nepavyko pervadinti kolekcijos į „%s“"
 msgid "(Copy)"
 msgstr "(kopija)"
 
-#: mcomix/library/backend.py:1643
+#: mcomix/library/backend.py:1705
 msgid "Could not determine library database version!"
 msgstr "Nepavyko nustatyti bibliotekos duomenų bazės versijos!"
 
-#: mcomix/library/backend.py:1696
+#: mcomix/library/backend.py:1758
 #, python-format
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Bibliotekos duomenų bazės versija atnaujinama iš %(from)d į %(to)d."
 
 #: mcomix/library/backend_types.py:434 mcomix/library/book_area.py:529
-#: mcomix/library/collection_area.py:205 mcomix/library/control_area.py:95
-#: mcomix/library/shelf.py:234
+#: mcomix/library/collection_area.py:206 mcomix/library/control_area.py:95
+#: mcomix/library/shelf.py:235
 msgid "All books"
 msgstr "Visos knygos"
 
@@ -3960,7 +3961,7 @@ msgstr "_Žymėti kaip perskaitytą"
 msgid "Mark as u_nread"
 msgstr "Ž_ymėti kaip neperskaitytą"
 
-#: mcomix/library/book_area.py:360 mcomix/library/collection_area.py:134
+#: mcomix/library/book_area.py:360 mcomix/library/collection_area.py:135
 msgid "_Add..."
 msgstr "_Pridėti..."
 
@@ -3976,7 +3977,7 @@ msgstr "Pašalinti iš _bibliotekos"
 msgid "_Remove and move to the trash"
 msgstr "Pašalinti ir perkelti į _šiukšlinę"
 
-#: mcomix/library/book_area.py:372 mcomix/library/collection_area.py:140
+#: mcomix/library/book_area.py:372 mcomix/library/collection_area.py:141
 msgid "Clean _up"
 msgstr "Iš_valyti"
 
@@ -4108,7 +4109,7 @@ msgstr[0] "Iš „%(collection)s“ pašalinta %(num)d knyga."
 msgstr[1] "Iš „%(collection)s“ pašalintos %(num)d knygos."
 msgstr[2] "Iš „%(collection)s“ pašalinta %(num)d knygų."
 
-#: mcomix/library/book_area.py:1426 mcomix/library/collection_area.py:275
+#: mcomix/library/book_area.py:1426 mcomix/library/collection_area.py:276
 #: mcomix/library/main_dialog.py:257
 #, python-format
 msgid "Removed %d book from the library."
@@ -4217,7 +4218,7 @@ msgstr[0] "%d failo nepavyksta perskaityti"
 msgstr[1] "%d failų nepavyksta perskaityti"
 msgstr[2] "%d failų nepavyksta perskaityti"
 
-#: mcomix/library/book_properties.py:111 mcomix/library/shelf.py:146
+#: mcomix/library/book_properties.py:111 mcomix/library/shelf.py:147
 #: mcomix/library/watchlist.py:53
 msgid "Collection"
 msgstr "Kolekcija"
@@ -4247,23 +4248,23 @@ msgstr "paskutinį kartą skaityta %(date)s %(time)s"
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "Pradėta: %(started)d, perskaityta: %(finished)d"
 
-#: mcomix/library/collection_area.py:137
+#: mcomix/library/collection_area.py:138
 msgid "New"
 msgstr "Nauja"
 
-#: mcomix/library/collection_area.py:139
+#: mcomix/library/collection_area.py:140
 msgid "_Duplicate"
 msgstr "Du_bliuoti"
 
-#: mcomix/library/collection_area.py:141
+#: mcomix/library/collection_area.py:142
 msgid "Relocate..."
 msgstr "Nurodyti naują vietą..."
 
-#: mcomix/library/collection_area.py:154
+#: mcomix/library/collection_area.py:155
 msgid "Library collections"
 msgstr "Bibliotekos kolekcijos"
 
-#: mcomix/library/collection_area.py:280
+#: mcomix/library/collection_area.py:281
 #, python-format
 msgid "Kept %d book whose folder is not there, as on a drive not connected."
 msgid_plural ""
@@ -4272,67 +4273,75 @@ msgstr[0] "Palikta %d knyga, kurios aplanko nėra, kaip neprijungtame diske."
 msgstr[1] "Paliktos %d knygos, kurių aplankų nėra, kaip neprijungtame diske."
 msgstr[2] "Palikta %d knygų, kurių aplankų nėra, kaip neprijungtame diske."
 
-#: mcomix/library/collection_area.py:338
+#: mcomix/library/collection_area.py:302
+#, python-format
+msgid "Joined %d book with the book of its file."
+msgid_plural "Joined %d books with the books of their files."
+msgstr[0] "%d knyga sujungta su savo failo knyga."
+msgstr[1] "%d knygos sujungtos su savo failų knygomis."
+msgstr[2] "%d knygų sujungta su savo failų knygomis."
+
+#: mcomix/library/collection_area.py:354
 msgid "Rename collection?"
 msgstr "Pervadinti kolekciją?"
 
-#: mcomix/library/collection_area.py:339
+#: mcomix/library/collection_area.py:355
 msgid "Please enter a new name for the selected collection."
 msgstr "Įveskite naują pasirinktos kolekcijos pavadinimą."
 
-#: mcomix/library/collection_area.py:366
+#: mcomix/library/collection_area.py:382
 #, python-format
 msgid "Could not change the name to '%s'."
 msgstr "Nepavyko pakeisti pavadinimo į „%s“."
 
-#: mcomix/library/collection_area.py:384
+#: mcomix/library/collection_area.py:400
 msgid "Could not duplicate collection."
 msgstr "Nepavyko dublikuoti kolekcijos."
 
-#: mcomix/library/collection_area.py:575
+#: mcomix/library/collection_area.py:591
 msgid "Root"
 msgstr "Šaknis"
 
-#: mcomix/library/collection_area.py:578
+#: mcomix/library/collection_area.py:594
 #, python-format
 msgid ""
 "Put the collection '%(subcollection)s' in the collection "
 "'%(supercollection)s'."
 msgstr "Įdėti kolekciją „%(subcollection)s“ į kolekciją „%(supercollection)s“."
 
-#: mcomix/library/collection_area.py:594
+#: mcomix/library/collection_area.py:610
 #, python-format
 msgid "Add books to '%s'."
 msgstr "Pridėti knygų į „%s“."
 
-#: mcomix/library/collection_area.py:597
+#: mcomix/library/collection_area.py:613
 #, python-format
 msgid ""
 "Copy books from '%(source collection)s' to '%(destination collection)s'."
 msgstr ""
 "Kopijuoti knygas iš „%(source collection)s“ į „%(destination collection)s“."
 
-#: mcomix/library/collection_area.py:604
+#: mcomix/library/collection_area.py:620
 #, python-format
 msgid ""
 "Move books from '%(source collection)s' to '%(destination collection)s'."
 msgstr ""
 "Perkelti knygas iš „%(source collection)s“ į „%(destination collection)s“."
 
-#: mcomix/library/collection_area.py:659
+#: mcomix/library/collection_area.py:675
 msgid "Add new collection?"
 msgstr "Pridėti naują kolekciją?"
 
-#: mcomix/library/collection_area.py:660
+#: mcomix/library/collection_area.py:676
 msgid "Please enter a name for the new collection."
 msgstr "Įveskite naujos kolekcijos pavadinimą."
 
-#: mcomix/library/collection_area.py:696
+#: mcomix/library/collection_area.py:712
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "Nepavyko pridėti naujos kolekcijos pavadinimu „%s“."
 
-#: mcomix/library/collection_area.py:706
+#: mcomix/library/collection_area.py:722
 msgid "A collection by that name already exists."
 msgstr "Kolekcija tokiu pavadinimu jau yra."
 
@@ -4340,7 +4349,7 @@ msgstr "Kolekcija tokiu pavadinimu jau yra."
 msgid "_Search:"
 msgstr "_Ieškoti:"
 
-#: mcomix/library/control_area.py:87 mcomix/library/shelf.py:107
+#: mcomix/library/control_area.py:87 mcomix/library/shelf.py:108
 msgid ""
 "Display only those books that have the specified text string in their full "
 "path. The search is not case sensitive."
@@ -4458,6 +4467,37 @@ msgstr "_Atžymėti visus"
 msgid "the copy to keep"
 msgstr "kopija, kurią palikti"
 
+#: mcomix/library/join_dialog.py:40
+msgid "_Join"
+msgstr "_Sujungti"
+
+#: mcomix/library/join_dialog.py:43
+msgid "Join books that are one file?"
+msgstr "Sujungti knygas, kurios yra tas pats failas?"
+
+#: mcomix/library/join_dialog.py:45
+#, python-format
+msgid ""
+"%d book is another path, through a link, to the file of a book the library "
+"holds. Joining keeps the path added first, with the collections of both and "
+"the later page read."
+msgid_plural ""
+"%d books are other paths, through links, to the files of books the library "
+"holds. Joining keeps the paths added first, with the collections of both and "
+"the later page read."
+msgstr[0] ""
+"%d knyga yra kitas kelias, per nuorodą, į bibliotekos knygos failą. Sujungus "
+"lieka pirmiau pridėtas kelias, su abiejų rinkiniais ir vėliau skaitytu "
+"puslapiu."
+msgstr[1] ""
+"%d knygos yra kiti keliai, per nuorodas, į bibliotekos knygų failus. "
+"Sujungus lieka pirmiau pridėti keliai, su abiejų rinkiniais ir vėliau "
+"skaitytu puslapiu."
+msgstr[2] ""
+"%d knygų yra kiti keliai, per nuorodas, į bibliotekos knygų failus. Sujungus "
+"lieka pirmiau pridėti keliai, su abiejų rinkiniais ir vėliau skaitytu "
+"puslapiu."
+
 #: mcomix/library/main_dialog.py:165
 msgid "Scanning for new books..."
 msgstr "Ieškoma naujų knygų..."
@@ -4509,7 +4549,7 @@ msgstr "Dabar jos yra aplanke:"
 msgid "Select a Folder"
 msgstr "Pasirinkite aplanką"
 
-#: mcomix/library/shelf.py:150
+#: mcomix/library/shelf.py:151
 msgid "The library holds no books yet. Add some in the library window."
 msgstr "Bibliotekoje dar nėra knygų. Pridėkite jų bibliotekos lange."
 

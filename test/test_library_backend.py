@@ -492,6 +492,72 @@ class SameFileTest(OpenLibraryTest):
 
         self.assertEqual([held.id], self.library.get_books_in_collection(shelf))
 
+    def _held_twice(self, other):
+        """The book, and <other> as a second row for its file, as a
+        library from before add_book() took a link for its book holds
+        them; their ids."""
+        self.assertTrue(self.library.add_book(self.book))
+        self.library._con.execute(
+            'insert into book (name, path, pages, format, size)'
+            ' select name, ?, pages, format, size from book where path = ?',
+            (other, self.book))
+        return (self.library.get_book_by_path(self.book).id,
+                self.library.get_book_by_path(other).id)
+
+    def test_clean_up_finds_the_books_held_twice(self):
+        first, second = self._held_twice(
+            self._other_path('other name.cbz', os.link))
+        self.assertTrue(self.library.add_book(
+            self._other_path('copy.cbz', shutil.copy)))
+        shelf = self.library.add_collection('shelf')
+        empty = self.library.add_collection('empty')
+        self.library.add_book_to_collection(second, shelf)
+
+        self.assertEqual([[first, second]], self.library.same_file_books())
+        self.assertEqual([[first, second]],
+                         self.library.same_file_books(shelf))
+        self.assertEqual([], self.library.same_file_books(empty))
+
+    def _read(self, book, page, when):
+        self.library._con.execute(
+            'insert or replace into recent (book, page, time_set)'
+            ' values (?, ?, ?)', (book, page, when))
+
+    def test_joining_keeps_the_first_with_what_both_had(self):
+        first, second = self._held_twice(
+            self._other_path('other name.cbz', os.link))
+        one = self.library.add_collection('one')
+        two = self.library.add_collection('two')
+        self.library.add_book_to_collection(first, one)
+        self.library.add_book_to_collection(second, two)
+        self._read(first, 2, '2026-01-01 10:00:00')
+        self._read(second, 5, '2026-06-01 10:00:00')
+        self.library._con.execute(
+            "update book set cover = '05.png' where id = ?", (second,))
+
+        self.assertEqual(1, self.library.join_books([[first, second]]))
+
+        self.assertEqual([self.book], self._paths())
+        self.assertEqual([first], self.library.get_books_in_collection(one))
+        self.assertEqual([first], self.library.get_books_in_collection(two))
+        self.assertEqual((5, '2026-06-01 10:00:00'), self.library._con.execute(
+            'select page, time_set from recent where book = ?',
+            (first,)).fetchone())
+        self.assertEqual('05.png', self.library._con.execute(
+            'select cover from book where id = ?', (first,)).fetchone())
+        self.assertEqual([], self.library.same_file_books())
+
+    def test_joining_keeps_the_later_reading_of_the_first(self):
+        first, second = self._held_twice(
+            self._other_path('other name.cbz', os.link))
+        self._read(first, 7, '2026-06-01 10:00:00')
+        self._read(second, 3, '2026-01-01 10:00:00')
+
+        self.library.join_books([[first, second]])
+
+        self.assertEqual(7, self.library._con.execute(
+            'select page from recent where book = ?', (first,)).fetchone())
+
     def test_its_last_page_is_read_through_either_path(self):
         self.assertTrue(self.library.add_book(self.book))
         other = self._other_path('other name.cbz', os.link)

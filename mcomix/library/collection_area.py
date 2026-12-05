@@ -22,6 +22,7 @@ from mcomix import file_chooser_library_dialog
 from mcomix import message_dialog
 from mcomix.i18n import _
 from mcomix.dialog import Response
+from mcomix.library import join_dialog
 from mcomix.library import relocate_dialog
 
 from collections.abc import Callable, Iterator
@@ -285,8 +286,23 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         self._library.set_status_message(msg)
 
         if removed > 0:
-            collection = self._library.collection_area.get_current_collection()
-            GLib.idle_add(self._library.book_area.display_covers, collection)
+            self._redraw_covers()
+        join_dialog.offer_to_join(self._library, self._library.backend,
+                                  collection, self._books_joined)
+
+    def _redraw_covers(self) -> None:
+        """Draw again the covers of the collection on show."""
+        collection = self._library.collection_area.get_current_collection()
+        GLib.idle_add(self._library.book_area.display_covers, collection)
+
+    def _books_joined(self, joined: int) -> None:
+        """Say in the status bar how many books Clean up joined with the
+        book of their file (join_dialog), and draw the covers again."""
+        self._library.set_status_message(i18n.get_translation().ngettext(
+            'Joined %d book with the book of its file.',
+            'Joined %d books with the books of their files.',
+            joined) % joined)
+        self._redraw_covers()
 
     def _collection_selected(self, *args: object) -> None:
         """Change the viewed collection (in the _BookArea) to the

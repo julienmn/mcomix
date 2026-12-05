@@ -24,7 +24,8 @@ import PIL.Image
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango
 
 from . import (FolderDialogStub, MComixTest, NORMAL_ZIP, descendants,
-               get_testfile_path, line_art_png, mounted_at, pixel, pump,
+               get_testfile_path, line_art_png, mounted_at, pixel,
+               prompts_over, pump,
                solid_pixbuf, visible_prompts, wait_for, wait_frames)
 
 from mcomix import archive_packer
@@ -2465,6 +2466,32 @@ class CollectionMenuTest(_LibraryWindowTest):
         dialog.collection_area._clean_collection()
         pump()
         self.assertIsNone(dialog.backend.get_book_by_path(path))
+
+    def test_clean_up_offers_to_join_a_book_held_twice(self):
+        """A library from before a link to a book was taken for that
+        book holds the two as two books."""
+        dialog = self._open_all()
+        path = os.path.join(self.tmp_dir, 'held.cbz')
+        shutil.copyfile(NORMAL_ZIP, path)
+        other = os.path.join(self.tmp_dir, 'other name.cbz')
+        os.link(path, other)
+        self._held(dialog, path)
+        dialog.backend._con.execute(
+            'insert into book (name, path, pages, format, size)'
+            ' select name, ?, pages, format, size from book where path = ?',
+            (other, path))
+        dialog.collection_area._clean_collection()
+        asked, = prompts_over(dialog)
+        self.assertIsNotNone(dialog.backend.get_book_by_path(other))
+        asked.response(Response.OK)
+        pump()
+        self.assertIsNone(dialog.backend.get_book_by_path(other))
+        self.assertIsNotNone(dialog.backend.get_book_by_path(path))
+        self.assertEqual('Joined 1 book with the book of its file.',
+                         dialog._statusbar.get_tooltip_text())
+        # Once joined, nothing is left to ask about.
+        dialog.collection_area._clean_collection()
+        self.assertEqual([], prompts_over(dialog))
 
     def test_clean_up_keeps_the_books_of_a_drive_not_connected_and_says_so(
             self):

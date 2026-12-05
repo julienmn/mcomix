@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-05 16:12+0100\n"
+"POT-Creation-Date: 2026-12-05 16:24+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -119,6 +119,7 @@ msgstr "Н_і"
 #: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:167
 #: mcomix/shrink_dialog.py:346 mcomix/shrink_dialog.py:418
 #: mcomix/webp_dialog.py:137 mcomix/library/duplicates_dialog.py:279
+#: mcomix/library/join_dialog.py:39
 msgid "_Cancel"
 msgstr "_Скасувати"
 
@@ -164,7 +165,7 @@ msgid "C_lear bookmarks..."
 msgstr "_Видалити закладки…"
 
 #: mcomix/bookmark_dialog.py:33 mcomix/main.py:1570 mcomix/openwith.py:429
-#: mcomix/library/collection_area.py:142
+#: mcomix/library/collection_area.py:143
 #: mcomix/library/duplicates_dialog.py:280 mcomix/library/watchlist.py:69
 msgid "_Remove"
 msgstr "Ви_лучити"
@@ -658,7 +659,7 @@ msgstr "Перейменувати архів?"
 msgid "Please enter a new name for this archive."
 msgstr "Будь ласка, введіть нове ім’я для цього архіву."
 
-#: mcomix/file_actions.py:1965 mcomix/library/collection_area.py:138
+#: mcomix/file_actions.py:1965 mcomix/library/collection_area.py:139
 msgid "Re_name"
 msgstr "Пере_йменувати"
 
@@ -1278,7 +1279,7 @@ msgstr "Додати закладку"
 
 #: mcomix/keybindings.py:182 mcomix/keybindings.py:183
 #: mcomix/library/backend.py:717 mcomix/library/backend_types.py:494
-#: mcomix/library/collection_area.py:208 mcomix/library/shelf.py:235
+#: mcomix/library/collection_area.py:209 mcomix/library/shelf.py:236
 msgid "Bookmarks"
 msgstr "Закладки"
 
@@ -3931,18 +3932,18 @@ msgstr "! Не вдалося перейменувати збірку на \"%s\
 msgid "(Copy)"
 msgstr "(Копія)"
 
-#: mcomix/library/backend.py:1643
+#: mcomix/library/backend.py:1705
 msgid "Could not determine library database version!"
 msgstr "Не вдалося визначити версію бази даних бібліотеки!"
 
-#: mcomix/library/backend.py:1696
+#: mcomix/library/backend.py:1758
 #, python-format
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Оновлення версії бази даних бібліотеки з %(from)d до %(to)d."
 
 #: mcomix/library/backend_types.py:434 mcomix/library/book_area.py:529
-#: mcomix/library/collection_area.py:205 mcomix/library/control_area.py:95
-#: mcomix/library/shelf.py:234
+#: mcomix/library/collection_area.py:206 mcomix/library/control_area.py:95
+#: mcomix/library/shelf.py:235
 msgid "All books"
 msgstr "Усі книжки"
 
@@ -3971,7 +3972,7 @@ msgstr "Позначити як _прочитане"
 msgid "Mark as u_nread"
 msgstr "Позначити як _непрочитане"
 
-#: mcomix/library/book_area.py:360 mcomix/library/collection_area.py:134
+#: mcomix/library/book_area.py:360 mcomix/library/collection_area.py:135
 msgid "_Add..."
 msgstr "_Додати..."
 
@@ -3987,7 +3988,7 @@ msgstr "Вилучити з біб_ліотеки"
 msgid "_Remove and move to the trash"
 msgstr "Вилучити і перемістити у _смітник"
 
-#: mcomix/library/book_area.py:372 mcomix/library/collection_area.py:140
+#: mcomix/library/book_area.py:372 mcomix/library/collection_area.py:141
 msgid "Clean _up"
 msgstr "_Очистити"
 
@@ -4119,7 +4120,7 @@ msgstr[0] "Зі збірки «%(collection)s» вилучено %(num)d кни�
 msgstr[1] "Зі збірки «%(collection)s» вилучено %(num)d книжки."
 msgstr[2] "Зі збірки «%(collection)s» вилучено %(num)d книжок."
 
-#: mcomix/library/book_area.py:1426 mcomix/library/collection_area.py:275
+#: mcomix/library/book_area.py:1426 mcomix/library/collection_area.py:276
 #: mcomix/library/main_dialog.py:257
 #, python-format
 msgid "Removed %d book from the library."
@@ -4227,7 +4228,7 @@ msgstr[0] "%d файл не читається"
 msgstr[1] "%d файли не читаються"
 msgstr[2] "%d файлів не читаються"
 
-#: mcomix/library/book_properties.py:111 mcomix/library/shelf.py:146
+#: mcomix/library/book_properties.py:111 mcomix/library/shelf.py:147
 #: mcomix/library/watchlist.py:53
 msgid "Collection"
 msgstr "Збірка"
@@ -4257,23 +4258,23 @@ msgstr "востаннє читано %(date)s о %(time)s"
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "Розпочато: %(started)d, дочитано: %(finished)d"
 
-#: mcomix/library/collection_area.py:137
+#: mcomix/library/collection_area.py:138
 msgid "New"
 msgstr "Створити"
 
-#: mcomix/library/collection_area.py:139
+#: mcomix/library/collection_area.py:140
 msgid "_Duplicate"
 msgstr "Д_ублювати"
 
-#: mcomix/library/collection_area.py:141
+#: mcomix/library/collection_area.py:142
 msgid "Relocate..."
 msgstr "Нове розташування..."
 
-#: mcomix/library/collection_area.py:154
+#: mcomix/library/collection_area.py:155
 msgid "Library collections"
 msgstr "Збірки бібліотеки"
 
-#: mcomix/library/collection_area.py:280
+#: mcomix/library/collection_area.py:281
 #, python-format
 msgid "Kept %d book whose folder is not there, as on a drive not connected."
 msgid_plural ""
@@ -4282,28 +4283,36 @@ msgstr[0] "Залишено %d книжку, теки якої немає, як 
 msgstr[1] "Залишено %d книжки, тек яких немає, як на непідключеному диску."
 msgstr[2] "Залишено %d книжок, тек яких немає, як на непідключеному диску."
 
-#: mcomix/library/collection_area.py:338
+#: mcomix/library/collection_area.py:302
+#, python-format
+msgid "Joined %d book with the book of its file."
+msgid_plural "Joined %d books with the books of their files."
+msgstr[0] "Об'єднано %d книгу з книгою її файлу."
+msgstr[1] "Об'єднано %d книги з книгами їхніх файлів."
+msgstr[2] "Об'єднано %d книг з книгами їхніх файлів."
+
+#: mcomix/library/collection_area.py:354
 msgid "Rename collection?"
 msgstr "Перейменувати колекцію?"
 
-#: mcomix/library/collection_area.py:339
+#: mcomix/library/collection_area.py:355
 msgid "Please enter a new name for the selected collection."
 msgstr "Будь ласка введіть нове ім’я для обраної колекції."
 
-#: mcomix/library/collection_area.py:366
+#: mcomix/library/collection_area.py:382
 #, python-format
 msgid "Could not change the name to '%s'."
 msgstr "Не можу змінити ім’я на '%s'."
 
-#: mcomix/library/collection_area.py:384
+#: mcomix/library/collection_area.py:400
 msgid "Could not duplicate collection."
 msgstr "Не можу скопіювати колекцію."
 
-#: mcomix/library/collection_area.py:575
+#: mcomix/library/collection_area.py:591
 msgid "Root"
 msgstr "Корінь"
 
-#: mcomix/library/collection_area.py:578
+#: mcomix/library/collection_area.py:594
 #, python-format
 msgid ""
 "Put the collection '%(subcollection)s' in the collection "
@@ -4311,39 +4320,39 @@ msgid ""
 msgstr ""
 "Покласти колекцію '%(subcollection)s' в колекцію '%(supercollection)s'."
 
-#: mcomix/library/collection_area.py:594
+#: mcomix/library/collection_area.py:610
 #, python-format
 msgid "Add books to '%s'."
 msgstr "Додати книжки до '%s'."
 
-#: mcomix/library/collection_area.py:597
+#: mcomix/library/collection_area.py:613
 #, python-format
 msgid ""
 "Copy books from '%(source collection)s' to '%(destination collection)s'."
 msgstr ""
 "Скопіювати книжки з '%(source collection)s' до '%(destination collection)s'."
 
-#: mcomix/library/collection_area.py:604
+#: mcomix/library/collection_area.py:620
 #, python-format
 msgid ""
 "Move books from '%(source collection)s' to '%(destination collection)s'."
 msgstr ""
 "Перемістити книжки з '%(source collection)s' до '%(destination collection)s'."
 
-#: mcomix/library/collection_area.py:659
+#: mcomix/library/collection_area.py:675
 msgid "Add new collection?"
 msgstr "Додати нову колекцію?"
 
-#: mcomix/library/collection_area.py:660
+#: mcomix/library/collection_area.py:676
 msgid "Please enter a name for the new collection."
 msgstr "Будь ласка введіть ім’я для нової колекції."
 
-#: mcomix/library/collection_area.py:696
+#: mcomix/library/collection_area.py:712
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "Не можу додати нову колекцію з ім’ям '%s'."
 
-#: mcomix/library/collection_area.py:706
+#: mcomix/library/collection_area.py:722
 msgid "A collection by that name already exists."
 msgstr "Колекція з таким ім’ям вже існує."
 
@@ -4351,7 +4360,7 @@ msgstr "Колекція з таким ім’ям вже існує."
 msgid "_Search:"
 msgstr "_Пошук:"
 
-#: mcomix/library/control_area.py:87 mcomix/library/shelf.py:107
+#: mcomix/library/control_area.py:87 mcomix/library/shelf.py:108
 msgid ""
 "Display only those books that have the specified text string in their full "
 "path. The search is not case sensitive."
@@ -4469,6 +4478,37 @@ msgstr "_Зняти всі позначки"
 msgid "the copy to keep"
 msgstr "копія, яку залишити"
 
+#: mcomix/library/join_dialog.py:40
+msgid "_Join"
+msgstr "_Об'єднати"
+
+#: mcomix/library/join_dialog.py:43
+msgid "Join books that are one file?"
+msgstr "Об'єднати книги, які є одним файлом?"
+
+#: mcomix/library/join_dialog.py:45
+#, python-format
+msgid ""
+"%d book is another path, through a link, to the file of a book the library "
+"holds. Joining keeps the path added first, with the collections of both and "
+"the later page read."
+msgid_plural ""
+"%d books are other paths, through links, to the files of books the library "
+"holds. Joining keeps the paths added first, with the collections of both and "
+"the later page read."
+msgstr[0] ""
+"%d книга — інший шлях, через посилання, до файлу книги з бібліотеки. Після "
+"об'єднання лишається шлях, доданий першим, з колекціями обох і сторінкою, "
+"прочитаною пізніше."
+msgstr[1] ""
+"%d книги — інші шляхи, через посилання, до файлів книг з бібліотеки. Після "
+"об'єднання лишаються шляхи, додані першими, з колекціями обох і сторінкою, "
+"прочитаною пізніше."
+msgstr[2] ""
+"%d книг — інші шляхи, через посилання, до файлів книг з бібліотеки. Після "
+"об'єднання лишаються шляхи, додані першими, з колекціями обох і сторінкою, "
+"прочитаною пізніше."
+
 #: mcomix/library/main_dialog.py:165
 msgid "Scanning for new books..."
 msgstr "Пошук нових книжок..."
@@ -4520,7 +4560,7 @@ msgstr "Тепер вони в:"
 msgid "Select a Folder"
 msgstr "Вибір каталогу"
 
-#: mcomix/library/shelf.py:150
+#: mcomix/library/shelf.py:151
 msgid "The library holds no books yet. Add some in the library window."
 msgstr "У бібліотеці ще немає книг. Додайте їх у вікні бібліотеки."
 

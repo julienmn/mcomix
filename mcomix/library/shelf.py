@@ -26,6 +26,7 @@ from mcomix.library import backend_types
 from mcomix.library import book_area as library_book_area
 from mcomix.library import collection_area as library_collection_area
 from mcomix.library import control_area as library_control_area
+from mcomix.library import join_dialog
 
 if TYPE_CHECKING:
     from mcomix import main
@@ -307,6 +308,12 @@ class Shelf(Gtk.Box):
         removed, _kept = self.backend.clean_collection(collection)
         if removed:
             GLib.idle_add(self.show_books)
+        join_dialog.offer_to_join(
+            self.window, self.backend, collection, self._books_joined)
+
+    def _books_joined(self, joined: int) -> None:
+        """Draw the covers again once Clean up has joined books."""
+        GLib.idle_add(self.show_books)
 
     def update_info(self, selected: Sequence[int]) -> None:
         """There is no box that tells of the books selected."""

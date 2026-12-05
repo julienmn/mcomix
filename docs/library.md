@@ -32,6 +32,7 @@ While no book is open, the main window shows the covers of "Recent" itself, or o
 - Right-clicking a collection offers "Add...", "New", "Rename", "Duplicate", "Clean up", "Relocate..." and "Remove".
   - "Duplicate" makes a copy beside it, holding every book it shows.
   - "Clean up" drops books whose files are gone from a drive that is connected, even where their whole folder was deleted. Books on a drive not connected are kept; the status line says how many.
+    Where the library holds a book twice, through a link added before links were taken for their books, it offers to join the two: the path added first stays, with the collections of both and the later page read.
     A drive is known by where it is mounted (on Windows, its letter) and by the books MComix last found on it. Another drive under the same letter takes nothing.
     A folder moved away is gone too: use "Relocate..." first.
   - "Relocate..." follows a folder of books that was moved or renamed outside MComix; see below.

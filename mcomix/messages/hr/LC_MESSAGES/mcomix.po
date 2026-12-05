@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-05 16:12+0100\n"
+"POT-Creation-Date: 2026-12-05 16:24+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -127,6 +127,7 @@ msgstr "_Ne"
 #: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:167
 #: mcomix/shrink_dialog.py:346 mcomix/shrink_dialog.py:418
 #: mcomix/webp_dialog.py:137 mcomix/library/duplicates_dialog.py:279
+#: mcomix/library/join_dialog.py:39
 msgid "_Cancel"
 msgstr "O_dustani"
 
@@ -177,7 +178,7 @@ msgid "C_lear bookmarks..."
 msgstr "_Očisti oznake..."
 
 #: mcomix/bookmark_dialog.py:33 mcomix/main.py:1570 mcomix/openwith.py:429
-#: mcomix/library/collection_area.py:142
+#: mcomix/library/collection_area.py:143
 #: mcomix/library/duplicates_dialog.py:280 mcomix/library/watchlist.py:69
 msgid "_Remove"
 msgstr "_Ukloni"
@@ -726,7 +727,7 @@ msgstr "Preimenuj arhivu?"
 msgid "Please enter a new name for this archive."
 msgstr "Unesite novo ime za ovu arhivu."
 
-#: mcomix/file_actions.py:1965 mcomix/library/collection_area.py:138
+#: mcomix/file_actions.py:1965 mcomix/library/collection_area.py:139
 msgid "Re_name"
 msgstr "Pre_imenuj"
 
@@ -1467,7 +1468,7 @@ msgstr "Dodaj oznaku"
 # File: src/ui.py, line: 64
 #: mcomix/keybindings.py:182 mcomix/keybindings.py:183
 #: mcomix/library/backend.py:717 mcomix/library/backend_types.py:494
-#: mcomix/library/collection_area.py:208 mcomix/library/shelf.py:235
+#: mcomix/library/collection_area.py:209 mcomix/library/shelf.py:236
 msgid "Bookmarks"
 msgstr "Oznake"
 
@@ -4410,11 +4411,11 @@ msgstr "! Nije moguće preimenovati zbirku u „%s”"
 msgid "(Copy)"
 msgstr "(Kopiranje)"
 
-#: mcomix/library/backend.py:1643
+#: mcomix/library/backend.py:1705
 msgid "Could not determine library database version!"
 msgstr "Nije moguće utvrditi inačicu baze podataka biblioteke!"
 
-#: mcomix/library/backend.py:1696
+#: mcomix/library/backend.py:1758
 #, python-format
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Nadogradnja inačice baze podataka biblioteke s %(from)d na %(to)d."
@@ -4422,8 +4423,8 @@ msgstr "Nadogradnja inačice baze podataka biblioteke s %(from)d na %(to)d."
 #
 # File: src/library.py, line: 202
 #: mcomix/library/backend_types.py:434 mcomix/library/book_area.py:529
-#: mcomix/library/collection_area.py:205 mcomix/library/control_area.py:95
-#: mcomix/library/shelf.py:234
+#: mcomix/library/collection_area.py:206 mcomix/library/control_area.py:95
+#: mcomix/library/shelf.py:235
 msgid "All books"
 msgstr "Sve knjige"
 
@@ -4452,7 +4453,7 @@ msgstr "Ozn_ači kao pročitano"
 msgid "Mark as u_nread"
 msgstr "Ozna_či kao nepročitano"
 
-#: mcomix/library/book_area.py:360 mcomix/library/collection_area.py:134
+#: mcomix/library/book_area.py:360 mcomix/library/collection_area.py:135
 msgid "_Add..."
 msgstr "_Dodaj..."
 
@@ -4468,7 +4469,7 @@ msgstr "Ukloni iz bib_lioteke"
 msgid "_Remove and move to the trash"
 msgstr "Ukloni i _premjesti u smeće"
 
-#: mcomix/library/book_area.py:372 mcomix/library/collection_area.py:140
+#: mcomix/library/book_area.py:372 mcomix/library/collection_area.py:141
 msgid "Clean _up"
 msgstr "Očis_ti"
 
@@ -4604,7 +4605,7 @@ msgstr[0] "Iz zbirke „%(collection)s” uklonjena je %(num)d knjiga."
 msgstr[1] "Iz zbirke „%(collection)s” uklonjene su %(num)d knjige."
 msgstr[2] "Iz zbirke „%(collection)s” uklonjeno je %(num)d knjiga."
 
-#: mcomix/library/book_area.py:1426 mcomix/library/collection_area.py:275
+#: mcomix/library/book_area.py:1426 mcomix/library/collection_area.py:276
 #: mcomix/library/main_dialog.py:257
 #, python-format
 msgid "Removed %d book from the library."
@@ -4720,7 +4721,7 @@ msgstr[2] "%d datoteka ne može se pročitati"
 
 #
 # File: src/library.py, line: 862
-#: mcomix/library/book_properties.py:111 mcomix/library/shelf.py:146
+#: mcomix/library/book_properties.py:111 mcomix/library/shelf.py:147
 #: mcomix/library/watchlist.py:53
 msgid "Collection"
 msgstr "Zbirka"
@@ -4750,23 +4751,23 @@ msgstr "zadnje čitano %(date)s u %(time)s"
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "Započeto: %(started)d, pročitano: %(finished)d"
 
-#: mcomix/library/collection_area.py:137
+#: mcomix/library/collection_area.py:138
 msgid "New"
 msgstr "Nova"
 
-#: mcomix/library/collection_area.py:139
+#: mcomix/library/collection_area.py:140
 msgid "_Duplicate"
 msgstr "Udvo_struči"
 
-#: mcomix/library/collection_area.py:141
+#: mcomix/library/collection_area.py:142
 msgid "Relocate..."
 msgstr "Novo mjesto knjiga..."
 
-#: mcomix/library/collection_area.py:154
+#: mcomix/library/collection_area.py:155
 msgid "Library collections"
 msgstr "Zbirke biblioteke"
 
-#: mcomix/library/collection_area.py:280
+#: mcomix/library/collection_area.py:281
 #, python-format
 msgid "Kept %d book whose folder is not there, as on a drive not connected."
 msgid_plural ""
@@ -4778,40 +4779,48 @@ msgstr[1] ""
 msgstr[2] ""
 "Zadržano je %d knjiga čije mape nedostaju, kao na nepovezanom disku."
 
+#: mcomix/library/collection_area.py:302
+#, python-format
+msgid "Joined %d book with the book of its file."
+msgid_plural "Joined %d books with the books of their files."
+msgstr[0] "Spojena je %d knjiga s knjigom svoje datoteke."
+msgstr[1] "Spojene su %d knjige s knjigama svojih datoteka."
+msgstr[2] "Spojeno je %d knjiga s knjigama svojih datoteka."
+
 #
 # File: src/library.py, line: 251
-#: mcomix/library/collection_area.py:338
+#: mcomix/library/collection_area.py:354
 msgid "Rename collection?"
 msgstr "Preimenuj kolekciju?"
 
 #
 # File: src/library.py, line: 253
-#: mcomix/library/collection_area.py:339
+#: mcomix/library/collection_area.py:355
 msgid "Please enter a new name for the selected collection."
 msgstr "Unesite novo ime za označenu kolekciju."
 
 #
 # File: src/library.py, line: 271
-#: mcomix/library/collection_area.py:366
+#: mcomix/library/collection_area.py:382
 #, python-format
 msgid "Could not change the name to '%s'."
 msgstr "Nemoguće promijeniti ime u '%s'."
 
 #
 # File: src/library.py, line: 285
-#: mcomix/library/collection_area.py:384
+#: mcomix/library/collection_area.py:400
 msgid "Could not duplicate collection."
 msgstr "Nemoguće udvostručiti kolekciju."
 
 #
 # File: src/library.py, line: 382
-#: mcomix/library/collection_area.py:575
+#: mcomix/library/collection_area.py:591
 msgid "Root"
 msgstr "Korijen"
 
 #
 # File: src/library.py, line: 386
-#: mcomix/library/collection_area.py:578
+#: mcomix/library/collection_area.py:594
 #, python-format
 msgid ""
 "Put the collection '%(subcollection)s' in the collection "
@@ -4820,12 +4829,12 @@ msgstr "Stavi kolekciju '%(subcollection)s' u kolekciju '%(supercollection)s'."
 
 #
 # File: src/library.py, line: 407
-#: mcomix/library/collection_area.py:594
+#: mcomix/library/collection_area.py:610
 #, python-format
 msgid "Add books to '%s'."
 msgstr "Dodaj knjige u '%s'."
 
-#: mcomix/library/collection_area.py:597
+#: mcomix/library/collection_area.py:613
 #, python-format
 msgid ""
 "Copy books from '%(source collection)s' to '%(destination collection)s'."
@@ -4834,7 +4843,7 @@ msgstr ""
 
 #
 # File: src/library.py, line: 411
-#: mcomix/library/collection_area.py:604
+#: mcomix/library/collection_area.py:620
 #, python-format
 msgid ""
 "Move books from '%(source collection)s' to '%(destination collection)s'."
@@ -4843,19 +4852,19 @@ msgstr ""
 
 #
 # File: src/library.py, line: 854
-#: mcomix/library/collection_area.py:659
+#: mcomix/library/collection_area.py:675
 msgid "Add new collection?"
 msgstr "Dodaj novu kolekciju?"
 
 #
 # File: src/library.py, line: 856
-#: mcomix/library/collection_area.py:660
+#: mcomix/library/collection_area.py:676
 msgid "Please enter a name for the new collection."
 msgstr "Unesite ime za novu kolekciju."
 
 #
 # File: src/library.py, line: 876
-#: mcomix/library/collection_area.py:696
+#: mcomix/library/collection_area.py:712
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "Nemoguće dodati novu kolekciju imena '%s'."
@@ -4863,7 +4872,7 @@ msgstr "Nemoguće dodati novu kolekciju imena '%s'."
 #
 # File: src/library.py, line: 275
 # File: src/library.py, line: 881
-#: mcomix/library/collection_area.py:706
+#: mcomix/library/collection_area.py:722
 msgid "A collection by that name already exists."
 msgstr "Kolekcija s tim imenom već postoji."
 
@@ -4875,7 +4884,7 @@ msgstr "_Traži:"
 
 #
 # File: src/library.py, line: 774
-#: mcomix/library/control_area.py:87 mcomix/library/shelf.py:107
+#: mcomix/library/control_area.py:87 mcomix/library/shelf.py:108
 msgid ""
 "Display only those books that have the specified text string in their full "
 "path. The search is not case sensitive."
@@ -4999,6 +5008,37 @@ msgstr "Poništi _sve oznake"
 msgid "the copy to keep"
 msgstr "kopija koja se zadržava"
 
+#: mcomix/library/join_dialog.py:40
+msgid "_Join"
+msgstr "_Spoji"
+
+#: mcomix/library/join_dialog.py:43
+msgid "Join books that are one file?"
+msgstr "Spojiti knjige koje su ista datoteka?"
+
+#: mcomix/library/join_dialog.py:45
+#, python-format
+msgid ""
+"%d book is another path, through a link, to the file of a book the library "
+"holds. Joining keeps the path added first, with the collections of both and "
+"the later page read."
+msgid_plural ""
+"%d books are other paths, through links, to the files of books the library "
+"holds. Joining keeps the paths added first, with the collections of both and "
+"the later page read."
+msgstr[0] ""
+"%d knjiga je još jedna putanja, preko poveznice, do datoteke knjige u "
+"knjižnici. Spajanje zadržava prvu dodanu putanju, sa zbirkama obje i kasnije "
+"pročitanom stranicom."
+msgstr[1] ""
+"%d knjige su još putanje, preko poveznica, do datoteka knjiga u knjižnici. "
+"Spajanje zadržava prve dodane putanje, sa zbirkama obje i kasnije pročitanom "
+"stranicom."
+msgstr[2] ""
+"%d knjiga su još putanje, preko poveznica, do datoteka knjiga u knjižnici. "
+"Spajanje zadržava prve dodane putanje, sa zbirkama obje i kasnije pročitanom "
+"stranicom."
+
 #: mcomix/library/main_dialog.py:165
 msgid "Scanning for new books..."
 msgstr "Traženje novih knjiga..."
@@ -5050,7 +5090,7 @@ msgstr "Sada su u:"
 msgid "Select a Folder"
 msgstr "Odaberi direktorij"
 
-#: mcomix/library/shelf.py:150
+#: mcomix/library/shelf.py:151
 msgid "The library holds no books yet. Add some in the library window."
 msgstr "Biblioteka još nema knjiga. Dodajte ih u prozoru biblioteke."
 
