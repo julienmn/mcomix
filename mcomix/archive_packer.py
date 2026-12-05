@@ -1369,7 +1369,7 @@ class Packer:
                     archive.add(self._webps.get(path, path), name)
                 except Exception:
                     log.error(_('! Could not add file %(sourcefile)s '
-                                'to archive %(archivefile)s, aborting...'),
+                                'to archive %(archivefile)s, aborting…'),
                               {"sourcefile": path,
                                "archivefile": self._archive_path})
                     break

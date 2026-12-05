@@ -134,7 +134,7 @@ class _MoveMenu:
                 self.model.append_section(label, section)
 
         chooser = Gio.Menu()
-        chooser.append(_('Other folder...'), '%s.other' % self.ACTION_PREFIX)
+        chooser.append(_('Other folder…'), '%s.other' % self.ACTION_PREFIX)
         self.model.append_section(None, chooser)
 
         self._set_sensitivity()
@@ -178,9 +178,9 @@ class _MoveMenu:
         if directory == home or directory.startswith(home + os.sep):
             directory = '~' + directory[len(home):]
         if len(directory) > cls._LABEL_WIDTH:
-            head = (cls._LABEL_WIDTH - 3) // 3
-            directory = '%s...%s' % (directory[:head],
-                                     directory[head + 3 - cls._LABEL_WIDTH:])
+            head = (cls._LABEL_WIDTH - 1) // 3
+            directory = '%s…%s' % (directory[:head],
+                                   directory[head + 1 - cls._LABEL_WIDTH:])
         # A name that is not UTF-8 is shown with what cannot be read of
         # it replaced: a menu label has to be UTF-8.
         return widgets.menu_label(i18n.to_display_string(directory))

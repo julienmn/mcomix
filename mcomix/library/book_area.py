@@ -357,7 +357,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
              self.open_selected_book_in_new_window),
             ('mark-read', _('_Mark as read'), self._mark_read),
             ('mark-unread', _('Mark as u_nread'), self._mark_unread),
-            ('add', _('_Add...'),
+            ('add', _('_Add…'),
              lambda *args: file_chooser_library_dialog.open_library_filechooser_dialog(
                  self._library)),
             ('remove-from-collection', _('Remove _from this collection'),
@@ -380,14 +380,14 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             ('properties', _('_Properties'), self.show_properties),
             # A section of its own: it writes every book selected again,
             # which none of the entries about the file beside it does.
-            ('store-webp', _('Make pages smaller _without loss...'),
+            ('store-webp', _('Make pages smaller _without loss…'),
              self.store_pages_as_webp),
-            ('shrink-pages', _('Shrin_k oversized pages...'),
+            ('shrink-pages', _('Shrin_k oversized pages…'),
              self.shrink_pages),
-            ('repack-zip', _('Repack as _ZIP...'), self.repack_as_zip),
+            ('repack-zip', _('Repack as _ZIP…'), self.repack_as_zip),
             # Of the books on show, not those selected: what it finds
             # is selected afterwards.
-            ('find-duplicates', _('Find _duplicates...'),
+            ('find-duplicates', _('Find _duplicates…'),
              self.find_duplicates),
         )
 
@@ -520,7 +520,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
               'cover-size')
         size_menu.append_section(None, sizes)
         custom = Gio.Menu()
-        radio(custom, ((_('Custom...'), 0),), 'cover-size')
+        radio(custom, ((_('Custom…'), 0),), 'cover-size')
         size_menu.append_section(None, custom)
 
         # Picks the books on show that need the same thing done to
@@ -533,7 +533,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         select_menu.append_item(widgets.menu_item(
             _('Books whose file is not there'), 'books.select-absent'))
         select_menu.append_item(widgets.menu_item(
-            _('Books that cannot be read in full...'),
+            _('Books that cannot be read in full…'),
             'books.select-unreadable'))
 
         submenus = Gio.Menu()
@@ -1905,7 +1905,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             menu.append_section(None, listed)
             new = Gio.Menu()
             new.append_item(widgets.menu_item(
-                _('New collection...'), 'books.%s' % action.replace(
+                _('New collection…'), 'books.%s' % action.replace(
                     '-to-', '-to-new-')))
             menu.append_section(None, new)
 

@@ -6,9 +6,9 @@ The archive on disk is untouched until the changes are written.
 ## In the main window
 
 - "Copy page", under "Page" in the right-click menu, copies that page as an image and as its file's path. "Edit → Copy", or CTRL+C, copies the view: both pages, joined, in double page mode.
-- "Save page as...", under "Page" in the right-click menu and the File menu, saves that page to a file of its own.
+- "Save page as…", under "Page" in the right-click menu and the File menu, saves that page to a file of its own.
 - A thumbnail dragged from the sidebar to a file manager copies that page's file there.
-- "Rename page...", in the page's menu or F2, names the page for the next save.
+- "Rename page…", in the page's menu or F2, names the page for the next save.
   - The name replaces the whole old one; the entry picks out everything but the extension.
   - A name without an extension keeps the old extension.
   - On Windows, a character Windows refuses in a file name (`: * ? " < > |`) becomes `_`, as in the names of an opened archive.
@@ -30,13 +30,13 @@ The archive on disk is untouched until the changes are written.
 
 ## The archive editor
 
-"Edit → Edit archive..." or CTRL+E opens it on the book: an archive or a folder of images.
+"Edit → Edit archive…" or CTRL+E opens it on the book: an archive or a folder of images.
 
 - "Images" shows the pages as thumbnails; drag them into another order. Hold a dragged page near the top or bottom edge to scroll.
 - "Comment files" lists the text files that came with them.
 - "Remove from archive", in either list's right-click menu, or Delete, takes out what is selected.
-- "Rename page..." or F2 names the selected page; "Rename file..." or F2 names a comment file.
-- "Save page as..." in the page's right-click menu saves a copy of the selected page to a file of its own.
+- "Rename page…" or F2 names the selected page; "Rename file…" or F2 names a comment file.
+- "Save page as…" in the page's right-click menu saves a copy of the selected page to a file of its own.
 - "Import" adds images from disk.
 - A page dragged out of "Images" is copied to where it is dropped: another MComix's archive editor, or a file manager. With several pages selected, a drag from one of them takes them all.
 - Hold Shift as you drop to move the pages instead: they leave this book, and Undo puts them back.
@@ -71,7 +71,7 @@ The archive on disk is untouched until the changes are written.
 - With "Save an edited archive as" set to "Always a ZIP, replacing other formats", a RAR, 7z, tar or LHA book is written as a ZIP when its changes are saved, and the ZIP takes its place: Book.cbr, Book.cb7 or Book.cbt becomes Book.cbz, and any other name ends in .zip. The ZIP is read back first, every file in it checked; one that does not read back whole is dropped, and the book is left as it was. Otherwise the old file is removed, a notice says "Saved as" the new name, and the book is read from the ZIP from then on, at the same page; the library, bookmarks and the page it was left at follow it.
   - A book whose new name another file holds is not saved, and MComix says so. A RAR in volumes, and a book reached through a symbolic link, are saved as before.
   - "Save As" in the archive editor writes a ZIP and offers the name it takes as one: a ZIP keeps its own name, Book.cbr is offered as Book.cbz, Book.rar as Book.zip. Saved under that name, where no file has it, the ZIP replaces the book, as a save from the window does; under any other name the book stays.
-  - The library's "Repack as ZIP..." does the same for books without changes; see [Library](library.md).
+  - The library's "Repack as ZIP…" does the same for books without changes; see [Library](library.md).
 - With "Make pages smaller without loss when saving an archive", each PNG or GIF page is written as a WebP instead, its name ending in .webp: "03 - Batman 01.webp".
   - Lossless: a page becomes a WebP only where that decodes to exactly the same pixels and is smaller. The drawn and painted pages it was tried on took a quarter to three fifths less room; a page that would not shrink stays as it was.
   - Pages that WebP cannot hold exactly stay PNGs: 16 bits a channel, wider or higher than 16383 pixels, or with a gamma other than sRGB's. A colour profile and Exif go along with the page.

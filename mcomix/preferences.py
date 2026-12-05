@@ -717,7 +717,7 @@ def read_preferences_file() -> None:
             os.unlink(constants.PREFERENCE_PICKLE_PATH)
         except Exception:
             # Gettext might not be installed yet at this point.
-            print(('! Corrupt legacy preferences file "%s", ignoring...' %
+            print(('! Corrupt legacy preferences file "%s", ignoring…' %
                    constants.PREFERENCE_PICKLE_PATH))
 
     if saved_prefs:

@@ -39,9 +39,9 @@ class BookmarksMenu:
     #: to be a keystroke away from; nor does removing the open book's,
     #: which asks first anyway.
     FIXED = (('add', _('Add _bookmark'), 'add_bookmark'),
-             ('remove', _("_Remove this book's bookmarks..."), None),
-             ('edit', _('_Edit bookmarks...'), 'edit_bookmarks'),
-             ('clear', _('C_lear bookmarks...'), None))
+             ('remove', _("_Remove this book's bookmarks…"), None),
+             ('edit', _('_Edit bookmarks…'), 'edit_bookmarks'),
+             ('clear', _('C_lear bookmarks…'), None))
 
     def __init__(self, ui: "ui_module.MainUI",
                  window: "main.MainWindow") -> None:

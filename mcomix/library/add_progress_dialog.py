@@ -124,7 +124,7 @@ class _AddLibraryProgressDialog(Dialog):
                     # read through the first, so nothing is missing.
                     not_added.append(path)
 
-                added_label.set_text(_("Adding '%s'...") % path)
+                added_label.set_text(_("Adding '%s'…") % path)
                 # How far through the batch, not how much of it went in:
                 # a book that could not be added, or a later volume
                 # left out on purpose, is still gone through.

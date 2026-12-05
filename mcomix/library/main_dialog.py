@@ -162,7 +162,7 @@ class _LibraryDialog(Gtk.Window):
         """ Start scanning for new files from the watch list. """
 
         if self.backend.watchlist.get_watchlist():
-            self.set_status_message(_("Scanning for new books..."))
+            self.set_status_message(_("Scanning for new books…"))
             self._scans_running += 1
             self.set_busy(True)
             self.backend.watchlist.scan_for_new_files()

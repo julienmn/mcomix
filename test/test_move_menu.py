@@ -186,7 +186,7 @@ class MoveToMenuTest(_MoveMenuTest):
             [('Moved to before', [os.path.join(self.tmp_dir, 'moved')]),
              ('From bookmarks', [os.path.join(self.tmp_dir, 'bookmarked')]),
              ('Opened before', [os.path.join(self.tmp_dir, 'opened')]),
-             (None, ['Other folder...'])])
+             (None, ['Other folder…'])])
 
     @posix_byte_names
     def test_a_directory_whose_name_is_not_utf_8_is_offered_all_the_same(self):
@@ -315,7 +315,7 @@ class MoveToMenuTest(_MoveMenuTest):
 
         self.assertEqual(len(label), move_menu.MoveToMenu._LABEL_WIDTH)
         self.assertTrue(label.endswith('/end'), label)
-        self.assertIn('...', label)
+        self.assertIn('…', label)
 
     def test_picking_a_destination_moves_the_file_there(self):
         destination = self._directory('destination')

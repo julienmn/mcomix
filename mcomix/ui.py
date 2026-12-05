@@ -462,19 +462,19 @@ class MainUI:
             _Entry('open_containing_folder_popup', 'folder-open', _('Open containing folder'),
                    _('Shows the open file in the file manager.'),
                    window.file_actions.open_popup_containing_folder),
-            _Entry('rename_page_popup', 'document-edit', _('Re_name page...'),
+            _Entry('rename_page_popup', 'document-edit', _('Re_name page…'),
                    _('Renames the page the menu was opened over.'),
                    window.file_actions.rename_popup_page),
             _Entry('write_turn_popup', 'mcomix-rotate-90', _('Save rotation to _file'),
                    _('Turns the picture in its file as the page is shown turned, without loss. JPEG pictures only. In an archive, the change is written when the archive is saved.'),
                    window.file_actions.write_turn_popup),
-            _Entry('rename_book', 'document-edit', _('Rename arc_hive...'), None,
+            _Entry('rename_book', 'document-edit', _('Rename arc_hive…'), None,
                    window.file_actions.rename_book),
-            _Entry('store_webp', 'document-save', _('Make pages smaller _without loss...'), None,
+            _Entry('store_webp', 'document-save', _('Make pages smaller _without loss…'), None,
                    window.file_actions.store_pages_as_webp),
-            _Entry('shrink_pages', 'document-save', _('Shrin_k oversized pages...'), None,
+            _Entry('shrink_pages', 'document-save', _('Shrin_k oversized pages…'), None,
                    window.file_actions.shrink_pages),
-            _Entry('repack_book', 'document-save', _('Repack as _ZIP...'), None,
+            _Entry('repack_book', 'document-save', _('Repack as _ZIP…'), None,
                    window.file_actions.repack_book),
             _Entry('delete_page_popup', 'edit-delete', _('_Delete page'),
                    _('Removes the page the menu was opened over from the book. The archive on disk is not changed until it is saved.'),
@@ -495,7 +495,7 @@ class MainUI:
             _Entry('previous_page', 'go-previous-symbolic', _('_Previous page'), _('Previous page'), _action_lambda(window.flip_page, -1)),
             _Entry('first_page', 'go-first-symbolic', _('_First page'), _('First page'), _action_lambda(window.first_page)),
             _Entry('last_page', 'go-last-symbolic', _('_Last page'), _('Last page'), _action_lambda(window.last_page)),
-            _Entry('go_to', 'go-jump-symbolic', _('_Go to page...'), _('Go to page...'), window.page_select),
+            _Entry('go_to', 'go-jump-symbolic', _('_Go to page…'), _('Go to page…'), window.page_select),
             # TRANSLATORS: Go back to the page a jump (Home, End, Go to
             # page, a thumbnail, a bookmark) left, as a browser goes back.
             _Entry('go_back', 'go-previous-symbolic', _('Back'), _('Back'), window.go_back),
@@ -524,8 +524,8 @@ class MainUI:
             _Entry('rotate_270', 'mcomix-rotate-270', _('Rotat_e 90° anticlockwise'), None, window.rotate_270),
             _Entry('flip_horiz', 'mcomix-flip-horizontal', _('Fli_p horizontally'), None, window.flip_horizontally),
             _Entry('flip_vert', 'mcomix-flip-vertical', _('Flip _vertically'), None, window.flip_vertically),
-            _Entry('extract_page', 'document-save-as', _('Save page _as...'), None, window.file_actions.extract_page),
-            _Entry('extract_page_popup', 'document-save-as', _('Save page _as...'), _('Saves the page the menu was opened over.'),
+            _Entry('extract_page', 'document-save-as', _('Save page _as…'), None, window.file_actions.extract_page),
+            _Entry('extract_page_popup', 'document-save-as', _('Save page _as…'), _('Saves the page the menu was opened over.'),
                    window.file_actions.extract_popup_page),
             _Entry('menu_zoom', 'mcomix-zoom', _('_Zoom')),
             _Entry('menu_recent', 'text-x-generic', _('_Recent')),
@@ -559,8 +559,8 @@ class MainUI:
             _Entry('manual', 'help-browser', _('_Manual'), None,
                    _action_lambda(self._open_manual)),
             _Entry('menu_autorotate', None, _('_Auto-rotate image')),
-            _Entry('menu_autorotate_width', None, _('...when width exceeds height')),
-            _Entry('menu_autorotate_height', None, _('...when height exceeds width')),
+            _Entry('menu_autorotate_width', None, _('…when width exceeds height')),
+            _Entry('menu_autorotate_height', None, _('…when height exceeds width')),
             _Entry('expander', None, None, None, None)])
 
         self._actions.add_toggle([
@@ -622,7 +622,7 @@ class MainUI:
             _Entry('about', 'help-about', _('A_bout'), None, dialog_handler.open_dialog)], (window, 'about-dialog'))
 
         self._actions.add_with_data([
-            _Entry('comments', 'mcomix-comments', _('Co_mments...'), None, dialog_handler.open_dialog)], (window, 'comments-dialog'))
+            _Entry('comments', 'mcomix-comments', _('Co_mments…'), None, dialog_handler.open_dialog)], (window, 'comments-dialog'))
 
         self._actions.add_with_data([
             _Entry('properties', 'document-properties', _('Proper_ties'), None, dialog_handler.open_dialog)], (window, 'properties-dialog'))
@@ -634,13 +634,13 @@ class MainUI:
 
         # Some actions added separately since they need extra arguments.
         self._actions.add_with_data([
-            _Entry('edit_archive', 'document-edit-symbolic', _('_Edit archive...'), _('Opens the archive editor.'),
+            _Entry('edit_archive', 'document-edit-symbolic', _('_Edit archive…'), _('Opens the archive editor.'),
                    edit_dialog.open_dialog),
-            _Entry('open', 'document-open', _('_Open...'), None, file_chooser_main_dialog.open_main_filechooser_dialog),
-            _Entry('enhance_image', 'mcomix-enhance-image', _('Enha_nce image...'), None, enhance_dialog.open_dialog)], window)
+            _Entry('open', 'document-open', _('_Open…'), None, file_chooser_main_dialog.open_main_filechooser_dialog),
+            _Entry('enhance_image', 'mcomix-enhance-image', _('Enha_nce image…'), None, enhance_dialog.open_dialog)], window)
 
         self._actions.add_with_data([
-            _Entry('library', 'mcomix-library', _('_Library...'), None, library_main_dialog.open_dialog)], window)
+            _Entry('library', 'mcomix-library', _('_Library…'), None, library_main_dialog.open_dialog)], window)
 
         self._window.insert_action_group(Actions.PREFIX, self._actions.group)
 

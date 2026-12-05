@@ -29,18 +29,18 @@
 - "Skip this page", under "Page" in the right-click menu, passes an advertisement or a blank page over when the pages are turned. The book is not changed.
   The page keeps its thumbnail, drawn faint; untick "Skip this page" there to read it again.
 - "Cover in the library", in the same menu, makes the page the book's cover in the [library](library.md). It is offered for books the library holds.
-- "File → Move to", also in the right-click menu, moves the open file or archive to another folder. The folder it is in is not offered, and picked with "Other folder..." moves nothing.
+- "File → Move to", also in the right-click menu, moves the open file or archive to another folder. The folder it is in is not offered, and picked with "Other folder…" moves nothing.
   Where a file of that name is there already, the message offers "Rename" and "Replace".
   "Rename" asks for a new name, starting with a free numbered one such as "Book (1).cbz". Typing a name a file holds offers "Replace" there too.
   "Replace" writes over the file. Moving to another disk needs room for the whole book first.
   Its place in the library, last page, bookmarks and recent-files entry follow it, and so do the turns and marks given to its pages.
   Changes to its pages not yet written are offered to be saved first, as when it closes.
-- "File → Rename archive..." (SHIFT+F2), also in the right-click menu, renames the open archive in its folder.
+- "File → Rename archive…" (SHIFT+F2), also in the right-click menu, renames the open archive in its folder.
   It goes on at the same page, and what follows a moved book follows a renamed one.
   A name typed without an extension keeps the old one. A name another file holds is refused.
-- "File → Free up space → Make pages smaller without loss..." writes the open archive again with each PNG or GIF page a lossless WebP and each JPEG page optimised where that is smaller, as the [library](library.md) does for the books selected there.
+- "File → Free up space → Make pages smaller without loss…" writes the open archive again with each PNG or GIF page a lossless WebP and each JPEG page optimised where that is smaller, as the [library](library.md) does for the books selected there.
   It is offered for an archive MComix can write back in its own format that has PNG or GIF pages, or JPEG pages where jpegtran is installed, and not for one opened with a password or split into volumes.
-- "Shrink oversized pages..." and "Repack as ZIP..." in the same submenu do to the open archive what the [library](library.md)'s commands of those names do.
+- "Shrink oversized pages…" and "Repack as ZIP…" in the same submenu do to the open archive what the [library](library.md)'s commands of those names do.
   Shrink is offered for an archive MComix can write back; Repack for any archive of files, a RAR or 7z too, which becomes a .cbz.
   Neither is offered for a book opened with a password or split into volumes.
 - The three commands can be done in one go, through the ticks in their questions, as in the library.
@@ -148,7 +148,7 @@ Two fingers spread apart or pinched together on a touchpad or a touch screen zoo
 
 ## Enhancing the image
 
-"Image → Enhance image...", the E key, sets brightness, contrast, saturation, sharpness and gamma, beside a histogram of the page as enhanced.
+"Image → Enhance image…", the E key, sets brightness, contrast, saturation, sharpness and gamma, beside a histogram of the page as enhanced.
 
 - Gamma runs from 0.5 to 2. Above 1 it lightens the middle tones, below 1 it darkens them. Black and white stay as they are.
 - "Automatically adjust contrast" stretches each colour band to the page.
@@ -184,7 +184,7 @@ The "Image" menu, which the right-click menu has too:
 - A bookmarked page has an orange ribbon on its thumbnail in the sidebar.
 - "Remove bookmark", under "Page" in the right-click menu, removes that page's bookmark. It shows only on a bookmarked page.
 - Right-clicking a thumbnail in the sidebar opens the right-click menu for its page.
-- "Bookmarks → Remove this book's bookmarks..." removes the open book's, after asking.
+- "Bookmarks → Remove this book's bookmarks…" removes the open book's, after asking.
 
 ## Command line
 

@@ -13,7 +13,7 @@ from typing import Any, cast
 
 
 #: What an accelerator cell says while it is waiting for one.
-_ASK_FOR_ONE_HINT = _('New accelerator...')
+_ASK_FOR_ONE_HINT = _('New accelerator…')
 
 #: How wide an accelerator cell asks to be, in characters.  It is the
 #: width at which all 98 of the shortcuts MComix binds by default fit

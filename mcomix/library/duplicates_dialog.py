@@ -216,7 +216,7 @@ class DuplicatesDialog(Dialog):
 
     def _show_progress(self) -> bool:
         if self._comparing:
-            self._status.set_text(_('Comparing the books...'))
+            self._status.set_text(_('Comparing the books…'))
             self._bar.pulse()
         else:
             count = self._total or len(self._books)

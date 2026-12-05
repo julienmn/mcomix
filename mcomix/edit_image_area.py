@@ -131,8 +131,8 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
 
         model = Gio.Menu()
         pages = Gio.Menu()
-        pages.append(_('Re_name page...'), 'imagearea.rename')
-        pages.append(_('_Save page as...'), 'imagearea.save')
+        pages.append(_('Re_name page…'), 'imagearea.rename')
+        pages.append(_('_Save page as…'), 'imagearea.save')
         pages.append(_('_Copy pages'), 'imagearea.copy')
         pages.append(_('_Paste'), 'imagearea.paste')
         pages.append(_('Remove from archive'), 'imagearea.remove')

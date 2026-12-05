@@ -43,7 +43,7 @@ def wait_and_exit() -> None:
             and sys.stdout is not None
             and not sys.stdin.closed and not sys.stdout.closed):
         print()
-        input("Press ENTER to continue...")
+        input("Press ENTER to continue…")
     sys.exit(1)
 
 
@@ -54,7 +54,7 @@ def parse_arguments(argv: list[str]) -> tuple[argparse.Namespace, list[str]]:
     from mcomix.i18n import _
 
     parser = argparse.ArgumentParser(
-            usage='%%(prog)s %s' % _('[OPTION...] [PATH]'),
+            usage='%%(prog)s %s' % _('[OPTION…] [PATH]'),
             description=_('View images and comic book archives.'),
             add_help=False)
     parser.add_argument('--help', action='help',

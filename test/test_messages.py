@@ -377,7 +377,7 @@ class DialogMnemonicTest(MComixTest):
     #: Every set of labels a reader can see at one time, by what to call it
     #: in a failure.
     SCOPES = {
-        'bookmark dialog': ('C_lear bookmarks...', '_Remove', '_Close'),
+        'bookmark dialog': ('C_lear bookmarks…', '_Remove', '_Close'),
         'archive editor': ('_Cancel', 'A_pply', 'Save _As', '_Import'),
         'enhance dialog': ('R_eset', '_Revert', '_Save', '_OK', '_Brightness:',
                            '_Contrast:', 'Sat_uration:', 'S_harpness:',
@@ -395,8 +395,8 @@ class DialogMnemonicTest(MComixTest):
         'message dialog, yes/no': ('_No', '_Yes'),
         'message dialog, ok/cancel': ('_Cancel', '_OK'),
         'join books': ('_Cancel', '_Join'),
-        'bookmark menu': ('Add _bookmark', '_Edit bookmarks...',
-                          'C_lear bookmarks...'),
+        'bookmark menu': ('Add _bookmark', '_Edit bookmarks…',
+                          'C_lear bookmarks…'),
         'WebP summary': ('_Save Log…', 'Select Books with _Errors',
                          '_Close'),
         'duplicates window': ('Tick _Recommended', '_Untick All',
