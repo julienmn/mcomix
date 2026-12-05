@@ -167,6 +167,82 @@ class BookmarksMenuTest(MComixTest):
             sorted(['Series A/book, (3 / 20)', 'Series B/book, (5 / 20)']),
             sorted(label.replace('_', '') for label in listed))
 
+    def test_a_folder_named_as_the_book_is_not_shown_again(self):
+        """A book kept in a folder of its own name is told apart by the
+        folders above that one."""
+        self._bookmark(3, '/comics/Series A/book/chapter.cbz')
+        self._bookmark(5, '/comics/Series B/book/chapter.cbz')
+        self.assertEqual(
+            ['Series A/book, (3 / 20)', 'Series B/book, (5 / 20)'],
+            sorted(label.replace('_', '') for label in self._sections()[-1]))
+
+    def test_as_many_folders_are_shown_as_tell_the_books_apart(self):
+        self._bookmark(3, '/comics/Series A/Volume/chapter.cbz')
+        self._bookmark(5, '/comics/Series B/Volume/chapter.cbz')
+        self.assertEqual(
+            ['Series A/Volume/book, (3 / 20)',
+             'Series B/Volume/book, (5 / 20)'],
+            sorted(label.replace('_', '') for label in self._sections()[-1]))
+
+    def _listed(self):
+        return [label.replace('_', '') for label in self._sections()[-1]]
+
+    def test_the_menu_follows_the_store(self):
+        """What the bookmarks dialog changes reaches the menu through the
+        store, without a refresh."""
+        self._bookmark(3, '/comics/a.cbz')
+        self._bookmark(5, '/comics/b.cbz')
+        first, second = self.store.get_bookmarks()
+        self.store.set_bookmark_order([second, first])
+        self.assertEqual(['book, (5 / 20)', 'book, (3 / 20)'], self._listed())
+        self.store.set_note(first, 'cliffhanger')
+        self.assertIn('book, (3 / 20): cliffhanger', self._listed())
+
+    def test_the_menu_follows_a_relocated_folder(self):
+        """The folders shown are the ones the bookmarks are in now."""
+        self._bookmark(3, '/comics/A/chapter.cbz')
+        self._bookmark(5, '/comics/B/chapter.cbz')
+        self.store.relocate('/comics/A', '/comics/C')
+        self.assertEqual(['B/book, (5 / 20)', 'C/book, (3 / 20)'],
+                         sorted(self._listed()))
+
+    def test_the_menu_follows_a_book_renamed(self):
+        """A bookmark is named by its book's file, and a rename or a move
+        replaces it with one under the new name."""
+        self._bookmark(3, '/comics/book')
+        self.store.update_path('/comics/book', '/comics/Renamed')
+        self.assertEqual(['Renamed, (3 / 20)'], self._listed())
+
+    def test_an_entry_opens_its_own_bookmark(self):
+        self._bookmark(3, '/comics/a.cbz')
+        self._bookmark(5, '/comics/b.cbz')
+        listed = self.menu.model.get_item_link(1, 'section')
+        target = listed.get_item_attribute_value(1, 'target', None)
+        loaded = []
+        with unittest.mock.patch.object(
+                bookmark_menu_item._Bookmark, 'load',
+                lambda bookmark: loaded.append(bookmark.get_path())):
+            self.menu._actions.activate_action('open', target)
+        self.assertEqual(['/comics/b.cbz'], loaded)
+
+    def test_removing_follows_the_book_open_when_a_book_opens(self):
+        self._bookmark(3, '/comics/a.cbz')
+        remove = self.menu._actions.lookup_action('remove')
+        self.assertTrue(remove.get_enabled())
+        self.window.imagehandler.path = '/comics/unmarked.cbz'
+        self.menu.set_sensitive(True)
+        self.assertFalse(remove.get_enabled())
+
+    def test_a_released_menu_hears_nothing_more(self):
+        self._bookmark(3, '/comics/A/chapter.cbz')
+        self._bookmark(5, '/comics/B/chapter.cbz')
+        self.menu.release()
+        self.assertEqual([], self.menu._actions.list_actions())
+        self.store.relocate('/comics/A', '/comics/C')
+        self._bookmark(7, '/comics/D/chapter.cbz')
+        self.assertEqual(['A/book, (3 / 20)', 'B/book, (5 / 20)'],
+                         sorted(self._listed()))
+
     # -- A second bookmark in the same book --------------------------------
 
     def _pages(self):
