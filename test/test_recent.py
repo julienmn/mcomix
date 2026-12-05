@@ -7,11 +7,12 @@ import unittest.mock
 
 from gi.repository import Gdk, Gio, GLib, Gtk
 
-from . import MComixTest, pump, session_tmp_dir
+from . import MComixTest, pump, session_tmp_dir, wait_for
 
 from mcomix import process
 from mcomix import recent
 from mcomix import widgets
+from mcomix.preferences import prefs
 
 
 class _StubWindow(Gtk.Window):
@@ -96,6 +97,22 @@ class RecentFilesMenuTest(MComixTest):
         self.manager.add_full(uri, data)
         return path
 
+    def _modified_in_order(self, older, newer):
+        """<older> and <newer> given their times, a second apart: the list
+        keeps whole seconds, and two added in a row share one."""
+        stamps = {Gio.File.new_for_path(older).get_uri(): 1_000_000_000,
+                  Gio.File.new_for_path(newer).get_uri(): 1_000_000_001}
+        real = Gtk.RecentInfo.get_modified
+
+        def get_modified(info):
+            stamp = stamps.get(info.get_uri())
+            if stamp is None:
+                return real(info)
+            return GLib.DateTime.new_from_unix_utc(stamp)
+
+        return unittest.mock.patch.object(Gtk.RecentInfo, 'get_modified',
+                                          get_modified)
+
     def _labels(self, menu):
         """The entries the menu offers, read from its model: the files,
         without the section below them that clears the list."""
@@ -162,18 +179,7 @@ class RecentFilesMenuTest(MComixTest):
         their times here rather than a second of waiting between them."""
         newer = self._add('newer.cbz')
         older = self._add('older.cbz')
-        stamps = {Gio.File.new_for_path(older).get_uri(): 1_000_000_000,
-                  Gio.File.new_for_path(newer).get_uri(): 1_000_000_001}
-        real = Gtk.RecentInfo.get_modified
-
-        def get_modified(info):
-            stamp = stamps.get(info.get_uri())
-            if stamp is None:
-                return real(info)
-            return GLib.DateTime.new_from_unix_utc(stamp)
-
-        with unittest.mock.patch.object(Gtk.RecentInfo, 'get_modified',
-                                        get_modified):
+        with self._modified_in_order(older, newer):
             menu = recent.RecentFilesMenu(self.window)
         self.assertEqual(self._labels(menu)[:2], ['newer.cbz', 'older.cbz'])
 
@@ -195,6 +201,49 @@ class RecentFilesMenuTest(MComixTest):
         self.assertIsInstance(info.get_modified(), GLib.DateTime)
         self.assertEqual(info.get_modified().to_unix(),
                          recent.RecentFilesMenu._modified(info))
+
+    def test_paths_are_the_files_offered_newest_first(self):
+        """What Move to, in the main window and the library, offers the
+        folders of: the files the menu offers, as paths, in its order."""
+        older = self._add('older.cbz')
+        newer = self._add('newer.cbz')
+        self._add('notes.txt', mime_type='text/plain')
+        menu = recent.RecentFilesMenu(self.window)
+        with self._modified_in_order(older, newer):
+            self.assertEqual([newer, older], menu.paths())
+
+    def test_nothing_is_written_while_the_history_is_off(self):
+        """"Store information about recently opened files" set to Never
+        keeps a book opened, renamed or failing to open out of the
+        desktop's list, which is every program's."""
+        kept = self._add('kept.cbz')
+        unrecorded, recorded = (os.path.join(self.tmp_dir, name)
+                                for name in ('unrecorded.cbz', 'recorded.cbz'))
+        for path in (unrecorded, recorded):
+            with open(path, 'w') as handle:
+                handle.write('x')
+        menu = recent.RecentFilesMenu(self.window)
+        prefs['store recent file info'] = False
+        menu.add_path(unrecorded)
+        menu.move_path(kept, os.path.join(self.tmp_dir, 'moved.cbz'))
+        menu.remove_path(kept)
+        self.assertEqual([kept], menu.paths())
+
+        # add_item() asks for the file's type before it files the entry,
+        # so one added after it, once there, shows the first had its turn.
+        prefs['store recent file info'] = True
+        menu.add_path(recorded)
+        self.assertTrue(wait_for(lambda: recorded in menu.paths()))
+        self.assertNotIn(unrecorded, menu.paths())
+
+    def test_a_released_menu_holds_no_actions(self):
+        """MainUI.release() has each menu empty its group when the window
+        closes: the handlers are the menu's methods, which hold the
+        window, out of sight of Python's collector."""
+        menu = recent.RecentFilesMenu(self.window)
+        self.assertNotEqual([], menu._actions.list_actions())
+        menu.release()
+        self.assertEqual([], menu._actions.list_actions())
 
     def test_activating_an_entry_opens_it(self):
         path = self._add('book.cbz')
