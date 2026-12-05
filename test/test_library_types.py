@@ -556,10 +556,10 @@ class WatchListTest(OpenLibraryTest):
         first = self.library.watchlist.get_watchlist()[0].directory
         real = backend_types._WatchListEntry.get_new_files
 
-        def refused(entry, filelist):
+        def refused(entry, filelist, stop=None):
             if entry.directory == first:
                 raise PermissionError(13, 'Permission denied', first)
-            return real(entry, filelist)
+            return real(entry, filelist, stop)
 
         found = []
         finished = []

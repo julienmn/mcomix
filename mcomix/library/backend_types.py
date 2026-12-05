@@ -512,6 +512,21 @@ class _BookmarksCollection(_Collection):
         return [_Book(*cols) for cols in rows]
 
 
+#: What stops each scan for new books that is running: the scan thread
+#: is one quitting waits for, and a watched folder on a slow share took
+#: seconds to walk after the window had gone.
+_scans: set[threading.Event] = set()
+_scans_lock = threading.Lock()
+
+
+def stop_scans() -> None:
+    """Have every scan for new books that is running stop at its next
+    folder, reporting nothing more: MComix is quitting."""
+    with _scans_lock:
+        for stop in _scans:
+            stop.set()
+
+
 class _WatchList:
     """The directories the library watches for new books.
 
@@ -614,12 +629,20 @@ class _WatchList:
         when it has been walked, and scan_finished() says when the last
         of them has been.
         """
-        thread = threading.Thread(target=self._scan_for_new_files_thread)
+        stop = threading.Event()
+        with _scans_lock:
+            _scans.add(stop)
+        thread = threading.Thread(target=self._scan_for_new_files_thread,
+                                  args=(stop,))
         thread.name += '-scan_for_new_files'
         thread.start()
 
-    def _scan_for_new_files_thread(self) -> None:
-        """The body of the scan thread."""
+    def _scan_for_new_files_thread(
+            self, stop: "threading.Event | None" = None) -> None:
+        """The body of the scan thread, which ends early once <stop> is
+        set (stop_scans())."""
+        if stop is None:
+            stop = threading.Event()
         try:
             # A book that is in no collection but "Recent" is in the
             # library only because it was read once, so it still counts
@@ -628,6 +651,8 @@ class _WatchList:
             existing_books = self.backend.get_paths_of_books_outside_recent()
             every_book: list[str] | None = None
             for entry in self.get_watchlist():
+                if stop.is_set():
+                    break
                 known = existing_books
                 if entry.collection is None or entry.collection.id is None:
                     # Watched into no collection, a book read once would
@@ -641,11 +666,14 @@ class _WatchList:
                 # a share that answers EACCES - is no reason to leave
                 # the directories after it unscanned.
                 try:
-                    new_files = [path for path in entry.get_new_files(known)
+                    new_files = [path for path in
+                                 entry.get_new_files(known, stop)
                                  if not self._still_refused(path)]
                 except OSError as error:
                     log.error(_('! Could not scan for new books: %s'), error)
                     continue
+                if stop.is_set():
+                    break
                 self.new_files_found(new_files, entry)
         except Exception as error:
             # Nothing joins this thread to take an exception from it, so
@@ -653,6 +681,8 @@ class _WatchList:
             log.error(_('! Could not scan for new books: %s'), error)
             log.debug('Traceback:\n%s', traceback.format_exc())
         finally:
+            with _scans_lock:
+                _scans.discard(stop)
             # Whatever went wrong walking a directory, the scan is over
             # and whoever is showing that it is running has to be told.
             self.scan_finished()
@@ -720,12 +750,14 @@ class _WatchListEntry(_BackendObject):
         #: Emptied by remove(), which leaves the entry describing nothing.
         self.collection: '_Collection | None' = collection
 
-    def get_new_files(self, filelist: Sequence[str]) -> list[str]:
+    def get_new_files(self, filelist: Sequence[str],
+                      stop: "threading.Event | None" = None) -> list[str]:
         """The archives in the watched directory that are not in
         <filelist>.
 
         A directory that has gone away holds nothing new, rather than
-        being an error.
+        being an error.  Once <stop> is set, the walk of its folders
+        ends and nothing is new.
         """
 
         if not self.is_valid():
@@ -744,6 +776,8 @@ class _WatchListEntry(_BackendObject):
             found = []
             for dirpath, dirnames, filenames in tools.walk_outside_trash(
                     self.directory):
+                if stop is not None and stop.is_set():
+                    return []
                 for filename in filter(archive_tools.is_archive_file, filenames):
                     found.append(os.path.join(dirpath, filename))
 

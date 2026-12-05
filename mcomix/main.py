@@ -40,7 +40,7 @@ from mcomix import zoom
 from mcomix import bookmark_backend
 from mcomix import message_dialog
 from mcomix import callback
-from mcomix.library import backend, main_dialog, shelf
+from mcomix.library import backend, backend_types, main_dialog, shelf
 from mcomix import page_marks
 from mcomix import page_rotations
 from mcomix import reading_directions
@@ -3045,6 +3045,10 @@ class MainWindow(Gtk.Window):
         # when a daemon thread ran on into interpreter shutdown; that was
         # fixed in Python 3.9, well below the 3.12 this needs.  A dummy
         # thread is daemonic too, so this covers those as well.
+        # A scan for new books only reads and reports, and what it would
+        # have found is found again at the next start: it is stopped
+        # rather than waited for, which on a slow share took seconds.
+        backend_types.stop_scans()
         for thread in threading.enumerate():
             if thread is threading.current_thread() or thread.daemon:
                 continue

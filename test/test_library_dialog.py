@@ -15,6 +15,7 @@ import os
 import shutil
 import tarfile
 import threading
+import time
 import types
 import unittest.mock
 import zipfile
@@ -168,6 +169,32 @@ class LibraryDialogTest(_LibraryWindowTest):
             self.window.terminate_program()
         closed.assert_called_once_with()
         self.assertIsNone(main_dialog.get_dialog())
+
+    def test_quitting_stops_a_scan_rather_than_waiting_for_it(self):
+        """The scan thread is one quitting waits for, and a watched
+        folder on a slow share was walked to its end after the window
+        had gone: the process stayed for as long as that took."""
+        dialog = self._open()
+        directory = self._watching(dialog)
+        dialog.backend.watchlist.add_directory(directory + '-deep',
+                                               recursive=True)
+        os.makedirs(directory + '-deep')
+        started = threading.Event()
+        walked = []
+
+        def slow_walk(folder):
+            started.set()
+            for number in range(100):
+                walked.append(number)
+                time.sleep(0.02)
+                yield folder, [], []
+
+        with unittest.mock.patch.object(
+                backend_types.tools, 'walk_outside_trash', slow_walk):
+            dialog.scan_for_new_files()
+            self.assertTrue(started.wait(10), 'the scan never walked')
+            self.window.terminate_program()
+        self.assertLess(len(walked), 100, 'the walk went on to its end')
 
     def test_it_opens_on_all_books_where_none_was_chosen_before(self):
         """The collection last on show is opened on again; with none
