@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-03 22:33+0100\n"
+"POT-Creation-Date: 2026-12-05 16:12+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -54,7 +54,7 @@ msgstr "! Nepodařilo se přečíst %s"
 #
 # File: src/comment.py, line: 53
 #: mcomix/archive_packer.py:743 mcomix/file_actions.py:1595
-#: mcomix/library/book_area.py:1561
+#: mcomix/library/book_area.py:1611
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
 msgstr "! Nepodařilo se smazat %(file)s: %(error)s"
@@ -118,7 +118,7 @@ msgstr "_Ne"
 # File: src/preferences.py, line: 230
 #: mcomix/bookmark_backend.py:520 mcomix/edit_dialog.py:67
 #: mcomix/file_actions.py:944 mcomix/file_actions.py:1408
-#: mcomix/file_actions.py:1581 mcomix/file_actions.py:1954
+#: mcomix/file_actions.py:1581 mcomix/file_actions.py:1964
 #: mcomix/file_chooser_base_dialog.py:237
 #: mcomix/file_chooser_base_dialog.py:242
 #: mcomix/file_chooser_library_dialog.py:42 mcomix/message_dialog.py:26
@@ -216,7 +216,7 @@ msgstr "Strana"
 #
 # File: src/properties.py, line: 124
 # File: src/properties.py, line: 159
-#: mcomix/bookmark_dialog.py:68 mcomix/properties_dialog.py:245
+#: mcomix/bookmark_dialog.py:68 mcomix/properties_dialog.py:264
 #: mcomix/library/book_properties.py:166
 msgid "Location"
 msgstr "Umístění"
@@ -288,7 +288,7 @@ msgstr ""
 
 #
 # File: src/edit.py, line: 270
-#: mcomix/edit_comment_area.py:42 mcomix/properties_dialog.py:261
+#: mcomix/edit_comment_area.py:42 mcomix/properties_dialog.py:283
 #: mcomix/library/book_properties.py:101
 msgid "Size"
 msgstr "Velikost"
@@ -324,11 +324,11 @@ msgstr "Jiný soubor v archivu se už jmenuje „%s“."
 msgid "A page of the book is called \"%s\" already."
 msgstr "Strana knihy se už jmenuje „%s“."
 
-#: mcomix/edit_comment_area.py:218 mcomix/file_actions.py:2015
+#: mcomix/edit_comment_area.py:218 mcomix/file_actions.py:2025
 msgid "Rename file?"
 msgstr "Přejmenovat soubor?"
 
-#: mcomix/edit_comment_area.py:219 mcomix/file_actions.py:2016
+#: mcomix/edit_comment_area.py:219 mcomix/file_actions.py:2026
 msgid "Please enter a new name for this file."
 msgstr "Prosím vložte nové jméno tohoto souboru."
 
@@ -531,8 +531,8 @@ msgstr "_Invertovat barvy obrázku"
 msgid "Invert (negate) image colors."
 msgstr "Invertuje (neguje) barvy obrázku."
 
-#: mcomix/file_actions.py:403 mcomix/file_actions.py:1805
-#: mcomix/file_actions.py:1941 mcomix/file_actions.py:2001
+#: mcomix/file_actions.py:403 mcomix/file_actions.py:1815
+#: mcomix/file_actions.py:1951 mcomix/file_actions.py:2011
 msgid "A file of that name is there already."
 msgstr "Soubor s tímto názvem už tam je."
 
@@ -633,7 +633,7 @@ msgstr "Složku se nepodařilo zobrazit: %s"
 msgid "Save page as"
 msgstr "Uložit stránku jako"
 
-#: mcomix/file_actions.py:1361 mcomix/file_actions.py:1943
+#: mcomix/file_actions.py:1361 mcomix/file_actions.py:1953
 #, python-format
 msgid "There is not enough room there: the file is %s."
 msgstr "Není tam dost místa: soubor má %s."
@@ -655,11 +655,11 @@ msgstr "Soubor bude přesunut do koše."
 msgid "_Move to Trash"
 msgstr "Pře_sunout do koše"
 
-#: mcomix/file_actions.py:1439 mcomix/library/book_area.py:1484
+#: mcomix/file_actions.py:1439 mcomix/library/book_area.py:1534
 msgid "It does not go to the trash and cannot be restored."
 msgstr "Nepřesune se do koše a nepůjde obnovit."
 
-#: mcomix/file_actions.py:1447 mcomix/library/book_area.py:1476
+#: mcomix/file_actions.py:1447 mcomix/library/book_area.py:1526
 #, python-format
 msgid "Delete \"%s\" permanently?"
 msgstr "Trvale smazat „%s“?"
@@ -669,7 +669,7 @@ msgstr "Trvale smazat „%s“?"
 msgid "Could not move \"%s\" to the trash"
 msgstr "Nepodařilo se přesunout „%s“ do koše"
 
-#: mcomix/file_actions.py:1558 mcomix/library/book_area.py:1575
+#: mcomix/file_actions.py:1558 mcomix/library/book_area.py:1625
 #, python-format
 msgid "%d book could not be moved to the trash."
 msgid_plural "%d books could not be moved to the trash."
@@ -710,29 +710,29 @@ msgstr[0] "Soubor je pryč a jeho %d záložku už nelze otevřít."
 msgstr[1] "Soubor je pryč a jeho %d záložky už nelze otevřít."
 msgstr[2] "Soubor je pryč a jeho %d záložek už nelze otevřít."
 
-#: mcomix/file_actions.py:1757 mcomix/file_actions.py:1937
-#: mcomix/thumbnail_tools.py:385
+#: mcomix/file_actions.py:1767 mcomix/file_actions.py:1947
+#: mcomix/thumbnail_tools.py:430
 #, python-format
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! Nepodařilo se přesunout %(file)s do %(directory)s: %(error)s"
 
-#: mcomix/file_actions.py:1809 mcomix/file_actions.py:2012
+#: mcomix/file_actions.py:1819 mcomix/file_actions.py:2022
 msgid "Rename archive?"
 msgstr "Přejmenovat archiv?"
 
-#: mcomix/file_actions.py:1810 mcomix/file_actions.py:2013
+#: mcomix/file_actions.py:1820 mcomix/file_actions.py:2023
 msgid "Please enter a new name for this archive."
 msgstr "Zadejte nové jméno tohoto archivu."
 
-#: mcomix/file_actions.py:1955 mcomix/library/collection_area.py:138
+#: mcomix/file_actions.py:1965 mcomix/library/collection_area.py:138
 msgid "Re_name"
 msgstr "Pře_jmenovat"
 
-#: mcomix/file_actions.py:1958 mcomix/rename_dialog.py:124
+#: mcomix/file_actions.py:1968 mcomix/rename_dialog.py:124
 msgid "_Replace"
 msgstr "Nahra_dit"
 
-#: mcomix/file_actions.py:1961
+#: mcomix/file_actions.py:1971
 #, python-format
 msgid "Could not move \"%(file)s\" to \"%(directory)s\""
 msgstr "Nepodařilo se přesunout „%(file)s“ do „%(directory)s“"
@@ -755,7 +755,7 @@ msgstr[2] "%d stránek"
 msgid "Open"
 msgstr "Otevřít"
 
-#: mcomix/file_chooser_base_dialog.py:238 mcomix/library/book_area.py:339
+#: mcomix/file_chooser_base_dialog.py:238 mcomix/library/book_area.py:351
 msgid "_Open"
 msgstr "_Otevřít"
 
@@ -830,7 +830,7 @@ msgstr "! Do %s nelze rozbalit; použije se dočasná složka."
 
 #
 # File: src/filehandler.py, line: 285
-#: mcomix/file_handler.py:713 mcomix/library/backend.py:815
+#: mcomix/file_handler.py:713 mcomix/library/backend.py:875
 #, python-format
 msgid "No images in '%s'"
 msgstr "„%s“ neobsahuje žádné obrázky"
@@ -1364,7 +1364,7 @@ msgstr "Smazat"
 msgid "File"
 msgstr "Soubor"
 
-#: mcomix/keybindings.py:156 mcomix/ui.py:455 mcomix/library/book_area.py:358
+#: mcomix/keybindings.py:156 mcomix/ui.py:455 mcomix/library/book_area.py:370
 #: mcomix/library/duplicates_dialog.py:73
 msgid "Delete permanently"
 msgstr "Smazat trvale"
@@ -1437,7 +1437,7 @@ msgid "Preferences"
 msgstr "Nastavení"
 
 #: mcomix/keybindings.py:174 mcomix/ui.py:457 mcomix/ui.py:460
-#: mcomix/library/book_area.py:362
+#: mcomix/library/book_area.py:374
 msgid "Open containing folder"
 msgstr "Otevřít nadřazenou složku"
 
@@ -1464,7 +1464,7 @@ msgstr "Přidat záložku"
 #
 # File: src/ui.py, line: 64
 #: mcomix/keybindings.py:182 mcomix/keybindings.py:183
-#: mcomix/library/backend.py:676 mcomix/library/backend_types.py:494
+#: mcomix/library/backend.py:717 mcomix/library/backend_types.py:494
 #: mcomix/library/collection_area.py:208 mcomix/library/shelf.py:235
 msgid "Bookmarks"
 msgstr "Záložky"
@@ -1501,7 +1501,7 @@ msgstr "Nepodařilo se načíst klávesové zkratky: %s"
 msgid "Key %d"
 msgstr "Klávesa %d"
 
-#: mcomix/last_read_page.py:241 mcomix/thumbnail_tools.py:359
+#: mcomix/last_read_page.py:241 mcomix/thumbnail_tools.py:404
 #, python-format
 msgid "! Could not remove file \"%s\""
 msgstr "! Nepodařilo se smazat soubor „%s“"
@@ -2618,7 +2618,7 @@ msgstr "Názvu souboru"
 msgid "File name (GLib)"
 msgstr "Názvu souboru (GLib)"
 
-#: mcomix/preferences_dialog.py:803 mcomix/library/book_area.py:489
+#: mcomix/preferences_dialog.py:803 mcomix/library/book_area.py:501
 msgid "File size"
 msgstr "Velikosti souboru"
 
@@ -2660,11 +2660,11 @@ msgstr ""
 "řadí soubory podle porovnávacích klíčů, které vytváří GLib/GTK a které "
 "používá řada dalších aplikací GTK."
 
-#: mcomix/preferences_dialog.py:834 mcomix/library/book_area.py:497
+#: mcomix/preferences_dialog.py:834 mcomix/library/book_area.py:509
 msgid "Ascending"
 msgstr "Vzestupně"
 
-#: mcomix/preferences_dialog.py:835 mcomix/library/book_area.py:498
+#: mcomix/preferences_dialog.py:835 mcomix/library/book_area.py:510
 msgid "Descending"
 msgstr "Sestupně"
 
@@ -2811,7 +2811,7 @@ msgstr ""
 "je-li nastaven barevný profil obrazovky. Perceptuální zachová poměry barev; "
 "relativní kolorimetrický zachová přesně ty, které obrazovka zobrazit dokáže."
 
-#: mcomix/preferences_dialog.py:999 mcomix/library/book_area.py:505
+#: mcomix/preferences_dialog.py:999 mcomix/library/book_area.py:517
 msgid "Normal"
 msgstr "Normální"
 
@@ -2891,31 +2891,35 @@ msgstr "Kreslíř"
 msgid "Publisher"
 msgstr "Vydavatel"
 
+#: mcomix/properties_dialog.py:267
+msgid "Link target"
+msgstr "Cíl odkazu"
+
 #
 # File: src/properties.py, line: 126
 # File: src/properties.py, line: 160
-#: mcomix/properties_dialog.py:262
+#: mcomix/properties_dialog.py:284
 msgid "Accessed"
 msgstr "Použitý"
 
 #
 # File: src/properties.py, line: 128
 # File: src/properties.py, line: 162
-#: mcomix/properties_dialog.py:264
+#: mcomix/properties_dialog.py:286
 msgid "Modified"
 msgstr "Změněný"
 
 #
 # File: src/properties.py, line: 130
 # File: src/properties.py, line: 164
-#: mcomix/properties_dialog.py:273
+#: mcomix/properties_dialog.py:295
 msgid "Permissions"
 msgstr "Oprávnění"
 
 #
 # File: src/properties.py, line: 131
 # File: src/properties.py, line: 165
-#: mcomix/properties_dialog.py:274
+#: mcomix/properties_dialog.py:296
 msgid "Owner"
 msgstr "Vlastník"
 
@@ -2931,125 +2935,125 @@ msgstr "Vy_mazat seznam"
 msgid "S_wap the names"
 msgstr "Pro_hodit názvy"
 
-#: mcomix/run.py:56
+#: mcomix/run.py:57
 msgid "[OPTION...] [PATH]"
 msgstr "[VOLBA...] [CESTA]"
 
-#: mcomix/run.py:57
+#: mcomix/run.py:58
 msgid "View images and comic book archives."
 msgstr "Prohlížení obrázků a komiksových archivů."
 
-#: mcomix/run.py:60
+#: mcomix/run.py:61
 msgid "Show this help and exit."
 msgstr "Zobrazit tuto nápovědu a skončit."
 
-#: mcomix/run.py:62
+#: mcomix/run.py:63
 msgid "Start the application in slideshow mode."
 msgstr "Spustit aplikaci v režimu promítání."
 
-#: mcomix/run.py:64
+#: mcomix/run.py:65
 msgid "Show the library on startup."
 msgstr "Při spuštění zobrazit knihovnu."
 
-#: mcomix/run.py:67
+#: mcomix/run.py:68
 msgid "Show the version number and exit."
 msgstr "Zobrazit číslo verze a skončit."
 
-#: mcomix/run.py:69
+#: mcomix/run.py:70
 msgid "Temporarily override the interface language."
 msgstr "Dočasně změní jazyk rozhraní."
 
-#: mcomix/run.py:71
+#: mcomix/run.py:72
 msgid "Open the file at the given page."
 msgstr "Otevře soubor na zadané stránce."
 
-#: mcomix/run.py:79
+#: mcomix/run.py:80
 msgid ""
 "Open a window of its own, whatever the preferences say about the window that "
 "is already open."
 msgstr "Otevřít vlastní okno, ať nastavení říká o již otevřeném okně cokoli."
 
-#: mcomix/run.py:81
+#: mcomix/run.py:82
 msgid "View modes"
 msgstr "Režimy zobrazení"
 
-#: mcomix/run.py:83
+#: mcomix/run.py:84
 msgid "Start the application in fullscreen mode."
 msgstr "Spustit aplikaci v režimu celé obrazovky."
 
-#: mcomix/run.py:85
+#: mcomix/run.py:86
 msgid "Start the application in manga mode."
 msgstr "Spustit aplikaci v manga režimu."
 
-#: mcomix/run.py:87
+#: mcomix/run.py:88
 msgid "Start the application in double page mode."
 msgstr "Spustit aplikaci v režimu dvou stran."
 
-#: mcomix/run.py:89
+#: mcomix/run.py:90
 msgid "Zoom modes"
 msgstr "Režimy přiblížení"
 
-#: mcomix/run.py:92
+#: mcomix/run.py:93
 msgid "Start the application with zoom set to best fit mode."
 msgstr "Spustit aplikaci v režimu nejlepšího přizpůsobení."
 
-#: mcomix/run.py:95
+#: mcomix/run.py:96
 msgid "Start the application with zoom set to fit width."
 msgstr "Spustit aplikaci v režimu přizpůsobení šířce."
 
-#: mcomix/run.py:98
+#: mcomix/run.py:99
 msgid "Start the application with zoom set to fit height."
 msgstr "Spustit aplikaci v režimu přizpůsobení výšce."
 
-#: mcomix/run.py:100
+#: mcomix/run.py:101
 msgid "Debug options"
 msgstr "Ladicí volby"
 
-#: mcomix/run.py:104
+#: mcomix/run.py:105
 msgid "Sets the desired output log level."
 msgstr "Nastaví požadovanou úroveň podrobnosti záznamu."
 
-#: mcomix/run.py:107
+#: mcomix/run.py:108
 msgid "Writes the log to FILE as well."
 msgstr "Zapisuje záznam také do souboru FILE."
 
-#: mcomix/run.py:142
+#: mcomix/run.py:143
 msgid ""
 "You do not have the required versions of GTK 4.0 and PyGObject installed."
 msgstr "Nemáte nainstalované požadované verze GTK 4.0 a PyGObject."
 
-#: mcomix/run.py:146
+#: mcomix/run.py:147
 msgid "No version of GObject was found on your system."
 msgstr "V systému nebyla nalezena žádná verze GObject."
 
-#: mcomix/run.py:147
+#: mcomix/run.py:148
 msgid "This error might be caused by missing GTK+ libraries."
 msgstr "Tuto chybu mohou způsobovat chybějící knihovny GTK+."
 
-#: mcomix/run.py:154
+#: mcomix/run.py:155
 msgid ""
 "You don't have the required version of the Python Imaging Library Fork "
 "(Pillow) installed."
 msgstr ""
 "Nemáte nainstalovanou požadovanou verzi Python Imaging Library Fork (Pillow)."
 
-#: mcomix/run.py:155
+#: mcomix/run.py:156
 #, python-format
 msgid "Installed Pillow version is: %s"
 msgstr "Nainstalovaná verze Pillow: %s"
 
-#: mcomix/run.py:156
+#: mcomix/run.py:157
 #, python-format
 msgid "Required Pillow version is: %s or higher"
 msgstr "Požadovaná verze Pillow: %s nebo vyšší"
 
-#: mcomix/run.py:160
+#: mcomix/run.py:161
 #, python-format
 msgid "Python Imaging Library Fork (Pillow) %s or higher is required."
 msgstr ""
 "Je vyžadována Python Imaging Library Fork (Pillow) verze %s nebo vyšší."
 
-#: mcomix/run.py:161
+#: mcomix/run.py:162
 msgid "No version of the Python Imaging Library was found on your system."
 msgstr "V systému nebyla nalezena žádná verze Python Imaging Library."
 
@@ -3466,7 +3470,7 @@ msgstr "Ikony"
 msgid "Vector icon"
 msgstr "Vektorová ikona"
 
-#: mcomix/thumbnail_tools.py:700
+#: mcomix/thumbnail_tools.py:745
 #, python-format
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! Nepodařilo se uložit náhled „%(thumbpath)s“: %(error)s"
@@ -3474,7 +3478,7 @@ msgstr "! Nepodařilo se uložit náhled „%(thumbpath)s“: %(error)s"
 #
 # File: src/librarybackend.py, line: 272
 # File: src/librarybackend.py, line: 274
-#: mcomix/ui.py:448 mcomix/library/book_area.py:361
+#: mcomix/ui.py:448 mcomix/library/book_area.py:373
 msgid "_Copy"
 msgstr "Kopí_rovat"
 
@@ -3523,7 +3527,7 @@ msgstr ""
 msgid "Rename arc_hive..."
 msgstr "Přejmenovat ar_chiv..."
 
-#: mcomix/ui.py:471 mcomix/library/book_area.py:371
+#: mcomix/ui.py:471 mcomix/library/book_area.py:383
 msgid "Make pages smaller _without loss..."
 msgstr "Zmenšit stránk_y bez ztráty..."
 
@@ -4333,43 +4337,43 @@ msgstr "Přidané knihy:"
 msgid "Adding '%s'..."
 msgstr "Přidává se „%s“…"
 
-#: mcomix/library/backend.py:442
+#: mcomix/library/backend.py:483
 #, python-format
 msgid "! Non-existent book #%i"
 msgstr "! Neexistující kniha #%i"
 
-#: mcomix/library/backend.py:506
+#: mcomix/library/backend.py:547
 #, python-format
 msgid "! Could not get cover for book \"%s\""
 msgstr "! Nepodařilo se získat obálku knihy „%s“"
 
-#: mcomix/library/backend.py:645 mcomix/library/backend.py:662
-#: mcomix/library/backend.py:678 mcomix/library/backend.py:708
+#: mcomix/library/backend.py:686 mcomix/library/backend.py:703
+#: mcomix/library/backend.py:719 mcomix/library/backend.py:749
 msgid "Recent"
 msgstr "Naposledy použité"
 
-#: mcomix/library/backend.py:790 mcomix/library/backend.py:803
-#: mcomix/library/backend.py:813 mcomix/library/backend.py:856
+#: mcomix/library/backend.py:850 mcomix/library/backend.py:863
+#: mcomix/library/backend.py:873 mcomix/library/backend.py:911
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
 msgstr "! Nepodařilo se přidat knihu „%s“ do knihovny"
 
-#: mcomix/library/backend.py:887 mcomix/library/backend.py:970
+#: mcomix/library/backend.py:942 mcomix/library/backend.py:1085
 #, python-format
 msgid "! Could not move book \"%s\" in the library"
 msgstr "! Nepodařilo se přesunout knihu „%s“ v knihovně"
 
-#: mcomix/library/backend.py:1020
+#: mcomix/library/backend.py:1135
 #, python-format
 msgid "! Could not add collection \"%s\""
 msgstr "! Nepodařilo se přidat sbírku „%s“"
 
-#: mcomix/library/backend.py:1052
+#: mcomix/library/backend.py:1167
 #, python-format
 msgid "! Could not add book %(book)s to collection %(collection)s"
 msgstr "! Nepodařilo se přidat knihu %(book)s do sbírky %(collection)s"
 
-#: mcomix/library/backend.py:1079
+#: mcomix/library/backend.py:1194
 #, python-format
 msgid "! Could not rename collection to \"%s\""
 msgstr "! Nepodařilo se přejmenovat sbírku na „%s“"
@@ -4377,22 +4381,22 @@ msgstr "! Nepodařilo se přejmenovat sbírku na „%s“"
 #
 # File: src/librarybackend.py, line: 272
 # File: src/librarybackend.py, line: 274
-#: mcomix/library/backend.py:1096 mcomix/library/backend.py:1098
+#: mcomix/library/backend.py:1211 mcomix/library/backend.py:1213
 msgid "(Copy)"
 msgstr "(Kopie)"
 
-#: mcomix/library/backend.py:1528
+#: mcomix/library/backend.py:1643
 msgid "Could not determine library database version!"
 msgstr "Nepodařilo se zjistit verzi databáze knihovny!"
 
-#: mcomix/library/backend.py:1580
+#: mcomix/library/backend.py:1696
 #, python-format
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Aktualizace verze databáze knihovny z %(from)d na %(to)d."
 
 #
 # File: src/library.py, line: 202
-#: mcomix/library/backend_types.py:434 mcomix/library/book_area.py:517
+#: mcomix/library/backend_types.py:434 mcomix/library/book_area.py:529
 #: mcomix/library/collection_area.py:205 mcomix/library/control_area.py:95
 #: mcomix/library/shelf.py:234
 msgid "All books"
@@ -4403,171 +4407,171 @@ msgstr "Všechny knihy"
 msgid "! Could not scan for new books: %s"
 msgstr "! Nepodařilo se vyhledat nové knihy: %s"
 
-#: mcomix/library/book_area.py:340
+#: mcomix/library/book_area.py:352
 msgid "Open among its fol_der's books"
 msgstr "Otevřít _mezi knihami jeho složky"
 
-#: mcomix/library/book_area.py:342
+#: mcomix/library/book_area.py:354
 msgid "Open _without closing library"
 msgstr "Otevřít _bez zavření knihovny"
 
-#: mcomix/library/book_area.py:344
+#: mcomix/library/book_area.py:356
 msgid "Open in a new w_indow"
 msgstr "O_tevřít v novém okně"
 
-#: mcomix/library/book_area.py:346
+#: mcomix/library/book_area.py:358
 msgid "_Mark as read"
 msgstr "O_značit jako přečtené"
 
-#: mcomix/library/book_area.py:347
+#: mcomix/library/book_area.py:359
 msgid "Mark as u_nread"
 msgstr "Označit jako _nepřečtené"
 
-#: mcomix/library/book_area.py:348 mcomix/library/collection_area.py:134
+#: mcomix/library/book_area.py:360 mcomix/library/collection_area.py:134
 msgid "_Add..."
 msgstr "_Přidat..."
 
-#: mcomix/library/book_area.py:351
+#: mcomix/library/book_area.py:363
 msgid "Remove _from this collection"
 msgstr "Odebrat z této _sbírky"
 
-#: mcomix/library/book_area.py:353 mcomix/library/duplicates_dialog.py:71
+#: mcomix/library/book_area.py:365 mcomix/library/duplicates_dialog.py:71
 msgid "Remove from the _library"
 msgstr "Odebrat z _knihovny"
 
-#: mcomix/library/book_area.py:355 mcomix/library/duplicates_dialog.py:72
+#: mcomix/library/book_area.py:367 mcomix/library/duplicates_dialog.py:72
 msgid "_Remove and move to the trash"
 msgstr "Odebrat a přes_unout do koše"
 
-#: mcomix/library/book_area.py:360 mcomix/library/collection_area.py:140
+#: mcomix/library/book_area.py:372 mcomix/library/collection_area.py:140
 msgid "Clean _up"
 msgstr "_Vyčistit"
 
-#: mcomix/library/book_area.py:365
+#: mcomix/library/book_area.py:377
 msgid "R_ename"
 msgstr "Pře_jmenovat"
 
 #
 # File: src/ui.py, line: 121
-#: mcomix/library/book_area.py:368
+#: mcomix/library/book_area.py:380
 msgid "_Properties"
 msgstr "Vl_astnosti"
 
-#: mcomix/library/book_area.py:373
+#: mcomix/library/book_area.py:385
 msgid "Shrin_k oversized pages..."
 msgstr "Zmenšit příl_iš velké stránky..."
 
-#: mcomix/library/book_area.py:375
+#: mcomix/library/book_area.py:387
 msgid "Repack as _ZIP..."
 msgstr "Přebalit do _formátu ZIP..."
 
-#: mcomix/library/book_area.py:378
+#: mcomix/library/book_area.py:390
 msgid "Find _duplicates..."
 msgstr "Najít _duplicity..."
 
-#: mcomix/library/book_area.py:446
+#: mcomix/library/book_area.py:458
 msgid "Add to collection"
 msgstr "Přidat do sbírky"
 
-#: mcomix/library/book_area.py:448
+#: mcomix/library/book_area.py:460
 msgid "Move to collection"
 msgstr "Přesunout do sbírky"
 
-#: mcomix/library/book_area.py:454
+#: mcomix/library/book_area.py:466
 msgid "Move _to"
 msgstr "Př_esunout do"
 
-#: mcomix/library/book_area.py:458
+#: mcomix/library/book_area.py:470
 msgid "Library books"
 msgstr "Knihy v knihovně"
 
-#: mcomix/library/book_area.py:476 mcomix/library/duplicates_dialog.py:436
+#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:436
 msgid "Remove"
 msgstr "Odstranit"
 
-#: mcomix/library/book_area.py:477
+#: mcomix/library/book_area.py:489
 msgid "Free up space"
 msgstr "Uvolnit místo"
 
-#: mcomix/library/book_area.py:487
+#: mcomix/library/book_area.py:499
 msgid "Book name"
 msgstr "Název knihy"
 
-#: mcomix/library/book_area.py:488
+#: mcomix/library/book_area.py:500
 msgid "Full path"
 msgstr "Celá cesta"
 
-#: mcomix/library/book_area.py:490
+#: mcomix/library/book_area.py:502
 msgid "Pages"
 msgstr "Stránky"
 
-#: mcomix/library/book_area.py:491 mcomix/library/book_properties.py:102
+#: mcomix/library/book_area.py:503 mcomix/library/book_properties.py:102
 msgid "Date added"
 msgstr "Datum přidání"
 
-#: mcomix/library/book_area.py:492
+#: mcomix/library/book_area.py:504
 msgid "Date modified"
 msgstr "Datum změny"
 
-#: mcomix/library/book_area.py:493 mcomix/library/book_properties.py:106
+#: mcomix/library/book_area.py:505 mcomix/library/book_properties.py:106
 msgid "Last read"
 msgstr "Naposledy čteno"
 
-#: mcomix/library/book_area.py:494
+#: mcomix/library/book_area.py:506
 msgid "By hand"
 msgstr "Ručně"
 
-#: mcomix/library/book_area.py:503
+#: mcomix/library/book_area.py:515
 msgid "Huge"
 msgstr "Obrovská"
 
-#: mcomix/library/book_area.py:504
+#: mcomix/library/book_area.py:516
 msgid "Large"
 msgstr "Velká"
 
-#: mcomix/library/book_area.py:506
+#: mcomix/library/book_area.py:518
 msgid "Small"
 msgstr "Malá"
 
-#: mcomix/library/book_area.py:507
+#: mcomix/library/book_area.py:519
 msgid "Tiny"
 msgstr "Drobná"
 
-#: mcomix/library/book_area.py:511
+#: mcomix/library/book_area.py:523
 msgid "Custom..."
 msgstr "Vlastní..."
 
-#: mcomix/library/book_area.py:519
+#: mcomix/library/book_area.py:531
 msgid "Books with no pages"
 msgstr "Knihy bez stránek"
 
-#: mcomix/library/book_area.py:522
+#: mcomix/library/book_area.py:534
 msgid "Books whose file is not there"
 msgstr "Knihy, jejichž soubor tam není"
 
-#: mcomix/library/book_area.py:524
+#: mcomix/library/book_area.py:536
 msgid "Books that cannot be read in full..."
 msgstr "Knihy, které nelze přečíst celé..."
 
-#: mcomix/library/book_area.py:528
+#: mcomix/library/book_area.py:540
 msgid "Select books"
 msgstr "Vybrat knihy"
 
-#: mcomix/library/book_area.py:529
+#: mcomix/library/book_area.py:541
 msgid "_Sort"
 msgstr "_Řadit"
 
-#: mcomix/library/book_area.py:530
+#: mcomix/library/book_area.py:542
 msgid "Cover si_ze"
 msgstr "Velikost obá_lek"
 
-#: mcomix/library/book_area.py:1039
+#: mcomix/library/book_area.py:1086
 msgid "Set library cover size"
 msgstr "Nastavit velikost obálek v knihovně"
 
 #
 # File: src/library.py, line: 588
-#: mcomix/library/book_area.py:1347
+#: mcomix/library/book_area.py:1397
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
@@ -4575,8 +4579,8 @@ msgstr[0] "Ze sbírky „%(collection)s“ byla odebrána %(num)d kniha."
 msgstr[1] "Ze sbírky „%(collection)s“ byly odebrány %(num)d knihy."
 msgstr[2] "Ze sbírky „%(collection)s“ bylo odebráno %(num)d knih."
 
-#: mcomix/library/book_area.py:1376 mcomix/library/collection_area.py:275
-#: mcomix/library/main_dialog.py:256
+#: mcomix/library/book_area.py:1426 mcomix/library/collection_area.py:275
+#: mcomix/library/main_dialog.py:257
 #, python-format
 msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
@@ -4586,11 +4590,11 @@ msgstr[2] "Z knihovny bylo odebráno %d knih."
 
 #
 # File: src/library.py, line: 597
-#: mcomix/library/book_area.py:1417 mcomix/library/book_area.py:1439
+#: mcomix/library/book_area.py:1467 mcomix/library/book_area.py:1489
 msgid "Remove books from the library?"
 msgstr "Odstranit knihy z knihovny?"
 
-#: mcomix/library/book_area.py:1418
+#: mcomix/library/book_area.py:1468
 msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
@@ -4598,12 +4602,12 @@ msgstr ""
 "Vybrané knihy budou odebrány z knihovny. Ty, které jsou ve složce bez koše, "
 "budou trvale smazány a nepůjde je obnovit."
 
-#: mcomix/library/book_area.py:1440
+#: mcomix/library/book_area.py:1490
 msgid ""
 "The selected books will be removed from the library and moved to the trash."
 msgstr "Vybrané knihy budou odebrány z knihovny a přesunuty do koše."
 
-#: mcomix/library/book_area.py:1480
+#: mcomix/library/book_area.py:1530
 #, python-format
 msgid "Delete %d book permanently?"
 msgid_plural "Delete %d books permanently?"
@@ -4611,7 +4615,7 @@ msgstr[0] "Trvale smazat %d knihu?"
 msgstr[1] "Trvale smazat %d knihy?"
 msgstr[2] "Trvale smazat %d knih?"
 
-#: mcomix/library/book_area.py:1629
+#: mcomix/library/book_area.py:1679
 #, python-format
 msgid "Remove the bookmarks in the deleted book?"
 msgid_plural "Remove the bookmarks in the %(count)d deleted books?"
@@ -4619,11 +4623,11 @@ msgstr[0] "Smazat záložky ve smazané knize?"
 msgstr[1] "Smazat záložky ve %(count)d smazaných knihách?"
 msgstr[2] "Smazat záložky v %(count)d smazaných knihách?"
 
-#: mcomix/library/book_area.py:1852
+#: mcomix/library/book_area.py:1902
 msgid "New collection..."
 msgstr "Nová sbírka..."
 
-#: mcomix/library/book_area.py:1934
+#: mcomix/library/book_area.py:1984
 msgid "Open with"
 msgstr "Otevřít pomocí"
 
@@ -4970,16 +4974,16 @@ msgstr "_Odškrtnout vše"
 msgid "the copy to keep"
 msgstr "kopie k ponechání"
 
-#: mcomix/library/main_dialog.py:164
+#: mcomix/library/main_dialog.py:165
 msgid "Scanning for new books..."
 msgstr "Hledání nových knih..."
 
-#: mcomix/library/main_dialog.py:235
+#: mcomix/library/main_dialog.py:236
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
 msgstr "Přidána nová kniha „%(bookname)s“ z adresáře „%(directory)s“."
 
-#: mcomix/library/main_dialog.py:242
+#: mcomix/library/main_dialog.py:243
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
@@ -4987,12 +4991,12 @@ msgstr[0] "Přidána %(count)d nová kniha z adresáře „%(directory)s“."
 msgstr[1] "Přidány %(count)d nové knihy z adresáře „%(directory)s“."
 msgstr[2] "Přidáno %(count)d nových knih z adresáře „%(directory)s“."
 
-#: mcomix/library/main_dialog.py:252
+#: mcomix/library/main_dialog.py:253
 #, python-format
 msgid "No new books found in folder '%s'."
 msgstr "V adresáři „%s“ nebyly nalezeny žádné nové knihy."
 
-#: mcomix/library/main_dialog.py:366
+#: mcomix/library/main_dialog.py:367
 #, python-format
 msgid "Books relocated: %d"
 msgstr "Přemístěných knih: %d"

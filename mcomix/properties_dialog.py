@@ -232,11 +232,30 @@ def comicinfo_rows(
     return [(labels[field], text) for field, text in described]
 
 
+def _through_link(path: str) -> bool:
+    """Whether <path>, or a folder it lies in, is a symbolic link or a
+    Windows junction: whether its file is somewhere else.  A drive
+    letter mapped to a network share is neither, though
+    os.path.realpath() writes it as the share's path."""
+    while True:
+        if os.path.islink(path) or os.path.isjunction(path):
+            return True
+        parent = os.path.dirname(path)
+        if parent == path:
+            return False
+        path = parent
+
+
 def file_rows(location: str) -> list[tuple[str, str]]:
     """Where the file at <location> is and what the file system knows
-    of it, as rows for a properties page: its folder, then its size,
-    its dates and, outside Windows, its permissions and owner.  The
-    folder alone where the file cannot be read.
+    of it, as rows for a properties page: its folder, the file a link
+    leads to where it was reached through one, then its size, its dates
+    and, outside Windows, its permissions and owner.  The folder alone
+    where the file cannot be read.
+
+    A hard link is not told apart: each name of the file is as much
+    the file as any other, and finding the others would mean searching
+    the whole file system.
 
     The library's book properties describe a book's file by the same
     rows.
@@ -244,6 +263,9 @@ def file_rows(location: str) -> list[tuple[str, str]]:
     rows = [
         (_('Location'), i18n.to_display_string(i18n.to_unicode(os.path.dirname(location)))),
     ]
+    if _through_link(os.path.abspath(location)):
+        rows.append((_('Link target'), i18n.to_display_string(
+            i18n.to_unicode(os.path.realpath(location)))))
     try:
         stats = os.stat(location)
     except OSError as error:

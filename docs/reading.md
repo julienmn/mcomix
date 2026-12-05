@@ -21,7 +21,7 @@
 - [Keyboard and mouse](shortcuts.md) lists every binding.
 - L, or the middle mouse button, shows a magnifying lens.
 - The right-click menu leads with "Page": what can be done to the page it was opened on. The menu and that submenu leave out what cannot be done there. "Delete page" stands apart, below the rest.
-- "Properties", in the File menu and the right-click menu, describes the page and its archive, with series, volume, issue, title, year, writer, artist and publisher from a ComicInfo.xml.
+- "Properties", in the File menu and the right-click menu, describes the page and its archive, with series, volume, issue, title, year, writer, artist and publisher from a ComicInfo.xml. For a file opened through a symbolic link, "Link target" names the file it leads to.
 - "Go → Go to page" (G) lists the chapters a book names, where it names any, and goes to the one picked. An EPUB names them in its table of contents, a PDF in its outline, a ComicInfo.xml by the bookmarks of its pages.
 - "Go → Back" (CTRL+[) returns to the page a jump left. Jumps are Home, End, Go to page, a thumbnail, a bookmark and a random page; page turns are not remembered.
   "Go → Forward" (CTRL+]) goes there again. Both forget their pages when another book opens.

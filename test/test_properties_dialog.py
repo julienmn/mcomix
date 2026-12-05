@@ -224,6 +224,31 @@ class PropertiesDialogTest(MComixTest):
         self.assertIn('-rw-r-----', label_texts(page))
         self.assertNotIn('0o640', label_texts(page))
 
+    @unittest.skipIf(os.name == 'nt', 'a symbolic link needs a privilege')
+    def test_a_file_reached_through_a_link_names_the_file(self):
+        """The page named the folder of the link alone, so nothing told
+        where the book really was."""
+        shelf = os.path.join(self.tmp_dir, 'shelf')
+        os.mkdir(shelf)
+        picture = os.path.join(shelf, 'blue.png')
+        shutil.copy(get_testfile_path('images', 'blue.png'), picture)
+        linked = os.path.join(self.tmp_dir, 'linked')
+        os.symlink(shelf, linked)
+        os.symlink(picture, os.path.join(self.tmp_dir, 'link.png'))
+        real = os.path.realpath(picture)
+        for path in (os.path.join(self.tmp_dir, 'link.png'),
+                     os.path.join(linked, 'blue.png')):
+            with self.subTest(path=path):
+                rows = dict(properties_dialog.file_rows(path))
+                self.assertEqual(os.path.dirname(path), rows['Location'])
+                self.assertEqual(real, rows['Link target'])
+        self.assertNotIn('Link target',
+                         dict(properties_dialog.file_rows(real)))
+        page = self._open(os.path.join(self.tmp_dir, 'link.png'))._image_page
+        self.assertTrue(wait_for(lambda: real in label_texts(page),
+                                 seconds=10))
+        self.assertIn('Link target:', label_texts(page))
+
     def test_windows_is_not_said_to_keep_an_owner_or_permissions(self):
         """os.stat() on Windows gives every file the owner 0 and the
         mode bits of its read-only attribute: the page said "Owner: 0"
