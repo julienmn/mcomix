@@ -31,8 +31,10 @@ class OpenWithMenuTest(MComixTest):
         self.window = _StubWindow()
         self.executed = []
         self.real_execute = openwith_menu.openwith.OpenWithCommand.execute
+        self.run = []
         openwith_menu.openwith.OpenWithCommand.execute = \
-            lambda command, window: self.executed.append(command.get_label())
+            lambda command, window: (self.executed.append(command.get_label()),
+                                     self.run.append(command))
 
     def tearDown(self):
         editor = openwith_menu._openwith_edit_diag
@@ -89,6 +91,25 @@ class OpenWithMenuTest(MComixTest):
         self.assertEqual(self._sections(menu),
                          [['One'], ['Two'], ['_Edit commands']])
 
+    def test_separators_with_nothing_between_make_no_empty_section(self):
+        menu = self._menu([('---', '', '', False),
+                           ('One', 'true', '', False),
+                           ('---', '', '', False),
+                           ('---', '', '', False),
+                           ('Two', 'true', '', False)])
+        self.assertEqual(self._sections(menu),
+                         [['One'], ['Two'], ['_Edit commands']])
+
+    def test_saving_the_commands_rebuilds_the_menu(self):
+        """The editor saves through the manager's set_commands, which the
+        menu listens to."""
+        menu = self._menu([('One', 'true', '', False)])
+        openwith_menu._openwith_manager.set_commands(
+            [openwith_menu.openwith.OpenWithCommand('Other', 'true', '',
+                                                    False)])
+        self.assertEqual(self._sections(menu),
+                         [['Other'], ['_Edit commands']])
+
     def test_the_commands_follow_the_preference(self):
         menu = self._menu([('One', 'true', '', False)])
         openwith_menu._openwith_manager.set_commands(
@@ -107,6 +128,29 @@ class OpenWithMenuTest(MComixTest):
         menu._actions.lookup_action('run').activate(GLib.Variant('i', 1))
         self.assertEqual(self.executed, ['Two'])
 
+    def test_each_entry_runs_its_own_command_past_a_separator(self):
+        """An entry's target is the command's place in the list, where a
+        separator counts too."""
+        menu = self._menu([('One', 'true', '', False),
+                           ('---', '', '', False),
+                           ('Two', 'true', '', False)])
+        self.window.filehandler.file_loaded = True
+        self.window.filehandler.file_opened()
+        second = menu.model.get_item_link(1, 'section')
+        target = second.get_item_attribute_value(0, 'target', None)
+        menu._actions.lookup_action('run').activate(target)
+        self.assertEqual(self.executed, ['Two'])
+
+    def test_a_command_runs_with_its_folder_and_archive_setting(self):
+        menu = self._menu([('One', 'true', '/srv/comics', True)])
+        self.window.filehandler.file_loaded = True
+        self.window.filehandler.file_opened()
+        menu._actions.lookup_action('run').activate(GLib.Variant('i', 0))
+        command, = self.run
+        self.assertEqual(('/srv/comics', True),
+                         (command.get_cwd(),
+                          command.is_disabled_for_archives()))
+
     def test_the_commands_need_a_file_to_be_open(self):
         menu = self._menu([('One', 'true', '', False)])
         run = menu._actions.lookup_action('run')
@@ -114,6 +158,14 @@ class OpenWithMenuTest(MComixTest):
         self.window.filehandler.file_loaded = True
         self.window.filehandler.file_opened()
         self.assertTrue(run.get_enabled())
+        self.window.filehandler.file_loaded = False
+        self.window.filehandler.file_closed()
+        self.assertFalse(run.get_enabled())
+
+    def test_release_lets_go_of_the_actions(self):
+        menu = self._menu([('One', 'true', '', False)])
+        menu.release()
+        self.assertEqual([], menu._actions.list_actions())
 
     # -- The editor the menu opens ----------------------------------------
 
