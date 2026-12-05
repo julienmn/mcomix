@@ -4,6 +4,7 @@ import datetime
 import os
 import sys
 import unittest
+from unittest import mock
 
 from gi.repository import GLib, Gtk
 
@@ -63,7 +64,9 @@ class _StubWindow(Gtk.Window):
         return self.file_actions.moved_to
 
 
-class MoveToMenuTest(MComixTest):
+class _MoveMenuTest(MComixTest):
+
+    """The directories, files and lists the menus are built from."""
 
     def setUp(self):
         super().setUp()
@@ -130,6 +133,10 @@ class MoveToMenuTest(MComixTest):
         return [self._path(target)
                 for _label, entries in self._sections(model)
                 for _entry, target in entries if target is not None]
+
+
+
+class MoveToMenuTest(_MoveMenuTest):
 
     def test_the_directories_moved_to_before_are_offered(self):
         first = self._directory('first')
@@ -204,6 +211,52 @@ class MoveToMenuTest(MComixTest):
             'move', GLib.Variant.new_bytestring(os.fsencode(latin)))
         self.assertEqual(self.window.file_actions.moved_to, [latin])
 
+    def test_a_file_is_no_destination(self):
+        """A bookmark's or a recent file's folder can have been replaced
+        by a file of the same name, which can be written to."""
+        prefs['recent move destinations'] = [self._file('moved', 'a-file')]
+
+        self.assertEqual(self._destinations(self._menu().model), [])
+
+    def test_a_list_with_nothing_to_offer_has_no_heading(self):
+        prefs['recent move destinations'] = [self._directory('moved')]
+
+        self.assertEqual([label for label, _entries
+                          in self._sections(self._menu().model)],
+                         ['Moved to before', None])
+
+    def test_the_newest_bookmark_comes_first(self):
+        self._bookmark(self._file('older', 'a.cbz'))
+        self._bookmark(self._file('newer', 'b.cbz'))
+
+        self.assertEqual(self._destinations(self._menu().model),
+                         [os.path.join(self.tmp_dir, 'newer'),
+                          os.path.join(self.tmp_dir, 'older')])
+
+    def test_a_book_opened_offers_what_is_there_then(self):
+        menu = self._menu()
+        moved = self._directory('moved')
+        prefs['recent move destinations'] = [moved]
+
+        self.window.filehandler.file_opened()
+
+        self.assertEqual(self._destinations(menu.model), [moved])
+
+    def test_a_destination_remembered_is_offered_at_once(self):
+        menu = self._menu()
+        moved = self._directory('moved')
+
+        menu.remember(moved)
+
+        self.assertEqual(self._destinations(menu.model), [moved])
+
+    def test_a_released_menu_holds_no_actions(self):
+        menu = self._menu()
+
+        menu.release()
+
+        self.assertEqual([], menu._actions.list_actions())
+
     def test_a_directory_on_two_lists_is_offered_once(self):
         shared = self._directory('shared')
         self._bookmark(self._file('shared', 'other.cbz'))
@@ -251,6 +304,11 @@ class MoveToMenuTest(MComixTest):
             move_menu.MoveToMenu._label_for(
                 os.path.join(constants.HOME_DIR, 'comics')),
             os.path.join('~', 'comics'))
+        # Only the home directory: not another whose name starts the same.
+        with mock.patch.object(constants, 'HOME_DIR', '/home/reader'):
+            self.assertEqual(
+                move_menu.MoveToMenu._label_for('/home/reader2/comics'),
+                '/home/reader2/comics')
 
     def test_a_path_too_long_to_show_has_its_middle_left_out(self):
         label = move_menu.MoveToMenu._label_for('/%s/end' % ('x' * 200))
@@ -293,6 +351,7 @@ class MoveToMenuTest(MComixTest):
         pump()
 
         self.assertEqual(self.window.moved_to, [destination])
+        self.assertIsNone(simple_file_chooser())
 
     def test_there_is_nothing_to_move_with_no_file_open(self):
         menu = self._menu()
@@ -302,5 +361,34 @@ class MoveToMenuTest(MComixTest):
 
         self.assertFalse(menu._actions.lookup_action('move').get_enabled())
         self.assertFalse(menu._actions.lookup_action('other').get_enabled())
+
+
+class BooksMoveToMenuTest(_MoveMenuTest):
+
+    """The library's submenu, for the books selected there."""
+
+    def _books_menu(self, selected):
+        self.moved = []
+        return move_menu.BooksMoveToMenu(
+            self.window, lambda: selected, self.moved.append,
+            lambda: self.recent.recent_paths)
+
+    def test_there_is_nothing_to_move_with_no_book_selected(self):
+        selected = []
+        menu = self._books_menu(selected)
+        menu.update()
+        self.assertFalse(menu._actions.lookup_action('move').get_enabled())
+
+        selected.append(self._file('books', 'a.cbz'))
+        menu.update()
+        self.assertTrue(menu._actions.lookup_action('move').get_enabled())
+
+    def test_the_folders_of_the_books_opened_before_are_offered(self):
+        self.recent.recent_paths = [self._file('opened', 'third.cbz')]
+        menu = self._books_menu([self._file('books', 'a.cbz')])
+        menu.update()
+
+        self.assertEqual(self._destinations(menu.model),
+                         [os.path.join(self.tmp_dir, 'opened')])
 
 # vim: expandtab:sw=4:ts=4
