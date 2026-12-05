@@ -70,6 +70,19 @@ class ShrinkPagesTest(_LibraryWindowTest):
         self.assertTrue(wait_for(lambda: asked.surveyed, seconds=20))
         self.assertEqual(800, prefs['shrink page height'])
 
+    def test_a_number_typed_and_not_yet_taken_is_the_one_used(self):
+        """Typed text is taken in on leaving the field or on Enter;
+        Find Books reached by its access key, Alt+F, does neither."""
+        asked = self._asked(self.large)
+        asked._limit.set_text('800')
+        asked._quality.set_text('55')
+        asked._least.set_text('7')
+        asked.response(shrink_dialog._FIND)
+        self.assertTrue(wait_for(lambda: asked.surveyed, seconds=20))
+        self.assertEqual((800, 55, 7), (prefs['shrink page height'],
+                                        prefs['shrink page quality'],
+                                        prefs['shrink least share']))
+
     def test_the_books_over_the_limit_are_listed_ticked(self):
         asked = self._found(self.large, self.larger, self.small)
         self.assertEqual(sorted([self.large, self.larger]),

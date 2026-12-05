@@ -239,6 +239,11 @@ class ShrinkDialog(Dialog):
 
     def _survey(self) -> None:
         """Start reading the books, with what is set."""
+        # A number typed in is taken only when its field loses the focus
+        # or Enter is pressed: Alt+F reaches Find Books with the number
+        # still typed, and the old one was read.
+        for spin in (self._limit, self._quality, self._least):
+            spin.update()
         shrink = self.shrink
         prefs['shrink page height'] = shrink.limit
         prefs['shrink page quality'] = shrink.quality
