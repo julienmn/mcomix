@@ -129,7 +129,7 @@ Execute first, second, ... external command (see [External commands](external-co
 - Delete removes the pages picked out with CTRL+LeftMouse; with none picked out, it asks before moving the file to the trash.
 - SHIFT+Delete, or "File → Delete permanently", asks before deleting the file permanently, without the trash; pages picked out are removed as Delete removes them.
 - Where the trash would refuse the file, Delete asks to delete it permanently instead. GLib keeps no trash on a folder bind-mounted from another partition, or on a tmpfs such as /tmp. In the Flatpak the desktop moves the file to the trash, so a refusal shows only once Delete has tried, with the same offer.
-- No key until given one: Rotate 180°, Flip horizontally, Flip vertically, Never autorotate, the two rotations under "Autorotate by width" and the two under "Autorotate by height", Toolbar, Statusbar, Scrollbars, Title page alone, Open containing folder, Random page, Random archive in the folder and Shuffle books.
+- No key until given one: Rotate 180°, Flip horizontally, Flip vertically, Never autorotate, the two rotations under "Autorotate by width" and the two under "Autorotate by height", Toolbar, Statusbar, Scrollbars, Title page alone, Open containing folder, Make pages smaller without loss, Shrink oversized pages, Repack as ZIP, Random page, Random archive in the folder and Shuffle books.
 
 ## Changing keys
 
