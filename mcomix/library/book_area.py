@@ -817,8 +817,14 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         book not among the covers on show, or none open, changes
         nothing.
         """
-        self._open_book = \
-            self._library.main_window.filehandler.book_identity()
+        identity = self._library.main_window.filehandler.book_identity()
+        if identity is not None:
+            # Opened through a link, or another name of its file, it is
+            # the book the library holds under the path stored first.
+            book = self._library.backend.get_book_of_file(identity)
+            if book is not None:
+                identity = os.path.abspath(book.path)
+        self._open_book = identity
         self._select_open_book()
 
     def _select_open_book(self) -> None:

@@ -1961,6 +1961,26 @@ class OpenBookSelectedTest(_LibraryWindowTest):
         pump()
         self.assertEqual([open_book], self._selected_paths(dialog))
 
+    def test_selected_where_it_was_opened_through_another_path(self):
+        """A book opened under another name of its file, or through a
+        link, is the library's book of that file."""
+        dialog = self._open_all()
+        held = os.path.join(self.tmp_dir, 'held.zip')
+        shutil.copyfile(NORMAL_ZIP, held)
+        other = os.path.join(self.tmp_dir, 'other name.zip')
+        os.link(held, other)
+        self.assertTrue(dialog.backend.add_book(held))
+        main_dialog._close_dialog()
+        with unittest.mock.patch.object(
+                self.window.filehandler, 'book_identity',
+                return_value=other):
+            dialog = self._open_all()
+            covers = dialog.book_area._covers
+            self.assertTrue(wait_for(
+                lambda: covers.model.get_n_items() == 1))
+            pump()
+        self.assertEqual([held], self._selected_paths(dialog))
+
     def test_a_cover_the_reader_selects_ends_it(self):
         open_book, others = self._books()
         dialog = self._open_all()
