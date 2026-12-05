@@ -2727,6 +2727,23 @@ class MainWindowTest(MComixTest):
 
         self.assertEqual(prompts_over(self.window), [])
 
+    def test_a_book_opened_behind_the_question_stays_open(self):
+        """A second MComix can hand a book over while the question is
+        up.  Answering it went on from the deleted book's neighbour all
+        the same, in place of the book now being read."""
+        source = self._movable_book()
+        for name in ('Next.cbz', 'Other.cbz'):
+            shutil.copy(NORMAL_ZIP, os.path.join(self.tmp_dir, name))
+        other = os.path.join(self.tmp_dir, 'Other.cbz')
+        self.window.filehandler.open_file(other)
+        self._ready()
+
+        self.window.file_actions._delete_answered(Response.OK, source)
+        self._pump()
+
+        self.assertFalse(os.path.exists(source), 'the file is still there')
+        self.assertEqual(other, self.window.filehandler.get_path_to_base())
+
     def test_the_library_lets_go_of_a_book_that_was_deleted(self):
         """The library holds a record of a file; deleting the file left
         it offering a book that is not there, to be cleaned up by hand."""

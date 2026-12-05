@@ -1482,8 +1482,17 @@ class FileActions:
     def _leave_deleted(self, path: str) -> None:
         """Go on from the book whose file was at <path>, if it is gone:
         to the file nearest to it in its folder, the next or else the
-        one before, or nowhere where there is none."""
+        one before, or nowhere where there is none.
+
+        The book is left only while it is still the one <path> belongs
+        to.  Another may have been opened behind the question, handed
+        over by a second MComix or reached by a running slideshow, and
+        the reader is reading that one now.
+        """
         if os.path.exists(path):
+            return
+        if not self._holds(path):
+            self._file_deleted(path)
             return
         # Whatever was waiting to be written into the file went with
         # it: nothing is to offer to write the book back over it.
@@ -1829,6 +1838,17 @@ class FileActions:
         return filehandler.archive_type is not None \
             and open_book is not None \
             and os.path.abspath(open_book) == os.path.abspath(path)
+
+    def _holds(self, path: str) -> bool:
+        """Whether the open book is the archive at <path>, or the folder
+        the picture at <path> is in."""
+        filehandler = self._window.filehandler
+        if filehandler.archive_type is not None:
+            return self._is_open_book(path)
+        folder = filehandler.get_path_to_base()
+        return folder is not None \
+            and os.path.abspath(folder) == os.path.dirname(
+                os.path.abspath(path))
 
     def _book_rename_answered(self, response: int, path: str, typed: str,
                               parent: Gtk.Window) -> None:
