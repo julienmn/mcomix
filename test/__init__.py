@@ -413,6 +413,20 @@ def wait_for(predicate, seconds=5):
         GLib.source_remove(heartbeat)
 
 
+def remove_when_let_go(path):
+    """Remove the file <path>, running the main loop while Windows
+    refuses to (WinError 32): the window and the thumbnail bar read a
+    page as its book opens, and Windows removes no file that is open.
+    Say whether it went within wait_for()'s time."""
+    def removed():
+        try:
+            os.remove(path)
+        except PermissionError:
+            return False
+        return True
+    return wait_for(removed)
+
+
 def wait_frames(widget, frames=3, seconds=5):
     """Run the main loop until <widget>'s frame clock has ticked
     <frames> times, and say whether it did within <seconds>.

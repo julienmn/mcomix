@@ -49,6 +49,7 @@ Class or helper | For
 `self.wait_for_pages(count)` | Wait for the book opened in `self.window` to have its pages listed: any, or `count` of them.
 `self.turn_page(step)` | Turn the page in `self.window` and wait until the new one can be drawn.
 `pump()`, `wait_for()`, `wait_frames()` | Let the main loop run; wait for a condition rather than a time.
+`remove_when_let_go(path)` | Remove a page of the open book, waiting while Windows refuses because the page is still being read.
 `collect_garbage()` | Collect, let the main loop run, and collect again: for a test that asserts an object was freed.
 `children()`, `descendants()` | The widgets inside a widget.
 `label_texts(widget)` | The text of every label inside a widget, depth first.

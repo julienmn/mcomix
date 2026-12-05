@@ -19,7 +19,8 @@ from PIL import Image
 
 from . import (MComixTest, MainWindowLaterTest, MainWindowOpenTest, NORMAL_ZIP,
                close_a_main_window, copy_rar_set, get_testfile_path,
-               prompts_over, pump, skip_unless_rar_reads, wait_for)
+               prompts_over, pump, remove_when_let_go, skip_unless_rar_reads,
+               wait_for)
 
 from mcomix import archive_extractor
 from mcomix import constants
@@ -333,16 +334,7 @@ class DirectoryWalkTest(MainWindowLaterTest):
             shutil.copy(get_testfile_path('images', '01-JPG-Indexed.jpg'),
                         path)
         self._open(pictures[1])
-
-        def removed():
-            # Windows removes no file that is open, and the window and
-            # the thumbnail bar read the page as it opens.
-            try:
-                os.remove(pictures[1])
-            except PermissionError:
-                return False
-            return True
-        self.assertTrue(wait_for(removed))
+        self.assertTrue(remove_when_let_go(pictures[1]))
         self.handler.refresh_file()
         self.wait_for_pages(2)
         self.assertEqual(pictures[2],
@@ -452,17 +444,7 @@ class DirectoryWalkTest(MainWindowLaterTest):
         image = self._put_image('a')
         self._open(image)
         self.assertTrue(self.handler.file_is_available(image))
-
-        def removed():
-            # Windows removes no open file, and the page is read by the
-            # window and the thumbnail bar as it opens: WinError 32 on
-            # GitHub's runner.
-            try:
-                os.remove(image)
-            except PermissionError:
-                return False
-            return True
-        self.assertTrue(wait_for(removed))
+        self.assertTrue(remove_when_let_go(image))
         self.assertFalse(self.handler.file_is_available(image))
 
 
@@ -854,7 +836,7 @@ class AFolderTreeAsOneBookTest(_WindowTest):
         gone = self._page('Vol 1/Ch 1/2.jpg')
         self.assertEqual(self._page('Vol 1/Ch 1/1.jpg'),
                          self.handler.nearest_in_folder(gone))
-        os.remove(gone)
+        self.assertTrue(remove_when_let_go(gone))
         self.assertEqual(self._page('Vol 1/Ch 1/1.jpg'),
                          self.handler.nearest_in_folder(gone))
 
