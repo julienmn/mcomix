@@ -34,7 +34,7 @@ import threading
 
 from collections.abc import Callable, Iterable, Mapping, Sequence
 
-from PIL import Image, ImageStat
+from PIL import Image
 
 from mcomix.library.fingerprint import PICTURE_SIDE, Fingerprint, Sample
 from mcomix.library.fingerprint import difference
@@ -280,9 +280,14 @@ def _page(sample: Sample) -> _Page:
     picture = sample.picture
     if len(picture) != PICTURE_SIDE ** 2:
         return _Page(sample.file_hash, b'', b'')
-    image = Image.frombytes('L', (PICTURE_SIDE, PICTURE_SIDE), picture)
-    if ImageStat.Stat(image).stddev[0] < _LEAST_SPREAD:
+    # The spread of its grey levels, squared and times the count twice
+    # over, in integers: what ImageStat.Stat().stddev works out, without
+    # the histogram it reads it from, which took a third of the search.
+    count, total = len(picture), sum(picture)
+    spread = count * sum(map(operator.mul, picture, picture)) - total * total
+    if spread < (_LEAST_SPREAD * count) ** 2:
         return _Page(sample.file_hash, b'', b'', plain=True)
+    image = Image.frombytes('L', (PICTURE_SIDE, PICTURE_SIDE), picture)
     cells = image.resize((_HASH_SIDE, _HASH_SIDE),
                          Image.Resampling.BOX).tobytes()
     median = sorted(cells)[len(cells) // 2]
