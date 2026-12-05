@@ -156,6 +156,13 @@ class BookmarksMenuTest(MComixTest):
             self.window.imagehandler.path = path
         self.store.add_current_to_bookmarks()
 
+    @staticmethod
+    def _comics(*names):
+        """A path under /comics, absolute as relocate() makes the folders
+        it is given: on Windows that adds the drive."""
+        return os.path.join(os.path.abspath(os.path.join(os.sep, 'comics')),
+                            *names)
+
     def test_books_of_one_name_are_listed_with_their_folders(self):
         """Every chapter of a series kept a folder per volume was listed
         as "chapter_01" (upstream feature request 90)."""
@@ -200,9 +207,10 @@ class BookmarksMenuTest(MComixTest):
 
     def test_the_menu_follows_a_relocated_folder(self):
         """The folders shown are the ones the bookmarks are in now."""
-        self._bookmark(3, '/comics/A/chapter.cbz')
-        self._bookmark(5, '/comics/B/chapter.cbz')
-        self.store.relocate('/comics/A', '/comics/C')
+        self._bookmark(3, self._comics('A', 'chapter.cbz'))
+        self._bookmark(5, self._comics('B', 'chapter.cbz'))
+        self.assertEqual(1, self.store.relocate(self._comics('A'),
+                                                self._comics('C')))
         self.assertEqual(['B/book, (5 / 20)', 'C/book, (3 / 20)'],
                          sorted(self._listed()))
 
@@ -234,12 +242,13 @@ class BookmarksMenuTest(MComixTest):
         self.assertFalse(remove.get_enabled())
 
     def test_a_released_menu_hears_nothing_more(self):
-        self._bookmark(3, '/comics/A/chapter.cbz')
-        self._bookmark(5, '/comics/B/chapter.cbz')
+        self._bookmark(3, self._comics('A', 'chapter.cbz'))
+        self._bookmark(5, self._comics('B', 'chapter.cbz'))
         self.menu.release()
         self.assertEqual([], self.menu._actions.list_actions())
-        self.store.relocate('/comics/A', '/comics/C')
-        self._bookmark(7, '/comics/D/chapter.cbz')
+        self.assertEqual(1, self.store.relocate(self._comics('A'),
+                                                self._comics('C')))
+        self._bookmark(7, self._comics('D', 'chapter.cbz'))
         self.assertEqual(['A/book, (3 / 20)', 'B/book, (5 / 20)'],
                          sorted(self._listed()))
 
