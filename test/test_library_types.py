@@ -545,6 +545,34 @@ class WatchListTest(OpenLibraryTest):
                          [entry.directory for entry
                           in self.library.watchlist.get_watchlist()])
 
+    def _scanned(self):
+        """The paths one scan of the watched directories reports new."""
+        found = []
+        self.library.watchlist.new_files_found += \
+            lambda paths, entry: found.extend(paths)
+        self.library.watchlist._scan_for_new_files_thread()
+        return found
+
+    def _held_book_and(self, name, make):
+        """A book of the watched directory the library holds, and
+        another path to its file, <name> beside it, made by <make>."""
+        book = os.path.join(self.watched, 'Book.cbz')
+        shutil.copy(NORMAL_ZIP, book)
+        self.assertTrue(self.library.add_book(book))
+        make(book, os.path.join(self.watched, name))
+
+    @unittest.skipIf(os.name == 'nt', 'a symbolic link needs a privilege')
+    def test_a_link_to_a_book_held_is_not_new_at_every_scan(self):
+        """The library keeps a linked book under the path it was given
+        first, so the link's path was never a known one: "Scan now"
+        found it new every time."""
+        self._held_book_and('Link.cbz', os.symlink)
+        self.assertEqual([], self._scanned())
+
+    def test_another_name_of_a_book_held_is_not_new_at_every_scan(self):
+        self._held_book_and('Other name.cbz', os.link)
+        self.assertEqual([], self._scanned())
+
     def test_a_directory_that_cannot_be_listed_leaves_the_others_scanned(self):
         """os.listdir() raised PermissionError out of the first one, and
         the scan ended there: the directories after it never had their

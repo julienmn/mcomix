@@ -662,13 +662,15 @@ class _WatchList:
                         every_book = [path for book, path in
                                       self.backend.get_book_paths_in_collection()]
                     known = every_book
+                held = frozenset(known)
                 # One directory that cannot be listed - its permissions,
                 # a share that answers EACCES - is no reason to leave
                 # the directories after it unscanned.
                 try:
                     new_files = [path for path in
                                  entry.get_new_files(known, stop)
-                                 if not self._still_refused(path)]
+                                 if not self._still_refused(path)
+                                 and not self._held_already(path, held)]
                 except OSError as error:
                     log.error(_('! Could not scan for new books: %s'), error)
                     continue
@@ -703,6 +705,18 @@ class _WatchList:
             collection = DefaultCollection
 
         return _WatchListEntry(row[0], row[1], collection)
+
+    def _held_already(self, path: str, known: frozenset[str]) -> bool:
+        """Whether the file at <path> is a book of <known> under another
+        path: a symbolic link to it, or another name of a hard link.
+
+        The library keeps such a book under the path it was first given
+        (LibraryBackend.add_book()), so the link's path was never among
+        the known ones, and every scan found it new again.
+        """
+        book = self.backend.get_book_of_file(path)
+        return book is not None and book.path != path \
+            and book.path in known
 
     @callback.Callback
     def new_files_found(self, paths: Sequence[str],
