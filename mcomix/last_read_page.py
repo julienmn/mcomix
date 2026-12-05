@@ -64,7 +64,7 @@ class LastReadPage:
         this is disabled: what each read of a stored page starts from."""
         if not self.enabled:
             return None
-        return self.backend.get_book_by_path(os.path.abspath(path))
+        return self.backend.get_book_of_file(os.path.abspath(path))
 
     def _recent_collection_id(self) -> int:
         """ The id of the "Recent" collection.  Only the default
@@ -96,11 +96,11 @@ class LastReadPage:
             return
 
         full_path = os.path.abspath(path)
-        book = self.backend.get_book_by_path(full_path)
+        book = self.backend.get_book_of_file(full_path)
 
         if not book:
             self.backend.add_book(full_path, self._recent_collection_id())
-            book = self.backend.get_book_by_path(full_path)
+            book = self.backend.get_book_of_file(full_path)
 
             if not book:
                 raise ValueError("Book doesn't exist")
@@ -178,7 +178,7 @@ class LastReadPage:
         None wherever get_page() is. """
         if self.get_page(path) is None:
             return None
-        book = self.backend.get_book_by_path(os.path.abspath(path))
+        book = self._book(path)
         return book.get_last_read_member() if book else None
 
     def get_date(self, path: str) -> datetime.datetime | None:

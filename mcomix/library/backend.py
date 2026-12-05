@@ -202,7 +202,7 @@ class _LibraryBackend:
 
     #: Current version of the library database structure.
     # See method _upgrade_database() for changes between versions.
-    DB_VERSION = 14
+    DB_VERSION = 15
 
     def __init__(self) -> None:
         #: Held from running a statement to closing its cursor.  Threads
@@ -365,6 +365,46 @@ class _LibraryBackend:
             return backend_types._Book(*book)
         else:
             return None
+
+    def get_book_of_file(self, path: str) -> backend_types._Book | None:
+        """Return the book whose file <path> leads to, or None if the
+        library has none: the book stored at <path>, or else the one
+        stored under another path to the same file, through a symbolic
+        link or a hard link.  For what follows the book rather than the
+        path, such as the page it was left at."""
+        book = self.get_book_by_path(path)
+        if book is None and backend_types.storable(os.path.abspath(path)):
+            book = self._book_of_same_file(os.path.abspath(path))
+        return book
+
+    def _book_of_same_file(self, path: str) -> backend_types._Book | None:
+        """The book stored under another path to the file at <path>,
+        or None.
+
+        A file is the same where its device and its number on the device
+        are: what a symbolic link leads to, and what each name of a hard
+        link names.  The books of its size are the only ones it can be,
+        so only they are looked at (book_size).  A file system that
+        numbers no file, as FAT does on Windows, gives 0, which tells
+        nothing apart.
+        """
+        try:
+            found = os.stat(path)
+        except OSError:
+            return None
+        if not found.st_ino:
+            return None
+        for row in self.fetchall(
+                'select id, name, path, pages, format, size, added '
+                'from book where size = ? and path != ? order by id',
+                (found.st_size, path)):
+            try:
+                other = os.stat(row[2])
+            except OSError:
+                continue
+            if os.path.samestat(found, other):
+                return backend_types._Book(*row)
+        return None
 
     def get_book_by_id(self, id: int) -> backend_types._Book | None:
         """Return the book with <id>, or None if the library has no
@@ -562,7 +602,7 @@ class _LibraryBackend:
         """Follow the page the book at <path> was left at to the name
         <renamed> gives it now that the archive was written again; a
         page it does not name keeps what was remembered."""
-        book = self.get_book_by_path(path)
+        book = self.get_book_of_file(path)
         if book is None:
             return
         member = book.get_last_read_member()
@@ -773,6 +813,25 @@ class _LibraryBackend:
                      'volume of a RAR set, or a part of a KFX book other '
                      'than its main one', i18n.to_display_string(path))
             return False
+        # The date the book was added comes back with the id, so that a
+        # book that is in the library already can be described to the
+        # collection listeners without being read a second time.
+        old = self.fetchone('''select id, added from Book
+            where path = ?''', (path,))
+        if old is None:
+            # A symbolic link to a book the library holds, or another
+            # name of its file, is that book: a second row would read
+            # and draw it again, and part its collections and its place
+            # in reading from the first.  The path stored first stays.
+            same = self._book_of_same_file(path)
+            if same is not None:
+                log.info('Not adding "%s" to the library: it is "%s", '
+                         'which the library holds',
+                         i18n.to_display_string(path),
+                         i18n.to_display_string(same.path))
+                if collection is not None and same.id is not None:
+                    self._file_book(same.id, collection, same)
+                return True
         name = os.path.basename(path)
         # The library lists what it is given, and what a watched
         # directory holds, on the reader's behalf: an encrypted archive
@@ -818,11 +877,6 @@ class _LibraryBackend:
 
         # Thumbnail for the newly added book will be generated once it
         # is actually needed with get_book_thumbnail().
-        # The date the book was added comes back with the id, so that a
-        # book that is in the library already can be described to the
-        # collection listeners without being read a second time.
-        old = self.fetchone('''select id, added from Book
-            where path = ?''', (path,))
         try:
             volume = _volume_of(path, {})
             device = _device_of(path)
@@ -1609,6 +1663,7 @@ class _LibraryBackend:
         with self._migration():
             self._create_table_book()
             self._create_index_book_volume()
+            self._create_index_book_size()
             self._create_table_collection()
             self._create_table_contain()
             self._create_table_info()
@@ -1788,6 +1843,9 @@ class _LibraryBackend:
                 self._con.execute('''delete from fingerprint
                     where book not in (select id from book)''')
 
+            if 14 in upgrades:
+                self._create_index_book_size()
+
             self._con.execute('''update info set value = ? where key = 'version' ''',
                               (str(_LibraryBackend.DB_VERSION),))
 
@@ -1803,6 +1861,13 @@ class _LibraryBackend:
             cover text,
             volume text,
             device integer)''')
+
+    def _create_index_book_size(self) -> None:
+        """Index the size of each book's file, by which the books that
+        another path to a file may be are looked up
+        (_book_of_same_file)."""
+        self._con.execute(
+            'create index if not exists book_size on book (size)')
 
     def _create_index_book_volume(self) -> None:
         """Index the volume books were found on, which _Volumes.there()

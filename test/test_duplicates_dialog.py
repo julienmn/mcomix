@@ -116,6 +116,14 @@ class FindDuplicatesTest(_LibraryWindowTest):
         added first, so the copies ticked are real ones."""
         link = os.path.join(self.tmp_dir, 'link.cbz')
         os.symlink(self.first, link)
+        # add_book() now takes a link for the book it leads to; a library
+        # written before that holds both, until Clean up folds them.
+        backend = self.library.backend
+        self.assertTrue(backend.add_book(link))
+        backend._con.execute(
+            'insert into book (name, path, pages, format, size)'
+            ' select name, ?, pages, format, size from book where path = ?',
+            (self.first, link))
         found = self._found(link, self.first)
         self.assertEqual({}, found._ticks)
         found.destroy()

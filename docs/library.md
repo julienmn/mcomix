@@ -28,6 +28,7 @@ While no book is open, the main window shows the covers of "Recent" itself, or o
 - "Recent" holds the books that are read, not books dragged onto it.
 - "Bookmarks" holds the books of the library that a bookmark is in. A book joins it with its first bookmark and leaves it with its last; none is dragged onto it.
 - "Add..." and books dropped from a file manager go into the collection on show; under "All books", "Recent" or "Bookmarks" they join no collection.
+- A book is its file: a symbolic link to a book the library holds, or another name of its file (a hard link), adds no second book. The path added first is the one kept, and the book's last page read is found through either path.
 - Right-clicking a collection offers "Add...", "New", "Rename", "Duplicate", "Clean up", "Relocate..." and "Remove".
   - "Duplicate" makes a copy beside it, holding every book it shows.
   - "Clean up" drops books whose files are gone from a drive that is connected, even where their whole folder was deleted. Books on a drive not connected are kept; the status line says how many.

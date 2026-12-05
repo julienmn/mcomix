@@ -120,10 +120,25 @@ class LibraryDatabaseTest(unittest.TestCase):
             ' pages integer,'
             ' format integer,'
             ' size integer,'
-            ' added {added}{cover})'.format(
+            ' added {added}{cover}{volume})'.format(
                 column=column, added=added,
-                # Version 11 added the cover the reader chose.
-                cover=', cover text' if version >= 11 else ''))
+                # Version 11 added the cover the reader chose, version
+                # 13 the volume and the device a book was found on.
+                cover=', cover text' if version >= 11 else '',
+                volume=(', volume text, device integer' if version >= 13
+                        else '')))
+        if version >= 13:
+            connection.execute('create index book_volume on book (volume)')
+        # Version 14 added what was read of each book to find its copies.
+        if version >= 14:
+            connection.execute(
+                'create table fingerprint ('
+                ' book integer primary key,'
+                ' size integer not null,'
+                ' mtime integer not null,'
+                ' pages integer not null,'
+                ' samples blob not null,'
+                ' digest blob)')
         connection.execute(
             'create table collection ('
             ' id integer primary key,'
@@ -409,6 +424,87 @@ class PathNotUtf8Test(LibraryDatabaseTest):
             pages.set_page(self.path, 2)
 
 
+class SameFileTest(OpenLibraryTest):
+
+    """A book is the file its path leads to: another path to a file the
+    library holds, through a symbolic link or as another name of a hard
+    link, adds no second book, and the path stored first stays."""
+
+    def setUp(self):
+        super().setUp()
+        self.book = os.path.join(self.tmp_dir, 'held.cbz')
+        shutil.copyfile(NORMAL_ZIP, self.book)
+
+    def _other_path(self, name, make):
+        other = os.path.join(self.tmp_dir, name)
+        make(self.book, other)
+        return other
+
+    def _paths(self):
+        # The library's rows of one column are their value.
+        return self.library._con.execute(
+            'select path from book order by id').fetchall()
+
+    @unittest.skipIf(os.name == 'nt', 'a symbolic link needs a privilege')
+    def test_a_link_to_a_book_held_is_that_book(self):
+        self.assertTrue(self.library.add_book(self.book))
+        held = self.library.get_book_by_path(self.book)
+        link = self._other_path('link.cbz', os.symlink)
+
+        self.assertTrue(self.library.add_book(link))
+
+        self.assertEqual([self.book], self._paths())
+        self.assertIsNone(self.library.get_book_by_path(link))
+        self.assertEqual(held.id, self.library.get_book_of_file(link).id)
+
+    @unittest.skipIf(os.name == 'nt', 'a symbolic link needs a privilege')
+    def test_the_book_held_through_a_link_keeps_the_link(self):
+        link = self._other_path('link.cbz', os.symlink)
+        self.assertTrue(self.library.add_book(link))
+
+        self.assertTrue(self.library.add_book(self.book))
+
+        self.assertEqual([link], self._paths())
+
+    def test_another_name_of_its_file_is_that_book(self):
+        self.assertTrue(self.library.add_book(self.book))
+        other = self._other_path('other name.cbz', os.link)
+
+        self.assertTrue(self.library.add_book(other))
+
+        self.assertEqual([self.book], self._paths())
+
+    def test_a_copy_is_a_book_of_its_own(self):
+        self.assertTrue(self.library.add_book(self.book))
+        copy = self._other_path('copy.cbz', shutil.copy)
+
+        self.assertTrue(self.library.add_book(copy))
+
+        self.assertEqual([self.book, copy], self._paths())
+
+    def test_a_collection_asked_for_gets_the_book_held(self):
+        self.assertTrue(self.library.add_book(self.book))
+        held = self.library.get_book_by_path(self.book)
+        shelf = self.library.add_collection('shelf')
+        other = self._other_path('other name.cbz', os.link)
+
+        self.assertTrue(self.library.add_book(other, shelf))
+
+        self.assertEqual([held.id], self.library.get_books_in_collection(shelf))
+
+    def test_its_last_page_is_read_through_either_path(self):
+        self.assertTrue(self.library.add_book(self.book))
+        other = self._other_path('other name.cbz', os.link)
+        pages = last_read_page.LastReadPage(self.library)
+        pages.set_enabled(True)
+
+        pages.set_page(other, 3)
+
+        self.assertEqual(3, pages.get_page(self.book))
+        self.assertEqual(3, pages.get_page(other))
+        self.assertEqual([self.book], self._paths())
+
+
 class RarSetTest(LibraryDatabaseTest):
 
     """A RAR book packed in volumes is one book, read from its first
@@ -624,6 +720,12 @@ class UpgradeFromEveryVersionTest(LibraryDatabaseTest):
                                     '%s is missing' % table)
                 plan = self._plan(library._con,
                                   'delete from Contain where book = ?', (1,))
+                self.assertNotIn('SCAN', plan, msg=plan)
+                # The books another path to a file may be.
+                plan = self._plan(
+                    library._con,
+                    'select id from book where size = ? and path != ?',
+                    (1, '/a'))
                 self.assertNotIn('SCAN', plan, msg=plan)
                 self.assertEqual(
                     library._con.execute(
@@ -2672,14 +2774,15 @@ class AddBookStatementTest(OpenLibraryTest):
     def _book_added(self, book):
         self.reported.append(book)
 
-    def test_a_new_book_is_filed_in_three_statements(self):
-        # The lookup by path, the insert into Book, and the insert into
-        # Contain.  Reading the book back was a fourth.
+    def test_a_new_book_is_filed_in_four_statements(self):
+        # The lookup by path, the look for another path to its file
+        # among the books of its size, the insert into Book, and the
+        # insert into Contain.  Reading the book back was a fifth.
         added, statements = self._counted(
             lambda: self.library.add_book(self.path, self.collection))
 
         self.assertTrue(added)
-        self.assertEqual(3, len(statements), statements)
+        self.assertEqual(4, len(statements), statements)
 
     def test_the_listeners_are_told_what_the_row_says(self):
         self.library.add_book(self.path, self.collection)
