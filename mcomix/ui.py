@@ -404,7 +404,7 @@ _POPUP = (
     None,
     'edit_archive',
     None,
-    'menu_open_with_popup', 'open_containing_folder_popup',
+    'menu_open_with_popup', 'open_containing_folder_popup', 'properties',
     None,
     'preferences',
     None,

@@ -3512,7 +3512,7 @@ msgstr "Ko_mentarai"
 
 #: mcomix/ui.py:619
 msgid "Proper_ties"
-msgstr "Sav_ybės"
+msgstr "Savyb_ės"
 
 #: mcomix/ui.py:622
 msgid "_Preferences"

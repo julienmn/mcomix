@@ -3366,7 +3366,7 @@ msgstr ""
 
 #: mcomix/ui.py:535
 msgid "_Move to"
-msgstr "S_posta in"
+msgstr "Spos_ta in"
 
 #: mcomix/ui.py:537
 msgid "_File"

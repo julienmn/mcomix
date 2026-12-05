@@ -3539,7 +3539,7 @@ msgstr "Atalhos do _teclado"
 
 #: mcomix/ui.py:628
 msgid "_Edit archive..."
-msgstr "E_ditar arquivo..."
+msgstr "Edi_tar arquivo..."
 
 #: mcomix/ui.py:628
 msgid "Opens the archive editor."

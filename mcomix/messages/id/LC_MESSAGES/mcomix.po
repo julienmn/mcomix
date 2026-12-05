@@ -3739,7 +3739,7 @@ msgstr ""
 
 #: mcomix/ui.py:535
 msgid "_Move to"
-msgstr "_Pindahkan ke"
+msgstr "Pindahk_an ke"
 
 #
 # File: src/ui.py, line: 67

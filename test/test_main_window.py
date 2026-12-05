@@ -4156,6 +4156,16 @@ class MainWindowTest(MComixTest):
         self.assertFalse(action.get_sensitive(),
                          'enabled with nothing open to delete')
 
+    def test_the_right_click_menu_describes_the_open_book(self):
+        """The properties of the page and its book were reached from the
+        File menu and ALT+Return alone, not from the menu opened on the
+        page."""
+        self.assertIn('win.properties',
+                      self._menu_actions(_popup_model(self.window)))
+        self._ready()
+        self.assertTrue(
+            self.window.actiongroup.get_action('properties').get_sensitive())
+
     def test_the_open_file_is_shown_in_the_file_manager(self):
         """Nothing led from the book being read to the folder it is in
         (upstream feature request 14)."""

@@ -3534,7 +3534,7 @@ msgstr "Meg_jegyzések..."
 
 #: mcomix/ui.py:619
 msgid "Proper_ties"
-msgstr "T_ulajdonságok"
+msgstr "Tulaj_donságok"
 
 #: mcomix/ui.py:622
 msgid "_Preferences"

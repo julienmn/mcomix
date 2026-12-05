@@ -3497,7 +3497,7 @@ msgstr "ה_ערות"
 
 #: mcomix/ui.py:619
 msgid "Proper_ties"
-msgstr "מאפ_יינים"
+msgstr "מאפיי_נים"
 
 #: mcomix/ui.py:622
 msgid "_Preferences"
