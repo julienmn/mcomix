@@ -64,6 +64,9 @@ class BookmarksDialogTest(MComixTest):
         self.assertEqual(row.page, '3 / 20')
         self.assertEqual(row.path, '/tmp/gamma.cbz')
         self.assertEqual(row.icon, 'mcomix-image')
+        # The day it was added and the time, as the locale writes them.
+        self.assertEqual(row.added,
+                         datetime.datetime(2020, 1, 3).strftime('%x %X'))
 
     def test_a_note_is_given_to_the_selected_bookmark(self):
         """Only the file's name told one bookmark from the next
