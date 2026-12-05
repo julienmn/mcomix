@@ -874,7 +874,7 @@ msgstr "Dernière page"
 
 #: mcomix/keybindings.py:60 mcomix/pageselect.py:35
 msgid "Go to page"
-msgstr "Aller à la page..."
+msgstr "Aller à la page"
 
 #. TRANSLATORS: Go back to the page a jump (Home, End, Go to
 #. page, a thumbnail, a bookmark) left, as a browser goes back.

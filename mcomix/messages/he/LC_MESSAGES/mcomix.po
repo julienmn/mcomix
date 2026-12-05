@@ -656,7 +656,7 @@ msgstr "נא להזין שם חדש עבור ארכיון זה."
 
 #: mcomix/file_actions.py:2047 mcomix/library/collection_area.py:139
 msgid "Re_name"
-msgstr "_שינוי שם..."
+msgstr "_שינוי שם"
 
 #: mcomix/file_actions.py:2050 mcomix/rename_dialog.py:124
 msgid "_Replace"

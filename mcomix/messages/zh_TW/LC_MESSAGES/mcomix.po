@@ -713,7 +713,7 @@ msgstr "新增書籍"
 #: mcomix/file_chooser_library_dialog.py:43 mcomix/openwith.py:425
 #: mcomix/library/watchlist.py:67
 msgid "_Add"
-msgstr "加入(_A)..."
+msgstr "加入(_A)"
 
 #: mcomix/file_handler.py:133
 #, python-format
@@ -846,7 +846,7 @@ msgstr "最後一頁"
 
 #: mcomix/keybindings.py:60 mcomix/pageselect.py:35
 msgid "Go to page"
-msgstr "指定頁數..."
+msgstr "指定頁數"
 
 #. TRANSLATORS: Go back to the page a jump (Home, End, Go to
 #. page, a thumbnail, a bookmark) left, as a browser goes back.

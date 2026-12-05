@@ -355,7 +355,7 @@ msgstr "_Импортировать"
 
 #: mcomix/edit_dialog.py:68
 msgid "Save _As"
-msgstr "Сохранить _как..."
+msgstr "Сохранить _как"
 
 #: mcomix/edit_dialog.py:69
 msgid "A_pply"

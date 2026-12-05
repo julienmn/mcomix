@@ -123,6 +123,21 @@ class TemplateTest(MComixTest):
                              '%s is behind the template; msgmerge it'
                              % os.path.relpath(path, constants.BASE_PATH))
 
+    def test_an_ellipsis_is_one_character(self):
+        """Labels and messages write "…", not three full stops, in the
+        source and in every translation."""
+        dotted = sorted(msgid for msgid in read_msgids(TEMPLATE_PATH)
+                        if '...' in msgid)
+        self.assertEqual([], dotted, 'write "…" in the source')
+        for path in sorted(glob.glob(
+                os.path.join(MESSAGES_PATH, '*', 'LC_MESSAGES', 'mcomix.mo'))):
+            with open(path, 'rb') as compiled:
+                catalogue = gettext.GNUTranslations(compiled)
+            dotted = sorted(text for text in catalogue._catalog.values()
+                            if isinstance(text, str) and '...' in text)
+            self.assertEqual([], dotted, os.path.relpath(
+                path, constants.BASE_PATH))
+
 
 class MnemonicTest(MComixTest):
 
