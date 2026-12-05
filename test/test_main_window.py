@@ -13,6 +13,7 @@ import os
 import pickle
 import shutil
 import sys
+import tarfile
 import threading
 import zipfile
 import time
@@ -23,7 +24,8 @@ from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk
 from PIL import Image
 
 from . import (MComixTest, MainWindowLaterTest, NORMAL_ZIP, children,
-               close_a_main_window, copy_rar_set, descendants,
+               close_a_main_window, copy_rar_set, descendants, drawn_page,
+               encoded,
                fresh_bookmarks_store, get_testfile_path,
                held_by_another_process, hold_open, line_art_png,
                prompts_over, pump, sample_pages, visible_prompts, wait_for,
@@ -48,6 +50,7 @@ from mcomix import file_provider
 from mcomix import main
 from mcomix import message_dialog
 from mcomix import rename_dialog
+from mcomix import shrink_dialog
 from mcomix import tools
 from mcomix import ui
 from mcomix import widgets
@@ -5159,15 +5162,20 @@ class MainWindowTest(MComixTest):
                               'art/02.png': line_art_png(size=(200, 300)),
                               '03.png': line_art_png(size=(220, 300))})
 
-    def _store_as_webp(self, response=Response.OK):
-        """Give the File menu's command and answer its question with
-        <response>; answer with the progress dialog once it is done, or
-        None where there is none."""
-        self.window.actiongroup.get_action('store_webp').activate()
+    def _store_as_webp(self, response=Response.OK, action='store_webp'):
+        """Give the File menu's command <action> and answer its question
+        with <response>; answer with the progress dialog once it is
+        done, or None where there is none."""
+        self.window.actiongroup.get_action(action).activate()
         self._pump()
         prompt, = visible_prompts()
         prompt.response(response)
         self._pump()
+        return self._progress_done()
+
+    def _progress_done(self):
+        """The progress dialog of the books being written, once it is
+        done, or None where there is none."""
         progress = [window for window in Gtk.Window.list_toplevels()
                     if isinstance(window, webp_dialog._ProgressDialog)]
         if not progress:
@@ -5248,6 +5256,72 @@ class MainWindowTest(MComixTest):
             seconds=20), 'the book did not come back at the page read')
         bookmark, = bookmark_backend.BookmarksStore.get_bookmarks()
         self.assertEqual('art/02.webp', bookmark._member)
+
+    def test_repacking_goes_on_reading_the_zip_at_the_page_read(self):
+        """A tar book repacked is a .cbz in its place, and the book is
+        opened again there, where it was read."""
+        path = os.path.join(self.tmp_dir, 'Pictures.cbt')
+        with tarfile.open(path, 'w') as book:
+            for number in (1, 2, 3):
+                data = line_art_png(size=(200 + number, 300))
+                member = tarfile.TarInfo('%02d.png' % number)
+                member.size = len(data)
+                book.addfile(member, io.BytesIO(data))
+        self.window.filehandler.open_file(path)
+        self.assertTrue(wait_for(
+            lambda: self.window.imagehandler.get_number_of_pages() == 3,
+            seconds=20), 'the book never listed its pages')
+        self._pump()
+        self.window.set_page(2)
+        self._pump()
+        repack = self.window.actiongroup.get_action('repack_book')
+        self.assertTrue(repack.get_sensitive())
+
+        self.assertIsNotNone(self._store_as_webp(action='repack_book'))
+
+        zipped = os.path.join(self.tmp_dir, 'Pictures.cbz')
+        self.assertTrue(zipfile.is_zipfile(zipped))
+        self.assertFalse(os.path.exists(path), 'the tar is still there')
+        self.assertTrue(wait_for(
+            lambda: self.window.filehandler.get_path_to_base() == zipped
+            and self.window.imagehandler.get_current_page() == 2,
+            seconds=20), 'the book did not come back at the page read')
+
+    def test_shrinking_goes_on_reading_the_book_shrunk(self):
+        """The open book is read by the window, written once the reader
+        says Shrink, and opened again at the page being read."""
+        path = self._book_of({
+            '01.jpg': encoded(drawn_page(1, (1000, 1500)), 'JPEG',
+                              quality=95),
+            '02.png': line_art_png(size=(200, 300))})
+        self.window.set_page(2)
+        self._pump()
+        self.enterContext(unittest.mock.patch.dict(
+            prefs, {'shrink page height': 600, 'shrink least share': 0}))
+        self.enterContext(unittest.mock.patch.object(
+            tools, 'trash_refuses', lambda path: False))
+        self.enterContext(unittest.mock.patch.object(
+            tools, 'move_to_trash', os.remove))
+
+        self.window.actiongroup.get_action('shrink_pages').activate()
+        self._pump()
+        asked, = [window for window in Gtk.Window.list_toplevels()
+                  if isinstance(window, shrink_dialog.ShrinkDialog)]
+        self.addCleanup(asked.destroy)
+        asked.response(shrink_dialog._FIND)
+        self.assertTrue(wait_for(lambda: asked.surveyed, seconds=20))
+        self._pump()
+        self.assertEqual([path], asked.ticked())
+        asked.response(Response.OK)
+        self._pump()
+        self.assertIsNotNone(self._progress_done())
+
+        with zipfile.ZipFile(path) as book:
+            self.assertIn('01.webp', book.namelist())
+        self.assertTrue(wait_for(
+            lambda: self.window.filehandler.get_path_to_base() == path
+            and self.window.imagehandler.get_current_page() == 2,
+            seconds=20), 'the book did not come back at the page read')
 
     def test_storing_pages_as_webp_can_be_called_off(self):
         path = self._png_book()

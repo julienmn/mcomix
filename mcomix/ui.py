@@ -365,7 +365,9 @@ _MENUBAR = (
                    'extract_page', 'properties', 'comments', None,
                    'menu_open_with', 'open_containing_folder', None,
                    'refresh_archive', None,
-                   'rename_book', 'menu_move_to', 'store_webp', None,
+                   'rename_book', 'menu_move_to',
+                   ('menu_free_space', ('store_webp', 'shrink_pages',
+                                        'repack_book')), None,
                    'delete', 'delete_permanently', None,
                    'close', 'save_and_quit', 'quit')),
     ('menu_edit', ('undo', 'redo', None,
@@ -470,6 +472,10 @@ class MainUI:
                    window.file_actions.rename_book),
             _Entry('store_webp', 'document-save', _('Make pages smaller _without loss...'), None,
                    window.file_actions.store_pages_as_webp),
+            _Entry('shrink_pages', 'document-save', _('Shrin_k oversized pages...'), None,
+                   window.file_actions.shrink_pages),
+            _Entry('repack_book', 'document-save', _('Repack as _ZIP...'), None,
+                   window.file_actions.repack_book),
             _Entry('delete_page_popup', 'edit-delete', _('_Delete page'),
                    _('Removes the page the menu was opened over from the book. The archive on disk is not changed until it is saved.'),
                    window.file_actions.delete_popup_page),
@@ -546,6 +552,9 @@ class MainUI:
             _Entry('menu_image_popup', 'mcomix-transform', _('Image')),
             # Without a letter, as Image: P is Preferences' there.
             _Entry('menu_page_popup', None, _('Page')),
+            # As the library's cover menu has it, which keeps the access
+            # keys of its entries clear of the File menu's.
+            _Entry('menu_free_space', None, _('Free up space')),
             _Entry('menu_help', None, _('_Help')),
             _Entry('manual', 'help-browser', _('_Manual'), None,
                    _action_lambda(self._open_manual)),
@@ -767,9 +776,11 @@ class MainUI:
     _HIDES_DISABLED = ('menu_page_popup',)
 
     #: What the menu bar leaves out, rather than greys, while it does not
-    #: apply to the open book: the archive cannot be written back, or
-    #: has no PNG page (FileActions.can_store_pages_as_webp()).
-    _HIDDEN_WHILE_DISABLED = ('store_webp',)
+    #: apply to the open book: the archive cannot be written again, or
+    #: has no page to make smaller (FileActions.can_store_pages_as_webp()
+    #: and its twins).
+    _HIDDEN_WHILE_DISABLED = ('store_webp', 'shrink_pages', 'repack_book',
+                              'menu_free_space')
 
     def _dynamic(self, name: str) -> "Gio.Menu | None":
         """The model of a submenu that is rebuilt as the program runs."""
@@ -792,8 +803,12 @@ class MainUI:
         does nothing but be enabled while a book is open
         (set_sensitivities()).
         """
-        if name not in self._NEEDS_A_BOOK:
-            return
+        if name in self._NEEDS_A_BOOK:
+            self._hide_while_disabled(submenu, name)
+
+    def _hide_while_disabled(self, submenu: Gio.MenuItem, name: str) -> None:
+        """Leave out <submenu> while the action <name> stands for, which
+        does nothing but be enabled, is disabled."""
         submenu.set_attribute_value(
             'action', GLib.Variant('s', self._actions.detailed(name)[0]))
         submenu.set_attribute_value(
@@ -828,6 +843,8 @@ class MainUI:
                                 and name in self._HIDES_DISABLED))
                 if hide_disabled:
                     self._hide_without_a_book(submenu, name)
+                elif name in self._HIDDEN_WHILE_DISABLED:
+                    self._hide_while_disabled(submenu, name)
                 section.append_item(submenu)
                 continue
             dynamic = self._dynamic(item)
@@ -939,9 +956,16 @@ class MainUI:
             general_sensitive
             and self._window.filehandler.get_number_of_comments() > 0)
 
-        self._actions.get_action('store_webp').set_sensitive(
-            general_sensitive
-            and self._window.file_actions.can_store_pages_as_webp())
+        file_actions = self._window.file_actions
+        any_applies = False
+        for name, applies in (
+                ('store_webp', file_actions.can_store_pages_as_webp),
+                ('shrink_pages', file_actions.can_shrink_pages),
+                ('repack_book', file_actions.can_repack_book)):
+            sensitive = general_sensitive and applies()
+            self._actions.get_action(name).set_sensitive(sensitive)
+            any_applies = any_applies or sensitive
+        self._actions.get_action('menu_free_space').set_sensitive(any_applies)
 
         # Only a book picked from the library can walk its books.
         library_order = self._actions.get_action('library_order')

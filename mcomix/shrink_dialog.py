@@ -67,10 +67,13 @@ class ShrinkDialog(Dialog):
     def __init__(self, parent: Gtk.Window, books: Sequence[str],
                  written: "Callable[[str, webp_books.Converted], None]",
                  open_book: Callable[[], "str | None"] = lambda: None,
-                 select: "Callable[[list[str]], None] | None" = None
-                 ) -> None:
-        """<written>, <open_book> and <select> are as webp_dialog.offer()
-        takes them."""
+                 select: "Callable[[list[str]], None] | None" = None,
+                 start: "Callable[[Callable[[], None]], None]"
+                 = lambda run: run(),
+                 finished: Callable[[], None] = lambda: None) -> None:
+        """<written>, <open_book>, <select>, <start> and <finished> are
+        as webp_dialog.offer() takes them: <start> is given what writes
+        the books ticked once the reader has said Shrink."""
         super().__init__(title=_('Shrink oversized pages'),
                          transient_for=parent, modal=True,
                          destroy_with_parent=True)
@@ -79,6 +82,8 @@ class ShrinkDialog(Dialog):
         self._written = written
         self._open_book = open_book
         self._select = select
+        self._start = start
+        self._finished = finished
         self._stop = threading.Event()
         # Written by the thread, read by the tick; a read between two
         # writes is a moment out of date, nothing worse.
@@ -453,10 +458,10 @@ class ShrinkDialog(Dialog):
         repack = self._repack.get_active()
         choice = self.choice
         self.destroy()
-        webp_dialog.write(self._parent, books, self._open_book,
-                          self._written, lambda: None, self._select, shrink,
-                          trash=trash, lossless=lossless, repack=repack,
-                          refused=choice)
+        self._start(lambda: webp_dialog.write(
+            self._parent, books, self._open_book, self._written,
+            self._finished, self._select, shrink, trash=trash,
+            lossless=lossless, repack=repack, refused=choice))
 
 
 def _refused_by_the_trash(books: Sequence[str]) -> frozenset[str]:

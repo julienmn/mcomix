@@ -35,6 +35,7 @@ from mcomix import reading_directions
 from mcomix import portability
 from mcomix import rename_dialog
 from mcomix import save_progress
+from mcomix import shrink_dialog
 from mcomix import tools
 from mcomix import webp_books
 from mcomix import webp_dialog
@@ -49,6 +50,14 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from mcomix import main
+
+#: What a command that writes the open book again is given, as
+#: webp_dialog.offer() takes them: the book's path, what to call for
+#: each book written, what starts the work, and what to call once it
+#: has ended.
+_Begin = Callable[
+    [str, Callable[[str, webp_books.Converted], None],
+     Callable[[Callable[[], None]], None], Callable[[], None]], object]
 
 
 def follow_book(current_file: str, target: str) -> None:
@@ -1085,45 +1094,94 @@ class FileActions:
         self._window.osd.show(_('Saved as %s') % i18n.to_display_string(
             os.path.basename(target)))
 
+    def _rewritable_book(self) -> str | None:
+        """The path of the open archive, where a command that writes it
+        again can take it: one file rather than a RAR set in volumes,
+        not opened with a password.  webp_books.convert() leaves the
+        others alone, and asks for no password."""
+        handler = self._window.filehandler
+        path = handler.get_path_to_base()
+        if path is None or handler.archive_type is None \
+                or archive_password.remembered(path) is not None:
+            return None
+        if archive_tools.is_later_volume(path) \
+                or len(archive_tools.volume_set(path)) != 1:
+            return None
+        return path
+
     def can_store_pages_as_webp(self) -> bool:
         """Whether "Make pages smaller without loss..." applies to the open book.
 
-        To an archive MComix can write back in its own format, one file
-        rather than a RAR set in volumes, that has a PNG or GIF page and was
-        not opened with a password: webp_books.convert() leaves those
-        alone, and asks for no password.  What else it leaves alone - a
-        book of archives, one none of whose pages is smaller as a WebP -
-        is found only by reading the book, and the summary says so.
+        To an archive MComix can write back in its own format
+        (_rewritable_book()) that has a PNG, GIF or JPEG page.  What else
+        it leaves alone - a book of archives, one none of whose pages is
+        smaller - is found only by reading the book, and the summary
+        says so.
         """
-        handler = self._window.filehandler
-        path = handler.get_path_to_base()
-        archive_type = handler.archive_type
-        if path is None or archive_type is None \
-                or not archive_packer.can_write(archive_type) \
-                or archive_password.remembered(path) is not None:
-            return False
-        if not any(archive_packer.may_shrink(page)
-                   for page in self._window.imagehandler.get_image_files()):
-            return False
-        return not archive_tools.is_later_volume(path) \
-            and len(archive_tools.volume_set(path)) == 1
+        return self._rewritable_book() is not None \
+            and archive_packer.can_write(self._window.filehandler.archive_type) \
+            and any(archive_packer.may_shrink(page)
+                    for page in self._window.imagehandler.get_image_files())
+
+    def can_shrink_pages(self) -> bool:
+        """Whether "Shrink oversized pages..." applies to the open book:
+        to an archive MComix can write back in its own format.  Which
+        pages are over the limit the window finds by reading it."""
+        return self._rewritable_book() is not None \
+            and archive_packer.can_write(self._window.filehandler.archive_type)
+
+    def can_repack_book(self) -> bool:
+        """Whether "Repack as ZIP..." applies to the open book: to an
+        archive of files, in any format MComix reads."""
+        return self._rewritable_book() is not None \
+            and webp_books.can_repack(self._window.filehandler.archive_type)
 
     def store_pages_as_webp(self, *args: object) -> None:
         """Offer to store the open book's PNG pages as WebP, as the
-        library does for the books selected there (mcomix.webp_dialog).
+        library does for the books selected there (mcomix.webp_dialog)."""
+        if self.can_store_pages_as_webp():
+            self._write_book_again(
+                lambda path, written, start, finished: webp_dialog.offer(
+                    self._window, [path], written, start=start,
+                    finished=finished, chain=True))
+
+    def repack_book(self, *args: object) -> None:
+        """Offer to write the open book again as a ZIP, as the library
+        does for the books selected there (mcomix.webp_dialog)."""
+        if self.can_repack_book():
+            self._write_book_again(
+                lambda path, written, start, finished: webp_dialog.offer(
+                    self._window, [path], written, start=start,
+                    finished=finished, repack=True, chain=True))
+
+    def shrink_pages(self, *args: object) -> None:
+        """Offer to shrink the open book's pages that are over a limit,
+        as the library does for the books selected there
+        (mcomix.shrink_dialog)."""
+        if self.can_shrink_pages():
+            self._write_book_again(
+                lambda path, written, start, finished:
+                    shrink_dialog.ShrinkDialog(
+                        self._window, [path], written, start=start,
+                        finished=finished))
+
+    def _write_book_again(self, begin: _Begin) -> None:
+        """Have <begin> ask about writing the open book again and do it,
+        given the book's path and the <written>, <start> and <finished>
+        webp_dialog.offer() takes.
 
         The archive is written again, so the book is closed first, as for
         a move: changes not yet written are offered to be saved, and its
         file is let go of.  It is opened again afterwards at the page
-        being read, under the page's new name; where nothing was written
-        it stays open as it was.
+        being read, under the page's new name, and where it is now: a
+        book repacked from another format is a .cbz.  Where nothing was
+        written it stays open as it was.
         """
-        if not self.can_store_pages_as_webp():
-            return
         path = self._window.filehandler.get_path_to_base()
-        assert path is not None  # can_store_pages_as_webp() answered for it
+        assert path is not None  # the can_...() asked for answered for it
         stored: dict[str, str] = {}
         place: list[tuple[int, str | None]] = []
+        moved: list[str] = []
 
         def release(run: Callable[[], None]) -> None:
             if not self._is_open_book(path):
@@ -1135,23 +1193,27 @@ class FileActions:
             run()
 
         def written(book: str, converted: webp_books.Converted) -> None:
+            if converted.moved_to is not None:
+                follow_book(book, converted.moved_to)
+                moved.append(converted.moved_to)
+                book = converted.moved_to
             follow_pages(book, converted.renamed)
             stored.update(converted.renamed)
             self._window.filehandler.archive_written()
 
         def finished() -> None:
-            if not stored or not place or not self._is_open_book(path):
+            if not (stored or moved) or not place \
+                    or not self._is_open_book(path):
                 self._stayed()
                 return
             page, member = place[0]
             self._window.filehandler.open_file(
-                path, page, keep_fileprovider=True,
+                moved[0] if moved else path, page, keep_fileprovider=True,
                 start_member=stored.get(member or '', member))
 
-        webp_dialog.offer(self._window, [path], written,
-                          start=lambda run: self.before_closing(
-                              lambda: release(run)),
-                          finished=finished)
+        begin(path, written,
+              lambda run: self.before_closing(lambda: release(run)),
+              finished)
 
     def undo(self, *args: object) -> bool:
         """Put the pages back as they were before the last change."""

@@ -38,9 +38,13 @@
 - "File → Rename archive..." (SHIFT+F2), also in the right-click menu, renames the open archive in its folder.
   It goes on at the same page, and what follows a moved book follows a renamed one.
   A name typed without an extension keeps the old one. A name another file holds is refused.
-- "File → Make pages smaller without loss..." writes the open archive again with each PNG or GIF page a lossless WebP and each JPEG page optimised where that is smaller, as the [library](library.md) does for the books selected there.
+- "File → Free up space → Make pages smaller without loss..." writes the open archive again with each PNG or GIF page a lossless WebP and each JPEG page optimised where that is smaller, as the [library](library.md) does for the books selected there.
   It is offered for an archive MComix can write back in its own format that has PNG or GIF pages, or JPEG pages where jpegtran is installed, and not for one opened with a password or split into volumes.
-  Changes to its pages not yet written are offered to be saved first. The book is then opened again at the page being read, and its bookmarks, marks and turns follow the renamed pages.
+- "Shrink oversized pages..." and "Repack as ZIP..." in the same submenu do to the open archive what the [library](library.md)'s commands of those names do.
+  Shrink is offered for an archive MComix can write back; Repack for any archive of files, a RAR or 7z too, which becomes a .cbz.
+  Neither is offered for a book opened with a password or split into volumes.
+- The three commands can be done in one go, through the ticks in their questions, as in the library.
+  Changes to the book's pages not yet written are offered to be saved first. The book is then opened again at the page being read, and its bookmarks, marks and turns follow the renamed pages.
 
 ## Opening books
 
