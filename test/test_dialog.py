@@ -6,12 +6,15 @@ buttons, and anything else is meant to be an ordinary window that lays
 its own buttons out. These pin the shape all of them shared.
 """
 
+from unittest import mock
+
 from gi.repository import Gtk
 
-from . import MComixTest, children, pump, wait_for
+from . import MComixTest, children, descendants, pump, wait_for
 
 from mcomix import dialog
 from mcomix import message_dialog
+from mcomix import preferences
 from mcomix import widgets
 from mcomix.dialog import Response
 from mcomix.preferences import prefs
@@ -287,20 +290,51 @@ class MessageDialogTest(MComixTest):
         self.assertIsNotNone(built.get_widget_for_response(Response.YES))
         self.assertIsNotNone(built.get_widget_for_response(Response.NO))
 
+    def test_yes_comes_after_no(self):
+        """The answer that goes ahead stands last, nearest the corner,
+        as in GTK's own message dialogs."""
+        built = self._build(buttons=Gtk.ButtonsType.YES_NO)
+        no, yes = (built.get_widget_for_response(response)
+                   for response in (Response.NO, Response.YES))
+        row = list(children(no.get_parent()))
+        self.assertLess(row.index(no), row.index(yes))
+
+    def _label(self, built, text):
+        """The label of <built> that holds <text>."""
+        return next(widget for widget in descendants(built)
+                    if isinstance(widget, Gtk.Label)
+                    and widget.get_text() == text)
+
+    def test_the_explanation_is_shown_under_the_question(self):
+        built = self._build()
+        built.set_text('Delete the book?', 'It goes to the trash.')
+        self.assertTrue(self._label(built, 'Delete the book?').get_visible())
+        self.assertTrue(
+            self._label(built, 'It goes to the trash.').get_visible())
+
     def test_a_long_text_wraps_rather_than_widening_the_window(self):
         """A wrapping label asks for the width of its text on one line:
         the question of "Repack as ZIP..." asked for 2115 pixels, and
         the window took the whole width of the screen.  Twice the text
-        now takes twice the lines, not twice the width."""
+        now takes twice the lines, not twice the width, on either line."""
         sentence = 'Each book is written again with every page in it. '
-        widths = []
-        for times in (6, 12):
-            built = self._build()
-            built.set_text('Repack 2 books as ZIP?', sentence * times)
-            widths.append(built.measure(Gtk.Orientation.HORIZONTAL, -1)[1])
-        # Within what a line's last word moves it by.
-        self.assertLess(widths[1], widths[0] * 1.2)
-        self.assertLess(widths[1], 640)
+        for long_line in ('primary', 'secondary'):
+            with self.subTest(long_line=long_line):
+                widths = []
+                for times in (6, 12):
+                    built = self._build()
+                    text = sentence * times
+                    if long_line == 'primary':
+                        built.set_text(text)
+                    else:
+                        built.set_text('Repack 2 books as ZIP?', text)
+                    widths.append(
+                        built.measure(Gtk.Orientation.HORIZONTAL, -1)[1])
+                # Within what a line's last word moves it by.
+                self.assertLess(widths[1], widths[0] * 1.2)
+                if long_line == 'secondary':
+                    # The question is set larger, and is wider for it.
+                    self.assertLess(widths[1], 640)
 
     # -- Answers the reader asked not to be asked for again ---------------
 
@@ -319,6 +353,10 @@ class MessageDialogTest(MComixTest):
         built = self._build(buttons=Gtk.ButtonsType.OK_CANCEL)
         built.set_should_remember_choice(self._PROMPT)
         return built
+
+    def test_the_tick_is_offered_only_where_an_answer_can_be_kept(self):
+        self.assertFalse(self._build().remember_checkbox.get_visible())
+        self.assertTrue(self._remembering().remember_checkbox.get_visible())
 
     def test_an_answer_that_was_remembered_is_given_without_asking(self):
         prefs['stored dialog choices'][self._PROMPT] = int(Response.OK)
@@ -351,6 +389,9 @@ class MessageDialogTest(MComixTest):
         self.assertEqual({}, prefs['stored dialog choices'])
 
     def test_the_answer_it_was_told_to_remember_is_kept(self):
+        """And written out: the answer goes inside the dictionary the
+        preference holds, which the preferences cannot see by themselves."""
+        changed = self.enterContext(mock.patch.object(preferences, 'changed'))
         built = self._remembering()
         built.run_async(lambda response: None)
         built.remember_checkbox.set_active(True)
@@ -358,6 +399,7 @@ class MessageDialogTest(MComixTest):
         pump()
         self.assertEqual({self._PROMPT: int(Response.OK)},
                          prefs['stored dialog choices'])
+        changed.assert_called_once_with()
 
     def test_nothing_is_remembered_without_the_tick(self):
         built = self._remembering()
