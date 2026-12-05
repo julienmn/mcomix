@@ -151,24 +151,43 @@ def to_keep(books: Sequence[int],
     return max(books, key=rank)
 
 
+def _file_of(path: str) -> tuple[int, int] | str:
+    """What tells the file at <path> from every other: its device and
+    its number there, the same for each name of a hard link and for
+    whatever a symbolic link leads to; or its resolved path where it
+    cannot be read, or its file system numbers no file (0, as FAT on
+    Windows)."""
+    try:
+        found = os.stat(path)
+    except OSError:
+        found = None
+    if found is None or not found.st_ino:
+        return os.path.normcase(os.path.realpath(path))
+    return (found.st_dev, found.st_ino)
+
+
 def other_ways_in(books: Mapping[int, str]) -> set[int]:
-    """The books of <books> (id to path) whose paths lead through a
-    symbolic link to the file of another of them.
+    """The books of <books> (id to path) whose paths lead to the file of
+    another of them: through a symbolic link, or as another name of a
+    hard link.
 
     A link takes no room and was made on purpose, so it is no copy to
-    offer for the trash.  Of the paths to one file, the one through no
-    link is not among these, or the first by id where every one goes
-    through a link, as where the library lies in a linked folder."""
-    ways: dict[str, list[int]] = {}
+    offer for the trash: moving one name of a hard link there frees
+    nothing.  Of the paths to one file, the first by id that goes
+    through no symbolic link is not among these, or the first by id
+    where every one goes through one, as where the library lies in a
+    linked folder."""
+    ways: dict[tuple[int, int] | str, list[int]] = {}
     for book in sorted(books):
-        real = os.path.normcase(os.path.realpath(books[book]))
-        ways.setdefault(real, []).append(book)
+        ways.setdefault(_file_of(books[book]), []).append(book)
     others: set[int] = set()
-    for real, found in ways.items():
+    for found in ways.values():
         if len(found) > 1:
-            kept = next((book for book in found
-                         if os.path.normcase(books[book]) == real),
-                        found[0])
+            kept = next(
+                (book for book in found
+                 if os.path.normcase(books[book])
+                 == os.path.normcase(os.path.realpath(books[book]))),
+                found[0])
             others.update(book for book in found if book != kept)
     return others
 

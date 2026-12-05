@@ -4,6 +4,7 @@ import hashlib
 import io
 import os
 import random
+import shutil
 import threading
 import time
 import unittest
@@ -245,6 +246,23 @@ class ToKeepTest(MComixTest):
                      fingerprint.Sample(b'', b'', 1, 1),)),
                  2: fingerprint.Fingerprint(500, 0, 12, ())}
         self.assertEqual(1, duplicates.to_keep((1, 2), books))
+
+
+class HardLinkWaysInTest(MComixTest):
+
+    def test_another_name_of_a_file_is_no_copy(self):
+        """Each name of a hard link is the file as much as the other,
+        and was looked at as a copy of it: moving one to the trash frees
+        nothing.  The first by id stays; a copy is not left out."""
+        first = os.path.join(self.tmp_dir, 'a.cbz')
+        with open(first, 'wb') as book:
+            book.write(b'pages')
+        named = os.path.join(self.tmp_dir, 'another name.cbz')
+        os.link(first, named)
+        copy = os.path.join(self.tmp_dir, 'copy.cbz')
+        shutil.copyfile(first, copy)
+        self.assertEqual({3}, duplicates.other_ways_in(
+            {2: first, 3: named, 4: copy}))
 
 
 @unittest.skipIf(os.name == 'nt', 'a symbolic link needs a privilege')
