@@ -6,6 +6,7 @@ from gi.repository import GLib
 
 from . import MComixTest, NORMAL_ZIP, pump, wait_for
 
+from mcomix import message_dialog
 from mcomix.preferences import prefs
 
 
@@ -86,6 +87,23 @@ class SlideshowTest(MComixTest):
     def test_a_tick_turns_the_page_and_keeps_going(self):
         prefs['number of pixels to scroll per slideshow event'] = 0
         page = self.window.imagehandler.get_current_page()
+        self.assertTrue(self.slideshow._next())
+        self.assertEqual(page + 1, self.window.imagehandler.get_current_page())
+
+    def test_a_tick_waits_while_a_question_is_up(self):
+        """With "Delete a.zip?" up, the show went on into the next book
+        behind it, and the question named a book no longer shown."""
+        prefs['number of pixels to scroll per slideshow event'] = 0
+        page = self.window.imagehandler.get_current_page()
+        question = message_dialog.MessageDialog(self.window, modal=True)
+        question.set_text('Delete?')
+        question.present()
+        self.addCleanup(question.destroy)
+        pump()
+        self.assertTrue(self.slideshow._next())
+        self.assertEqual(page, self.window.imagehandler.get_current_page())
+        question.destroy()
+        pump()
         self.assertTrue(self.slideshow._next())
         self.assertEqual(page + 1, self.window.imagehandler.get_current_page())
 

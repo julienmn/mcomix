@@ -40,6 +40,12 @@ class Slideshow:
             self._window.update_title()
 
     def _next(self) -> bool:
+        if self._asking():
+            # The reader is being asked something about the book on
+            # screen, such as whether to delete it: turning on would
+            # leave the question about a book no longer shown, or walk
+            # on into the next book and ask a second one.
+            return True
         if prefs['number of pixels to scroll per slideshow event'] != 0:
 
             self._window.scroll_with_flipping(0, prefs['number of pixels to scroll per slideshow event'])
@@ -47,6 +53,13 @@ class Slideshow:
             self._window.flip_page(+1)
 
         return True
+
+    def _asking(self) -> bool:
+        """Whether a modal window is up over the main window."""
+        return any(isinstance(window, Gtk.Window) and window.get_modal()
+                   and window.get_visible()
+                   and window.get_transient_for() is self._window
+                   for window in Gtk.Window.list_toplevels())
 
     def toggle(self, action: "ui.Action") -> None:
         """Toggle a slideshow on or off."""
