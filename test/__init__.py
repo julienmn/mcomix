@@ -894,10 +894,22 @@ def fresh_bookmarks_store():
     one through terminate_program(): a real window built later was not
     taken, the store having one, and its bookmarks went on opening in a
     window that had been destroyed.
+
+    Its listeners go too.  "store.add_bookmark += listener" keeps the
+    list it adds to in the store's own attributes, which __init__()
+    does not touch, so a covers area an earlier test left alive went on
+    hearing every bookmark added after it: drawing "Bookmarks" anew
+    from the idle queue, it opened the library of a test that had none
+    ("left the library database open").
     """
     backend = sys.modules.get('mcomix.bookmark_backend')
     if backend is not None:
-        backend.BookmarksStore.__init__()
+        store = backend.BookmarksStore
+        store.__init__()
+        from mcomix import callback
+        for name, value in list(vars(store).items()):
+            if isinstance(value, callback.CallbackList):
+                delattr(store, name)
 
 
 class MComixTest(unittest.TestCase):
