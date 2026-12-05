@@ -79,18 +79,25 @@ _TURNS = (None, Image.Transpose.FLIP_LEFT_RIGHT,
           Image.Transpose.TRANSPOSE, Image.Transpose.TRANSVERSE)
 
 
-def _cell_order(turn: Image.Transpose | None) -> Callable[
-        [bytes], tuple[int, ...]]:
-    """What picks out of the cells of the coarse hash's grid those of
-    the grid turned <turn>, in order."""
+def _key_pickers(turn: Image.Transpose | None) -> tuple[
+        Callable[[bytes], tuple[int, ...]], ...]:
+    """What picks out of a page's coarse hash, for each choice of
+    _PARTS_SHARED of the parts of the grid turned <turn>, the bits of
+    those parts, in order: the keys of _Page.keys(), each in one step
+    rather than the grid turned and its parts joined for every page."""
     cells = bytes(range(_HASH_SIDE ** 2))
     if turn is not None:
         cells = Image.frombytes('L', (_HASH_SIDE, _HASH_SIDE), cells) \
             .transpose(turn).tobytes()
-    return operator.itemgetter(*cells)
+    parts = [cells[start:start + _PART_BITS]
+             for start in range(0, len(cells) - _PART_BITS + 1, _PART_BITS)]
+    return tuple(
+        operator.itemgetter(*b''.join(parts[at] for at in chosen))
+        for chosen in itertools.combinations(range(len(parts)),
+                                             _PARTS_SHARED))
 
 
-_CELL_ORDERS = tuple(_cell_order(turn) for turn in _TURNS)
+_KEY_PICKERS = tuple(_key_pickers(turn) for turn in _TURNS)
 
 
 class Likeness(enum.IntEnum):
@@ -257,13 +264,8 @@ class _Page:
         """What the page turned the <turn>th way of _TURNS is filed
         under: each choice of _PARTS_SHARED parts of its coarse hash,
         by the choice and their bits, a byte each."""
-        bits = bytes(_CELL_ORDERS[turn](self.bits))
-        parts = [bits[start:start + _PART_BITS]
-                 for start in range(0, len(bits) - _PART_BITS + 1,
-                                    _PART_BITS)]
-        return [(choice, b''.join(parts[at] for at in chosen))
-                for choice, chosen in enumerate(itertools.combinations(
-                    range(len(parts)), _PARTS_SHARED))]
+        return [(choice, bytes(pick(self.bits)))
+                for choice, pick in enumerate(_KEY_PICKERS[turn])]
 
     def turned(self, turn: int) -> bytes:
         """The picture turned the <turn>th way of _TURNS."""
