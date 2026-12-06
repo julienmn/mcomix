@@ -312,7 +312,10 @@ def convert(path: str, stop: threading.Event,
             trash = refused is not Refused.DELETE
             if trash and not make_trash:
                 raise Skipped(no_trash())
-    except Skipped:
+        if repack and shrink is None and not lossless and becomes == path \
+                and _repacked_already(path, archive):
+            raise Skipped(_('a ZIP already, no smaller packed again'))
+    except BaseException:
         archive.close()
         raise
     before = os.stat(path).st_size
@@ -466,6 +469,39 @@ def _zip_target(path: str, archive_type: int) -> str:
         raise Skipped(_('%s is there already')
                       % i18n.to_display_string(os.path.basename(becomes)))
     return becomes
+
+
+def _repacked_already(path: str, archive: archive_base.BaseArchive) -> bool:
+    """Whether the ZIP at <path>, read by <archive>, is one a repack
+    would leave as it is, told without unpacking or writing it: packed
+    as a repack packs it, and no larger than writing it again would make
+    it (archive_packer.zip_written_alike(), _repacked_in_place()).  A
+    book repacked once is not unpacked, written and read back again
+    only to be left.
+
+    False for a ZIP whose files are not all pages and others written
+    again under their names: one holding archives or no page, or one
+    whose names MComix reads otherwise than zipfile does; those go the
+    whole way, and are left or written for what it finds.
+    """
+    with archive_password.never_asked():
+        try:
+            names = {name for name in archive.list_contents()
+                     if not name.endswith('/')}
+        except Exception:
+            return False
+    if not any(image_tools.is_image_file(name) for name in names) \
+            or any(archive_tools.is_archive_file(name) for name in names):
+        return False
+    try:
+        with zipfile.ZipFile(path) as book:
+            if names != {member.filename for member in book.infolist()
+                         if not member.is_dir()}:
+                return False
+            return archive_packer.zip_written_alike(book,
+                                                    os.stat(path).st_size)
+    except (zipfile.BadZipFile, NotImplementedError):
+        return False
 
 
 def _repacked_in_place(path: str, written_to: str, becomes: str,

@@ -870,6 +870,58 @@ class RepackTest(_BookTest):
         path = self.zip_book({'01.png': line_art_png()})
         self.assertSkipped(path, 'a ZIP already, no smaller packed again')
 
+    def test_a_zip_repacked_once_is_left_without_unpacking_it(self):
+        path = self.zip_book({'01.png': line_art_png(),
+                              'notes.txt': self.TEXT})
+        converted = self.convert(path)
+        self.assertLess(converted.after, converted.before)
+        with unittest.mock.patch.object(
+                webp_books, '_unpack',
+                side_effect=AssertionError('unpacked')):
+            self.assertSkipped(path, 'a ZIP already, no smaller packed again')
+
+    def test_what_a_zip_written_again_takes_is_told_to_the_byte(self):
+        """zip_written_alike() tells the length of the ZIP written
+        again without writing it: exactly that of one MComix wrote."""
+        path = self.zip_book({'01.png': line_art_png(),
+                              'Ä/notes.txt': self.TEXT})
+        self.convert(path)
+        length = os.path.getsize(path)
+        with zipfile.ZipFile(path) as book:
+            self.assertTrue(archive_packer.zip_written_alike(book, length))
+            self.assertFalse(archive_packer.zip_written_alike(book,
+                                                              length + 1))
+
+    def test_a_zip_packed_alike_that_comes_out_smaller_is_written(self):
+        """Each file is packed as a repack packs it, but what else the
+        ZIP holds, or a text deflated less, makes it larger than written
+        again: those go the whole way and are replaced."""
+        def folder(book):
+            book.mkdir('pages')
+
+        def extra(book):
+            info = zipfile.ZipInfo('02.png')
+            info.extra = b'\x75\x78\x0b\x00\x01\x04\xe8\x03\x00\x00' \
+                b'\x04\xe8\x03\x00\x00'
+            book.writestr(info, line_art_png())
+
+        def weakly_deflated(book):
+            book.writestr('more.txt', self.TEXT, zipfile.ZIP_DEFLATED, 1)
+        for name, add in (('folder', folder), ('extra', extra),
+                          ('weakly deflated', weakly_deflated)):
+            with self.subTest(name):
+                path = os.path.join(self.directory, 'book.cbz')
+                with zipfile.ZipFile(path, 'w') as book:
+                    book.writestr('01.png', line_art_png())
+                    book.writestr('notes.txt', self.TEXT,
+                                  zipfile.ZIP_DEFLATED)
+                    add(book)
+                before = os.path.getsize(path)
+                converted = self.convert(path)
+                self.assertEqual(before, converted.before)
+                self.assertLess(converted.after, converted.before)
+                os.remove(path)
+
     def test_a_book_whose_zip_name_is_taken_is_left(self):
         path = self.tar_book({'01.png': line_art_png()})
         taken = self.zip_book({'01.png': b'another book'})

@@ -795,6 +795,19 @@ _DEFLATE_SAMPLE = 1 << 17
 #: be deflated.
 _DEFLATE_GAIN = 0.01
 
+#: How much of a file zip_written_alike() reads at once, in bytes.
+_READ_CHUNK = 1 << 20
+
+#: What zipfile writes for each file besides its name, twice, and its
+#: bytes: the local header (30 bytes) and the central directory's entry
+#: (46); and once at the end of the ZIP (22).  Without extra fields, as
+#: it writes a file of less than ZIP64_LIMIT.
+_MEMBER_HEADERS = 30 + 46
+_END_OF_ZIP = 22
+
+#: The flag that says a name in a ZIP is UTF-8 (APPNOTE 4.4.4, bit 11).
+_UTF8_NAME = 0x800
+
 
 def _deflate_pays(path: str) -> bool:
     """Whether deflating the file at <path> makes it smaller by enough
@@ -811,8 +824,66 @@ def _deflate_pays(path: str) -> bool:
             sample = file.read(_DEFLATE_SAMPLE)
     except OSError:
         return True
+    return deflate_pays(sample)
+
+
+def deflate_pays(sample: bytes) -> bool:
+    """Whether a file that starts with <sample>, the first
+    _DEFLATE_SAMPLE bytes of it or all of a shorter one, is deflated in
+    a ZIP MComix writes (_deflate_pays())."""
     return bool(sample) and \
         len(zlib.compress(sample, 1)) <= len(sample) * (1 - _DEFLATE_GAIN)
+
+
+def zip_written_alike(book: zipfile.ZipFile, length: int) -> bool:
+    """Whether writing every file of the ZIP <book>, which is <length>
+    bytes long, again as _ZipWriter writes it would come out packed
+    alike and no smaller: each file stored or deflated as it is now,
+    and the ZIP as long as it is or longer.
+
+    Told without writing anything, by reading each file once: its start
+    says how it would be packed (deflate_pays()), and a file deflated
+    is deflated again to tell its length.  Reading it to its end checks
+    it against its checksum too.  False where that cannot be told: a
+    folder or extra fields in it, a file or ZIP so large it would be
+    written as ZIP64, or one that cannot be read whole; raises nothing
+    for what zipfile cannot read but OSError.
+    """
+    written = _END_OF_ZIP
+    try:
+        members = book.infolist()
+        if len(members) >= zipfile.ZIP_FILECOUNT_LIMIT or book.comment:
+            return False
+        for member in members:
+            if member.is_dir() or member.extra or member.comment \
+                    or member.file_size * 1.05 > zipfile.ZIP64_LIMIT:
+                return False
+            with book.open(member) as file:
+                start = file.read(_DEFLATE_SAMPLE)
+                deflate = deflate_pays(start)
+                if member.compress_type != (zipfile.ZIP_DEFLATED if deflate
+                                            else zipfile.ZIP_STORED):
+                    return False
+                if deflate:
+                    # As zipfile deflates, at zlib's default level.
+                    compressor = zlib.compressobj(
+                        zlib.Z_DEFAULT_COMPRESSION, zlib.DEFLATED, -15)
+                    size = len(compressor.compress(start))
+                    while chunk := file.read(_READ_CHUNK):
+                        size += len(compressor.compress(chunk))
+                    size += len(compressor.flush())
+                else:
+                    size = member.file_size
+                    while file.read(_READ_CHUNK):
+                        pass
+            name = member.filename.encode(
+                'utf-8' if member.flag_bits & _UTF8_NAME else 'ascii')
+            written += _MEMBER_HEADERS + 2 * len(name) + size
+    except (zipfile.BadZipFile, zipfile.LargeZipFile, EOFError,
+            RuntimeError, NotImplementedError, UnicodeError, ValueError,
+            zlib.error):
+        return False
+    return written >= length
 
 
 class _ZipWriter(_Writer):
