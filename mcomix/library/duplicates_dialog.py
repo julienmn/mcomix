@@ -233,6 +233,8 @@ class DuplicatesDialog(Dialog):
                 if tick.get_active()]
 
     def _response(self, dialog: Dialog, response: int) -> None:
+        if response in (_SELECT, _REMOVE, _TRASH, _DELETE, _COLLECT):
+            self._drop_changed()
         if response == _SELECT:
             self._select([self._books[book] for book in self.ticked()])
             self.destroy()
@@ -247,6 +249,17 @@ class DuplicatesDialog(Dialog):
             self.set_response_sensitive(Response.CANCEL, False)
         else:
             self.destroy()
+
+    def _drop_changed(self) -> None:
+        """Take out of what can be ticked the books listed whose place
+        in the library changed while the window was open, as it does not
+        keep the library from changing: a book removed there, or moved.
+        A book's id is handed out again to the next book added, which
+        would otherwise be removed in its place."""
+        changed = [book for book in self._ticks
+                   if self._backend.get_book_path(book) != self._books[book]]
+        if changed:
+            self._gone(changed)
 
     def _collect(self) -> None:
         """Put every book still listed, ticked or not, into the

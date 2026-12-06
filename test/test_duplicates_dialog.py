@@ -112,6 +112,23 @@ class FindDuplicatesTest(_LibraryWindowTest):
             self.assertTrue(os.path.isfile(path), msg=path)
         self.assertEqual([], found.ticked())
 
+    def test_a_book_whose_id_went_to_another_is_left_alone(self):
+        """A copy listed is removed from the library meanwhile, and the
+        next book added takes its id: removing what is ticked leaves
+        that book in the library."""
+        found = self._found(self.first, self.same)
+        same = self._id(self.same)
+        self.library.backend.remove_book(same)
+        self.assertTrue(self.library.backend.add_book(self.other))
+        self.assertEqual(same, self._id(self.other))
+        found.response(duplicates_dialog._REMOVE)
+        pump()
+        for prompt in visible_prompts():
+            prompt.response(Response.OK)
+        pump()
+        self.assertIsNotNone(self.library.backend.get_book_by_path(
+            self.other))
+
     @unittest.skipIf(os.name == 'nt', 'a symbolic link needs a privilege')
     def test_a_link_to_a_book_is_no_copy(self):
         """A symbolic link to a book is not listed, even where it was
