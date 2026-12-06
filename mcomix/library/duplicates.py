@@ -9,17 +9,20 @@ the surest:
   files for the pages sampled - a CBR made a CBZ, a book unpacked and
   packed again;
 - similar: at least two of the pages sampled of one book are close to
-  two of the other's (difference() no more than NEAR), each pair in the
-  same order, all turned or mirrored the same way - a book scanned
-  again, compressed again, resized, in grey, with a frame, a page put in
-  front or added at the end, or mirrored for the other reading
-  direction.  A book of a single sampled page needs that page alone,
+  two of the other's (difference() no more than NEAR, or close once
+  their sides are moved), each pair in the same order, all turned or
+  mirrored the same way - a book scanned again, cut a little closer,
+  with a scanner's tag, compressed again, resized, in grey, with a
+  frame, a page put in front or added at the end, or mirrored for the
+  other reading direction.  A book of a single sampled page needs that page alone,
   and joins no group where it is alike books of two.
 
-Two books are compared only where pages of one share three of the five
-parts of a coarse hash with pages of the other, so the search does not
-compare every page with every other: a library of 20,000 books has
-200 million pairs.  A page that a great many books share - a group's
+Two books are compared only where a page of one shares three of the
+five parts of a coarse hash with a page of the other and is the same
+page, so the search does not compare every page with every other: a
+library of 20,000 books has 200 million pairs.  Those two books then
+compare each page with each, as a page cut a little elsewhere may share
+too little of its hash.  A page that a great many books share - a group's
 credits, a publisher's blank - tells nothing about whether they are
 copies, and is passed over; so is a page with nothing on it, which
 every other page with nothing on it matches.
@@ -29,6 +32,7 @@ import collections
 import dataclasses
 import enum
 import itertools
+import math
 import operator
 import os
 import threading
@@ -44,6 +48,25 @@ from mcomix.library.fingerprint import difference
 #: still be the same page.  Copies of one page made the ways the module
 #: says lie under 5 apart, other pages over 60.
 NEAR = 12.0
+
+#: Two pages that differ by more than NEAR but no more than this are
+#: compared again with their sides moved, _MOVE of the side at a time
+#: up to _MOVES of them, and their levels evened out: a book scanned
+#: again is cut a little elsewhere, and a scanner's tag in a corner
+#: stretches the levels of the whole page.  Measured on drawn pages, on
+#: white and edge to edge, and their copies cut 2% to 8% on each side,
+#: 4% to 8% on one, with a tag up to the width of the page and 8% of its
+#: height: the copies lay 3 to 34 apart as they are and under 14 moved;
+#: 79,800 pairs of pages that are not copies lay over 36 apart as they
+#: are, and over 23 moved.
+_WORTH_MOVING = 40.0
+_NEAR_MOVED = 15.0
+_MOVE = 0.025
+_MOVES = 4
+
+#: The spread of grey levels, as their standard deviation, that pages
+#: are evened out to before they are compared moved.
+_EVEN_SPREAD = 50.0
 
 #: A page close to pages of more books than this is one they share
 #: without being copies, and is no reason to take them for copies.
@@ -279,6 +302,9 @@ class _Page:
     picture: bytes
     bits: bytes
     plain: bool = False
+    #: The picture turned each way it was asked for, by the turn.
+    _turned: dict[int, bytes] = dataclasses.field(
+        default_factory=dict, compare=False, repr=False)
 
     def keys(self, turn: int) -> list[tuple[int, bytes]]:
         """What the page turned the <turn>th way of _TURNS is filed
@@ -292,8 +318,11 @@ class _Page:
         how = _TURNS[turn]
         if how is None:
             return self.picture
-        return Image.frombytes('L', (PICTURE_SIDE, PICTURE_SIDE),
-                               self.picture).transpose(how).tobytes()
+        if turn not in self._turned:
+            self._turned[turn] = Image.frombytes(
+                'L', (PICTURE_SIDE, PICTURE_SIDE),
+                self.picture).transpose(how).tobytes()
+        return self._turned[turn]
 
 
 def _page(sample: Sample) -> _Page:
@@ -400,6 +429,15 @@ def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
             return
         if joined.same(book, other):
             continue
+        # The pages the coarse hash brought together tell which books
+        # to compare; once two of them are the same page, each page
+        # with each, as a page cut a little elsewhere may share too
+        # little of its hash.
+        if not any(_same_page(pages_of[book][index], pages_of[other][at],
+                              turn) for index, at in pairs):
+            continue
+        pairs |= set(itertools.product(range(len(pages_of[book])),
+                                       range(len(pages_of[other]))))
         if _alike(pages_of[book], pages_of[other], turn, pairs,
                   lambda index, at: telling(book, index)
                   and telling(other, at),
@@ -484,4 +522,68 @@ def _same_page(page: _Page, other: _Page, turn: int) -> bool:
         return True
     if not page.picture or not other.picture:
         return False
-    return difference(page.turned(turn), other.picture) <= NEAR
+    picture = page.turned(turn)
+    apart = difference(picture, other.picture)
+    return apart <= NEAR or (apart <= _WORTH_MOVING and _moved_difference(
+        picture, other.picture) <= _NEAR_MOVED)
+
+
+def _moved_difference(one: bytes, other: bytes) -> float:
+    """How far apart the pictures <one> and <other> lie at least, with
+    their levels evened out (_evened()), where the sides of either are
+    cut by up to _MOVES times _MOVE of the picture: from no cut, the
+    cut of one side one step further either way that brings them
+    closest, until no step does."""
+    pictures = [Image.frombytes('L', (PICTURE_SIDE, PICTURE_SIDE), picture)
+                for picture in (one, other)]
+    tried: dict[tuple[int, ...], float] = {}
+    evened: dict[tuple[int, tuple[int, ...]], list[float]] = {}
+
+    def cut(which: int, cuts: tuple[int, ...]) -> list[float]:
+        if (which, cuts) not in evened:
+            evened[which, cuts] = _evened(_cut(pictures[which], cuts))
+        return evened[which, cuts]
+
+    def apart(cuts: tuple[int, ...]) -> float:
+        # A cut of more than none takes from the other picture's side,
+        # of less from this one's.
+        if cuts not in tried:
+            mine = cut(0, tuple(max(0, -side) for side in cuts))
+            its = cut(1, tuple(max(0, side) for side in cuts))
+            tried[cuts] = sum(map(abs, map(operator.sub, mine, its))) \
+                / len(mine)
+        return tried[cuts]
+
+    cuts: tuple[int, ...] = (0, 0, 0, 0)
+    best = apart(cuts)
+    while True:
+        steps = [cuts[:side] + (cuts[side] + step,) + cuts[side + 1:]
+                 for side in range(4) for step in (1, -1)
+                 if abs(cuts[side] + step) <= _MOVES]
+        found, step = min((apart(step), step) for step in steps)
+        if found >= best:
+            return best
+        best, cuts = found, step
+
+
+def _cut(picture: Image.Image, cuts: tuple[int, ...]) -> bytes:
+    """The grey levels of <picture> with its left, top, right and
+    bottom side cut by so many _MOVE of it, stretched back to its
+    size."""
+    if not any(cuts):
+        return picture.tobytes()
+    left, top, right, bottom = (cut * _MOVE * PICTURE_SIDE for cut in cuts)
+    return picture.transform(
+        picture.size, Image.Transform.EXTENT,
+        (left, top, PICTURE_SIDE - right, PICTURE_SIDE - bottom),
+        Image.Resampling.BILINEAR).tobytes()
+
+
+def _evened(levels: bytes) -> list[float]:
+    """<levels> moved to a mean of 0 and stretched to a spread of
+    _EVEN_SPREAD."""
+    count = len(levels)
+    mean = sum(levels) / count
+    square = sum(map(operator.mul, levels, levels)) / count - mean * mean
+    scale = _EVEN_SPREAD / (math.sqrt(max(square, 0.0)) or 1.0)
+    return [(level - mean) * scale for level in levels]

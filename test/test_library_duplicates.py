@@ -9,7 +9,7 @@ import threading
 import time
 import unittest
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageOps
 
 from . import MComixTest, drawn_page, encoded
 from mcomix.library import duplicates
@@ -87,7 +87,26 @@ class FindTest(MComixTest):
             framed.paste(page, (width // 10, height // 10))
             return framed
 
+        def cut(left, top, right, bottom):
+            return lambda page: page.crop((
+                width * left // 100, height * top // 100,
+                width - width * right // 100,
+                height - height * bottom // 100))
+
+        def tagged(page):
+            page = page.copy()
+            ImageDraw.Draw(page).rectangle(
+                (0, height * 92 // 100, width * 4 // 10, height),
+                fill='black')
+            return page
+
         copies = {
+            'cut 5% closer each side': _pngs((1, 2, 3, 4), cut(5, 5, 5, 5)),
+            'cut 3%, 1%, 5% and 2% closer': _pngs((1, 2, 3, 4),
+                                                  cut(3, 1, 5, 2)),
+            'with 8% of its top cut off': _pngs((1, 2, 3, 4),
+                                                cut(0, 8, 0, 0)),
+            'with a scanner\'s tag': _pngs((1, 2, 3, 4), tagged),
             'half the size': _pngs(
                 (1, 2, 3, 4), lambda page: page.resize((width // 2,
                                                         height // 2))),
