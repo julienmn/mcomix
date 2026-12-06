@@ -45,8 +45,10 @@ class FindDuplicatesTest(_LibraryWindowTest):
 
     def _found(self, *paths):
         """Hold <paths> in the library, give the command and answer with
-        its window once it has shown what it found."""
-        self._held(self.library, *paths)
+        its window once it has shown what it found; with no <paths>,
+        over the books held already."""
+        if paths:
+            self._held(self.library, *paths)
         self.library.book_area.find_duplicates()
         found, = [window for window in Gtk.Window.list_toplevels()
                   if isinstance(window, duplicates_dialog.DuplicatesDialog)]
@@ -236,6 +238,16 @@ class FindDuplicatesTest(_LibraryWindowTest):
         self.assertTrue(wait_for(lambda: found.finished, seconds=20))
         read.assert_not_called()
         self.assertEqual(3, len(found._ticks))
+
+    def test_a_book_that_cannot_be_read_is_no_stop(self):
+        """A library book whose file is gone is left out of a search
+        that was not stopped, and the window does not say it was."""
+        gone = self._book('gone.cbz', (5, 6, 7))
+        self._held(self.library, self.first, self.same, gone)
+        os.remove(gone)
+        found = self._found()
+        self.assertEqual(1, len(found._members))
+        self.assertNotIn('Stopped', found._status.get_text())
 
     def test_stop_compares_what_was_read(self):
         """One book at a time, and the second held until Stop."""

@@ -357,7 +357,9 @@ class DuplicatesDialog(Dialog):
         self._thread.join()
         self.finished = True
         self._bar.set_visible(False)
-        stopped = len(found) < self._searched
+        # Not every book left out was stopped short: one whose file is
+        # gone, or damaged past reading, is left out of a whole search.
+        stopped = self._stop.is_set() and len(found) < self._searched
         if not groups:
             text = _('No copies found.')
         else:
