@@ -389,7 +389,7 @@ _DEFAULTS: Preferences = {
 prefs = cast(Preferences, _Preferences(copy.deepcopy(_DEFAULTS)))
 
 
-def by_name(name: str) -> Any:  # type: ignore[explicit-any]  # whatever that preference holds
+def by_name(name: str) -> Any:  # type: ignore[explicit-any]
     """The preference called <name>, looked up at run time.
 
     The preferences dialog and the menu's toggles work over names they

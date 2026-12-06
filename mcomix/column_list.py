@@ -81,7 +81,7 @@ class Row(GObject.Object):
         for name, value in values.items():
             setattr(self, name, value)
 
-    def __getattr__(self, name: str) -> Any:  # type: ignore[explicit-any]  # a row carries whatever it was built with
+    def __getattr__(self, name: str) -> Any:  # type: ignore[explicit-any]
         # A row carries whatever it was built with, so there is no set
         # of attributes to declare; this says so, to a reader and to
         # mypy alike, and answers as any object does for one that is

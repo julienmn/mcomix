@@ -147,7 +147,7 @@ class _BookmarksDialog(Dialog):
         the moment the Type heading was clicked on a mixed list.  A None
         sorts before every number here.
         """
-        def key(row: column_list.Row) -> "tuple[tuple[bool, Any], ...]":  # type: ignore[explicit-any]  # a bookmark field read by a run-time name
+        def key(row: column_list.Row) -> "tuple[tuple[bool, Any], ...]":  # type: ignore[explicit-any]
             # Any, because a field read by a name worked out at run time
             # is whatever that field of a bookmark holds.
             values = []
