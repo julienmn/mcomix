@@ -42,7 +42,7 @@ from collections.abc import Callable, Iterable, Mapping, Sequence
 from PIL import Image
 
 from mcomix.library.fingerprint import PICTURE_SIDE, Fingerprint, Sample
-from mcomix.library.fingerprint import difference
+from mcomix.library.fingerprint import difference, is_plain
 
 #: The most two pages may differ (fingerprint.difference(), of 255) and
 #: still be the same page.  Copies of one page made the ways the module
@@ -71,10 +71,6 @@ _EVEN_SPREAD = 50.0
 #: A page close to pages of more books than this is one they share
 #: without being copies, and is no reason to take them for copies.
 _COMMON = 32
-
-#: How far the grey levels of a page's picture must spread, as their
-#: standard deviation, for it to count as a page with something on it.
-_LEAST_SPREAD = 8.0
 
 #: The side of the grid of a page's coarse hash, a bit for each cell:
 #: whether the cell is lighter than the page's median.
@@ -329,12 +325,7 @@ def _page(sample: Sample) -> _Page:
     picture = sample.picture
     if len(picture) != PICTURE_SIDE ** 2:
         return _Page(sample.file_hash, b'', b'')
-    # The spread of its grey levels, squared and times the count twice
-    # over, in integers: what ImageStat.Stat().stddev works out, without
-    # the histogram it reads it from, which took a third of the search.
-    count, total = len(picture), sum(picture)
-    spread = count * sum(map(operator.mul, picture, picture)) - total * total
-    if spread < (_LEAST_SPREAD * count) ** 2:
+    if is_plain(picture):
         return _Page(sample.file_hash, b'', b'', plain=True)
     image = Image.frombytes('L', (PICTURE_SIDE, PICTURE_SIDE), picture)
     cells = image.resize((_HASH_SIDE, _HASH_SIDE),

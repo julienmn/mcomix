@@ -5,8 +5,8 @@ and stored by the backend with the file's size and time, so that it is
 read again only once the file changes.  It holds:
 
 - the number of pages;
-- for each of the first SAMPLED pages, in the order they are read, a
-  hash of the page's file, which a copy packed again (a CBR made a CBZ)
+- for each of the first pages, in the order they are read, until
+  SAMPLED of them have something on them, a hash of the page's file, which a copy packed again (a CBR made a CBZ)
   holds unchanged, and a small picture of the page - in grey, its plain
   borders cut off, its levels stretched, PICTURE_SIDE pixels square -
   which a copy scanned again, compressed again or resized still matches
@@ -14,7 +14,8 @@ read again only once the file changes.  It holds:
 
 The pages sampled are the first ones because a copy shares its cover
 whatever was added at its end; a copy with a page of credits put in
-front still shares the rest of them, a sample further on.
+front, or a translator's page put in after the cover, still shares the
+rest of them, a sample further on.
 
 A hash of the whole file reads every byte of it, so it is not part of
 the fingerprint: digest() makes it only for books that could be the
@@ -42,8 +43,21 @@ from mcomix import log
 from mcomix import tools
 from mcomix.archive import password as archive_password
 
-#: How many pages of a book are sampled, from its first on.
-SAMPLED = 4
+#: How many pages of a book are sampled, from its first on, not counting
+#: pages with nothing on them (is_plain()): two copies, one with a blank
+#: page that the other left out, sample the same pages besides it.  Six,
+#: so that a copy with a page of credits in front and two pages of the
+#: translator's after the cover still shares three pages with the
+#: other.  Each page more takes a sixth longer to read a book.
+SAMPLED = 6
+
+#: The most pages read for SAMPLED of them, so that a book of blank
+#: pages is not read to its end.
+_MOST_READ = 2 * SAMPLED
+
+#: How far the grey levels of a page's picture must spread, as their
+#: standard deviation, for it to count as a page with something on it.
+_LEAST_SPREAD = 8.0
 
 #: The side, in pixels, of the picture kept of a page sampled.
 PICTURE_SIDE = 16
@@ -64,8 +78,11 @@ _LEAST_LEFT = 0.5
 #: The bytes of a page's file hash.
 _HASH_SIZE = 8
 
-#: The first byte of a stored list of samples: how it is laid out.
-_LAYOUT = 1
+#: The first byte of a stored list of samples: how it is laid out and
+#: which pages it holds.  2 since pages with nothing on them are not
+#: counted in SAMPLED, and SAMPLED is 6, not 4: the samples kept before
+#: are read again.
+_LAYOUT = 2
 
 #: How a page's width and height are stored.
 _SIZE = struct.Struct('>II')
@@ -169,7 +186,10 @@ def make(path: str) -> Fingerprint | None:
                  and not archive_tools.is_finder_file(name)]
         tools.alphanumeric_sort(pages)
         samples = []
-        for name in pages[:SAMPLED]:
+        telling = 0
+        for name in pages[:_MOST_READ]:
+            if telling == SAMPLED:
+                break
             try:
                 archive.extract(name, folder)
             except Exception as error:
@@ -180,7 +200,9 @@ def make(path: str) -> Fingerprint | None:
                 continue
             page = os.path.join(folder, name)
             if os.path.isfile(page):
-                samples.append(sample_of(page))
+                sample = sample_of(page)
+                samples.append(sample)
+                telling += not is_plain(sample.picture)
         return Fingerprint(size, mtime, len(pages), tuple(samples))
 
 
@@ -216,6 +238,20 @@ def picture_of(file: io.BytesIO) -> tuple[bytes, tuple[int, int]]:
     grey = ImageOps.autocontrast(_without_borders(grey), cutoff=1)
     return grey.resize((PICTURE_SIDE, PICTURE_SIDE),
                        Image.Resampling.BOX).tobytes(), size
+
+
+def is_plain(picture: bytes) -> bool:
+    """Whether the <picture> picture_of() kept of a page has nothing on
+    it: its grey levels spread less than _LEAST_SPREAD.  Not a missing
+    one."""
+    if len(picture) != PICTURE_SIDE ** 2:
+        return False
+    # The spread of its grey levels, squared and times the count twice
+    # over, in integers: what ImageStat.Stat().stddev works out, without
+    # the histogram it reads it from, which took a third of the search.
+    count, total = len(picture), sum(picture)
+    squares: int = sum(map(operator.mul, picture, picture))
+    return count * squares - total * total < (_LEAST_SPREAD * count) ** 2
 
 
 def _without_borders(grey: Image.Image) -> Image.Image:

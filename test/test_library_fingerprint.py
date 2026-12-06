@@ -13,6 +13,7 @@ from PIL import Image, ImageOps
 
 from . import (MComixTest, damage_member, drawn_page, encoded,
                get_testfile_path, refuse_passwords)
+from mcomix.library import duplicates
 from mcomix.library import fingerprint
 
 
@@ -123,9 +124,9 @@ class MakeTest(MComixTest):
         return path
 
     def test_the_first_pages_are_sampled_in_order(self):
-        pages = self._pages(6)
+        pages = self._pages(fingerprint.SAMPLED + 2)
         made = fingerprint.make(self._zip(pages))
-        self.assertEqual(6, made.pages)
+        self.assertEqual(fingerprint.SAMPLED + 2, made.pages)
         self.assertEqual(fingerprint.SAMPLED, len(made.samples))
         self.assertEqual((600, 900), (made.samples[0].width,
                                       made.samples[0].height))
@@ -138,6 +139,42 @@ class MakeTest(MComixTest):
                             made.samples[1].file_hash)
         self.assertEqual(made.samples[0].file_hash,
                          made.samples[3].file_hash)
+
+    def test_a_blank_page_is_sampled_but_not_counted(self):
+        """A copy that left out a blank page samples the same pages
+        besides it; a book of blank pages is not read to its end."""
+        white = encoded(Image.new('L', (600, 900), 255), 'PNG')
+        drawn = [encoded(drawn_page(seed), 'PNG') for seed in range(8)]
+        pages = {'%02d.png' % number: data for number, data in enumerate(
+            drawn[:1] + [white] + drawn[1:4] + [white] + drawn[4:])}
+        made = fingerprint.make(self._zip(pages))
+        self.assertEqual(
+            [_picture(data) for data in drawn[:fingerprint.SAMPLED]],
+            [sample.picture for sample in made.samples
+             if sample.picture != _picture(white)])
+        self.assertEqual(fingerprint.SAMPLED + 2, len(made.samples))
+        blank = fingerprint.make(self._zip(
+            {'%02d.png' % number: white for number in range(40)},
+            'blank.cbz'))
+        self.assertEqual(40, blank.pages)
+        self.assertEqual(2 * fingerprint.SAMPLED, len(blank.samples))
+
+    def test_a_copy_with_pages_put_in_after_its_cover(self):
+        """A translator's two pages after the cover, a blank page left
+        in: still a copy of the book, by the pages after them."""
+        drawn = [encoded(drawn_page(seed), 'PNG') for seed in range(10)]
+        white = encoded(Image.new('L', (600, 900), 255), 'PNG')
+        book = self._zip({'%02d.png' % number: data
+                          for number, data in enumerate(drawn[:8])})
+        copy = self._zip({'%02d.png' % number: data for number, data in
+                          enumerate(drawn[:1] + drawn[8:10] + [white]
+                                    + drawn[1:8])}, 'copy.cbz')
+        found = duplicates.find(
+            {0: fingerprint.make(book), 1: fingerprint.make(copy)},
+            lambda book, made: None)
+        self.assertEqual([duplicates.Group((0, 1),
+                                           duplicates.Likeness.SIMILAR)],
+                         found)
 
     def test_a_book_packed_again_keeps_its_samples(self):
         """A CBZ made a CBT: the pages' files are the same."""
