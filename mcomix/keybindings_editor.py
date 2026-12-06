@@ -71,9 +71,8 @@ class KeybindingEditorWindow(Gtk.ScrolledWindow):
     def refresh_model(self) -> None:
         """ Initializes the model from data provided by the keybinding
         manager. """
-        section_order = list(set(d['group']
-                                 for d in keybindings.BINDING_INFO.values()))
-        section_order.sort()
+        section_order = sorted({d['group']
+                                for d in keybindings.BINDING_INFO.values()})
         sections = {}
         rows = []
         for section_name in section_order:

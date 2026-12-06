@@ -60,8 +60,7 @@ class RecentFilesMenu:
         supported_formats.update(archive_tools.get_supported_formats())
         self._mime_types: set[str] = set()
         self._extensions: set[str] = set()
-        for name in supported_formats:
-            mime_types, extensions = supported_formats[name]
+        for mime_types, extensions in supported_formats.values():
             self._mime_types.update(mime_types)
             self._extensions.update('.%s' % ext.lower() for ext in extensions)
 

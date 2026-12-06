@@ -252,10 +252,10 @@ class ImageHandler:
                 page == self.get_number_of_pages()):
             return False
 
-        for page in (page, page + 1):
-            if not self.page_is_available(page):
+        for shown in (page, page + 1):
+            if not self.page_is_available(shown):
                 return False
-            if self._is_wide(page):
+            if self._is_wide(shown):
                 return True
 
         return False

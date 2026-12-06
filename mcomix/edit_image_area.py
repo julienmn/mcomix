@@ -284,7 +284,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         """Put the pages selected on the clipboard, as files for another
         MComix's editor or a file manager to paste: links to them, or
         copies, as a drag offers."""
-        items, paths = self._copies_of(self._grid.get_selected_items())
+        _items, paths = self._copies_of(self._grid.get_selected_items())
         if not paths:
             return
         widgets.display().get_clipboard().set_content(

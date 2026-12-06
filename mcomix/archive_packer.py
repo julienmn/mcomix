@@ -513,7 +513,7 @@ def check_zip(path: str, names: "Iterable[str]") -> None:
                       % failure, path) from failure
     if missing or bad is not None:
         raise OSError(errno.EIO, 'the ZIP written does not read back: %s'
-                      % (bad if bad is not None else sorted(missing)[0]),
+                      % (bad if bad is not None else min(missing)),
                       path)
 
 
