@@ -406,16 +406,20 @@ def _alike(one: list[_Page], other: list[_Page], turn: int,
     wanted = min(2, len(one), len(other))
     if len({index for index, _ in pairs}) < wanted:
         return False
-    matched = 0
-    last = -1
+    # The longest run of matches in order in both books, no page of
+    # either counted twice: a cover that the other book repeats as its
+    # second page is one page alike, not two.  By (index, at), each
+    # match with the length of the longest run that ends in it.
+    matches: list[tuple[int, int, int]] = []
     for index, at in sorted(pairs):
-        if at <= last:
+        if not (_same_page(one[index], other[at], turn)
+                and telling(index, at)):
             continue
-        if _same_page(one[index], other[at], turn) and telling(index, at):
-            matched += 1
-            last = at
-            if matched >= wanted:
-                return True
+        run = 1 + max((length for before, its, length in matches
+                       if before < index and its < at), default=0)
+        if run >= wanted:
+            return True
+        matches.append((index, at, run))
     return False
 
 

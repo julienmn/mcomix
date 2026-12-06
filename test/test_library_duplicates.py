@@ -126,6 +126,21 @@ class FindTest(MComixTest):
                 self.assertEqual([], self._found([_book(other),
                                                   _book(files)]))
 
+    def test_pages_alike_are_counted_once_and_in_order(self):
+        """_alike(): a cover the other book repeats is one page alike,
+        not two; and pages alike in order count, though an earlier
+        page is alike a later one of the other book."""
+        def pages(seeds):
+            return [duplicates._page(_sample(data)) for data in _pngs(seeds)]
+
+        def alike(one, other, pairs):
+            return duplicates._alike(pages(one), pages(other), 0, pairs,
+                                     lambda index, at: True)
+        self.assertFalse(alike((1, 10, 11, 12), (1, 1, 30, 31),
+                               {(0, 0), (0, 1), (1, 2)}))
+        self.assertTrue(alike((40, 2, 3, 41), (42, 2, 3, 40),
+                              {(0, 3), (1, 1), (2, 2)}))
+
     def test_a_page_many_books_share_tells_nothing(self):
         """A scanner's credits, behind the cover of each of
         _COMMON + 5 books: the three that share their cover besides are
