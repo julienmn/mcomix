@@ -345,6 +345,14 @@ class _LibraryBackend:
             % (columns, ', '.join('?' * len(collections)))
         return self.fetchall(sql + ' order by id', list(collections))
 
+    def books_missing_named(self, name: str,
+                            size: int) -> list[tuple[int, str]]:
+        """The books called <name>, of <size> bytes, whose files are not
+        where the library has them: (id, path) each."""
+        return [(book, path) for book, path in self.fetchall(
+            'select id, path from Book where size = ? and name = ?',
+            (size, name)) if not os.path.exists(path)]
+
     def get_book_by_path(self, path: str) -> backend_types._Book | None:
         """Return the book at <path>, or None if the library has no
         book there.

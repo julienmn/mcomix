@@ -625,9 +625,10 @@ class _WatchList:
         """Start looking for new files in the watched directories.
 
         The scan runs in a thread of its own and this returns at once.
-        Each watched directory is reported through new_files_found()
-        when it has been walked, and scan_finished() says when the last
-        of them has been.
+        Once every watched directory has been walked, the new files of
+        all of them are reported through files_found(), then those of
+        each directory through new_files_found(), and scan_finished()
+        says the scan is over.
         """
         stop = threading.Event()
         with _scans_lock:
@@ -650,6 +651,11 @@ class _WatchList:
             # directory is watched for.
             existing_books = self.backend.get_paths_of_books_outside_recent()
             every_book: list[str] | None = None
+            # Reported once every directory is walked: a book moved from
+            # one watched directory to another is missing from the first
+            # and new in the second, and can be followed only by whoever
+            # knows both (files_found()).
+            walked: list[tuple[list[str], _WatchListEntry]] = []
             for entry in self.get_watchlist():
                 if stop.is_set():
                     break
@@ -676,6 +682,10 @@ class _WatchList:
                     continue
                 if stop.is_set():
                     break
+                walked.append((new_files, entry))
+            self.files_found([path for new_files, entry in walked
+                              for path in new_files])
+            for new_files, entry in walked:
                 self.new_files_found(new_files, entry)
         except Exception as error:
             # Nothing joins this thread to take an exception from it, so
@@ -717,6 +727,13 @@ class _WatchList:
         book = self.backend.get_book_of_file(path)
         return book is not None and book.path != path \
             and book.path in known
+
+    @callback.Callback
+    def files_found(self, paths: Sequence[str]) -> None:
+        """Called with the files a scan turned up in every watched
+        directory, before new_files_found() reports them a directory at
+        a time.  The body does nothing, as new_files_found()'s does."""
+        pass
 
     @callback.Callback
     def new_files_found(self, paths: Sequence[str],

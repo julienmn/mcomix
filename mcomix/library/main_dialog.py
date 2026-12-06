@@ -90,8 +90,12 @@ class _LibraryDialog(Gtk.Window):
         self.control_area = library_control_area._ControlArea(self)
         self.collection_area = library_collection_area._CollectionArea(self)
 
+        self.backend.watchlist.files_found += self._follow_moved
         self.backend.watchlist.new_files_found += self._new_files_found
         self.backend.watchlist.scan_finished += self._scan_finished
+        #: The files of the scan reporting that _follow_moved() took for
+        #: books moved there, which are not new.
+        self._followed: set[str] = set()
         #: How many scans are walking the watch list right now.  The
         #: watch list dialog can start one while the one the library
         #: opened with is still running, and the pointer goes back to
@@ -259,6 +263,37 @@ class _LibraryDialog(Gtk.Window):
                 removed) % removed)
         self.set_status_message(' '.join(parts))
 
+    def _follow_moved(self, filelist: Sequence[str]) -> None:
+        """Follow the books moved to <filelist>, the files a scan found
+        new in every watched folder, from wherever the library had them.
+
+        A book whose file is missing, and whose name and size one file
+        found has and no other missing book or found file has, was
+        moved: from one watched folder to another, or from a drive to
+        another.  Taken out of its folder and added again where it went,
+        it lost its collections, bookmarks and the page it was left at;
+        and while its old folder was empty, the library kept it as on a
+        drive not connected, beside the book added anew.
+        """
+        self._followed = set()
+        found: dict[tuple[str, int], list[str]] = {}
+        for path in filelist:
+            try:
+                size = os.path.getsize(path)
+            except OSError:
+                continue
+            found.setdefault((os.path.basename(path), size), []).append(path)
+        # One transaction for the lot, as in _follow_and_remove().
+        with self.backend.transaction():
+            for (name, size), targets in found.items():
+                if len(targets) != 1 \
+                        or self.backend.get_book_by_path(targets[0]):
+                    continue
+                books = self.backend.books_missing_named(name, size)
+                if len(books) == 1:
+                    file_actions.follow_book(books[0][1], targets[0])
+                    self._followed.add(targets[0])
+
     def _follow_and_remove(
             self, filelist: Sequence[str],
             watchentry: "backend_types._WatchListEntry"
@@ -273,6 +308,8 @@ class _LibraryDialog(Gtk.Window):
         and the page it was left at.  Of the others, those that may be
         on a drive not connected are kept (books_missing_from()).
         """
+        # Taken already for a book moved there from elsewhere.
+        filelist = [path for path in filelist if path not in self._followed]
         missing = self.backend.books_missing_from(watchentry.directory,
                                                   watchentry.recursive)
         if not missing:
@@ -325,6 +362,7 @@ class _LibraryDialog(Gtk.Window):
             prefs['lib window width'] = self.get_width()
             prefs['lib window height'] = self.get_height()
         self._watcher.stop()
+        self.backend.watchlist.files_found -= self._follow_moved
         self.backend.watchlist.new_files_found -= self._new_files_found
         self.backend.watchlist.scan_finished -= self._scan_finished
         self.book_area.close()

@@ -142,7 +142,7 @@ While no book is open, the main window shows the covers of "Recent" itself, or o
 - "Scan now" searches at once; closing an edited list searches too.
 - The status bar says how many books were added, and names those that could not be, such as a damaged archive. Later searches pass over those until the file changes or MComix starts again.
 - A book that has been read, and so is in "Recent" alone, is filed in the folder's collection by the next search. A folder watched into no collection leaves it as it is.
-- Each search also follows a book moved or renamed within the folder, found by its name and size, with its collections, cover, bookmarks and the page it was left at, and removes a book deleted from it.
+- Each search also follows a book moved or renamed within the folder, or moved into it from elsewhere, found by its name and size, with its collections, cover, bookmarks and the page it was left at, and removes a book deleted from it.
   Books on a drive not connected are kept. A watched folder that is not there is left alone, for "Relocate…" to follow.
 - With "Automatically scan for new books when library is opened", the search runs whenever the library opens.
   While the library is open, the folders are watched too: a book copied or moved into one, or into a new subfolder of one searched with its subfolders, is added a moment after it has arrived, and one deleted or moved away is followed or removed as the search does. The first 1000 folders are watched; a deeper library is still searched whenever it opens.

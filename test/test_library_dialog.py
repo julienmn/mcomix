@@ -695,20 +695,78 @@ class FolderWatchTest(_LibraryWindowTest):
         os.makedirs(os.path.join(folder, 'b'))
         old = self._arrive(os.path.join(folder, 'a'), 'book.cbz')
         dialog = self._open_watching((folder, True))
-        self._held(dialog, old)
-        dialog.backend.add_collection('Shelf')
-        shelf = dialog.backend.get_collection_by_name('Shelf').id
-        book = dialog.backend.get_book_by_path(old).id
-        dialog.backend.add_book_to_collection(book, shelf)
+        book, shelf = self._shelved(dialog, old)
         new = os.path.join(folder, 'b', 'book.cbz')
         os.rename(old, new)
         self.assertTrue(wait_for(
             lambda: dialog.backend.get_book_by_path(new) is not None,
             seconds=20), 'the book moved was not found')
         pump()
+        self._assert_followed(dialog, book, shelf, old, new)
+
+    def _shelved(self, dialog, path):
+        """Put the book at <path> in the library and in a collection:
+        the book's id and the collection's."""
+        self._held(dialog, path)
+        dialog.backend.add_collection('Shelf')
+        shelf = dialog.backend.get_collection_by_name('Shelf').id
+        book = dialog.backend.get_book_by_path(path).id
+        dialog.backend.add_book_to_collection(book, shelf)
+        return book, shelf
+
+    def _assert_followed(self, dialog, book, shelf, old, new):
+        """The <book> at <old> is at <new> now, still in <shelf>."""
         self.assertEqual(book, dialog.backend.get_book_by_path(new).id)
         self.assertIsNone(dialog.backend.get_book_by_path(old))
         self.assertIn(book, dialog.backend.get_books_in_collection(shelf))
+
+    def _moved_across(self):
+        """The library of a book in a watched folder, filed in a
+        collection, with its volume not recorded, as for a book added
+        before the library recorded volumes; then moved into another
+        watched folder, which leaves the first empty, and the folders
+        scanned.
+        The dialog, the book's id and the collection's, and its old and
+        new paths."""
+        source, target = self._watched('source'), self._watched('target')
+        old = self._arrive(source, 'book.cbz')
+        dialog = self._open_watching((source, False), (target, False))
+        book, shelf = self._shelved(dialog, old)
+        dialog.backend.execute(
+            'update Book set volume = NULL, device = NULL')
+        new = os.path.join(target, 'book.cbz')
+        os.rename(old, new)
+        dialog.scan_for_new_files()
+        self.assertTrue(wait_for(lambda: not dialog._scans_running
+                                 and dialog.backend.get_book_by_path(new),
+                                 seconds=20), 'the scan did not end')
+        pump()
+        return dialog, book, shelf, old, new
+
+    def test_a_book_moved_to_another_watched_folder_keeps_its_place(self):
+        """Left in the emptied folder as on a drive not connected, it
+        stayed beside the book added anew, and the library held 1,500
+        books moved that way twice; added anew, it lost its collections
+        and the page it was left at."""
+        dialog, book, shelf, old, new = self._moved_across()
+        self._assert_followed(dialog, book, shelf, old, new)
+        self.assertEqual(1, len(dialog.backend.get_book_paths_in_collection()))
+
+    def test_a_book_moved_that_another_could_be_is_added_anew(self):
+        """Two books of one name and size missing: either could be the
+        one found, so neither is followed."""
+        dialog, book, shelf, old, new = self._moved_across()
+        twin = os.path.join(self.tmp_dir, 'twin', 'book.cbz')
+        os.makedirs(os.path.dirname(twin))
+        shutil.copy(new, twin)
+        self.assertTrue(dialog.backend.add_book(twin))
+        os.remove(twin)
+        moved = os.path.join(self._watched('target'), 'again', 'book.cbz')
+        os.makedirs(os.path.dirname(moved))
+        os.rename(new, moved)
+        dialog._follow_moved([moved])
+        self.assertIsNone(dialog.backend.get_book_by_path(moved))
+        self.assertEqual(set(), dialog._followed)
 
     def test_books_moved_within_a_watched_folder_follow_in_one_transaction(self):
         """A commit a book, an fsync each, took 16.9 s over 2,000 books
