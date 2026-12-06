@@ -117,25 +117,24 @@ _TURNS = (None, Image.Transpose.FLIP_LEFT_RIGHT,
 _TURNED_BACK = (0, 1, 2, 5, 4, 3, 6, 7)
 
 
-def _key_pickers(turn: Image.Transpose | None) -> tuple[
-        Callable[[bytes], tuple[int, ...]], ...]:
-    """What picks out of a page's coarse hash, for each choice of
-    _PARTS_SHARED of the parts of the grid turned <turn>, the bits of
-    those parts, in order: the keys of _Page.keys(), each in one step
-    rather than the grid turned and its parts joined for every page."""
-    cells = bytes(range(_HASH_SIDE ** 2))
-    if turn is not None:
-        cells = Image.frombytes('L', (_HASH_SIDE, _HASH_SIDE), cells) \
-            .transpose(turn).tobytes()
-    parts = [cells[start:start + _PART_BITS]
-             for start in range(0, len(cells) - _PART_BITS + 1, _PART_BITS)]
-    return tuple(
-        operator.itemgetter(*b''.join(parts[at] for at in chosen))
-        for chosen in itertools.combinations(range(len(parts)),
-                                             _PARTS_SHARED))
+def _turner(turn: Image.Transpose | None
+            ) -> Callable[[bytes], tuple[int, ...]] | None:
+    """What puts the bits of a page's coarse hash, in the grid's order,
+    in the order of the grid turned <turn>; None where it is not."""
+    if turn is None:
+        return None
+    cells = Image.frombytes('L', (_HASH_SIDE, _HASH_SIDE), bytes(
+        range(_HASH_SIDE ** 2))).transpose(turn).tobytes()
+    return operator.itemgetter(*cells)
 
 
-_KEY_PICKERS = tuple(_key_pickers(turn) for turn in _TURNS)
+_TURNERS = tuple(_turner(turn) for turn in _TURNS)
+
+#: Where each part of the coarse hash starts, and each choice of
+#: _PARTS_SHARED of them, by their places.
+_PART_STARTS = range(0, _HASH_SIDE ** 2 - _PART_BITS + 1, _PART_BITS)
+_CHOICES = tuple(itertools.combinations(range(len(_PART_STARTS)),
+                                        _PARTS_SHARED))
 
 
 class Likeness(enum.IntEnum):
@@ -366,8 +365,7 @@ class _Page:
         """What the page turned the <turn>th way of _TURNS is filed
         under: each choice of _PARTS_SHARED parts of its coarse hash,
         by the choice and their bits, a byte each."""
-        return [(choice, bytes(pick(self.bits)))
-                for choice, pick in enumerate(_KEY_PICKERS[turn])]
+        return _keys(self.bits, turn)
 
     def turned(self, turn: int) -> bytes:
         """The picture turned the <turn>th way of _TURNS."""
@@ -381,15 +379,27 @@ class _Page:
         return self._turned[turn]
 
 
-def _page(sample: Sample) -> _Page:
-    picture = sample.picture
-    if len(picture) != PICTURE_SIDE ** 2:
-        return _Page(sample.file_hash, b'', b'')
-    if is_plain(picture):
-        return _Page(sample.file_hash, b'', b'', plain=True)
-    image = Image.frombytes('L', (PICTURE_SIDE, PICTURE_SIDE), picture)
-    cells = image.resize((_HASH_SIDE, _HASH_SIDE),
-                         Image.Resampling.BOX).tobytes()
+def _keys(bits: bytes, turn: int) -> list[tuple[int, bytes]]:
+    """The keys of the coarse hash <bits> turned the <turn>th way of
+    _TURNS (_Page.keys())."""
+    turner = _TURNERS[turn]
+    if turner is not None:
+        bits = bytes(turner(bits))
+    parts = [bits[start:start + _PART_BITS] for start in _PART_STARTS]
+    return [(choice, b''.join([parts[at] for at in chosen]))
+            for choice, chosen in enumerate(_CHOICES)]
+
+
+def _bits(image: Image.Image) -> bytes:
+    """The coarse hash of the picture <image>: for each cell of the
+    grid, whether it is lighter than the median cell."""
+    return _above_median(image.resize((_HASH_SIDE, _HASH_SIDE),
+                                      Image.Resampling.BOX).tobytes())
+
+
+def _above_median(cells: bytes) -> bytes:
+    """For each of <cells>, 1 where it is lighter than their median,
+    else 0."""
     ordered = sorted(cells)
     median = ordered[len(cells) // 2]
     if median == ordered[-1]:
@@ -397,8 +407,17 @@ def _page(sample: Sample) -> _Page:
         # than the median, and every such page would have the same
         # hash, so the lightest ones count as lighter instead.
         median -= 1
-    return _Page(sample.file_hash, picture,
-                 bytes(level > median for level in cells))
+    return cells.translate(bytes(median + 1) + b'\x01' * (255 - median))
+
+
+def _page(sample: Sample) -> _Page:
+    picture = sample.picture
+    if len(picture) != PICTURE_SIDE ** 2:
+        return _Page(sample.file_hash, b'', b'')
+    if is_plain(picture):
+        return _Page(sample.file_hash, b'', b'', plain=True)
+    image = Image.frombytes('L', (PICTURE_SIDE, PICTURE_SIDE), picture)
+    return _Page(sample.file_hash, picture, _bits(image))
 
 
 #: A page sampled, by its book and where it is among the book's samples.
