@@ -358,20 +358,25 @@ def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
                         close[book, other, turn].add((index, at))
                         near[book, index].append((other, at, turn))
 
-    told: dict[_At, bool] = {}
+    held: dict[_At, set[int]] = {}
+
+    def holding(book: int, index: int) -> set[int]:
+        """The other books that hold the page, by its file or a page
+        close to it: all of them, or more than _COMMON."""
+        if (book, index) not in held:
+            page = pages_of[book][index]
+            others = holders[page.file_hash] - {book}
+            if len(others) <= _COMMON:
+                others |= {other for other, at, turn in near[book, index]
+                           if other not in others and _same_page(
+                               page, pages_of[other][at], turn)}
+            held[book, index] = others
+        return held[book, index]
 
     def telling(book: int, index: int) -> bool:
         """Whether the page is one that no more than _COMMON other
-        books hold, by its file or a page close to it."""
-        if (book, index) not in told:
-            page = pages_of[book][index]
-            holding = holders[page.file_hash] - {book}
-            if len(holding) <= _COMMON:
-                holding |= {other for other, at, turn in near[book, index]
-                            if other not in holding and _same_page(
-                                page, pages_of[other][at], turn)}
-            told[book, index] = len(holding) <= _COMMON
-        return told[book, index]
+        books hold."""
+        return len(holding(book, index)) <= _COMMON
 
     # Pages of the same file are close whatever their pictures (plain
     # ones apart, which _same_page() leaves out).
@@ -392,34 +397,49 @@ def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
             continue
         if _alike(pages_of[book], pages_of[other], turn, pairs,
                   lambda index, at: telling(book, index)
-                  and telling(other, at)):
+                  and telling(other, at),
+                  lambda index: bool(holding(book, index) - {other})):
             joined.join(book, other, Likeness.SIMILAR)
 
 
 def _alike(one: list[_Page], other: list[_Page], turn: int,
            pairs: set[tuple[int, int]],
-           telling: Callable[[int, int], bool]) -> bool:
+           telling: Callable[[int, int], bool],
+           shared: Callable[[int], bool] = lambda index: False) -> bool:
     """Whether the pages <one> book sampled, turned the <turn>th way,
     match enough of the <other>'s pages, in order, of the <pairs> of
     them that may (the index of one's page, of the other's), counting
-    only those pairs that are <telling>."""
+    only those pairs that are <telling>.
+
+    Two pages are enough, or one of a book of one page.  Where both
+    books have more, two pages that are both <shared>, held by a third
+    book as well, are not: the chapters of one series, each behind the
+    same credits and recruitment page, were taken for copies of each
+    other wherever fewer than _COMMON of them were searched.  Copies
+    match on more of their pages than that, or hold pages no third book
+    does.
+    """
     wanted = min(2, len(one), len(other))
     if len({index for index, _ in pairs}) < wanted:
         return False
+    least = min(3, len(one), len(other))
     # The longest run of matches in order in both books, no page of
     # either counted twice: a cover that the other book repeats as its
     # second page is one page alike, not two.  By (index, at), each
-    # match with the length of the longest run that ends in it.
-    matches: list[tuple[int, int, int]] = []
+    # match with the length of the longest run that ends in it, and
+    # whether a page of one's in that run is held by no third book.
+    matches: list[tuple[int, int, int, bool]] = []
     for index, at in sorted(pairs):
         if not (_same_page(one[index], other[at], turn)
                 and telling(index, at)):
             continue
-        run = 1 + max((length for before, its, length in matches
-                       if before < index and its < at), default=0)
-        if run >= wanted:
+        run, own = max(((length + 1, alone)
+                        for before, its, length, alone in matches
+                        if before < index and its < at), default=(1, False))
+        own = own or not shared(index)
+        if run >= least or (run >= wanted and own):
             return True
-        matches.append((index, at, run))
+        matches.append((index, at, run, own))
     return False
 
 

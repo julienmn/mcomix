@@ -141,6 +141,19 @@ class FindTest(MComixTest):
         self.assertTrue(alike((40, 2, 3, 41), (42, 2, 3, 40),
                               {(0, 3), (1, 1), (2, 2)}))
 
+    def test_chapters_behind_the_same_two_pages_are_no_copies(self):
+        """Five chapters of a series, each with its own cover and story
+        page around the group's credits and recruitment page: two pages
+        held by a third book as well join no two of them.  Three copies
+        of a book, a page apart, are copies all the same."""
+        shared = _pngs((50, 51))
+        chapters = [_book(_pngs((60 + book,)) + shared + _pngs((70 + book,)))
+                    for book in range(5)]
+        self.assertEqual([], self._found(chapters))
+        copies = [_book(_pngs((60 + book, 1, 2, 3))) for book in range(3)]
+        self.assertEqual([Group((0, 1, 2), Likeness.SIMILAR)],
+                         self._found(copies))
+
     def test_a_page_many_books_share_tells_nothing(self):
         """A scanner's credits, behind the cover of each of
         _COMMON + 5 books: the three that share their cover besides are
