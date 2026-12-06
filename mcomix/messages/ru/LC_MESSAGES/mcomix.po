@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-05 23:07+0100\n"
+"POT-Creation-Date: 2026-12-06 04:16+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -58,7 +58,7 @@ msgstr "! Невозможно прочитать %s"
 
 #
 # File: src/comment.py, line: 53
-#: mcomix/archive_packer.py:743 mcomix/file_actions.py:1666
+#: mcomix/archive_packer.py:751 mcomix/file_actions.py:1666
 #: mcomix/library/book_area.py:1617
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
@@ -66,12 +66,12 @@ msgstr "! Не удалось удалить %(file)s: %(error)s"
 
 #
 # File: src/library.py, line: 271
-#: mcomix/archive_packer.py:1346 mcomix/archive_packer.py:1381
+#: mcomix/archive_packer.py:1425 mcomix/archive_packer.py:1460
 #, python-format
 msgid "! Could not create archive at path \"%s\""
 msgstr "! Невозможно создать архив в \"%s\""
 
-#: mcomix/archive_packer.py:1371
+#: mcomix/archive_packer.py:1450
 #, python-format
 msgid ""
 "! Could not add file %(sourcefile)s to archive %(archivefile)s, aborting…"
@@ -108,7 +108,7 @@ msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! Не удалось сохранить %(file)s в %(directory)s: %(error)s"
 
 #: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1429
-#: mcomix/webp_dialog.py:589
+#: mcomix/webp_dialog.py:639
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Не удалось сохранить «%(file)s» в «%(directory)s»"
@@ -132,9 +132,9 @@ msgstr "_Нет"
 #: mcomix/file_chooser_base_dialog.py:242
 #: mcomix/file_chooser_library_dialog.py:42 mcomix/message_dialog.py:26
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
-#: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:172
-#: mcomix/shrink_dialog.py:356 mcomix/shrink_dialog.py:428
-#: mcomix/webp_dialog.py:137 mcomix/library/duplicates_dialog.py:279
+#: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:173
+#: mcomix/shrink_dialog.py:369 mcomix/shrink_dialog.py:441
+#: mcomix/webp_dialog.py:153 mcomix/library/duplicates_dialog.py:292
 #: mcomix/library/join_dialog.py:39
 msgid "_Cancel"
 msgstr "О_тменить"
@@ -190,7 +190,7 @@ msgstr "_Очистить закладки…"
 
 #: mcomix/bookmark_dialog.py:33 mcomix/main.py:1570 mcomix/openwith.py:429
 #: mcomix/library/collection_area.py:143
-#: mcomix/library/duplicates_dialog.py:280 mcomix/library/watchlist.py:69
+#: mcomix/library/duplicates_dialog.py:293 mcomix/library/watchlist.py:69
 msgid "_Remove"
 msgstr "_Удалить"
 
@@ -198,9 +198,9 @@ msgstr "_Удалить"
 # File: src/ui.py, line: 48
 #: mcomix/bookmark_dialog.py:34 mcomix/comment_dialog.py:29
 #: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:105
-#: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:357
-#: mcomix/webp_dialog.py:512 mcomix/library/book_check_dialog.py:180
-#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:388
+#: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:370
+#: mcomix/webp_dialog.py:562 mcomix/library/book_check_dialog.py:180
+#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:403
 #: mcomix/library/watchlist.py:41
 msgid "_Close"
 msgstr "З_акрыть"
@@ -227,7 +227,7 @@ msgstr "Страница"
 #
 # File: src/properties.py, line: 124
 # File: src/properties.py, line: 159
-#: mcomix/bookmark_dialog.py:68 mcomix/properties_dialog.py:264
+#: mcomix/bookmark_dialog.py:68 mcomix/properties_dialog.py:279
 #: mcomix/library/book_properties.py:166
 msgid "Location"
 msgstr "Расположение"
@@ -299,7 +299,7 @@ msgstr ""
 
 #
 # File: src/edit.py, line: 270
-#: mcomix/edit_comment_area.py:42 mcomix/properties_dialog.py:283
+#: mcomix/edit_comment_area.py:42 mcomix/properties_dialog.py:298
 #: mcomix/library/book_properties.py:101
 msgid "Size"
 msgstr "Размер"
@@ -376,7 +376,7 @@ msgstr "Комментировать файлы"
 #
 # File: src/library.py, line: 271
 #: mcomix/edit_dialog.py:332 mcomix/file_actions.py:1038
-#: mcomix/webp_dialog.py:335
+#: mcomix/webp_dialog.py:385
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Не удалось сохранить архив %(archivefile)s: %(error)s"
@@ -761,7 +761,7 @@ msgstr "Не удалось переместить «%(file)s» в «%(directory
 #: mcomix/file_chooser_base_dialog.py:76 mcomix/file_chooser_base_dialog.py:893
 #: mcomix/properties_dialog.py:137 mcomix/library/book_properties.py:95
 #: mcomix/library/book_properties.py:158 mcomix/library/control_area.py:161
-#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:474
+#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:489
 #, python-format
 msgid "%d page"
 msgid_plural "%d pages"
@@ -1410,7 +1410,7 @@ msgstr "Переименовать архив"
 msgid "Make pages smaller without loss"
 msgstr "Уменьшить страницы без потерь"
 
-#: mcomix/keybindings.py:162 mcomix/shrink_dialog.py:77
+#: mcomix/keybindings.py:162 mcomix/shrink_dialog.py:79
 msgid "Shrink oversized pages"
 msgstr "Уменьшить слишком большие страницы"
 
@@ -2942,43 +2942,73 @@ msgstr "Художник"
 msgid "Publisher"
 msgstr "Издатель"
 
-#: mcomix/properties_dialog.py:267
+#. TRANSLATORS: What kind of story a comic is (crime, romance,
+#. science fiction), as the archive's ComicInfo.xml gives it.
+#: mcomix/properties_dialog.py:233
+msgid "Genre"
+msgstr "Жанр"
+
+#. TRANSLATORS: The keywords an archive's ComicInfo.xml gives a
+#. comic.
+#: mcomix/properties_dialog.py:236
+msgid "Tags"
+msgstr "Метки"
+
+#. TRANSLATORS: Who appears in a comic, as the archive's
+#. ComicInfo.xml lists them.
+#: mcomix/properties_dialog.py:239
+msgid "Characters"
+msgstr "Персонажи"
+
+#. TRANSLATORS: Which ages a comic is for ("Teen", "Adults Only
+#. 18+"), as the archive's ComicInfo.xml gives it.
+#: mcomix/properties_dialog.py:242
+msgid "Age rating"
+msgstr "Возрастной рейтинг"
+
+#. TRANSLATORS: What happens in a comic, in a paragraph, as the
+#. archive's ComicInfo.xml gives it.
+#: mcomix/properties_dialog.py:245
+msgid "Summary"
+msgstr "Краткое содержание"
+
+#: mcomix/properties_dialog.py:282
 msgid "Link target"
 msgstr "Цель ссылки"
 
 #
 # File: src/properties.py, line: 126
 # File: src/properties.py, line: 160
-#: mcomix/properties_dialog.py:284
+#: mcomix/properties_dialog.py:299
 msgid "Accessed"
 msgstr "Доступ"
 
 #
 # File: src/properties.py, line: 128
 # File: src/properties.py, line: 162
-#: mcomix/properties_dialog.py:286
+#: mcomix/properties_dialog.py:301
 msgid "Modified"
 msgstr "Модифицирован"
 
 #
 # File: src/properties.py, line: 130
 # File: src/properties.py, line: 164
-#: mcomix/properties_dialog.py:295
+#: mcomix/properties_dialog.py:310
 msgid "Permissions"
 msgstr "Права"
 
 #
 # File: src/properties.py, line: 131
 # File: src/properties.py, line: 165
-#: mcomix/properties_dialog.py:296
+#: mcomix/properties_dialog.py:311
 msgid "Owner"
 msgstr "Владелец"
 
-#: mcomix/recent.py:152
+#: mcomix/recent.py:151
 msgid "No entries found"
 msgstr "Записей не найдено"
 
-#: mcomix/recent.py:159
+#: mcomix/recent.py:158
 msgid "_Clear List"
 msgstr "_Очистить список"
 
@@ -3115,7 +3145,7 @@ msgstr "Не найдена библиотека PIL"
 msgid "Writing \"%s\""
 msgstr "Запись «%s»"
 
-#: mcomix/shrink_dialog.py:117
+#: mcomix/shrink_dialog.py:118
 msgid ""
 "Each page taller than the limit is made as high as the limit and stored as a "
 "WebP at the quality set here. Such pages lose detail. A long strip, far "
@@ -3128,31 +3158,31 @@ msgstr ""
 "записанная книга в прежнем виде отправляется в корзину, откуда её можно "
 "восстановить."
 
-#: mcomix/shrink_dialog.py:133
+#: mcomix/shrink_dialog.py:134
 msgid "Page _height limit, in pixels:"
 msgstr "Предел _высоты страницы, в пикселях:"
 
 #
 # File: src/preferences.py, line: 143
-#: mcomix/shrink_dialog.py:134
+#: mcomix/shrink_dialog.py:135
 msgid "WebP _quality:"
 msgstr "_Качество WebP:"
 
-#: mcomix/shrink_dialog.py:135
+#: mcomix/shrink_dialog.py:136
 msgid "_Least saving to tick a book, in percent:"
 msgstr "Наименьшая _экономия, чтобы отметить книгу, в процентах:"
 
-#: mcomix/shrink_dialog.py:145
+#: mcomix/shrink_dialog.py:146
 msgid "Also make the other pages smaller without loss"
 msgstr "Также уменьшить остальные страницы без потерь"
 
 #
 # File: src/library.py, line: 910
-#: mcomix/shrink_dialog.py:173
+#: mcomix/shrink_dialog.py:174
 msgid "_Find Books"
 msgstr "_Найти книги"
 
-#: mcomix/shrink_dialog.py:192
+#: mcomix/shrink_dialog.py:193
 #, python-format
 msgid "There is no trash for %d of these books."
 msgid_plural "There is no trash for %d of these books."
@@ -3160,30 +3190,30 @@ msgstr[0] "Для %d из этих книг нет корзины."
 msgstr[1] "Для %d из этих книг нет корзины."
 msgstr[2] "Для %d из этих книг нет корзины."
 
-#: mcomix/shrink_dialog.py:199
+#: mcomix/shrink_dialog.py:200
 msgid "Move the originals to a trash folder MComix makes"
 msgstr "Переместить оригиналы в корзину, созданную MComix"
 
-#: mcomix/shrink_dialog.py:202
+#: mcomix/shrink_dialog.py:203
 msgid "Do not shrink these books"
 msgstr "Не уменьшать эти книги"
 
-#: mcomix/shrink_dialog.py:204
+#: mcomix/shrink_dialog.py:205
 msgid "Delete the originals permanently"
 msgstr "Удалить оригиналы безвозвратно"
 
-#: mcomix/shrink_dialog.py:258 mcomix/webp_dialog.py:268
+#: mcomix/shrink_dialog.py:259 mcomix/webp_dialog.py:285
 #: mcomix/library/add_progress_dialog.py:57
 #: mcomix/library/book_check_dialog.py:65
 #: mcomix/library/duplicates_dialog.py:148
 msgid "_Stop"
 msgstr "_Остановить"
 
-#: mcomix/shrink_dialog.py:287 mcomix/webp_dialog.py:319
+#: mcomix/shrink_dialog.py:306 mcomix/webp_dialog.py:370
 msgid "open in the main window"
 msgstr "открыта в главном окне"
 
-#: mcomix/shrink_dialog.py:335
+#: mcomix/shrink_dialog.py:348
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -3200,7 +3230,7 @@ msgstr[2] ""
 "%(book)s: %(pages)d страниц выше предела, меньше примерно на %(size)s "
 "(%(share)d%%)"
 
-#: mcomix/shrink_dialog.py:346
+#: mcomix/shrink_dialog.py:359
 msgid ""
 "Shrinking it saves a smaller share of the book than the least set for a book "
 "to be ticked."
@@ -3208,11 +3238,11 @@ msgstr ""
 "Уменьшение экономит меньшую долю книги, чем наименьшая, заданная для отметки "
 "книги."
 
-#: mcomix/shrink_dialog.py:360
+#: mcomix/shrink_dialog.py:373
 msgid "_Shrink"
 msgstr "_Уменьшить"
 
-#: mcomix/shrink_dialog.py:372
+#: mcomix/shrink_dialog.py:385
 #, python-format
 msgid "%(count)d book has pages over the limit, about %(size)s to save"
 msgid_plural ""
@@ -3224,7 +3254,7 @@ msgstr[1] ""
 msgstr[2] ""
 "%(count)d книг со страницами выше предела, можно сэкономить около %(size)s"
 
-#: mcomix/shrink_dialog.py:385
+#: mcomix/shrink_dialog.py:398
 #, python-format
 msgid "%d original will be deleted permanently"
 msgid_plural "%d originals will be deleted permanently"
@@ -3232,11 +3262,11 @@ msgstr[0] "%d оригинал будет удалён безвозвратно"
 msgstr[1] "%d оригинала будут удалены безвозвратно"
 msgstr[2] "%d оригиналов будет удалено безвозвратно"
 
-#: mcomix/shrink_dialog.py:420
+#: mcomix/shrink_dialog.py:433
 msgid "Not enough room to keep the books as they were"
 msgstr "Не хватает места, чтобы сохранить книги в прежнем виде"
 
-#: mcomix/shrink_dialog.py:421
+#: mcomix/shrink_dialog.py:434
 #, python-format
 msgid ""
 "The books shrunk take about %(needed)s on the disk, which has %(free)s free: "
@@ -3249,7 +3279,7 @@ msgstr ""
 "очистят. Если удалить их безвозвратно, место освобождается по мере записи "
 "каждой книги."
 
-#: mcomix/shrink_dialog.py:429
+#: mcomix/shrink_dialog.py:442
 msgid "_Delete Originals Permanently"
 msgstr "_Удалить оригиналы безвозвратно"
 
@@ -4090,94 +4120,94 @@ msgstr "Не удалось открыть руководство: %s"
 
 #. TRANSLATORS: Why a book was left as it was, after "3 books left as
 #. they were: ". So are the others here and "open in the main window".
-#: mcomix/webp_books.py:155
+#: mcomix/webp_books.py:170
 msgid "split into volumes"
 msgstr "разделена на тома"
 
-#: mcomix/webp_books.py:158 mcomix/library/book_check.py:34
+#: mcomix/webp_books.py:173 mcomix/library/book_check.py:34
 msgid "damaged, or not an archive"
 msgstr "повреждена или не является архивом"
 
 #. TRANSLATORS: Why a book was left as it was, as the others;
 #. %s is a format, such as "PDF document".
-#: mcomix/webp_books.py:164
+#: mcomix/webp_books.py:179
 #, python-format
 msgid "not an archive of picture files: %s"
 msgstr "не архив файлов изображений: %s"
 
-#: mcomix/webp_books.py:169
+#: mcomix/webp_books.py:184
 #, python-format
 msgid "a format MComix does not write: %s"
 msgstr "формат, который MComix не записывает: %s"
 
-#: mcomix/webp_books.py:173
+#: mcomix/webp_books.py:188
 #, python-format
 msgid "the %s program that writes the format is not installed"
 msgstr "программа %s, которая записывает этот формат, не установлена"
 
-#: mcomix/webp_books.py:177 mcomix/library/book_check.py:36
+#: mcomix/webp_books.py:192 mcomix/library/book_check.py:36
 msgid "nothing installed here reads the format"
 msgstr "здесь не установлено ничего, что читает этот формат"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:198 mcomix/webp_books.py:205 mcomix/webp_books.py:302
+#: mcomix/webp_books.py:213 mcomix/webp_books.py:220 mcomix/webp_books.py:334
 msgid "no page over the limit"
 msgstr "нет страниц выше предела"
 
-#: mcomix/webp_books.py:303
+#. TRANSLATORS: Why a book was left as it was, as the others.
+#: mcomix/webp_books.py:321 mcomix/webp_books.py:536
+msgid "a ZIP already, no smaller packed again"
+msgstr "уже ZIP, после переупаковки не меньше"
+
+#: mcomix/webp_books.py:335
 msgid "no pages"
 msgstr "нет страниц"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:312
+#: mcomix/webp_books.py:344
 msgid "a file in it could not be read, and would be lost"
 msgstr "один файл в нём не читается и был бы потерян"
 
-#: mcomix/webp_books.py:344
+#: mcomix/webp_books.py:376
 msgid "no page made smaller"
 msgstr "ни одна страница не уменьшена"
 
 #. TRANSLATORS: Why a book was left as it was, as the others; %s is
 #. a file name, such as "Book.cbz".
-#: mcomix/webp_books.py:362 mcomix/webp_books.py:441 mcomix/webp_books.py:471
+#: mcomix/webp_books.py:398 mcomix/webp_books.py:479 mcomix/webp_books.py:542
 #, python-format
 msgid "%s is there already"
 msgstr "%s уже существует"
 
-#: mcomix/webp_books.py:369
+#: mcomix/webp_books.py:406
 #, python-format
 msgid "the trash refused it: %s"
 msgstr "корзина отказалась: %s"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:408
+#: mcomix/webp_books.py:446
 msgid "there is no trash for it"
 msgstr "для неё нет корзины"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:437
+#: mcomix/webp_books.py:475
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "символическая ссылка, которая больше не вела бы к нему"
 
-#. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:465
-msgid "a ZIP already, no smaller packed again"
-msgstr "уже ZIP, после переупаковки не меньше"
-
-#: mcomix/webp_books.py:542 mcomix/webp_books.py:571 mcomix/webp_books.py:577
-#: mcomix/webp_books.py:597 mcomix/library/book_check.py:38
+#: mcomix/webp_books.py:613 mcomix/webp_books.py:642 mcomix/webp_books.py:648
+#: mcomix/webp_books.py:668 mcomix/library/book_check.py:38
 msgid "encrypted"
 msgstr "зашифрована"
 
-#: mcomix/webp_books.py:544
+#: mcomix/webp_books.py:615
 msgid "archives inside"
 msgstr "содержит другие архивы"
 
-#: mcomix/webp_books.py:552
+#: mcomix/webp_books.py:623
 msgid "no PNG, GIF or JPEG pages"
 msgstr "нет страниц PNG, GIF или JPEG"
 
-#: mcomix/webp_dialog.py:108
+#: mcomix/webp_dialog.py:124
 #, python-format
 msgid "Repack %d book as a ZIP?"
 msgid_plural "Repack %d books as ZIP?"
@@ -4185,7 +4215,7 @@ msgstr[0] "Переупаковать %d книгу в ZIP?"
 msgstr[1] "Переупаковать %d книги в ZIP?"
 msgstr[2] "Переупаковать %d книг в ZIP?"
 
-#: mcomix/webp_dialog.py:110
+#: mcomix/webp_dialog.py:126
 msgid ""
 "Each book is written again as a ZIP, with every file in it as it was: pages "
 "already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
@@ -4199,11 +4229,11 @@ msgstr ""
 "и .zip вместо любого другого расширения. ZIP заменяется, если от этого он "
 "становится меньше или быстрее читается."
 
-#: mcomix/webp_dialog.py:116
+#: mcomix/webp_dialog.py:132
 msgid "_Repack"
 msgstr "_Переупаковать"
 
-#: mcomix/webp_dialog.py:119
+#: mcomix/webp_dialog.py:135
 #, python-format
 msgid "Make the pages of %d book smaller?"
 msgid_plural "Make the pages of %d books smaller?"
@@ -4211,7 +4241,7 @@ msgstr[0] "Уменьшить страницы %d книги?"
 msgstr[1] "Уменьшить страницы %d книг?"
 msgstr[2] "Уменьшить страницы %d книг?"
 
-#: mcomix/webp_dialog.py:121
+#: mcomix/webp_dialog.py:137
 msgid ""
 "Each book is written again, with every PNG or GIF page that is smaller as a "
 "lossless WebP and every JPEG page optimised without loss. Some other comic "
@@ -4222,23 +4252,23 @@ msgstr ""
 "потерь. Некоторые другие программы для чтения комиксов не умеют показывать "
 "страницы WebP."
 
-#: mcomix/webp_dialog.py:125
+#: mcomix/webp_dialog.py:141
 msgid "_Make Smaller"
 msgstr "_Уменьшить"
 
-#: mcomix/webp_dialog.py:129
+#: mcomix/webp_dialog.py:145
 msgid "Also write books that have damaged files, leaving those files out"
 msgstr "Записывать и книги с повреждёнными файлами, без этих файлов"
 
-#: mcomix/webp_dialog.py:160
+#: mcomix/webp_dialog.py:176
 msgid "Also make the pages smaller without loss"
 msgstr "Также уменьшить страницы без потерь"
 
-#: mcomix/webp_dialog.py:168
+#: mcomix/webp_dialog.py:184
 msgid "Also repack each book as a ZIP"
 msgstr "Также перепаковать каждую книгу в ZIP"
 
-#: mcomix/webp_dialog.py:196
+#: mcomix/webp_dialog.py:212
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
 msgid_plural "%(count)d books left as they were: %(reason)s"
@@ -4246,7 +4276,7 @@ msgstr[0] "%(count)d книга оставлена как была: %(reason)s"
 msgstr[1] "%(count)d книги оставлены как были: %(reason)s"
 msgstr[2] "%(count)d книг оставлено как были: %(reason)s"
 
-#: mcomix/webp_dialog.py:209
+#: mcomix/webp_dialog.py:225
 #, python-format
 msgid "Stopped with %d book not yet looked at"
 msgid_plural "Stopped with %d books not yet looked at"
@@ -4254,19 +4284,19 @@ msgstr[0] "Остановлено, %d книга ещё не просмотре�
 msgstr[1] "Остановлено, %d книги ещё не просмотрены"
 msgstr[2] "Остановлено, %d книг ещё не просмотрено"
 
-#: mcomix/webp_dialog.py:232
+#: mcomix/webp_dialog.py:248
 msgid "Shrinking pages"
 msgstr "Уменьшение больших страниц"
 
-#: mcomix/webp_dialog.py:233
+#: mcomix/webp_dialog.py:249
 msgid "Repacking books as ZIP"
 msgstr "Переупаковка книг в ZIP"
 
-#: mcomix/webp_dialog.py:234
+#: mcomix/webp_dialog.py:250
 msgid "Making pages smaller"
 msgstr "Уменьшение страниц"
 
-#: mcomix/webp_dialog.py:376
+#: mcomix/webp_dialog.py:423
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
 "room until it is emptied."
@@ -4274,11 +4304,11 @@ msgstr ""
 "Диск заполнен. Книги в прежнем виде лежат в корзине, которая занимает их "
 "место, пока её не очистят."
 
-#: mcomix/webp_dialog.py:378
+#: mcomix/webp_dialog.py:425
 msgid "The disk is full."
 msgstr "Диск заполнен."
 
-#: mcomix/webp_dialog.py:385
+#: mcomix/webp_dialog.py:432
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s larger"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
@@ -4286,7 +4316,7 @@ msgstr[0] "%(count)d книга переупакована в ZIP, на %(size)s
 msgstr[1] "%(count)d книги переупакованы в ZIP, на %(size)s больше"
 msgstr[2] "%(count)d книг переупаковано в ZIP, на %(size)s больше"
 
-#: mcomix/webp_dialog.py:391
+#: mcomix/webp_dialog.py:438
 #, python-format
 msgid "%(count)d book shrunk, %(size)s smaller"
 msgid_plural "%(count)d books shrunk, %(size)s smaller"
@@ -4294,7 +4324,7 @@ msgstr[0] "%(count)d книга уменьшена, на %(size)s меньше"
 msgstr[1] "%(count)d книги уменьшены, на %(size)s меньше"
 msgstr[2] "%(count)d книг уменьшено, на %(size)s меньше"
 
-#: mcomix/webp_dialog.py:394
+#: mcomix/webp_dialog.py:441
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s smaller"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
@@ -4302,7 +4332,7 @@ msgstr[0] "%(count)d книга переупакована в ZIP, на %(size)s
 msgstr[1] "%(count)d книги переупакованы в ZIP, на %(size)s меньше"
 msgstr[2] "%(count)d книг переупаковано в ZIP, на %(size)s меньше"
 
-#: mcomix/webp_dialog.py:399
+#: mcomix/webp_dialog.py:446
 #, python-format
 msgid "%(count)d book stored with WebP pages, %(size)s smaller"
 msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
@@ -4310,7 +4340,7 @@ msgstr[0] "%(count)d книга сохранена со страницами Web
 msgstr[1] "%(count)d книги сохранены со страницами WebP, меньше на %(size)s"
 msgstr[2] "%(count)d книг сохранено со страницами WebP, меньше на %(size)s"
 
-#: mcomix/webp_dialog.py:412
+#: mcomix/webp_dialog.py:459
 #, python-format
 msgid "%d book stored without its damaged files"
 msgid_plural "%d books stored without their damaged files"
@@ -4318,7 +4348,7 @@ msgstr[0] "%d книга сохранена без своих повреждён
 msgstr[1] "%d книги сохранены без своих повреждённых файлов"
 msgstr[2] "%d книг сохранено без своих повреждённых файлов"
 
-#: mcomix/webp_dialog.py:426
+#: mcomix/webp_dialog.py:473
 #, python-format
 msgid "%(count)d original moved to %(folder)s"
 msgid_plural "%(count)d originals moved to %(folder)s"
@@ -4326,7 +4356,7 @@ msgstr[0] "%(count)d оригинал перемещён в %(folder)s"
 msgstr[1] "%(count)d оригинала перемещены в %(folder)s"
 msgstr[2] "%(count)d оригиналов перемещено в %(folder)s"
 
-#: mcomix/webp_dialog.py:464
+#: mcomix/webp_dialog.py:514
 #, python-format
 msgid "About %d minute left"
 msgid_plural "About %d minutes left"
@@ -4334,20 +4364,20 @@ msgstr[0] "Осталось около %d минуты"
 msgstr[1] "Осталось около %d минут"
 msgstr[2] "Осталось около %d минут"
 
-#: mcomix/webp_dialog.py:497 mcomix/webp_dialog.py:554
+#: mcomix/webp_dialog.py:547 mcomix/webp_dialog.py:604
 #, python-format
 msgid "Could not be written: %s"
 msgstr "Не удалось записать: %s"
 
-#: mcomix/webp_dialog.py:515
+#: mcomix/webp_dialog.py:565
 msgid "_Save Log…"
 msgstr "_Сохранить журнал…"
 
-#: mcomix/webp_dialog.py:520
+#: mcomix/webp_dialog.py:570
 msgid "Select Books with _Errors"
 msgstr "Выбрать книги с _ошибками"
 
-#: mcomix/webp_dialog.py:569
+#: mcomix/webp_dialog.py:619
 msgid "Save the log as"
 msgstr "Сохранить журнал как"
 
@@ -4577,7 +4607,7 @@ msgstr "П_ереместить в"
 msgid "Library books"
 msgstr "Книги библиотеки"
 
-#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:436
+#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:451
 msgid "Remove"
 msgstr "Удалить"
 
@@ -4744,7 +4774,7 @@ msgid "Every book can be read in full."
 msgstr "Все книги читаются целиком."
 
 #: mcomix/library/book_check_dialog.py:159
-#: mcomix/library/duplicates_dialog.py:369
+#: mcomix/library/duplicates_dialog.py:384
 #, python-format
 msgid "Stopped with %d book not yet read."
 msgid_plural "Stopped with %d books not yet read."
@@ -4763,7 +4793,7 @@ msgstr[2] "Не удалось проверить %d книг: см. журна�
 #
 # File: src/library.py, line: 495
 #: mcomix/library/book_check_dialog.py:184
-#: mcomix/library/duplicates_dialog.py:394
+#: mcomix/library/duplicates_dialog.py:409
 msgid "_Select in Library"
 msgstr "_Выделить в библиотеке"
 
@@ -5005,7 +5035,7 @@ msgid "Pages that look the same"
 msgstr "Страницы, которые выглядят одинаково"
 
 #: mcomix/library/duplicates_dialog.py:109
-#: mcomix/library/duplicates_dialog.py:258
+#: mcomix/library/duplicates_dialog.py:271
 msgid "Duplicates"
 msgstr "Дубликаты"
 
@@ -5021,7 +5051,7 @@ msgstr[0] "Чтение %(done)d из %(count)d книги"
 msgstr[1] "Чтение %(done)d из %(count)d книг"
 msgstr[2] "Чтение %(done)d из %(count)d книг"
 
-#: mcomix/library/duplicates_dialog.py:275
+#: mcomix/library/duplicates_dialog.py:288
 #, python-format
 msgid "Remove %d book from the library?"
 msgid_plural "Remove %d books from the library?"
@@ -5029,15 +5059,15 @@ msgstr[0] "Удалить %d книгу из библиотеки?"
 msgstr[1] "Удалить %d книги из библиотеки?"
 msgstr[2] "Удалить %d книг из библиотеки?"
 
-#: mcomix/library/duplicates_dialog.py:278
+#: mcomix/library/duplicates_dialog.py:291
 msgid "Their files are left where they are."
 msgstr "Их файлы останутся на месте."
 
-#: mcomix/library/duplicates_dialog.py:362
+#: mcomix/library/duplicates_dialog.py:377
 msgid "No copies found."
 msgstr "Копий не найдено."
 
-#: mcomix/library/duplicates_dialog.py:365
+#: mcomix/library/duplicates_dialog.py:380
 #, python-format
 msgid "%d group of copies found."
 msgid_plural "%d groups of copies found."
@@ -5045,15 +5075,15 @@ msgstr[0] "Найдена %d группа копий."
 msgstr[1] "Найдены %d группы копий."
 msgstr[2] "Найдено %d групп копий."
 
-#: mcomix/library/duplicates_dialog.py:395
+#: mcomix/library/duplicates_dialog.py:410
 msgid "Put All in a Collection"
 msgstr "Поместить все в коллекцию"
 
-#: mcomix/library/duplicates_dialog.py:410
+#: mcomix/library/duplicates_dialog.py:425
 msgid "Tick _Recommended"
 msgstr "Отметить _рекомендуемые"
 
-#: mcomix/library/duplicates_dialog.py:412
+#: mcomix/library/duplicates_dialog.py:427
 msgid ""
 "Tick every copy but the one to keep. A group whose ticks were changed by "
 "hand gets back the ticks given it."
@@ -5061,11 +5091,11 @@ msgstr ""
 "Отмечает каждую копию, кроме той, что нужно оставить. Группа, отметки "
 "которой изменены вручную, получает обратно данные ей отметки."
 
-#: mcomix/library/duplicates_dialog.py:416
+#: mcomix/library/duplicates_dialog.py:431
 msgid "_Untick All"
 msgstr "_Снять все отметки"
 
-#: mcomix/library/duplicates_dialog.py:480
+#: mcomix/library/duplicates_dialog.py:495
 msgid "the copy to keep"
 msgstr "копия, которую оставить"
 

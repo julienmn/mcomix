@@ -31,9 +31,16 @@ NAME = 'ComicInfo.xml'
 
 #: The fields describe() reads, in the order a reader looks for them:
 #: which series, which volume and issue of it, what this one is called
-#: and when it came out, who wrote and drew it, and who published it.
+#: and when it came out, who wrote and drew it, and who published it;
+#: then what kind of story it is, who is in it, whom it is for, and,
+#: last since it runs longest, what happens in it.
 DESCRIBED = ('Series', 'Volume', 'Number', 'Title', 'Year', 'Writer',
-             'Penciller', 'Publisher')
+             'Penciller', 'Publisher', 'Genre', 'Tags', 'Characters',
+             'AgeRating', 'Summary')
+
+#: What the schema writes in a field nobody filled in: AgeRating is
+#: "Unknown" unless set, and says nothing then.
+_UNSET = {'AgeRating': 'Unknown'}
 
 #: The most describe() reads, in bytes.  A ComicInfo.xml runs to a few
 #: kilobytes even with the page list of a long book; a file far larger
@@ -274,7 +281,7 @@ def describe(path: str) -> list[tuple[str, str]]:
     described = []
     for field in DESCRIBED:
         text = (root.findtext(field) or '').strip()
-        if text:
+        if text and text != _UNSET.get(field):
             described.append((field, text))
     return described
 

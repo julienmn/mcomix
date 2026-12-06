@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-05 23:07+0100\n"
+"POT-Creation-Date: 2026-12-06 04:16+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -49,18 +49,18 @@ msgstr "! 압축 해제 에러: %s"
 msgid "! Could not read %s"
 msgstr "! %s을(를) 읽을 수 없습니다"
 
-#: mcomix/archive_packer.py:743 mcomix/file_actions.py:1666
+#: mcomix/archive_packer.py:751 mcomix/file_actions.py:1666
 #: mcomix/library/book_area.py:1617
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
 msgstr "! %(file)s을(를) 제거할 수 없습니다: %(error)s"
 
-#: mcomix/archive_packer.py:1346 mcomix/archive_packer.py:1381
+#: mcomix/archive_packer.py:1425 mcomix/archive_packer.py:1460
 #, python-format
 msgid "! Could not create archive at path \"%s\""
 msgstr "! 다음 경로에 압축파일을 생성할 수 없습니다: \"%s\""
 
-#: mcomix/archive_packer.py:1371
+#: mcomix/archive_packer.py:1450
 #, python-format
 msgid ""
 "! Could not add file %(sourcefile)s to archive %(archivefile)s, aborting…"
@@ -96,7 +96,7 @@ msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! %(file)s을(를) %(directory)s(으)로 저장할 수 없습니다: %(error)s"
 
 #: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1429
-#: mcomix/webp_dialog.py:589
+#: mcomix/webp_dialog.py:639
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "\"%(file)s\"을(를) \"%(directory)s\"(으)로 저장할 수 없습니다"
@@ -116,9 +116,9 @@ msgstr "아니요(_N)"
 #: mcomix/file_chooser_base_dialog.py:242
 #: mcomix/file_chooser_library_dialog.py:42 mcomix/message_dialog.py:26
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
-#: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:172
-#: mcomix/shrink_dialog.py:356 mcomix/shrink_dialog.py:428
-#: mcomix/webp_dialog.py:137 mcomix/library/duplicates_dialog.py:279
+#: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:173
+#: mcomix/shrink_dialog.py:369 mcomix/shrink_dialog.py:441
+#: mcomix/webp_dialog.py:153 mcomix/library/duplicates_dialog.py:292
 #: mcomix/library/join_dialog.py:39
 msgid "_Cancel"
 msgstr "취소(_C)"
@@ -164,15 +164,15 @@ msgstr "책갈피 모두 지우기…(_L)"
 
 #: mcomix/bookmark_dialog.py:33 mcomix/main.py:1570 mcomix/openwith.py:429
 #: mcomix/library/collection_area.py:143
-#: mcomix/library/duplicates_dialog.py:280 mcomix/library/watchlist.py:69
+#: mcomix/library/duplicates_dialog.py:293 mcomix/library/watchlist.py:69
 msgid "_Remove"
 msgstr "제거(_R)"
 
 #: mcomix/bookmark_dialog.py:34 mcomix/comment_dialog.py:29
 #: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:105
-#: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:357
-#: mcomix/webp_dialog.py:512 mcomix/library/book_check_dialog.py:180
-#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:388
+#: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:370
+#: mcomix/webp_dialog.py:562 mcomix/library/book_check_dialog.py:180
+#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:403
 #: mcomix/library/watchlist.py:41
 msgid "_Close"
 msgstr "닫기(_C)"
@@ -191,7 +191,7 @@ msgstr "이름"
 msgid "Page"
 msgstr "페이지"
 
-#: mcomix/bookmark_dialog.py:68 mcomix/properties_dialog.py:264
+#: mcomix/bookmark_dialog.py:68 mcomix/properties_dialog.py:279
 #: mcomix/library/book_properties.py:166
 msgid "Location"
 msgstr "위치"
@@ -252,7 +252,7 @@ msgstr ""
 "참고: 압축파일 내 MComix가 주석으로 인식한 파일만 \n"
 "이 목록에 자동으로 추가합니다."
 
-#: mcomix/edit_comment_area.py:42 mcomix/properties_dialog.py:283
+#: mcomix/edit_comment_area.py:42 mcomix/properties_dialog.py:298
 #: mcomix/library/book_properties.py:101
 msgid "Size"
 msgstr "크기"
@@ -318,7 +318,7 @@ msgid "Comment files"
 msgstr "주석 파일"
 
 #: mcomix/edit_dialog.py:332 mcomix/file_actions.py:1038
-#: mcomix/webp_dialog.py:335
+#: mcomix/webp_dialog.py:385
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! 압축 파일 %(archivefile)s을(를) 저장할 수 없습니다: %(error)s"
@@ -658,7 +658,7 @@ msgstr "\"%(file)s\"을(를) \"%(directory)s\"(으)로 이동할 수 없습니�
 #: mcomix/file_chooser_base_dialog.py:76 mcomix/file_chooser_base_dialog.py:893
 #: mcomix/properties_dialog.py:137 mcomix/library/book_properties.py:95
 #: mcomix/library/book_properties.py:158 mcomix/library/control_area.py:161
-#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:474
+#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:489
 #, python-format
 msgid "%d page"
 msgid_plural "%d pages"
@@ -1201,7 +1201,7 @@ msgstr "압축파일 이름 변경"
 msgid "Make pages smaller without loss"
 msgstr "페이지를 손실 없이 줄이기"
 
-#: mcomix/keybindings.py:162 mcomix/shrink_dialog.py:77
+#: mcomix/keybindings.py:162 mcomix/shrink_dialog.py:79
 msgid "Shrink oversized pages"
 msgstr "너무 큰 페이지 줄이기"
 
@@ -2561,31 +2561,61 @@ msgstr "작화"
 msgid "Publisher"
 msgstr "출판사"
 
-#: mcomix/properties_dialog.py:267
+#. TRANSLATORS: What kind of story a comic is (crime, romance,
+#. science fiction), as the archive's ComicInfo.xml gives it.
+#: mcomix/properties_dialog.py:233
+msgid "Genre"
+msgstr "장르"
+
+#. TRANSLATORS: The keywords an archive's ComicInfo.xml gives a
+#. comic.
+#: mcomix/properties_dialog.py:236
+msgid "Tags"
+msgstr "태그"
+
+#. TRANSLATORS: Who appears in a comic, as the archive's
+#. ComicInfo.xml lists them.
+#: mcomix/properties_dialog.py:239
+msgid "Characters"
+msgstr "등장인물"
+
+#. TRANSLATORS: Which ages a comic is for ("Teen", "Adults Only
+#. 18+"), as the archive's ComicInfo.xml gives it.
+#: mcomix/properties_dialog.py:242
+msgid "Age rating"
+msgstr "연령 등급"
+
+#. TRANSLATORS: What happens in a comic, in a paragraph, as the
+#. archive's ComicInfo.xml gives it.
+#: mcomix/properties_dialog.py:245
+msgid "Summary"
+msgstr "줄거리"
+
+#: mcomix/properties_dialog.py:282
 msgid "Link target"
 msgstr "링크 대상"
 
-#: mcomix/properties_dialog.py:284
+#: mcomix/properties_dialog.py:299
 msgid "Accessed"
 msgstr "마지막 접근"
 
-#: mcomix/properties_dialog.py:286
+#: mcomix/properties_dialog.py:301
 msgid "Modified"
 msgstr "마지막 수정"
 
-#: mcomix/properties_dialog.py:295
+#: mcomix/properties_dialog.py:310
 msgid "Permissions"
 msgstr "권한"
 
-#: mcomix/properties_dialog.py:296
+#: mcomix/properties_dialog.py:311
 msgid "Owner"
 msgstr "소유자"
 
-#: mcomix/recent.py:152
+#: mcomix/recent.py:151
 msgid "No entries found"
 msgstr "항목이 없습니다"
 
-#: mcomix/recent.py:159
+#: mcomix/recent.py:158
 msgid "_Clear List"
 msgstr "목록 지우기(_C)"
 
@@ -2720,7 +2750,7 @@ msgstr ""
 msgid "Writing \"%s\""
 msgstr "\"%s\" 쓰는 중"
 
-#: mcomix/shrink_dialog.py:117
+#: mcomix/shrink_dialog.py:118
 msgid ""
 "Each page taller than the limit is made as high as the limit and stored as a "
 "WebP at the quality set here. Such pages lose detail. A long strip, far "
@@ -2732,56 +2762,56 @@ msgstr ""
 "너비로만 판단합니다. 기록된 각 책은 원래 상태 그대로 휴지통으로 이동하며, 그"
 "곳에서 되돌릴 수 있습니다."
 
-#: mcomix/shrink_dialog.py:133
+#: mcomix/shrink_dialog.py:134
 msgid "Page _height limit, in pixels:"
 msgstr "페이지 높이 한도(픽셀)(_H):"
 
-#: mcomix/shrink_dialog.py:134
+#: mcomix/shrink_dialog.py:135
 msgid "WebP _quality:"
 msgstr "WebP 품질(_Q):"
 
-#: mcomix/shrink_dialog.py:135
+#: mcomix/shrink_dialog.py:136
 msgid "_Least saving to tick a book, in percent:"
 msgstr "책을 선택할 최소 절감률(퍼센트)(_L):"
 
-#: mcomix/shrink_dialog.py:145
+#: mcomix/shrink_dialog.py:146
 msgid "Also make the other pages smaller without loss"
 msgstr "다른 페이지도 무손실로 줄이기"
 
-#: mcomix/shrink_dialog.py:173
+#: mcomix/shrink_dialog.py:174
 msgid "_Find Books"
 msgstr "책 찾기(_F)"
 
-#: mcomix/shrink_dialog.py:192
+#: mcomix/shrink_dialog.py:193
 #, python-format
 msgid "There is no trash for %d of these books."
 msgid_plural "There is no trash for %d of these books."
 msgstr[0] "이 책들 중 %d권은 사용할 수 있는 휴지통이 없습니다."
 
-#: mcomix/shrink_dialog.py:199
+#: mcomix/shrink_dialog.py:200
 msgid "Move the originals to a trash folder MComix makes"
 msgstr "원본을 MComix가 만드는 휴지통 폴더로 옮기기"
 
-#: mcomix/shrink_dialog.py:202
+#: mcomix/shrink_dialog.py:203
 msgid "Do not shrink these books"
 msgstr "이 책들은 줄이지 않기"
 
-#: mcomix/shrink_dialog.py:204
+#: mcomix/shrink_dialog.py:205
 msgid "Delete the originals permanently"
 msgstr "원본을 영구히 삭제"
 
-#: mcomix/shrink_dialog.py:258 mcomix/webp_dialog.py:268
+#: mcomix/shrink_dialog.py:259 mcomix/webp_dialog.py:285
 #: mcomix/library/add_progress_dialog.py:57
 #: mcomix/library/book_check_dialog.py:65
 #: mcomix/library/duplicates_dialog.py:148
 msgid "_Stop"
 msgstr "중지(_S)"
 
-#: mcomix/shrink_dialog.py:287 mcomix/webp_dialog.py:319
+#: mcomix/shrink_dialog.py:306 mcomix/webp_dialog.py:370
 msgid "open in the main window"
 msgstr "기본 창에서 열려 있음"
 
-#: mcomix/shrink_dialog.py:335
+#: mcomix/shrink_dialog.py:348
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -2791,34 +2821,34 @@ msgid_plural ""
 msgstr[0] ""
 "%(book)s: 한도를 넘는 페이지 %(pages)d개, 약 %(size)s (%(share)d%%) 작아짐"
 
-#: mcomix/shrink_dialog.py:346
+#: mcomix/shrink_dialog.py:359
 msgid ""
 "Shrinking it saves a smaller share of the book than the least set for a book "
 "to be ticked."
 msgstr "줄여도 책을 선택하도록 설정한 최솟값보다 적은 비율만 절약됩니다."
 
-#: mcomix/shrink_dialog.py:360
+#: mcomix/shrink_dialog.py:373
 msgid "_Shrink"
 msgstr "줄이기(_S)"
 
-#: mcomix/shrink_dialog.py:372
+#: mcomix/shrink_dialog.py:385
 #, python-format
 msgid "%(count)d book has pages over the limit, about %(size)s to save"
 msgid_plural ""
 "%(count)d books have pages over the limit, about %(size)s to save"
 msgstr[0] "한도를 넘는 페이지가 있는 책 %(count)d권, 약 %(size)s 절약"
 
-#: mcomix/shrink_dialog.py:385
+#: mcomix/shrink_dialog.py:398
 #, python-format
 msgid "%d original will be deleted permanently"
 msgid_plural "%d originals will be deleted permanently"
 msgstr[0] "원본 %d개가 영구히 삭제됩니다"
 
-#: mcomix/shrink_dialog.py:420
+#: mcomix/shrink_dialog.py:433
 msgid "Not enough room to keep the books as they were"
 msgstr "원래 책을 남겨 둘 공간이 부족합니다"
 
-#: mcomix/shrink_dialog.py:421
+#: mcomix/shrink_dialog.py:434
 #, python-format
 msgid ""
 "The books shrunk take about %(needed)s on the disk, which has %(free)s free: "
@@ -2830,7 +2860,7 @@ msgstr ""
 "원래 책은 휴지통에 남아 비울 때까지 공간을 차지합니다. 대신 영구히 삭제하면 "
 "책을 쓸 때마다 그 공간이 비워집니다."
 
-#: mcomix/shrink_dialog.py:429
+#: mcomix/shrink_dialog.py:442
 msgid "_Delete Originals Permanently"
 msgstr "원본을 영구히 삭제(_D)"
 
@@ -3520,100 +3550,100 @@ msgstr "설명서를 열 수 없습니다: %s"
 
 #. TRANSLATORS: Why a book was left as it was, after "3 books left as
 #. they were: ". So are the others here and "open in the main window".
-#: mcomix/webp_books.py:155
+#: mcomix/webp_books.py:170
 msgid "split into volumes"
 msgstr "여러 권으로 나뉨"
 
-#: mcomix/webp_books.py:158 mcomix/library/book_check.py:34
+#: mcomix/webp_books.py:173 mcomix/library/book_check.py:34
 msgid "damaged, or not an archive"
 msgstr "손상되었거나 아카이브가 아님"
 
 #. TRANSLATORS: Why a book was left as it was, as the others;
 #. %s is a format, such as "PDF document".
-#: mcomix/webp_books.py:164
+#: mcomix/webp_books.py:179
 #, python-format
 msgid "not an archive of picture files: %s"
 msgstr "그림 파일 압축 파일이 아님: %s"
 
-#: mcomix/webp_books.py:169
+#: mcomix/webp_books.py:184
 #, python-format
 msgid "a format MComix does not write: %s"
 msgstr "MComix가 쓰지 않는 형식: %s"
 
-#: mcomix/webp_books.py:173
+#: mcomix/webp_books.py:188
 #, python-format
 msgid "the %s program that writes the format is not installed"
 msgstr "이 형식을 쓰는 %s 프로그램이 설치되지 않음"
 
-#: mcomix/webp_books.py:177 mcomix/library/book_check.py:36
+#: mcomix/webp_books.py:192 mcomix/library/book_check.py:36
 msgid "nothing installed here reads the format"
 msgstr "이 형식을 읽는 프로그램이 설치되지 않음"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:198 mcomix/webp_books.py:205 mcomix/webp_books.py:302
+#: mcomix/webp_books.py:213 mcomix/webp_books.py:220 mcomix/webp_books.py:334
 msgid "no page over the limit"
 msgstr "한도를 넘는 페이지 없음"
 
-#: mcomix/webp_books.py:303
+#. TRANSLATORS: Why a book was left as it was, as the others.
+#: mcomix/webp_books.py:321 mcomix/webp_books.py:536
+msgid "a ZIP already, no smaller packed again"
+msgstr "이미 ZIP이며 다시 묶어도 작아지지 않음"
+
+#: mcomix/webp_books.py:335
 msgid "no pages"
 msgstr "페이지 없음"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:312
+#: mcomix/webp_books.py:344
 msgid "a file in it could not be read, and would be lost"
 msgstr "안의 파일 하나를 읽을 수 없어 잃게 됨"
 
-#: mcomix/webp_books.py:344
+#: mcomix/webp_books.py:376
 msgid "no page made smaller"
 msgstr "줄어든 페이지 없음"
 
 #. TRANSLATORS: Why a book was left as it was, as the others; %s is
 #. a file name, such as "Book.cbz".
-#: mcomix/webp_books.py:362 mcomix/webp_books.py:441 mcomix/webp_books.py:471
+#: mcomix/webp_books.py:398 mcomix/webp_books.py:479 mcomix/webp_books.py:542
 #, python-format
 msgid "%s is there already"
 msgstr "%s 파일이 이미 있음"
 
-#: mcomix/webp_books.py:369
+#: mcomix/webp_books.py:406
 #, python-format
 msgid "the trash refused it: %s"
 msgstr "휴지통이 거부함: %s"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:408
+#: mcomix/webp_books.py:446
 msgid "there is no trash for it"
 msgstr "사용할 수 있는 휴지통이 없습니다"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:437
+#: mcomix/webp_books.py:475
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "심볼릭 링크(이름을 바꾸면 더 이상 가리키지 않음)"
 
-#. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:465
-msgid "a ZIP already, no smaller packed again"
-msgstr "이미 ZIP이며 다시 묶어도 작아지지 않음"
-
-#: mcomix/webp_books.py:542 mcomix/webp_books.py:571 mcomix/webp_books.py:577
-#: mcomix/webp_books.py:597 mcomix/library/book_check.py:38
+#: mcomix/webp_books.py:613 mcomix/webp_books.py:642 mcomix/webp_books.py:648
+#: mcomix/webp_books.py:668 mcomix/library/book_check.py:38
 msgid "encrypted"
 msgstr "암호화됨"
 
-#: mcomix/webp_books.py:544
+#: mcomix/webp_books.py:615
 msgid "archives inside"
 msgstr "안에 다른 아카이브가 있음"
 
-#: mcomix/webp_books.py:552
+#: mcomix/webp_books.py:623
 msgid "no PNG, GIF or JPEG pages"
 msgstr "PNG, GIF 또는 JPEG 페이지 없음"
 
-#: mcomix/webp_dialog.py:108
+#: mcomix/webp_dialog.py:124
 #, python-format
 msgid "Repack %d book as a ZIP?"
 msgid_plural "Repack %d books as ZIP?"
 msgstr[0] "책 %d권을 ZIP으로 다시 묶을까요?"
 
-#: mcomix/webp_dialog.py:110
+#: mcomix/webp_dialog.py:126
 msgid ""
 "Each book is written again as a ZIP, with every file in it as it was: pages "
 "already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
@@ -3626,17 +3656,17 @@ msgstr ""
 "장자는 .cbr, .cb7, .cbt 대신 .cbz, 그 밖의 확장자 대신 .zip이 됩니다. ZIP은 "
 "더 작아지거나 더 빨리 읽힐 때 바뀝니다."
 
-#: mcomix/webp_dialog.py:116
+#: mcomix/webp_dialog.py:132
 msgid "_Repack"
 msgstr "다시 묶기(_R)"
 
-#: mcomix/webp_dialog.py:119
+#: mcomix/webp_dialog.py:135
 #, python-format
 msgid "Make the pages of %d book smaller?"
 msgid_plural "Make the pages of %d books smaller?"
 msgstr[0] "책 %d권의 페이지를 줄이시겠습니까?"
 
-#: mcomix/webp_dialog.py:121
+#: mcomix/webp_dialog.py:137
 msgid ""
 "Each book is written again, with every PNG or GIF page that is smaller as a "
 "lossless WebP and every JPEG page optimised without loss. Some other comic "
@@ -3646,47 +3676,47 @@ msgstr ""
 "이지는 손실 없이 최적화됩니다. 일부 다른 만화 뷰어는 WebP 페이지를 표시하지 "
 "못합니다."
 
-#: mcomix/webp_dialog.py:125
+#: mcomix/webp_dialog.py:141
 msgid "_Make Smaller"
 msgstr "줄이기(_S)"
 
-#: mcomix/webp_dialog.py:129
+#: mcomix/webp_dialog.py:145
 msgid "Also write books that have damaged files, leaving those files out"
 msgstr "손상된 파일이 있는 책도 그 파일을 빼고 쓰기"
 
-#: mcomix/webp_dialog.py:160
+#: mcomix/webp_dialog.py:176
 msgid "Also make the pages smaller without loss"
 msgstr "페이지도 무손실로 줄이기"
 
-#: mcomix/webp_dialog.py:168
+#: mcomix/webp_dialog.py:184
 msgid "Also repack each book as a ZIP"
 msgstr "각 책을 ZIP으로도 다시 묶기"
 
-#: mcomix/webp_dialog.py:196
+#: mcomix/webp_dialog.py:212
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
 msgid_plural "%(count)d books left as they were: %(reason)s"
 msgstr[0] "책 %(count)d권은 그대로 둠: %(reason)s"
 
-#: mcomix/webp_dialog.py:209
+#: mcomix/webp_dialog.py:225
 #, python-format
 msgid "Stopped with %d book not yet looked at"
 msgid_plural "Stopped with %d books not yet looked at"
 msgstr[0] "중지됨, 아직 살펴보지 않은 책 %d권"
 
-#: mcomix/webp_dialog.py:232
+#: mcomix/webp_dialog.py:248
 msgid "Shrinking pages"
 msgstr "큰 페이지를 줄이는 중"
 
-#: mcomix/webp_dialog.py:233
+#: mcomix/webp_dialog.py:249
 msgid "Repacking books as ZIP"
 msgstr "책을 ZIP으로 다시 묶는 중"
 
-#: mcomix/webp_dialog.py:234
+#: mcomix/webp_dialog.py:250
 msgid "Making pages smaller"
 msgstr "페이지를 줄이는 중"
 
-#: mcomix/webp_dialog.py:376
+#: mcomix/webp_dialog.py:423
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
 "room until it is emptied."
@@ -3694,66 +3724,66 @@ msgstr ""
 "디스크가 가득 찼습니다. 원래의 책은 휴지통에 있으며, 휴지통을 비울 때까지 그 "
 "공간을 차지합니다."
 
-#: mcomix/webp_dialog.py:378
+#: mcomix/webp_dialog.py:425
 msgid "The disk is full."
 msgstr "디스크가 가득 찼습니다."
 
-#: mcomix/webp_dialog.py:385
+#: mcomix/webp_dialog.py:432
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s larger"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
 msgstr[0] "책 %(count)d권을 ZIP으로 다시 묶음, %(size)s 커짐"
 
-#: mcomix/webp_dialog.py:391
+#: mcomix/webp_dialog.py:438
 #, python-format
 msgid "%(count)d book shrunk, %(size)s smaller"
 msgid_plural "%(count)d books shrunk, %(size)s smaller"
 msgstr[0] "책 %(count)d권 줄임, %(size)s 작아짐"
 
-#: mcomix/webp_dialog.py:394
+#: mcomix/webp_dialog.py:441
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s smaller"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
 msgstr[0] "책 %(count)d권을 ZIP으로 다시 묶음, %(size)s 줄어듦"
 
-#: mcomix/webp_dialog.py:399
+#: mcomix/webp_dialog.py:446
 #, python-format
 msgid "%(count)d book stored with WebP pages, %(size)s smaller"
 msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
 msgstr[0] "책 %(count)d권을 WebP 페이지로 저장, %(size)s 절약"
 
-#: mcomix/webp_dialog.py:412
+#: mcomix/webp_dialog.py:459
 #, python-format
 msgid "%d book stored without its damaged files"
 msgid_plural "%d books stored without their damaged files"
 msgstr[0] "책 %d권을 손상된 파일을 빼고 저장"
 
-#: mcomix/webp_dialog.py:426
+#: mcomix/webp_dialog.py:473
 #, python-format
 msgid "%(count)d original moved to %(folder)s"
 msgid_plural "%(count)d originals moved to %(folder)s"
 msgstr[0] "원본 %(count)d개를 %(folder)s(으)로 옮김"
 
-#: mcomix/webp_dialog.py:464
+#: mcomix/webp_dialog.py:514
 #, python-format
 msgid "About %d minute left"
 msgid_plural "About %d minutes left"
 msgstr[0] "약 %d분 남음"
 
-#: mcomix/webp_dialog.py:497 mcomix/webp_dialog.py:554
+#: mcomix/webp_dialog.py:547 mcomix/webp_dialog.py:604
 #, python-format
 msgid "Could not be written: %s"
 msgstr "쓸 수 없음: %s"
 
-#: mcomix/webp_dialog.py:515
+#: mcomix/webp_dialog.py:565
 msgid "_Save Log…"
 msgstr "로그 저장(_S)…"
 
-#: mcomix/webp_dialog.py:520
+#: mcomix/webp_dialog.py:570
 msgid "Select Books with _Errors"
 msgstr "오류가 있는 책 선택(_E)"
 
-#: mcomix/webp_dialog.py:569
+#: mcomix/webp_dialog.py:619
 msgid "Save the log as"
 msgstr "로그를 다른 이름으로 저장"
 
@@ -3949,7 +3979,7 @@ msgstr "이동 위치(_V)"
 msgid "Library books"
 msgstr "라이브러리 북"
 
-#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:436
+#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:451
 msgid "Remove"
 msgstr "제거"
 
@@ -4100,7 +4130,7 @@ msgid "Every book can be read in full."
 msgstr "모든 책을 끝까지 읽을 수 있습니다."
 
 #: mcomix/library/book_check_dialog.py:159
-#: mcomix/library/duplicates_dialog.py:369
+#: mcomix/library/duplicates_dialog.py:384
 #, python-format
 msgid "Stopped with %d book not yet read."
 msgid_plural "Stopped with %d books not yet read."
@@ -4113,7 +4143,7 @@ msgid_plural "%d books could not be checked: see the log."
 msgstr[0] "책 %d권을 확인할 수 없었습니다: 로그를 보십시오."
 
 #: mcomix/library/book_check_dialog.py:184
-#: mcomix/library/duplicates_dialog.py:394
+#: mcomix/library/duplicates_dialog.py:409
 msgid "_Select in Library"
 msgstr "라이브러리에서 선택(_S)"
 
@@ -4307,7 +4337,7 @@ msgid "Pages that look the same"
 msgstr "같아 보이는 페이지"
 
 #: mcomix/library/duplicates_dialog.py:109
-#: mcomix/library/duplicates_dialog.py:258
+#: mcomix/library/duplicates_dialog.py:271
 msgid "Duplicates"
 msgstr "중복"
 
@@ -4321,35 +4351,35 @@ msgid "Reading %(done)d of %(count)d book"
 msgid_plural "Reading %(done)d of %(count)d books"
 msgstr[0] "책 %(count)d권 중 %(done)d권 읽는 중"
 
-#: mcomix/library/duplicates_dialog.py:275
+#: mcomix/library/duplicates_dialog.py:288
 #, python-format
 msgid "Remove %d book from the library?"
 msgid_plural "Remove %d books from the library?"
 msgstr[0] "책 %d권을 라이브러리에서 제거할까요?"
 
-#: mcomix/library/duplicates_dialog.py:278
+#: mcomix/library/duplicates_dialog.py:291
 msgid "Their files are left where they are."
 msgstr "파일은 그대로 남습니다."
 
-#: mcomix/library/duplicates_dialog.py:362
+#: mcomix/library/duplicates_dialog.py:377
 msgid "No copies found."
 msgstr "사본을 찾지 못했습니다."
 
-#: mcomix/library/duplicates_dialog.py:365
+#: mcomix/library/duplicates_dialog.py:380
 #, python-format
 msgid "%d group of copies found."
 msgid_plural "%d groups of copies found."
 msgstr[0] "사본 묶음 %d개를 찾았습니다."
 
-#: mcomix/library/duplicates_dialog.py:395
+#: mcomix/library/duplicates_dialog.py:410
 msgid "Put All in a Collection"
 msgstr "모두 모음집에 넣기"
 
-#: mcomix/library/duplicates_dialog.py:410
+#: mcomix/library/duplicates_dialog.py:425
 msgid "Tick _Recommended"
 msgstr "권장 항목 체크(_R)"
 
-#: mcomix/library/duplicates_dialog.py:412
+#: mcomix/library/duplicates_dialog.py:427
 msgid ""
 "Tick every copy but the one to keep. A group whose ticks were changed by "
 "hand gets back the ticks given it."
@@ -4357,11 +4387,11 @@ msgstr ""
 "남길 사본을 제외한 모든 사본을 체크합니다. 손으로 체크를 바꾼 그룹은 그때 준 "
 "체크를 되돌려 받습니다."
 
-#: mcomix/library/duplicates_dialog.py:416
+#: mcomix/library/duplicates_dialog.py:431
 msgid "_Untick All"
 msgstr "모두 체크 해제(_U)"
 
-#: mcomix/library/duplicates_dialog.py:480
+#: mcomix/library/duplicates_dialog.py:495
 msgid "the copy to keep"
 msgstr "남길 사본"
 

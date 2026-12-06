@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-05 23:07+0100\n"
+"POT-Creation-Date: 2026-12-06 04:16+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -55,7 +55,7 @@ msgstr "! Kunde inte läsa %s"
 
 #
 # File: src/comment.py, line: 53
-#: mcomix/archive_packer.py:743 mcomix/file_actions.py:1666
+#: mcomix/archive_packer.py:751 mcomix/file_actions.py:1666
 #: mcomix/library/book_area.py:1617
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
@@ -63,12 +63,12 @@ msgstr "! Kunde inte ta bort %(file)s: %(error)s"
 
 #
 # File: src/library.py, line: 271
-#: mcomix/archive_packer.py:1346 mcomix/archive_packer.py:1381
+#: mcomix/archive_packer.py:1425 mcomix/archive_packer.py:1460
 #, python-format
 msgid "! Could not create archive at path \"%s\""
 msgstr "! Kunde inte skapa arkivet i sökvägen: \"%s\""
 
-#: mcomix/archive_packer.py:1371
+#: mcomix/archive_packer.py:1450
 #, python-format
 msgid ""
 "! Could not add file %(sourcefile)s to archive %(archivefile)s, aborting…"
@@ -105,7 +105,7 @@ msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! Kunde inte spara %(file)s till %(directory)s: %(error)s"
 
 #: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1429
-#: mcomix/webp_dialog.py:589
+#: mcomix/webp_dialog.py:639
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Kunde inte spara \"%(file)s\" till \"%(directory)s\""
@@ -129,9 +129,9 @@ msgstr "_Nej"
 #: mcomix/file_chooser_base_dialog.py:242
 #: mcomix/file_chooser_library_dialog.py:42 mcomix/message_dialog.py:26
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
-#: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:172
-#: mcomix/shrink_dialog.py:356 mcomix/shrink_dialog.py:428
-#: mcomix/webp_dialog.py:137 mcomix/library/duplicates_dialog.py:279
+#: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:173
+#: mcomix/shrink_dialog.py:369 mcomix/shrink_dialog.py:441
+#: mcomix/webp_dialog.py:153 mcomix/library/duplicates_dialog.py:292
 #: mcomix/library/join_dialog.py:39
 msgid "_Cancel"
 msgstr "_Avbryt"
@@ -187,7 +187,7 @@ msgstr "Tö_m alla bokmärken…"
 
 #: mcomix/bookmark_dialog.py:33 mcomix/main.py:1570 mcomix/openwith.py:429
 #: mcomix/library/collection_area.py:143
-#: mcomix/library/duplicates_dialog.py:280 mcomix/library/watchlist.py:69
+#: mcomix/library/duplicates_dialog.py:293 mcomix/library/watchlist.py:69
 msgid "_Remove"
 msgstr "_Ta bort"
 
@@ -195,9 +195,9 @@ msgstr "_Ta bort"
 # File: src/ui.py, line: 48
 #: mcomix/bookmark_dialog.py:34 mcomix/comment_dialog.py:29
 #: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:105
-#: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:357
-#: mcomix/webp_dialog.py:512 mcomix/library/book_check_dialog.py:180
-#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:388
+#: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:370
+#: mcomix/webp_dialog.py:562 mcomix/library/book_check_dialog.py:180
+#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:403
 #: mcomix/library/watchlist.py:41
 msgid "_Close"
 msgstr "St_äng"
@@ -224,7 +224,7 @@ msgstr "Sida"
 #
 # File: src/properties.py, line: 124
 # File: src/properties.py, line: 159
-#: mcomix/bookmark_dialog.py:68 mcomix/properties_dialog.py:264
+#: mcomix/bookmark_dialog.py:68 mcomix/properties_dialog.py:279
 #: mcomix/library/book_properties.py:166
 msgid "Location"
 msgstr "Plats"
@@ -296,7 +296,7 @@ msgstr ""
 
 #
 # File: src/edit.py, line: 270
-#: mcomix/edit_comment_area.py:42 mcomix/properties_dialog.py:283
+#: mcomix/edit_comment_area.py:42 mcomix/properties_dialog.py:298
 #: mcomix/library/book_properties.py:101
 msgid "Size"
 msgstr "Storlek"
@@ -374,7 +374,7 @@ msgstr "Kommentarer"
 #
 # File: src/library.py, line: 271
 #: mcomix/edit_dialog.py:332 mcomix/file_actions.py:1038
-#: mcomix/webp_dialog.py:335
+#: mcomix/webp_dialog.py:385
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Kunde inte spara arkivet %(archivefile)s: %(error)s"
@@ -754,7 +754,7 @@ msgstr "Kunde inte flytta \"%(file)s\" till \"%(directory)s\""
 #: mcomix/file_chooser_base_dialog.py:76 mcomix/file_chooser_base_dialog.py:893
 #: mcomix/properties_dialog.py:137 mcomix/library/book_properties.py:95
 #: mcomix/library/book_properties.py:158 mcomix/library/control_area.py:161
-#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:474
+#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:489
 #, python-format
 msgid "%d page"
 msgid_plural "%d pages"
@@ -1403,7 +1403,7 @@ msgstr "Döp om arkivet"
 msgid "Make pages smaller without loss"
 msgstr "Gör sidorna mindre utan förlust"
 
-#: mcomix/keybindings.py:162 mcomix/shrink_dialog.py:77
+#: mcomix/keybindings.py:162 mcomix/shrink_dialog.py:79
 msgid "Shrink oversized pages"
 msgstr "Krymp för stora sidor"
 
@@ -2925,43 +2925,73 @@ msgstr "Tecknare"
 msgid "Publisher"
 msgstr "Förlag"
 
-#: mcomix/properties_dialog.py:267
+#. TRANSLATORS: What kind of story a comic is (crime, romance,
+#. science fiction), as the archive's ComicInfo.xml gives it.
+#: mcomix/properties_dialog.py:233
+msgid "Genre"
+msgstr "Genre"
+
+#. TRANSLATORS: The keywords an archive's ComicInfo.xml gives a
+#. comic.
+#: mcomix/properties_dialog.py:236
+msgid "Tags"
+msgstr "Taggar"
+
+#. TRANSLATORS: Who appears in a comic, as the archive's
+#. ComicInfo.xml lists them.
+#: mcomix/properties_dialog.py:239
+msgid "Characters"
+msgstr "Rollfigurer"
+
+#. TRANSLATORS: Which ages a comic is for ("Teen", "Adults Only
+#. 18+"), as the archive's ComicInfo.xml gives it.
+#: mcomix/properties_dialog.py:242
+msgid "Age rating"
+msgstr "Åldersgräns"
+
+#. TRANSLATORS: What happens in a comic, in a paragraph, as the
+#. archive's ComicInfo.xml gives it.
+#: mcomix/properties_dialog.py:245
+msgid "Summary"
+msgstr "Sammanfattning"
+
+#: mcomix/properties_dialog.py:282
 msgid "Link target"
 msgstr "Länkmål"
 
 #
 # File: src/properties.py, line: 126
 # File: src/properties.py, line: 160
-#: mcomix/properties_dialog.py:284
+#: mcomix/properties_dialog.py:299
 msgid "Accessed"
 msgstr "Åtkomsttid"
 
 #
 # File: src/properties.py, line: 128
 # File: src/properties.py, line: 162
-#: mcomix/properties_dialog.py:286
+#: mcomix/properties_dialog.py:301
 msgid "Modified"
 msgstr "Modifieringstid"
 
 #
 # File: src/properties.py, line: 130
 # File: src/properties.py, line: 164
-#: mcomix/properties_dialog.py:295
+#: mcomix/properties_dialog.py:310
 msgid "Permissions"
 msgstr "Rättigheter"
 
 #
 # File: src/properties.py, line: 131
 # File: src/properties.py, line: 165
-#: mcomix/properties_dialog.py:296
+#: mcomix/properties_dialog.py:311
 msgid "Owner"
 msgstr "Ägare"
 
-#: mcomix/recent.py:152
+#: mcomix/recent.py:151
 msgid "No entries found"
 msgstr "Inga poster hittades"
 
-#: mcomix/recent.py:159
+#: mcomix/recent.py:158
 msgid "_Clear List"
 msgstr "_Töm lista"
 
@@ -3099,7 +3129,7 @@ msgstr "Ingen version av Python Imaging Library funnet på ditt system."
 msgid "Writing \"%s\""
 msgstr "Skriver \"%s\""
 
-#: mcomix/shrink_dialog.py:117
+#: mcomix/shrink_dialog.py:118
 msgid ""
 "Each page taller than the limit is made as high as the limit and stored as a "
 "WebP at the quality set here. Such pages lose detail. A long strip, far "
@@ -3111,61 +3141,61 @@ msgstr ""
 "remsa, mycket högre än bred, bedöms bara efter sin bredd. Varje bok som "
 "skrivs flyttas som den var till papperskorgen, varifrån den kan återställas."
 
-#: mcomix/shrink_dialog.py:133
+#: mcomix/shrink_dialog.py:134
 msgid "Page _height limit, in pixels:"
 msgstr "Gräns för sid_höjd, i bildpunkter:"
 
 #
 # File: src/preferences.py, line: 143
-#: mcomix/shrink_dialog.py:134
+#: mcomix/shrink_dialog.py:135
 msgid "WebP _quality:"
 msgstr "WebP-k_valitet:"
 
-#: mcomix/shrink_dialog.py:135
+#: mcomix/shrink_dialog.py:136
 msgid "_Least saving to tick a book, in percent:"
 msgstr "_Minsta besparing för att markera en bok, i procent:"
 
-#: mcomix/shrink_dialog.py:145
+#: mcomix/shrink_dialog.py:146
 msgid "Also make the other pages smaller without loss"
 msgstr "Gör även de övriga sidorna mindre utan förlust"
 
 #
 # File: src/library.py, line: 910
-#: mcomix/shrink_dialog.py:173
+#: mcomix/shrink_dialog.py:174
 msgid "_Find Books"
 msgstr "_Hitta böcker"
 
-#: mcomix/shrink_dialog.py:192
+#: mcomix/shrink_dialog.py:193
 #, python-format
 msgid "There is no trash for %d of these books."
 msgid_plural "There is no trash for %d of these books."
 msgstr[0] "Det finns ingen papperskorg för %d av dessa böcker."
 msgstr[1] "Det finns ingen papperskorg för %d av dessa böcker."
 
-#: mcomix/shrink_dialog.py:199
+#: mcomix/shrink_dialog.py:200
 msgid "Move the originals to a trash folder MComix makes"
 msgstr "Flytta originalen till en papperskorg som MComix skapar"
 
-#: mcomix/shrink_dialog.py:202
+#: mcomix/shrink_dialog.py:203
 msgid "Do not shrink these books"
 msgstr "Krymp inte dessa böcker"
 
-#: mcomix/shrink_dialog.py:204
+#: mcomix/shrink_dialog.py:205
 msgid "Delete the originals permanently"
 msgstr "Ta bort originalen permanent"
 
-#: mcomix/shrink_dialog.py:258 mcomix/webp_dialog.py:268
+#: mcomix/shrink_dialog.py:259 mcomix/webp_dialog.py:285
 #: mcomix/library/add_progress_dialog.py:57
 #: mcomix/library/book_check_dialog.py:65
 #: mcomix/library/duplicates_dialog.py:148
 msgid "_Stop"
 msgstr "_Stoppa"
 
-#: mcomix/shrink_dialog.py:287 mcomix/webp_dialog.py:319
+#: mcomix/shrink_dialog.py:306 mcomix/webp_dialog.py:370
 msgid "open in the main window"
 msgstr "öppen i huvudfönstret"
 
-#: mcomix/shrink_dialog.py:335
+#: mcomix/shrink_dialog.py:348
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -3177,7 +3207,7 @@ msgstr[0] ""
 msgstr[1] ""
 "%(book)s: %(pages)d sidor över gränsen, cirka %(size)s (%(share)d%%) mindre"
 
-#: mcomix/shrink_dialog.py:346
+#: mcomix/shrink_dialog.py:359
 msgid ""
 "Shrinking it saves a smaller share of the book than the least set for a book "
 "to be ticked."
@@ -3185,11 +3215,11 @@ msgstr ""
 "Att krympa den sparar en mindre del av boken än det minsta som är satt för "
 "att en bok ska markeras."
 
-#: mcomix/shrink_dialog.py:360
+#: mcomix/shrink_dialog.py:373
 msgid "_Shrink"
 msgstr "_Krymp"
 
-#: mcomix/shrink_dialog.py:372
+#: mcomix/shrink_dialog.py:385
 #, python-format
 msgid "%(count)d book has pages over the limit, about %(size)s to save"
 msgid_plural ""
@@ -3197,18 +3227,18 @@ msgid_plural ""
 msgstr[0] "%(count)d bok har sidor över gränsen, cirka %(size)s att spara"
 msgstr[1] "%(count)d böcker har sidor över gränsen, cirka %(size)s att spara"
 
-#: mcomix/shrink_dialog.py:385
+#: mcomix/shrink_dialog.py:398
 #, python-format
 msgid "%d original will be deleted permanently"
 msgid_plural "%d originals will be deleted permanently"
 msgstr[0] "%d original tas bort permanent"
 msgstr[1] "%d original tas bort permanent"
 
-#: mcomix/shrink_dialog.py:420
+#: mcomix/shrink_dialog.py:433
 msgid "Not enough room to keep the books as they were"
 msgstr "Inte nog utrymme för att behålla böckerna som de var"
 
-#: mcomix/shrink_dialog.py:421
+#: mcomix/shrink_dialog.py:434
 #, python-format
 msgid ""
 "The books shrunk take about %(needed)s on the disk, which has %(free)s free: "
@@ -3221,7 +3251,7 @@ msgstr ""
 "utrymme tills den töms. Att ta bort dem permanent frigör deras utrymme "
 "allteftersom varje bok skrivs."
 
-#: mcomix/shrink_dialog.py:429
+#: mcomix/shrink_dialog.py:442
 msgid "_Delete Originals Permanently"
 msgstr "_Ta bort originalen permanent"
 
@@ -4062,101 +4092,101 @@ msgstr "Kunde inte öppna handboken: %s"
 
 #. TRANSLATORS: Why a book was left as it was, after "3 books left as
 #. they were: ". So are the others here and "open in the main window".
-#: mcomix/webp_books.py:155
+#: mcomix/webp_books.py:170
 msgid "split into volumes"
 msgstr "uppdelad i volymer"
 
-#: mcomix/webp_books.py:158 mcomix/library/book_check.py:34
+#: mcomix/webp_books.py:173 mcomix/library/book_check.py:34
 msgid "damaged, or not an archive"
 msgstr "skadad, eller inget arkiv"
 
 #. TRANSLATORS: Why a book was left as it was, as the others;
 #. %s is a format, such as "PDF document".
-#: mcomix/webp_books.py:164
+#: mcomix/webp_books.py:179
 #, python-format
 msgid "not an archive of picture files: %s"
 msgstr "inte ett arkiv med bildfiler: %s"
 
-#: mcomix/webp_books.py:169
+#: mcomix/webp_books.py:184
 #, python-format
 msgid "a format MComix does not write: %s"
 msgstr "ett format som MComix inte skriver: %s"
 
-#: mcomix/webp_books.py:173
+#: mcomix/webp_books.py:188
 #, python-format
 msgid "the %s program that writes the format is not installed"
 msgstr "programmet %s, som skriver formatet, är inte installerat"
 
-#: mcomix/webp_books.py:177 mcomix/library/book_check.py:36
+#: mcomix/webp_books.py:192 mcomix/library/book_check.py:36
 msgid "nothing installed here reads the format"
 msgstr "inget som läser formatet är installerat här"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:198 mcomix/webp_books.py:205 mcomix/webp_books.py:302
+#: mcomix/webp_books.py:213 mcomix/webp_books.py:220 mcomix/webp_books.py:334
 msgid "no page over the limit"
 msgstr "ingen sida över gränsen"
 
-#: mcomix/webp_books.py:303
+#. TRANSLATORS: Why a book was left as it was, as the others.
+#: mcomix/webp_books.py:321 mcomix/webp_books.py:536
+msgid "a ZIP already, no smaller packed again"
+msgstr "redan en ZIP, inte mindre ompackad"
+
+#: mcomix/webp_books.py:335
 msgid "no pages"
 msgstr "inga sidor"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:312
+#: mcomix/webp_books.py:344
 msgid "a file in it could not be read, and would be lost"
 msgstr "en fil i den kunde inte läsas och skulle gå förlorad"
 
-#: mcomix/webp_books.py:344
+#: mcomix/webp_books.py:376
 msgid "no page made smaller"
 msgstr "ingen sida blev mindre"
 
 #. TRANSLATORS: Why a book was left as it was, as the others; %s is
 #. a file name, such as "Book.cbz".
-#: mcomix/webp_books.py:362 mcomix/webp_books.py:441 mcomix/webp_books.py:471
+#: mcomix/webp_books.py:398 mcomix/webp_books.py:479 mcomix/webp_books.py:542
 #, python-format
 msgid "%s is there already"
 msgstr "%s finns redan"
 
-#: mcomix/webp_books.py:369
+#: mcomix/webp_books.py:406
 #, python-format
 msgid "the trash refused it: %s"
 msgstr "papperskorgen vägrade: %s"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:408
+#: mcomix/webp_books.py:446
 msgid "there is no trash for it"
 msgstr "det finns ingen papperskorg för den"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:437
+#: mcomix/webp_books.py:475
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "en symbolisk länk, som inte längre skulle leda dit"
 
-#. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:465
-msgid "a ZIP already, no smaller packed again"
-msgstr "redan en ZIP, inte mindre ompackad"
-
-#: mcomix/webp_books.py:542 mcomix/webp_books.py:571 mcomix/webp_books.py:577
-#: mcomix/webp_books.py:597 mcomix/library/book_check.py:38
+#: mcomix/webp_books.py:613 mcomix/webp_books.py:642 mcomix/webp_books.py:648
+#: mcomix/webp_books.py:668 mcomix/library/book_check.py:38
 msgid "encrypted"
 msgstr "krypterad"
 
-#: mcomix/webp_books.py:544
+#: mcomix/webp_books.py:615
 msgid "archives inside"
 msgstr "innehåller andra arkiv"
 
-#: mcomix/webp_books.py:552
+#: mcomix/webp_books.py:623
 msgid "no PNG, GIF or JPEG pages"
 msgstr "inga PNG-, GIF- eller JPEG-sidor"
 
-#: mcomix/webp_dialog.py:108
+#: mcomix/webp_dialog.py:124
 #, python-format
 msgid "Repack %d book as a ZIP?"
 msgid_plural "Repack %d books as ZIP?"
 msgstr[0] "Packa om %d bok som ZIP?"
 msgstr[1] "Packa om %d böcker som ZIP?"
 
-#: mcomix/webp_dialog.py:110
+#: mcomix/webp_dialog.py:126
 msgid ""
 "Each book is written again as a ZIP, with every file in it as it was: pages "
 "already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
@@ -4170,18 +4200,18 @@ msgstr ""
 "eller .cbt och .zip i stället för alla andra filändelser. En ZIP ersätts där "
 "den då blir mindre eller snabbare att läsa."
 
-#: mcomix/webp_dialog.py:116
+#: mcomix/webp_dialog.py:132
 msgid "_Repack"
 msgstr "_Packa om"
 
-#: mcomix/webp_dialog.py:119
+#: mcomix/webp_dialog.py:135
 #, python-format
 msgid "Make the pages of %d book smaller?"
 msgid_plural "Make the pages of %d books smaller?"
 msgstr[0] "Göra sidorna i %d bok mindre?"
 msgstr[1] "Göra sidorna i %d böcker mindre?"
 
-#: mcomix/webp_dialog.py:121
+#: mcomix/webp_dialog.py:137
 msgid ""
 "Each book is written again, with every PNG or GIF page that is smaller as a "
 "lossless WebP and every JPEG page optimised without loss. Some other comic "
@@ -4191,49 +4221,49 @@ msgstr ""
 "förlustfri WebP, och varje JPEG-sida optimerad utan förlust. Vissa andra "
 "serieläsare kan inte visa WebP-sidor."
 
-#: mcomix/webp_dialog.py:125
+#: mcomix/webp_dialog.py:141
 msgid "_Make Smaller"
 msgstr "_Gör mindre"
 
-#: mcomix/webp_dialog.py:129
+#: mcomix/webp_dialog.py:145
 msgid "Also write books that have damaged files, leaving those files out"
 msgstr "Skriv även böcker med skadade filer, utan de filerna"
 
-#: mcomix/webp_dialog.py:160
+#: mcomix/webp_dialog.py:176
 msgid "Also make the pages smaller without loss"
 msgstr "Gör även sidorna mindre utan förlust"
 
-#: mcomix/webp_dialog.py:168
+#: mcomix/webp_dialog.py:184
 msgid "Also repack each book as a ZIP"
 msgstr "Packa även om varje bok som ZIP"
 
-#: mcomix/webp_dialog.py:196
+#: mcomix/webp_dialog.py:212
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
 msgid_plural "%(count)d books left as they were: %(reason)s"
 msgstr[0] "%(count)d bok lämnad som den var: %(reason)s"
 msgstr[1] "%(count)d böcker lämnade som de var: %(reason)s"
 
-#: mcomix/webp_dialog.py:209
+#: mcomix/webp_dialog.py:225
 #, python-format
 msgid "Stopped with %d book not yet looked at"
 msgid_plural "Stopped with %d books not yet looked at"
 msgstr[0] "Stoppad med %d bok ännu inte granskad"
 msgstr[1] "Stoppad med %d böcker ännu inte granskade"
 
-#: mcomix/webp_dialog.py:232
+#: mcomix/webp_dialog.py:248
 msgid "Shrinking pages"
 msgstr "Krymper stora sidor"
 
-#: mcomix/webp_dialog.py:233
+#: mcomix/webp_dialog.py:249
 msgid "Repacking books as ZIP"
 msgstr "Packar om böcker som ZIP"
 
-#: mcomix/webp_dialog.py:234
+#: mcomix/webp_dialog.py:250
 msgid "Making pages smaller"
 msgstr "Gör sidorna mindre"
 
-#: mcomix/webp_dialog.py:376
+#: mcomix/webp_dialog.py:423
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
 "room until it is emptied."
@@ -4241,73 +4271,73 @@ msgstr ""
 "Disken är full. Böckerna som de var ligger i papperskorgen, som tar upp "
 "deras utrymme tills den töms."
 
-#: mcomix/webp_dialog.py:378
+#: mcomix/webp_dialog.py:425
 msgid "The disk is full."
 msgstr "Disken är full."
 
-#: mcomix/webp_dialog.py:385
+#: mcomix/webp_dialog.py:432
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s larger"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
 msgstr[0] "%(count)d bok ompackad som ZIP, %(size)s större"
 msgstr[1] "%(count)d böcker ompackade som ZIP, %(size)s större"
 
-#: mcomix/webp_dialog.py:391
+#: mcomix/webp_dialog.py:438
 #, python-format
 msgid "%(count)d book shrunk, %(size)s smaller"
 msgid_plural "%(count)d books shrunk, %(size)s smaller"
 msgstr[0] "%(count)d bok krympt, %(size)s mindre"
 msgstr[1] "%(count)d böcker krympta, %(size)s mindre"
 
-#: mcomix/webp_dialog.py:394
+#: mcomix/webp_dialog.py:441
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s smaller"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
 msgstr[0] "%(count)d bok ompackad som ZIP, %(size)s mindre"
 msgstr[1] "%(count)d böcker ompackade som ZIP, %(size)s mindre"
 
-#: mcomix/webp_dialog.py:399
+#: mcomix/webp_dialog.py:446
 #, python-format
 msgid "%(count)d book stored with WebP pages, %(size)s smaller"
 msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
 msgstr[0] "%(count)d bok lagrad med WebP-sidor, %(size)s mindre"
 msgstr[1] "%(count)d böcker lagrade med WebP-sidor, %(size)s mindre"
 
-#: mcomix/webp_dialog.py:412
+#: mcomix/webp_dialog.py:459
 #, python-format
 msgid "%d book stored without its damaged files"
 msgid_plural "%d books stored without their damaged files"
 msgstr[0] "%d bok lagrad utan sina skadade filer"
 msgstr[1] "%d böcker lagrade utan sina skadade filer"
 
-#: mcomix/webp_dialog.py:426
+#: mcomix/webp_dialog.py:473
 #, python-format
 msgid "%(count)d original moved to %(folder)s"
 msgid_plural "%(count)d originals moved to %(folder)s"
 msgstr[0] "%(count)d original flyttat till %(folder)s"
 msgstr[1] "%(count)d original flyttade till %(folder)s"
 
-#: mcomix/webp_dialog.py:464
+#: mcomix/webp_dialog.py:514
 #, python-format
 msgid "About %d minute left"
 msgid_plural "About %d minutes left"
 msgstr[0] "Ungefär %d minut kvar"
 msgstr[1] "Ungefär %d minuter kvar"
 
-#: mcomix/webp_dialog.py:497 mcomix/webp_dialog.py:554
+#: mcomix/webp_dialog.py:547 mcomix/webp_dialog.py:604
 #, python-format
 msgid "Could not be written: %s"
 msgstr "Kunde inte skrivas: %s"
 
-#: mcomix/webp_dialog.py:515
+#: mcomix/webp_dialog.py:565
 msgid "_Save Log…"
 msgstr "_Spara loggen…"
 
-#: mcomix/webp_dialog.py:520
+#: mcomix/webp_dialog.py:570
 msgid "Select Books with _Errors"
 msgstr "Markera böcker med _fel"
 
-#: mcomix/webp_dialog.py:569
+#: mcomix/webp_dialog.py:619
 msgid "Save the log as"
 msgstr "Spara loggen som"
 
@@ -4533,7 +4563,7 @@ msgstr "Fl_ytta till"
 msgid "Library books"
 msgstr "Biblioteksböcker"
 
-#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:436
+#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:451
 msgid "Remove"
 msgstr "Ta bort"
 
@@ -4695,7 +4725,7 @@ msgid "Every book can be read in full."
 msgstr "Alla böcker kan läsas helt."
 
 #: mcomix/library/book_check_dialog.py:159
-#: mcomix/library/duplicates_dialog.py:369
+#: mcomix/library/duplicates_dialog.py:384
 #, python-format
 msgid "Stopped with %d book not yet read."
 msgid_plural "Stopped with %d books not yet read."
@@ -4712,7 +4742,7 @@ msgstr[1] "%d böcker kunde inte kontrolleras: se loggen."
 #
 # File: src/library.py, line: 495
 #: mcomix/library/book_check_dialog.py:184
-#: mcomix/library/duplicates_dialog.py:394
+#: mcomix/library/duplicates_dialog.py:409
 msgid "_Select in Library"
 msgstr "_Markera i biblioteket"
 
@@ -4952,7 +4982,7 @@ msgid "Pages that look the same"
 msgstr "Sidor som ser likadana ut"
 
 #: mcomix/library/duplicates_dialog.py:109
-#: mcomix/library/duplicates_dialog.py:258
+#: mcomix/library/duplicates_dialog.py:271
 msgid "Duplicates"
 msgstr "Dubbletter"
 
@@ -4967,37 +4997,37 @@ msgid_plural "Reading %(done)d of %(count)d books"
 msgstr[0] "Läser %(done)d av %(count)d bok"
 msgstr[1] "Läser %(done)d av %(count)d böcker"
 
-#: mcomix/library/duplicates_dialog.py:275
+#: mcomix/library/duplicates_dialog.py:288
 #, python-format
 msgid "Remove %d book from the library?"
 msgid_plural "Remove %d books from the library?"
 msgstr[0] "Ta bort %d bok från biblioteket?"
 msgstr[1] "Ta bort %d böcker från biblioteket?"
 
-#: mcomix/library/duplicates_dialog.py:278
+#: mcomix/library/duplicates_dialog.py:291
 msgid "Their files are left where they are."
 msgstr "Deras filer stannar där de är."
 
-#: mcomix/library/duplicates_dialog.py:362
+#: mcomix/library/duplicates_dialog.py:377
 msgid "No copies found."
 msgstr "Inga kopior hittades."
 
-#: mcomix/library/duplicates_dialog.py:365
+#: mcomix/library/duplicates_dialog.py:380
 #, python-format
 msgid "%d group of copies found."
 msgid_plural "%d groups of copies found."
 msgstr[0] "%d grupp av kopior hittades."
 msgstr[1] "%d grupper av kopior hittades."
 
-#: mcomix/library/duplicates_dialog.py:395
+#: mcomix/library/duplicates_dialog.py:410
 msgid "Put All in a Collection"
 msgstr "Lägg alla i en samling"
 
-#: mcomix/library/duplicates_dialog.py:410
+#: mcomix/library/duplicates_dialog.py:425
 msgid "Tick _Recommended"
 msgstr "Kryssa i _rekommenderade"
 
-#: mcomix/library/duplicates_dialog.py:412
+#: mcomix/library/duplicates_dialog.py:427
 msgid ""
 "Tick every copy but the one to keep. A group whose ticks were changed by "
 "hand gets back the ticks given it."
@@ -5005,11 +5035,11 @@ msgstr ""
 "Kryssar i varje kopia utom den som ska behållas. En grupp vars kryss ändrats "
 "för hand får tillbaka de kryss den fick."
 
-#: mcomix/library/duplicates_dialog.py:416
+#: mcomix/library/duplicates_dialog.py:431
 msgid "_Untick All"
 msgstr "Kryssa _ur alla"
 
-#: mcomix/library/duplicates_dialog.py:480
+#: mcomix/library/duplicates_dialog.py:495
 msgid "the copy to keep"
 msgstr "kopian att behålla"
 

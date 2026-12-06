@@ -200,6 +200,24 @@ class DescribeTest(MComixTest):
                            '<Number>3</Number><Volume>2</Volume>'
                            '<Series>Night Watch</Series></ComicInfo>'))
 
+    def test_genre_tags_characters_age_and_summary_come_last(self):
+        """What the story is and whom it is for, the summary last since
+        it runs longest; an AgeRating of "Unknown", the schema's own
+        default, says nothing."""
+        self.assertEqual(
+            [('Title', 'The Long Night'), ('Genre', 'Crime'),
+             ('Tags', 'noir'), ('Characters', 'Ann, Bob'),
+             ('AgeRating', 'Teen'), ('Summary', 'A city stays awake.')],
+            self._describe('<ComicInfo><Summary>A city stays awake.'
+                           '</Summary><AgeRating>Teen</AgeRating>'
+                           '<Characters>Ann, Bob</Characters>'
+                           '<Tags>noir</Tags><Genre>Crime</Genre>'
+                           '<Title>The Long Night</Title></ComicInfo>'))
+        self.assertEqual(
+            [('Title', 'Dawn')],
+            self._describe('<ComicInfo><Title>Dawn</Title>'
+                           '<AgeRating>Unknown</AgeRating></ComicInfo>'))
+
     def test_a_field_that_is_missing_or_blank_is_left_out(self):
         self.assertEqual(
             [('Series', 'Night Watch')],

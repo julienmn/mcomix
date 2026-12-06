@@ -228,6 +228,21 @@ def comicinfo_rows(
         # TRANSLATORS: Who drew the comic: ComicInfo.xml's Penciller.
         'Penciller': _('Artist'),
         'Publisher': _('Publisher'),
+        # TRANSLATORS: What kind of story a comic is (crime, romance,
+        # science fiction), as the archive's ComicInfo.xml gives it.
+        'Genre': _('Genre'),
+        # TRANSLATORS: The keywords an archive's ComicInfo.xml gives a
+        # comic.
+        'Tags': _('Tags'),
+        # TRANSLATORS: Who appears in a comic, as the archive's
+        # ComicInfo.xml lists them.
+        'Characters': _('Characters'),
+        # TRANSLATORS: Which ages a comic is for ("Teen", "Adults Only
+        # 18+"), as the archive's ComicInfo.xml gives it.
+        'AgeRating': _('Age rating'),
+        # TRANSLATORS: What happens in a comic, in a paragraph, as the
+        # archive's ComicInfo.xml gives it.
+        'Summary': _('Summary'),
     }
     return [(labels[field], text) for field, text in described]
 
