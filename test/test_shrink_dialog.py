@@ -3,6 +3,7 @@ the limit asked for to the books written smaller."""
 
 import errno
 import os
+import threading
 import types
 import unittest.mock
 import zipfile
@@ -301,6 +302,30 @@ class ShrinkPagesTest(_LibraryWindowTest):
         asked.response(Response.CANCEL)
         pump()
         self.assertFalse(asked.get_visible())
+
+    def test_books_read_at_once_are_listed_in_the_order_given(self):
+        """The books are read several at once, and listed in the order
+        they were given, whichever is read first."""
+        second_read = threading.Event()
+        waited = []
+
+        def survey(path, *args):
+            if path == self.large:
+                # Read one after another, the second book would never
+                # be begun while the first waits.
+                waited.append(second_read.wait(5))
+            else:
+                second_read.set()
+            return webp_books.Surveyed(1, 10, 5)
+        with unittest.mock.patch.object(
+                shrink_dialog.webp_books, 'survey', survey), \
+                unittest.mock.patch.object(
+                    shrink_dialog.webp_books, 'survey_threads',
+                    lambda count: 2):
+            asked = self._found(self.large, self.larger)
+        self.assertEqual([True], waited)
+        self.assertEqual([self.large, self.larger],
+                         [path for path, _surveyed in asked.found])
 
     def test_a_book_that_would_save_little_is_listed_unticked(self):
         """Every book with a page over the limit was ticked, one that

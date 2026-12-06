@@ -12,10 +12,12 @@ it was.  Where the trash would refuse some of the books, which is found
 before any is read, the window asks at its start what becomes of those
 (webp_books.Refused).
 
-The books are read one at a time on a thread of their own.  Stop, or
-closing the window, ends the reading; what was found so far is listed.
+The books are read several at once, on threads of their own, and listed
+in the order given.  Stop, or closing the window, ends the reading; what
+was found so far is listed.
 """
 
+import concurrent.futures
 import os
 import shutil
 import threading
@@ -85,10 +87,9 @@ class ShrinkDialog(Dialog):
         self._start = start
         self._finished = finished
         self._stop = threading.Event()
-        # Written by the thread, read by the tick; a read between two
-        # writes is a moment out of date, nothing worse.
+        # The book the thread waits for, written by it and read by the
+        # tick; a read between two writes is a moment out of date.
         self._index = 0
-        self._fraction = 0.0
         self._thread: threading.Thread | None = None
         #: The books not read, the trash refusing them.
         self._left_out: frozenset[str] = frozenset()
@@ -272,34 +273,46 @@ class ShrinkDialog(Dialog):
             button.set_use_underline(True)
 
     def _run(self, shrink: page_shrink.Shrink) -> None:
-        """Read the books, one after another; on the thread."""
-        for index, path in enumerate(self._books):
-            if self._stop.is_set():
-                break
-            self._index, self._fraction = index, 0.0
-            outcome: "webp_books.Surveyed | str"
-            try:
-                if path in self._left_out:
-                    raise webp_books.Skipped(webp_books.no_trash())
-                open_book = self._open_book()
-                if open_book is not None and \
-                        os.path.abspath(open_book) == os.path.abspath(path):
-                    raise webp_books.Skipped(_('open in the main window'))
-                outcome = webp_books.survey(path, shrink, self._stop,
-                                            self._progress)
-            except archive_packer.Cancelled:
-                break
-            except webp_books.Skipped as reason:
-                outcome = str(reason)
-            except OSError as failure:
-                outcome = str(failure)
-                log.warning('Could not read "%s": %s',
-                            i18n.to_display_string(path), failure)
-            GLib.idle_add(self._book_read, path, outcome)
+        """Read the books, several at once (webp_books.survey_threads()),
+        and hand each over in the order given; on the thread."""
+        with concurrent.futures.ThreadPoolExecutor(
+                webp_books.survey_threads(len(self._books)),
+                thread_name_prefix='shrink-survey') as pool:
+            futures = [pool.submit(self._read, path, shrink)
+                       for path in self._books]
+            for index, (path, future) in enumerate(zip(self._books,
+                                                       futures)):
+                self._index = index
+                outcome = future.result()
+                if outcome is None:
+                    pool.shutdown(cancel_futures=True)
+                    break
+                GLib.idle_add(self._book_read, path, outcome)
         GLib.idle_add(self._read_all)
 
-    def _progress(self, fraction: float) -> None:
-        self._fraction = fraction
+    def _read(self, path: str, shrink: page_shrink.Shrink
+              ) -> "webp_books.Surveyed | str | None":
+        """What webp_books.survey() finds in the book at <path>, why it
+        is left out of the list, or None once stopped; on a thread of
+        the pool."""
+        if self._stop.is_set():
+            return None
+        try:
+            if path in self._left_out:
+                raise webp_books.Skipped(webp_books.no_trash())
+            open_book = self._open_book()
+            if open_book is not None and \
+                    os.path.abspath(open_book) == os.path.abspath(path):
+                raise webp_books.Skipped(_('open in the main window'))
+            return webp_books.survey(path, shrink, self._stop)
+        except archive_packer.Cancelled:
+            return None
+        except webp_books.Skipped as reason:
+            return str(reason)
+        except OSError as failure:
+            log.warning('Could not read "%s": %s',
+                        i18n.to_display_string(path), failure)
+            return str(failure)
 
     def _book_read(self, path: str,
                    outcome: "webp_books.Surveyed | str") -> bool:
@@ -315,7 +328,7 @@ class ShrinkDialog(Dialog):
         self._book.set_text('%d / %d · %s' % (
             index + 1, count, i18n.to_display_string(
                 os.path.basename(self._books[index]))))
-        self._bar.set_fraction((self._index + self._fraction) / count)
+        self._bar.set_fraction(self._index / count)
         return GLib.SOURCE_CONTINUE
 
     def _read_all(self) -> bool:

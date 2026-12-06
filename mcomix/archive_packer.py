@@ -456,6 +456,14 @@ class _MemoryBudget:
 _webp_memory = _MemoryBudget()
 
 
+def webp_memory(cost: int, stop: threading.Event
+                ) -> "contextlib.AbstractContextManager[bool]":
+    """Hold <cost> bytes of the memory every WebP being made shares
+    (_MemoryBudget.held()), for a page made outside a save: the samples
+    webp_books.survey() shrinks."""
+    return _webp_memory.held(cost, stop)
+
+
 def working_folder() -> "str | None":
     """The folder to work on the pages of a book being written in: the
     one books are unpacked into, which is the system's temporary folder
