@@ -4,6 +4,7 @@
 import io
 import os
 import shutil
+import struct
 import tarfile
 import threading
 import zipfile
@@ -20,6 +21,14 @@ from mcomix.library import fingerprint
 def _picture(data):
     """What picture_of() keeps of the page whose file holds <data>."""
     return fingerprint.picture_of(io.BytesIO(data))[0]
+
+
+def _in_16_bits(page):
+    """<page> in grey of 16 bits a level, as a scanner may save it."""
+    grey = page.convert('L')
+    levels = grey.tobytes()
+    return Image.frombytes('I;16', grey.size, struct.pack(
+        '<%dH' % len(levels), *(level * 257 for level in levels)))
 
 
 class PictureTest(MComixTest):
@@ -43,6 +52,7 @@ class PictureTest(MComixTest):
             'in grey': encoded(self.page.convert('L'), 'PNG'),
             'in a white frame': encoded(framed, 'PNG'),
             'as a WebP': encoded(self.page, 'WEBP', quality=60),
+            'in 16-bit grey': encoded(_in_16_bits(self.page), 'PNG'),
         }
 
     def _other_pages(self):
@@ -80,6 +90,17 @@ class PictureTest(MComixTest):
             with self.subTest(name):
                 self.assertEqual(_picture(encoded(white, 'PNG')),
                                  _picture(encoded(page, 'PNG', **options)))
+
+    def test_a_page_of_16_bit_grey_is_seen_as_it_looks(self):
+        """Not clipped to white: as the page in 8-bit grey, as PNG and
+        as TIFF, and a white one is plain."""
+        grey = _picture(encoded(self.page.convert('L'), 'PNG'))
+        for kind in ('PNG', 'TIFF'):
+            with self.subTest(kind):
+                self.assertEqual(grey, _picture(
+                    encoded(_in_16_bits(self.page), kind)))
+                self.assertTrue(fingerprint.is_plain(_picture(encoded(
+                    _in_16_bits(Image.new('L', (40, 60), 255)), kind))))
 
     def test_a_plain_page_keeps_its_picture(self):
         """Nothing to cut, and nothing to stretch."""

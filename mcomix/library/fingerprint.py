@@ -79,10 +79,11 @@ _LEAST_LEFT = 0.5
 _HASH_SIZE = 8
 
 #: The first byte of a stored list of samples: how it is laid out and
-#: which pages it holds.  2 since pages with nothing on them are not
+#: which pages it holds.  3 since pages of 16-bit grey are read as
+#: they look, not as white; 2 since pages with nothing on them are not
 #: counted in SAMPLED, and SAMPLED is 6, not 4: the samples kept before
 #: are read again.
-_LAYOUT = 2
+_LAYOUT = 3
 
 #: How a page's width and height are stored.
 _SIZE = struct.Struct('>II')
@@ -228,7 +229,10 @@ def picture_of(file: io.BytesIO) -> tuple[bytes, tuple[int, int]]:
         # A JPEG is decoded at a fraction of its size where that is
         # enough, which is most of the time a page takes.
         page.draft('L', (_WORKING_SIDE, _WORKING_SIDE))
-        if page.mode in ('RGBA', 'LA', 'PA') or 'transparency' in page.info:
+        if page.mode == 'I' or page.mode.startswith('I;16'):
+            grey = _in_eight_bits(page)
+        elif page.mode in ('RGBA', 'LA', 'PA') \
+                or 'transparency' in page.info:
             flat = Image.new('RGBA', page.size, 'white')
             flat.alpha_composite(page.convert('RGBA'))
             grey = flat.convert('L')
@@ -238,6 +242,18 @@ def picture_of(file: io.BytesIO) -> tuple[bytes, tuple[int, int]]:
     grey = ImageOps.autocontrast(_without_borders(grey), cutoff=1)
     return grey.resize((PICTURE_SIDE, PICTURE_SIDE),
                        Image.Resampling.BOX).tobytes(), size
+
+
+def _in_eight_bits(page: Image.Image) -> Image.Image:
+    """<page>, of grey levels in more than 8 bits, in 8: a 16-bit level
+    of 65535 is 255.  convert() would clip them instead, and a page
+    scanned in 16-bit grey came out white."""
+    wide = page.convert('I')
+    high = wide.getextrema()[1]
+    if isinstance(high, (int, float)) and high > 255:
+        scale = 255 / max(high, 65535)
+        wide = wide.point(lambda level: level * scale)
+    return wide.convert('L')
 
 
 def is_plain(picture: bytes) -> bool:
