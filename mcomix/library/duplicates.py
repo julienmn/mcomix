@@ -111,10 +111,15 @@ _PARTS_SHARED = 3
 #: to 8% on each side or on one, tagged, half the size, as JPEG - 699
 #: shared a key with their page, 1,035 with these cuts too; of 44,850
 #: pairs of pages that are not copies, 3 shared one, and 6.  Only the
-#: covers, and only unturned: on every page and in every turn, the
-#: search took 2.7 times as long.
+#: covers, and only in the first _CUT_TURNS turns: on every page and in
+#: every turn, the search took 2.7 times as long.
 _LOOKED_UP_CUTS = ((1, 1, 1, 1), (2, 2, 2, 2), (2, 0, 0, 0),
                    (0, 2, 0, 0), (0, 0, 2, 0), (0, 0, 0, 2))
+#: How many of _TURNS, from the first, the cuts are looked up in: as it
+#: is and mirrored.  Mirrored, 23 of 160 covers mirrored and cut 3%, 1%,
+#: 5% and 2% were missed instead of 83, for a sixth more of the
+#: search's time.
+_CUT_TURNS = 2
 
 #: A choice of parts of the coarse hash that this many pages share is
 #: left out of the search, to keep it from comparing all of them with
@@ -426,19 +431,16 @@ def _above_median(cells: bytes) -> bytes:
     return cells.translate(bytes(median + 1) + b'\x01' * (255 - median))
 
 
-def _cut_keys(page: _Page) -> set[tuple[int, bytes]]:
-    """The keys of <page>, unturned, and those of its picture cut each
-    way of _LOOKED_UP_CUTS: each cut drawn at the grid's size, all in
-    one transform, as a picture of them one under the other."""
-    keys = set(page.keys(0))
+def _cut_hashes(page: _Page) -> list[bytes]:
+    """The coarse hash of <page> and those of its picture cut each way
+    of _LOOKED_UP_CUTS: each cut drawn at the grid's size, all in one
+    transform, as a picture of them one under the other."""
     cells = Image.frombytes(
         'L', (PICTURE_SIDE, PICTURE_SIDE), page.picture).transform(
         (_HASH_SIDE, _HASH_SIDE * len(_LOOKED_UP_CUTS)),
         Image.Transform.MESH, _CUT_MESH, Image.Resampling.BILINEAR).tobytes()
-    for start in range(0, len(cells), _HASH_SIDE ** 2):
-        keys.update(_keys(_above_median(
-            cells[start:start + _HASH_SIDE ** 2]), 0))
-    return keys
+    return [page.bits] + [_above_median(cells[start:start + _HASH_SIDE ** 2])
+                          for start in range(0, len(cells), _HASH_SIDE ** 2)]
 
 
 def _cut_mesh() -> list[tuple[tuple[int, int, int, int], tuple[float, ...]]]:
@@ -481,9 +483,9 @@ def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
                 if fingerprint.samples}
 
     # Each page is filed under its keys as it is, and looked up under
-    # them turned each way; a cover also cut a little closer
-    # (_LOOKED_UP_CUTS).  A pair is kept both ways, so a copy cut closer
-    # than its page is found from the page.
+    # them turned each way; a cover also cut a little closer, as it is
+    # and mirrored (_LOOKED_UP_CUTS).  A pair is kept both ways, so a
+    # copy cut closer than its page is found from the page.
     filed: dict[tuple[int, bytes], list[_At]] = \
         collections.defaultdict(list)
     holders: dict[bytes, set[int]] = collections.defaultdict(set)
@@ -510,10 +512,13 @@ def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
         for index, page in enumerate(pages):
             if not page.bits:
                 continue
+            hashes = _cut_hashes(page) if index in firsts else None
             for turn in range(len(_TURNS)):
                 found: set[_At] = set()
-                for key in (_cut_keys(page) if turn == 0 and index in firsts
-                            else page.keys(turn)):
+                keys = page.keys(turn) if hashes is None \
+                    or turn >= _CUT_TURNS else {
+                        key for bits in hashes for key in _keys(bits, turn)}
+                for key in keys:
                     others = filed.get(key, ())
                     if len(others) < _CROWDED:
                         found.update(others)

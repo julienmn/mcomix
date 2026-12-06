@@ -251,14 +251,15 @@ class FindTest(MComixTest):
         """A cover mirrored and cut a little elsewhere is listed as the
         same cover whichever of the two books the search meets first:
         its coarse hash may bring the pages together from one of them
-        only."""
+        only.  Those of seeds 2 and 4 share too little of it either way
+        unless the covers are also looked up cut closer and mirrored."""
         def mirrored_and_cut(page):
             width, height = page.size
             return ImageOps.mirror(page).crop((
                 width * 3 // 100, height // 100,
                 width - width * 5 // 100, height - height * 2 // 100))
 
-        for seed in (5, 6, 38):
+        for seed in (2, 4, 5, 6, 38):
             book = _book(_pngs((seed, 300 + seed, 400 + seed)))
             other = _book(_pngs((seed,), mirrored_and_cut)
                           + _pngs((600 + seed, 700 + seed)))
