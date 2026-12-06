@@ -227,6 +227,35 @@ class FindTest(MComixTest):
                     for book in range(duplicates._COVER_HOLDERS + 3)]
         self.assertEqual(duplicates.Found([], []), found(chapters))
 
+    def test_a_mirrored_cover_alone_whichever_book_comes_first(self):
+        """A cover mirrored and cut a little elsewhere is listed as the
+        same cover whichever of the two books the search meets first:
+        its coarse hash may bring the pages together from one of them
+        only."""
+        def mirrored_and_cut(page):
+            width, height = page.size
+            return ImageOps.mirror(page).crop((
+                width * 3 // 100, height // 100,
+                width - width * 5 // 100, height - height * 2 // 100))
+
+        for seed in (5, 6, 38):
+            book = _book(_pngs((seed, 300 + seed, 400 + seed)))
+            other = _book(_pngs((seed,), mirrored_and_cut)
+                          + _pngs((600 + seed, 700 + seed)))
+            for books in ((book, other), (other, book)):
+                with self.subTest(seed=seed, first=books[0] is book):
+                    self.assertEqual(
+                        [Group((0, 1), Likeness.SAME_COVER)],
+                        duplicates.search(dict(enumerate(books)),
+                                          self._digest).with_covers)
+        # Each pair is kept both ways by the turn that turns a page back.
+        grid = Image.frombytes('L', (3, 2), bytes(range(6)))
+        for turn, back in zip(duplicates._TURNS, duplicates._TURNED_BACK):
+            turned = grid if turn is None else grid.transpose(turn)
+            how = duplicates._TURNS[back]
+            self.assertEqual(grid.tobytes(), (
+                turned if how is None else turned.transpose(how)).tobytes())
+
     def test_a_page_many_books_share_tells_nothing(self):
         """A scanner's credits, behind the cover of each of
         _COMMON + 5 books: the three that share their cover besides are

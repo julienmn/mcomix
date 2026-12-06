@@ -112,6 +112,10 @@ _TURNS = (None, Image.Transpose.FLIP_LEFT_RIGHT,
           Image.Transpose.ROTATE_180, Image.Transpose.ROTATE_270,
           Image.Transpose.TRANSPOSE, Image.Transpose.TRANSVERSE)
 
+#: For each of _TURNS, by its place, the place of the one that turns a
+#: page back.
+_TURNED_BACK = (0, 1, 2, 5, 4, 3, 6, 7)
+
 
 def _key_pickers(turn: Image.Transpose | None) -> tuple[
         Callable[[bytes], tuple[int, ...]], ...]:
@@ -415,11 +419,14 @@ def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
                 for key in page.keys(0):
                     filed[key].append((book, index))
 
-    # The pages of other books each page may be, by turn.
+    # The pages of other books each page may be, by turn.  A page turned
+    # is at times brought together with its copy from one of the two
+    # only, the parts of the coarse hash they share lying elsewhere in
+    # the grid turned back: each pair is kept both ways.
     close: dict[tuple[int, int, int], set[tuple[int, int]]] = \
         collections.defaultdict(set)
-    near: dict[_At, list[tuple[int, int, int]]] = \
-        collections.defaultdict(list)
+    near: dict[_At, set[tuple[int, int, int]]] = \
+        collections.defaultdict(set)
     for book, pages in pages_of.items():
         if stop is not None and stop.is_set():
             return []
@@ -432,10 +439,29 @@ def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
                     others = filed.get(key, ())
                     if len(others) < _CROWDED:
                         found.update(others)
+                back = _TURNED_BACK[turn]
                 for other, at in found:
                     if other != book:
                         close[book, other, turn].add((index, at))
-                        near[book, index].append((other, at, turn))
+                        close[other, book, back].add((at, index))
+                        near[book, index].add((other, at, turn))
+                        near[other, at].add((book, index, back))
+
+    compared: dict[tuple[_At, _At, int], bool] = {}
+
+    def same(book: int, index: int, other: int, at: int, turn: int) -> bool:
+        """_same_page() of the <index>th page of <book>, turned the
+        <turn>th way, and the <at>th of <other>; each two pages compared
+        once, as one turned against the other is the other turned back
+        against it."""
+        key = ((book, index), (other, at), turn)
+        if key[1] < key[0]:
+            key = ((other, at), (book, index), _TURNED_BACK[turn])
+        if key not in compared:
+            (one, its), (two, theirs), how = key
+            compared[key] = _same_page(pages_of[one][its],
+                                       pages_of[two][theirs], how)
+        return compared[key]
 
     held: dict[_At, set[int]] = {}
 
@@ -447,8 +473,8 @@ def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
             others = holders[page.file_hash] - {book}
             if len(others) <= _COMMON:
                 others |= {other for other, at, turn in near[book, index]
-                           if other not in others and _same_page(
-                               page, pages_of[other][at], turn)}
+                           if other not in others
+                           and same(book, index, other, at, turn)}
             held[book, index] = others
         return held[book, index]
 
@@ -482,15 +508,16 @@ def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
         # to compare; once two of them are the same page, each page
         # with each, as a page cut a little elsewhere may share too
         # little of its hash.
-        if not any(_same_page(pages_of[book][index], pages_of[other][at],
-                              turn) for index, at in pairs):
+        if not any(same(book, index, other, at, turn)
+                   for index, at in pairs):
             continue
         pairs |= set(itertools.product(range(len(pages_of[book])),
                                        range(len(pages_of[other]))))
         if _alike(pages_of[book], pages_of[other], turn, pairs,
                   lambda index, at: telling(book, index)
                   and telling(other, at),
-                  lambda index: bool(holding(book, index) - {other})):
+                  lambda index: bool(holding(book, index) - {other}),
+                  lambda index, at: same(book, index, other, at, turn)):
             if min(_drawn(pages_of[book]), _drawn(pages_of[other])) == 1:
                 lone.append((book, other))
             else:
@@ -506,7 +533,7 @@ def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
         if book > other or joined.same(book, other):
             continue
         theirs = {joined.root(book), joined.root(other)}
-        if any(_same_page(pages_of[book][index], pages_of[other][at], turn)
+        if any(same(book, index, other, at, turn)
                and telling(book, index) and telling(other, at)
                and len({held for held in holding(book, index)
                         if joined.root(held) not in theirs})
@@ -544,11 +571,13 @@ def _join_lone(links: list[tuple[int, int]],
 def _alike(one: list[_Page], other: list[_Page], turn: int,
            pairs: set[tuple[int, int]],
            telling: Callable[[int, int], bool],
-           shared: Callable[[int], bool] = lambda index: False) -> bool:
+           shared: Callable[[int], bool] = lambda index: False,
+           same: Callable[[int, int], bool] | None = None) -> bool:
     """Whether the pages <one> book sampled, turned the <turn>th way,
     match enough of the <other>'s pages, in order, of the <pairs> of
     them that may (the index of one's page, of the other's), counting
-    only those pairs that are <telling>.
+    only those pairs that are <telling>; <same> tells whether a pair is
+    the same page, _same_page() by default.
 
     Two pages are enough, or one of a book of one page with something
     on it: a blank page matches none, so it is not counted.  Where both
@@ -559,6 +588,9 @@ def _alike(one: list[_Page], other: list[_Page], turn: int,
     match on more of their pages than that, or hold pages no third book
     does.
     """
+    if same is None:
+        def same(index: int, at: int) -> bool:
+            return _same_page(one[index], other[at], turn)
     drawn = (_drawn(one), _drawn(other))
     wanted = min(2, *drawn)
     if len({index for index, _ in pairs}) < wanted:
@@ -571,8 +603,7 @@ def _alike(one: list[_Page], other: list[_Page], turn: int,
     # whether a page of one's in that run is held by no third book.
     matches: list[tuple[int, int, int, bool]] = []
     for index, at in sorted(pairs):
-        if not (_same_page(one[index], other[at], turn)
-                and telling(index, at)):
+        if not (same(index, at) and telling(index, at)):
             continue
         run, own = max(((length + 1, alone)
                         for before, its, length, alone in matches
