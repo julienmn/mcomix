@@ -200,6 +200,9 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         #: Set by close(): an idle that asks for the covers afterwards
         #: finds nothing to draw them in.
         self._closed = False
+        #: The idle that sorts the covers again once books have moved
+        #: (_book_moved()), while one is due.
+        self._sort_due: int | None = None
         self._cache = get_pixbuf_cache()
         #: The paths of the books whose covers a worker is reading, and
         #: what the others wait on for one to be done.
@@ -1757,10 +1760,21 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         self._cache.invalidate(item.path)
         item.path = target
         self._covers.refresh_item(item)
-        # Sorted by name, it may belong elsewhere now.
-        self.set_sort_order()
-        self._library.control_area.update_info(
-            self._covers.get_selected_positions())
+        # Sorted by name, it may belong elsewhere now.  Once for all the
+        # books of a move: sorted again for each, 1,500 books moved among
+        # 8,000 on show took half a minute.
+        if self._sort_due is None:
+            self._sort_due = GLib.idle_add(self._sort_after_moves)
+
+    def _sort_after_moves(self) -> bool:
+        """Sort the covers again, and say again what is selected, once
+        the books being moved are where they went (_book_moved())."""
+        self._sort_due = None
+        if not self._closed:
+            self.set_sort_order()
+            self._library.control_area.update_info(
+                self._covers.get_selected_positions())
+        return GLib.SOURCE_REMOVE
 
     def _middle_click(self, gesture: Gtk.GestureClick, n_press: int,
                       x: float, y: float) -> None:

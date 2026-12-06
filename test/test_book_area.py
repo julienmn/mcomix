@@ -2557,6 +2557,21 @@ class RenameFromLibraryTest(_OneBookAreaTest):
             self.book.path, renamed))
         self.assertEqual(renamed, self.item.path)
 
+    def test_books_moved_together_are_sorted_again_once(self):
+        """Sorted again for each, 1,500 books moved among 8,000 on show
+        took half a minute."""
+        folder = os.path.dirname(self.book.path)
+        with unittest.mock.patch.object(self.area,
+                                        'set_sort_order') as sort:
+            for name in ('One.cbz', 'Two.cbz', 'Three.cbz'):
+                self.assertTrue(self.library.backend.update_book_path(
+                    self.item.path, os.path.join(folder, name)))
+            self.assertEqual(os.path.join(folder, 'Three.cbz'),
+                             self.item.path)
+            sort.assert_not_called()
+            pump()
+        sort.assert_called_once_with()
+
     def test_with_nothing_selected_nothing_is_renamed(self):
         self.area.rename_selected()
         self.ask.assert_not_called()
