@@ -13,7 +13,8 @@ the surest:
   same order, all turned or mirrored the same way - a book scanned
   again, compressed again, resized, in grey, with a frame, a page put in
   front or added at the end, or mirrored for the other reading
-  direction.  A book of a single sampled page needs that page alone.
+  direction.  A book of a single sampled page needs that page alone,
+  and joins no group where it is alike books of two.
 
 Two books are compared only where pages of one share three of the five
 parts of a coarse hash with pages of the other, so the search does not
@@ -199,7 +200,7 @@ class _Joins:
         self._parent: dict[int, int] = {}
         self._likeness: dict[int, Likeness] = {}
 
-    def _root(self, book: int) -> int:
+    def root(self, book: int) -> int:
         parent = self._parent.setdefault(book, book)
         while parent != book:
             grand = self._parent[parent]
@@ -208,10 +209,10 @@ class _Joins:
         return book
 
     def same(self, one: int, other: int) -> bool:
-        return self._root(one) == self._root(other)
+        return self.root(one) == self.root(other)
 
     def join(self, one: int, other: int, likeness: Likeness) -> None:
-        one, other = self._root(one), self._root(other)
+        one, other = self.root(one), self.root(other)
         weakest = max([likeness, *(self._likeness[root] for root in
                                    (one, other) if root in self._likeness)])
         if one != other:
@@ -222,7 +223,7 @@ class _Joins:
     def groups(self) -> Iterable[tuple[list[int], Likeness]]:
         members: dict[int, list[int]] = collections.defaultdict(list)
         for book in self._parent:
-            members[self._root(book)].append(book)
+            members[self.root(book)].append(book)
         for root, books in members.items():
             if len(books) > 1:
                 yield books, self._likeness[root]
@@ -390,6 +391,10 @@ def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
                                 if page.file_hash == its.file_hash:
                                     close[book, other, 0].add((index, at))
 
+    # A book of one page sampled is alike any book that holds its page,
+    # though those books are alike in nothing else: its links wait until
+    # the other books are joined.
+    lone: list[tuple[int, int]] = []
     for (book, other, turn), pairs in close.items():
         if stop is not None and stop.is_set():
             return
@@ -399,7 +404,36 @@ def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
                   lambda index, at: telling(book, index)
                   and telling(other, at),
                   lambda index: bool(holding(book, index) - {other})):
+            if min(len(pages_of[book]), len(pages_of[other])) == 1:
+                lone.append((book, other))
+            else:
+                joined.join(book, other, Likeness.SIMILAR)
+    _join_lone(lone, pages_of, joined)
+
+
+def _join_lone(links: list[tuple[int, int]],
+               pages_of: Mapping[int, list[_Page]], joined: _Joins) -> None:
+    """Join the books of one page sampled by their <links> to books
+    alike: to each other, then each group of them to the one group of
+    longer books they are alike, but to none where they are alike books
+    of two groups, which they would join though those are no copies of
+    each other - a cover alone, of a book and of another that holds the
+    same picture."""
+    def is_lone(book: int) -> bool:
+        return len(pages_of[book]) == 1
+
+    for book, other in links:
+        if is_lone(book) and is_lone(other):
             joined.join(book, other, Likeness.SIMILAR)
+    alike: dict[int, set[int]] = collections.defaultdict(set)
+    for book, other in links:
+        if is_lone(book) != is_lone(other):
+            if is_lone(other):
+                book, other = other, book
+            alike[joined.root(book)].add(joined.root(other))
+    for book, others in alike.items():
+        if len(others) == 1:
+            joined.join(others.pop(), book, Likeness.SIMILAR)
 
 
 def _alike(one: list[_Page], other: list[_Page], turn: int,

@@ -154,6 +154,18 @@ class FindTest(MComixTest):
         self.assertEqual([Group((0, 1, 2), Likeness.SIMILAR)],
                          self._found(copies))
 
+    def test_a_cover_alone_joins_no_two_books_unlike_each_other(self):
+        """A book of only a cover that two books hold - another volume
+        behind the same cover, a book that prints it inside - joins
+        neither; two of only the cover of one book join it."""
+        cover = _book(_pngs((1,)))
+        self.assertEqual([], self._found([
+            _book(self.pages), cover, _book(_pngs((1, 10, 11, 12)))]))
+        self.assertEqual([], self._found([
+            _book(self.pages), cover, _book(_pngs((10, 11, 1, 12)))]))
+        self.assertEqual([Group((0, 1, 2), Likeness.SIMILAR)], self._found([
+            _book(self.pages), cover, _book(_pngs((1,), ImageOps.mirror))]))
+
     def test_a_page_many_books_share_tells_nothing(self):
         """A scanner's credits, behind the cover of each of
         _COMMON + 5 books: the three that share their cover besides are
