@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-06 11:56+0100\n"
+"POT-Creation-Date: 2026-12-06 15:12+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -59,18 +59,18 @@ msgstr "！ 无法读取 %s"
 
 #
 # File: src/comment.py, line: 53
-#: mcomix/archive_packer.py:751 mcomix/file_actions.py:1666
-#: mcomix/library/book_area.py:1617
+#: mcomix/archive_packer.py:752 mcomix/file_actions.py:1666
+#: mcomix/library/book_area.py:1620
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
 msgstr "! 无法删除 %(file)s：%(error)s"
 
-#: mcomix/archive_packer.py:1425 mcomix/archive_packer.py:1460
+#: mcomix/archive_packer.py:1470 mcomix/archive_packer.py:1505
 #, python-format
 msgid "! Could not create archive at path \"%s\""
 msgstr "！ 无法在 “%s” 路径下创建文件包"
 
-#: mcomix/archive_packer.py:1450
+#: mcomix/archive_packer.py:1495
 #, python-format
 msgid ""
 "! Could not add file %(sourcefile)s to archive %(archivefile)s, aborting…"
@@ -103,7 +103,7 @@ msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! 无法将 %(file)s 保存到 %(directory)s：%(error)s"
 
 #: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1429
-#: mcomix/webp_dialog.py:639
+#: mcomix/webp_dialog.py:697
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "无法将 \"%(file)s\" 保存到 \"%(directory)s\""
@@ -125,7 +125,7 @@ msgstr "否(_N)"
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
 #: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:173
 #: mcomix/shrink_dialog.py:369 mcomix/shrink_dialog.py:441
-#: mcomix/webp_dialog.py:153 mcomix/library/duplicates_dialog.py:318
+#: mcomix/webp_dialog.py:160 mcomix/library/duplicates_dialog.py:318
 #: mcomix/library/join_dialog.py:39
 msgid "_Cancel"
 msgstr "取消(_C)"
@@ -181,7 +181,7 @@ msgstr "删除(_R)"
 #: mcomix/bookmark_dialog.py:34 mcomix/comment_dialog.py:29
 #: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:105
 #: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:370
-#: mcomix/webp_dialog.py:562 mcomix/library/book_check_dialog.py:180
+#: mcomix/webp_dialog.py:620 mcomix/library/book_check_dialog.py:180
 #: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:413
 #: mcomix/library/watchlist.py:41
 msgid "_Close"
@@ -319,7 +319,7 @@ msgstr "另存为(_A)"
 msgid "A_pply"
 msgstr "应用(_P)"
 
-#: mcomix/edit_dialog.py:113 mcomix/preferences_dialog.py:483
+#: mcomix/edit_dialog.py:113 mcomix/preferences_dialog.py:488
 msgid "Images"
 msgstr "图像文件"
 
@@ -330,7 +330,7 @@ msgstr "注释文件"
 #
 # File: src/library.py, line: 271
 #: mcomix/edit_dialog.py:332 mcomix/file_actions.py:1038
-#: mcomix/webp_dialog.py:385
+#: mcomix/webp_dialog.py:444
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! 无法保存文件包 %(archivefile)s：%(error)s"
@@ -501,7 +501,7 @@ msgstr ""
 "在此尺寸下，其像素无法无损旋转。只能旋转其 Exif 方向，而在 \"%s\" 关闭时 "
 "MComix 不会遵循它。"
 
-#: mcomix/file_actions.py:600 mcomix/preferences_dialog.py:486
+#: mcomix/file_actions.py:600 mcomix/preferences_dialog.py:491
 msgid "Automatically rotate images according to their metadata"
 msgstr "按照元数据描述自动旋转图像"
 
@@ -589,11 +589,11 @@ msgstr "文件将被移动到回收站。"
 msgid "_Move to Trash"
 msgstr "移动到回收站(_M)"
 
-#: mcomix/file_actions.py:1501 mcomix/library/book_area.py:1540
+#: mcomix/file_actions.py:1501 mcomix/library/book_area.py:1543
 msgid "It does not go to the trash and cannot be restored."
 msgstr "文件不会移动到回收站，删除后无法恢复。"
 
-#: mcomix/file_actions.py:1509 mcomix/library/book_area.py:1532
+#: mcomix/file_actions.py:1509 mcomix/library/book_area.py:1535
 #, python-format
 msgid "Delete \"%s\" permanently?"
 msgstr "确定永久删除 %s ？"
@@ -603,7 +603,7 @@ msgstr "确定永久删除 %s ？"
 msgid "Could not move \"%s\" to the trash"
 msgstr "无法将 \"%s\" 移动到回收站"
 
-#: mcomix/file_actions.py:1629 mcomix/library/book_area.py:1631
+#: mcomix/file_actions.py:1629 mcomix/library/book_area.py:1634
 #, python-format
 msgid "%d book could not be moved to the trash."
 msgid_plural "%d books could not be moved to the trash."
@@ -676,7 +676,7 @@ msgstr[0] "共%d页"
 msgid "Open"
 msgstr "打开"
 
-#: mcomix/file_chooser_base_dialog.py:238 mcomix/library/book_area.py:351
+#: mcomix/file_chooser_base_dialog.py:238 mcomix/library/book_area.py:354
 msgid "_Open"
 msgstr "打开(_O)"
 
@@ -729,7 +729,7 @@ msgstr "添加(_A)"
 msgid "! Could not unpack into %s; the temporary folder is used instead."
 msgstr "! 无法解压到 %s，改用临时文件夹。"
 
-#: mcomix/file_handler.py:713 mcomix/library/backend.py:875
+#: mcomix/file_handler.py:713 mcomix/library/backend.py:883
 #, python-format
 msgid "No images in '%s'"
 msgstr "“%s”中没有图像文件"
@@ -910,7 +910,7 @@ msgstr "滚动至底部左侧"
 #: mcomix/keybindings.py:83 mcomix/keybindings.py:84 mcomix/keybindings.py:85
 #: mcomix/keybindings.py:87 mcomix/keybindings.py:88 mcomix/keybindings.py:89
 #: mcomix/keybindings.py:90 mcomix/keybindings.py:92 mcomix/keybindings.py:93
-#: mcomix/keybindings.py:117 mcomix/preferences_dialog.py:310
+#: mcomix/keybindings.py:117 mcomix/preferences_dialog.py:315
 msgid "Scroll"
 msgstr "滚动"
 
@@ -1032,7 +1032,7 @@ msgstr "根据宽度自动旋转"
 msgid "Autorotate by height"
 msgstr "根据高度自动旋转"
 
-#: mcomix/keybindings.py:113 mcomix/preferences_dialog.py:436 mcomix/ui.py:568
+#: mcomix/keybindings.py:113 mcomix/preferences_dialog.py:441 mcomix/ui.py:568
 msgid "Double page mode"
 msgstr "双页模式"
 
@@ -1053,7 +1053,7 @@ msgstr "第一页单独显示"
 msgid "Manga mode"
 msgstr "漫画模式"
 
-#: mcomix/keybindings.py:116 mcomix/preferences_dialog.py:454 mcomix/ui.py:586
+#: mcomix/keybindings.py:116 mcomix/preferences_dialog.py:459 mcomix/ui.py:586
 msgid "Continuous mode"
 msgstr "连续模式"
 
@@ -1061,7 +1061,7 @@ msgstr "连续模式"
 msgid "Invert smart scroll"
 msgstr "反向智能滚动"
 
-#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:502 mcomix/ui.py:595
+#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:507 mcomix/ui.py:595
 msgid "Magnifying lens"
 msgstr "放大镜"
 
@@ -1189,7 +1189,7 @@ msgstr "删除"
 msgid "File"
 msgstr "文件"
 
-#: mcomix/keybindings.py:156 mcomix/ui.py:457 mcomix/library/book_area.py:370
+#: mcomix/keybindings.py:156 mcomix/ui.py:457 mcomix/library/book_area.py:373
 #: mcomix/library/duplicates_dialog.py:78
 msgid "Delete permanently"
 msgstr "永久删除"
@@ -1262,7 +1262,7 @@ msgid "Preferences"
 msgstr "首选项"
 
 #: mcomix/keybindings.py:179 mcomix/ui.py:459 mcomix/ui.py:462
-#: mcomix/library/book_area.py:374
+#: mcomix/library/book_area.py:377
 msgid "Open containing folder"
 msgstr "打开所在目录"
 
@@ -1285,7 +1285,7 @@ msgid "Add bookmark"
 msgstr "添加书签"
 
 #: mcomix/keybindings.py:187 mcomix/keybindings.py:188
-#: mcomix/library/backend.py:717 mcomix/library/backend_types.py:494
+#: mcomix/library/backend.py:725 mcomix/library/backend_types.py:494
 #: mcomix/library/collection_area.py:209 mcomix/library/shelf.py:236
 msgid "Bookmarks"
 msgstr "书签"
@@ -1783,19 +1783,32 @@ msgid ""
 "made from, instead of the time of saving."
 msgstr "保存的归档使用其来源归档的修改日期和访问日期，而不是保存时间。"
 
-#: mcomix/preferences_dialog.py:291
+#: mcomix/preferences_dialog.py:292
+msgid "Keep empty folders and comments when repacking as ZIP"
+msgstr "重新打包为 ZIP 时保留空文件夹和注释"
+
+#: mcomix/preferences_dialog.py:294
+msgid ""
+"\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold no "
+"file, its comment and the comments of its files. The folders and comments of "
+"other formats are not read."
+msgstr ""
+"\"重新打包为 ZIP…\"会从 ZIP 或 CBZ 中保留不含文件的文件夹、归档注释及其中文件"
+"的注释。其他格式的文件夹和注释不会读取。"
+
+#: mcomix/preferences_dialog.py:296
 msgid "Comment file extensions:"
 msgstr "注释后缀："
 
-#: mcomix/preferences_dialog.py:294
+#: mcomix/preferences_dialog.py:299
 msgid "Prompts answered for good"
 msgstr "已一劳永逸回答的提问"
 
-#: mcomix/preferences_dialog.py:313
+#: mcomix/preferences_dialog.py:318
 msgid "Use smart scrolling"
 msgstr "使用智能滚动"
 
-#: mcomix/preferences_dialog.py:315
+#: mcomix/preferences_dialog.py:320
 msgid ""
 "With this preference set, the space key and mouse wheel do not only scroll "
 "down or up, but also sideways and so try to follow the natural reading order "
@@ -1804,41 +1817,41 @@ msgstr ""
 "设置该选项后，空格键和鼠标滚轮不仅可以向上滚动或向下滚动，同时可以向两侧滚"
 "动，以配合一般的漫画书阅读顺序。"
 
-#: mcomix/preferences_dialog.py:319
+#: mcomix/preferences_dialog.py:324
 msgid "Arrow key step (in pixels):"
 msgstr "方向键按动时滚动的像素："
 
-#: mcomix/preferences_dialog.py:323
+#: mcomix/preferences_dialog.py:328
 msgid "Set the number of pixels to scroll on a page when using the arrow keys."
 msgstr "设置使用方向键滚动时在页面上的滚动像素。"
 
-#: mcomix/preferences_dialog.py:325
+#: mcomix/preferences_dialog.py:330
 msgid "Mouse wheel step (in pixels):"
 msgstr "鼠标滚轮滚动的像素："
 
-#: mcomix/preferences_dialog.py:329
+#: mcomix/preferences_dialog.py:334
 msgid "Set the number of pixels to scroll on a page when using a mouse wheel."
 msgstr "设置使用鼠标滚轮滚动时在页面上的滚动像素。"
 
-#: mcomix/preferences_dialog.py:331
+#: mcomix/preferences_dialog.py:336
 msgid "Space key step (in percent of the page):"
 msgstr "空格键按动时页面滚动的百分比："
 
-#: mcomix/preferences_dialog.py:335
+#: mcomix/preferences_dialog.py:340
 msgid ""
 "Sets the percentage by which the page will be scrolled down or up when the "
 "space key is pressed."
 msgstr "设置使用空格键时页面滚动的百分比。"
 
-#: mcomix/preferences_dialog.py:338
+#: mcomix/preferences_dialog.py:343
 msgid "Page turning"
 msgstr "翻页"
 
-#: mcomix/preferences_dialog.py:341
+#: mcomix/preferences_dialog.py:346
 msgid "Turn the page when scrolling past its edge"
 msgstr "当滚动出页面边界时翻页"
 
-#: mcomix/preferences_dialog.py:343
+#: mcomix/preferences_dialog.py:348
 msgid ""
 "Flip pages when scrolling \"off the page\" with the scroll wheel or with the "
 "arrow keys. It takes n consecutive \"steps\" with the scroll wheel or the "
@@ -1847,11 +1860,11 @@ msgstr ""
 "当使用鼠标滚轮或者键盘方向键滚动出页面时翻页。在翻页之前，需要连续滚动滚轮或"
 "者按方向键数次。"
 
-#: mcomix/preferences_dialog.py:345
+#: mcomix/preferences_dialog.py:350
 msgid "Steps past the edge before the page turns:"
 msgstr "滚动超出页面时，需要再滚动几次才翻页："
 
-#: mcomix/preferences_dialog.py:349
+#: mcomix/preferences_dialog.py:354
 msgid ""
 "Set the number of \"steps\" needed to flip to the next or previous page.  "
 "Less steps will allow for very fast page turning but you might find yourself "
@@ -1860,58 +1873,58 @@ msgstr ""
 "设置需要再滚动几次才下翻一页或上翻一页，次数少可以快速翻页，不过容易引起意外"
 "翻页。"
 
-#: mcomix/preferences_dialog.py:352
+#: mcomix/preferences_dialog.py:357
 msgid "Count the steps also when the page fits"
 msgstr "页面适合窗口时也计算次数"
 
-#: mcomix/preferences_dialog.py:354
+#: mcomix/preferences_dialog.py:359
 msgid ""
 "A page that fits the window turns on the first step past it. With this, it "
 "takes as many steps as above."
 msgstr "适合窗口的页面在越过它的第一次就会翻页。开启后，需要上面设定的次数。"
 
-#: mcomix/preferences_dialog.py:356
+#: mcomix/preferences_dialog.py:361
 msgid "Wheel pause after a page turn (in milliseconds):"
 msgstr "滚轮翻页后忽略滚轮的毫秒数："
 
-#: mcomix/preferences_dialog.py:360
+#: mcomix/preferences_dialog.py:365
 msgid ""
 "Keeps a fast wheel from turning several pages at once. 0 ignores nothing."
 msgstr "防止快速滚动的滚轮一次翻过多页。0 表示不忽略。"
 
-#: mcomix/preferences_dialog.py:363
+#: mcomix/preferences_dialog.py:368
 msgid "Flip pages with a left click"
 msgstr "左键单击时翻页"
 
-#: mcomix/preferences_dialog.py:365
+#: mcomix/preferences_dialog.py:370
 msgid ""
 "A left click on the page turns to the next one. Clicks with SHIFT or ALT "
 "turn pages either way."
 msgstr "在页面上左键单击会翻到下一页。按住 SHIFT 或 ALT 单击时总会翻页。"
 
-#: mcomix/preferences_dialog.py:367
+#: mcomix/preferences_dialog.py:372
 msgid "Where a click lands:"
 msgstr "点击位置："
 
-#: mcomix/preferences_dialog.py:371
+#: mcomix/preferences_dialog.py:376
 msgid "Skip pages that cannot be shown"
 msgstr "跳过无法显示的页面"
 
-#: mcomix/preferences_dialog.py:373
+#: mcomix/preferences_dialog.py:378
 msgid ""
 "Turn past a page whose image is damaged or cannot be read, instead of "
 "showing the broken-image icon in its place."
 msgstr "跳过图像损坏或无法读取的页面，而不是在其位置显示损坏图像图标。"
 
-#: mcomix/preferences_dialog.py:375
+#: mcomix/preferences_dialog.py:380
 msgid "Between books"
 msgstr "书与书之间"
 
-#: mcomix/preferences_dialog.py:378
+#: mcomix/preferences_dialog.py:383
 msgid "Open the next book past the last page"
 msgstr "自动打开下一个文件包"
 
-#: mcomix/preferences_dialog.py:380
+#: mcomix/preferences_dialog.py:385
 msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
@@ -1919,11 +1932,11 @@ msgstr ""
 "当翻过最后一页时，自动打开当前目录的下一个文件包；或翻过第一页时，自动打开上"
 "一个文件包。"
 
-#: mcomix/preferences_dialog.py:383
+#: mcomix/preferences_dialog.py:388
 msgid "Go on into the next folder"
 msgstr "自动打开下一个目录"
 
-#: mcomix/preferences_dialog.py:385
+#: mcomix/preferences_dialog.py:390
 msgid ""
 "Automatically open the first file in the next sibling directory when "
 "flipping past the last page of the last file in a directory, or the previous "
@@ -1932,27 +1945,27 @@ msgstr ""
 "当翻过所在目录下最后一个文件的最后一页时自动打开下一目录的第一个文件当翻过所"
 "在目录下第一个文件的第一页时自动打开上移目录。"
 
-#: mcomix/preferences_dialog.py:388
+#: mcomix/preferences_dialog.py:393
 msgid "Open the previous book at its first page"
 msgstr "打开上一个文件包的时候，打开第一个文件"
 
-#: mcomix/preferences_dialog.py:390
+#: mcomix/preferences_dialog.py:395
 msgid "Open the previous book at its first page rather than at its last."
 msgstr "转到上一个文件包时自动打开它的第一个文件，而不是最后一个文件。"
 
-#: mcomix/preferences_dialog.py:393
+#: mcomix/preferences_dialog.py:398
 msgid "Open the previous folder at its first page"
 msgstr "打开上一个目录的时候，打开第一个文件"
 
-#: mcomix/preferences_dialog.py:395
+#: mcomix/preferences_dialog.py:400
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr "转到上一个目录时自动打开它的第一个文件，而不是最后一个文件。"
 
-#: mcomix/preferences_dialog.py:398
+#: mcomix/preferences_dialog.py:403
 msgid "Open a folder with the folders in it as one book"
 msgstr "将文件夹及其中的文件夹作为一本书打开"
 
-#: mcomix/preferences_dialog.py:400
+#: mcomix/preferences_dialog.py:405
 msgid ""
 "The files of the folders in a folder, two levels down, follow its own. The "
 "next directory is then the one beside it."
@@ -1960,31 +1973,31 @@ msgstr ""
 "文件夹中各文件夹的文件（向下两层）排在该文件夹自身的文件之后。下一个目录则是"
 "它旁边的目录。"
 
-#: mcomix/preferences_dialog.py:402
+#: mcomix/preferences_dialog.py:407
 msgid "File order"
 msgstr "文件顺序"
 
-#: mcomix/preferences_dialog.py:404
+#: mcomix/preferences_dialog.py:409
 msgid "Sort files in a folder by:"
 msgstr "文件和目录排序依据："
 
-#: mcomix/preferences_dialog.py:407
+#: mcomix/preferences_dialog.py:412
 msgid "Sort pages inside an archive by:"
 msgstr "文件包内页面排序依据："
 
-#: mcomix/preferences_dialog.py:410 mcomix/slideshow.py:26
+#: mcomix/preferences_dialog.py:415 mcomix/slideshow.py:26
 msgid "Slideshow"
 msgstr "幻灯片放映"
 
-#: mcomix/preferences_dialog.py:412
+#: mcomix/preferences_dialog.py:417
 msgid "Slideshow delay (in seconds):"
 msgstr "幻灯片延迟 (秒)："
 
-#: mcomix/preferences_dialog.py:417
+#: mcomix/preferences_dialog.py:422
 msgid "Slideshow step (in pixels):"
 msgstr "幻灯片移动量 (像素)："
 
-#: mcomix/preferences_dialog.py:421
+#: mcomix/preferences_dialog.py:426
 msgid ""
 "Specify the number of pixels to scroll while in slideshow mode. A positive "
 "value will scroll forward, a negative value will scroll backwards, and a "
@@ -1993,41 +2006,41 @@ msgstr ""
 "设置幻灯片模式下滚动的像素值。正数值向前滚动，负数值向后滚动，0则总是翻到新的"
 "一页。"
 
-#: mcomix/preferences_dialog.py:424
+#: mcomix/preferences_dialog.py:429
 msgid "Let the slideshow go on to the next book"
 msgstr "幻灯片模式下自动打开下一个文件包"
 
-#: mcomix/preferences_dialog.py:426
+#: mcomix/preferences_dialog.py:431
 msgid "Past the last page during a slideshow, open the next book."
 msgstr "幻灯片模式下允许自动打开下一个文件包。"
 
-#: mcomix/preferences_dialog.py:439
+#: mcomix/preferences_dialog.py:444
 msgid "Turn two pages at a time"
 msgstr "双页模式时一次翻两页"
 
 #
-#: mcomix/preferences_dialog.py:441
+#: mcomix/preferences_dialog.py:446
 msgid ""
 "Flip two pages, instead of one, each time we flip pages in double page mode."
 msgstr "在双页模式时，每次翻两页，而不是一页。"
 
-#: mcomix/preferences_dialog.py:443
+#: mcomix/preferences_dialog.py:448
 msgid "Show a page alone:"
 msgstr "在特殊情况下只显示一页："
 
-#: mcomix/preferences_dialog.py:446
+#: mcomix/preferences_dialog.py:451
 msgid "Page auto-resizing:"
 msgstr "页面自动缩放："
 
-#: mcomix/preferences_dialog.py:449
+#: mcomix/preferences_dialog.py:454
 msgid "Space between two pages (in pixels):"
 msgstr "两页之间的间距（像素）："
 
-#: mcomix/preferences_dialog.py:457
+#: mcomix/preferences_dialog.py:462
 msgid "Open long strips in continuous mode"
 msgstr "以连续模式打开长条漫画"
 
-#: mcomix/preferences_dialog.py:459
+#: mcomix/preferences_dialog.py:464
 msgid ""
 "A book most of whose first pages are at least twice as high as wide is shown "
 "in continuous mode. The View menu turns it off for that book."
@@ -2035,75 +2048,75 @@ msgstr ""
 "开头几页大多高度至少为宽度两倍的书会以连续模式显示。可在“查看”菜单中仅对该书"
 "关闭。"
 
-#: mcomix/preferences_dialog.py:461 mcomix/ui.py:608
+#: mcomix/preferences_dialog.py:466 mcomix/ui.py:608
 msgid "Fit to size mode"
 msgstr "适应大小模式"
 
-#: mcomix/preferences_dialog.py:463
+#: mcomix/preferences_dialog.py:468
 msgid "Fixed width for wide pages:"
 msgstr "宽页面的固定宽度："
 
-#: mcomix/preferences_dialog.py:468
+#: mcomix/preferences_dialog.py:473
 msgid "Fixed height for wide pages:"
 msgstr "宽页面的固定高度："
 
-#: mcomix/preferences_dialog.py:473
+#: mcomix/preferences_dialog.py:478
 msgid "Fixed width for other pages:"
 msgstr "其他页面的固定宽度："
 
-#: mcomix/preferences_dialog.py:478
+#: mcomix/preferences_dialog.py:483
 msgid "Fixed height for other pages:"
 msgstr "其他页面的固定高度："
 
-#: mcomix/preferences_dialog.py:488
+#: mcomix/preferences_dialog.py:493
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
 "metadata, such as in an Exif tag."
 msgstr "如果图像文件中包含Exif等元数据，依照元数据的描述自动旋转图像。"
 
-#: mcomix/preferences_dialog.py:490
+#: mcomix/preferences_dialog.py:495
 msgid "Animation mode:"
 msgstr "动图模式："
 
-#: mcomix/preferences_dialog.py:493
+#: mcomix/preferences_dialog.py:498
 msgid "Scaling quality:"
 msgstr "缩放模式："
 
-#: mcomix/preferences_dialog.py:496
+#: mcomix/preferences_dialog.py:501
 msgid "Screen colour profile:"
 msgstr "屏幕色彩特性文件："
 
-#: mcomix/preferences_dialog.py:499
+#: mcomix/preferences_dialog.py:504
 msgid "Rendering intent:"
 msgstr "再现意图："
 
-#: mcomix/preferences_dialog.py:504
+#: mcomix/preferences_dialog.py:509
 msgid "Lens size (in pixels):"
 msgstr "放大镜大小 (像素)："
 
-#: mcomix/preferences_dialog.py:508
+#: mcomix/preferences_dialog.py:513
 msgid ""
 "Set the size of the magnifying lens. It is a square with a side of this many "
 "pixels."
 msgstr "设置放大镜的大小。将显示为指定像素数边长的正方形。"
 
-#: mcomix/preferences_dialog.py:510
+#: mcomix/preferences_dialog.py:515
 msgid "Magnification factor:"
 msgstr "放大倍数："
 
-#: mcomix/preferences_dialog.py:514
+#: mcomix/preferences_dialog.py:519
 msgid "Set the magnification factor of the magnifying lens."
 msgstr "设置放大镜的放大倍数。"
 
-#: mcomix/preferences_dialog.py:524
+#: mcomix/preferences_dialog.py:529
 msgid "Extraction and cache"
 msgstr "解压缩和缓存"
 
-#: mcomix/preferences_dialog.py:532
+#: mcomix/preferences_dialog.py:537
 msgid "Extraction threads:"
 msgstr "并发解压缩使用的最大线程数："
 
-#: mcomix/preferences_dialog.py:536
+#: mcomix/preferences_dialog.py:541
 msgid ""
 "Set the maximum number of concurrent threads for formats that support it. A "
 "value of 0 uses one thread for each processor. For PDFs, 0 also keeps within "
@@ -2112,11 +2125,11 @@ msgstr ""
 "设置支持并发的格式所使用的最大线程数。值为 0 时，每个处理器使用一个线程。对"
 "于 PDF，0 还会限制在内存的十六分之一以内。"
 
-#: mcomix/preferences_dialog.py:538
+#: mcomix/preferences_dialog.py:543
 msgid "Thumbnail threads:"
 msgstr "生成缩略图使用的最大线程数："
 
-#: mcomix/preferences_dialog.py:542
+#: mcomix/preferences_dialog.py:547
 msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. A "
 "value of 0 uses one thread for each processor. Takes effect the next time "
@@ -2125,25 +2138,25 @@ msgstr ""
 "设置生成缩略图所使用的最大并发线程数。值为 0 时，每个处理器使用一个线程。下次"
 "启动 MComix 时生效。"
 
-#: mcomix/preferences_dialog.py:544
+#: mcomix/preferences_dialog.py:549
 msgid "Unpack books in:"
 msgstr "书籍解压到："
 
-#: mcomix/preferences_dialog.py:547
+#: mcomix/preferences_dialog.py:552
 msgid "Pages to keep in the cache:"
 msgstr "缓存中存储的最大页面数："
 
-#: mcomix/preferences_dialog.py:551
+#: mcomix/preferences_dialog.py:556
 msgid ""
 "Set the max number of pages to cache. A value of -1 will cache the entire "
 "archive."
 msgstr "设置要缓存的页面数最大值，-1将缓存整个文件包。"
 
-#: mcomix/preferences_dialog.py:554
+#: mcomix/preferences_dialog.py:559
 msgid "Store thumbnails for opened files"
 msgstr "存储已经打开过的文件的缩略图"
 
-#: mcomix/preferences_dialog.py:556
+#: mcomix/preferences_dialog.py:561
 msgid ""
 "Store thumbnails for opened files according to the freedesktop.org "
 "specification. These thumbnails are shared by many other applications, such "
@@ -2152,56 +2165,56 @@ msgstr ""
 "按照 freedesktop.org 规范，保存已经打开过的文件的缩略图。这些缩略图会与其他程"
 "序（例如大多数文件管理器）共享使用。"
 
-#: mcomix/preferences_dialog.py:576
+#: mcomix/preferences_dialog.py:581
 msgid "_Reset keys"
 msgstr "重置快捷键(_A)"
 
-#: mcomix/preferences_dialog.py:578
+#: mcomix/preferences_dialog.py:583
 msgid "Resets all keyboard shortcuts to their default values."
 msgstr "重置所有快捷键为默认值。"
 
-#: mcomix/preferences_dialog.py:581
+#: mcomix/preferences_dialog.py:586
 msgid "Clear _dialog choices"
 msgstr "清除对话框选项(_D)"
 
-#: mcomix/preferences_dialog.py:583
+#: mcomix/preferences_dialog.py:588
 msgid ""
 "Clears all dialog choices that you have previously chosen not to be asked "
 "again."
 msgstr "清除所有之前设置的对话框选项，不再询问。"
 
-#: mcomix/preferences_dialog.py:625
+#: mcomix/preferences_dialog.py:630
 msgid "Ask every time"
 msgstr "每次都询问"
 
-#: mcomix/preferences_dialog.py:630
+#: mcomix/preferences_dialog.py:635
 msgid ""
 "What MComix answers this prompt with instead of asking. This is what the "
 "prompt's \"Do not ask again\" box sets."
 msgstr ""
 "MComix 用来代替询问的回答。这正是提问上的“不再询问”复选框所设置的内容。"
 
-#: mcomix/preferences_dialog.py:652
+#: mcomix/preferences_dialog.py:657
 msgid "Auto-detect (Default)"
 msgstr "自动侦测(默认)"
 
-#: mcomix/preferences_dialog.py:694
+#: mcomix/preferences_dialog.py:699
 msgid "Follow the system"
 msgstr "跟随系统"
 
-#: mcomix/preferences_dialog.py:695
+#: mcomix/preferences_dialog.py:700
 msgid "Light"
 msgstr "亮色"
 
-#: mcomix/preferences_dialog.py:696
+#: mcomix/preferences_dialog.py:701
 msgid "Dark"
 msgstr "暗色"
 
-#: mcomix/preferences_dialog.py:697
+#: mcomix/preferences_dialog.py:702
 msgid "Pitch black"
 msgstr "纯黑"
 
-#: mcomix/preferences_dialog.py:703
+#: mcomix/preferences_dialog.py:708
 msgid ""
 "How MComix itself is painted, whatever the desktop asks for. Pitch black is "
 "the dark theme with black backgrounds, which a screen that lights its pixels "
@@ -2210,11 +2223,11 @@ msgstr ""
 "MComix 自身的绘制方式，无论桌面环境如何要求。纯黑是背景为黑色的暗色主题，逐个"
 "点亮像素的屏幕显示它时完全不发光。"
 
-#: mcomix/preferences_dialog.py:740
+#: mcomix/preferences_dialog.py:745
 msgid "Restart MComix in the language you picked?"
 msgstr "以所选语言重新启动 MComix？"
 
-#: mcomix/preferences_dialog.py:741
+#: mcomix/preferences_dialog.py:746
 msgid ""
 "MComix is translated as it starts, so most of the interface stays in the "
 "language it started in until it is started again. The book being read, its "
@@ -2223,84 +2236,84 @@ msgstr ""
 "MComix 在启动时载入翻译，因此在重新启动之前，界面的大部分仍保持启动时的语言。"
 "正在阅读的书籍、所在页面和窗口大小都会保留。"
 
-#: mcomix/preferences_dialog.py:755 mcomix/preferences_dialog.py:949
-#: mcomix/preferences_dialog.py:1004 mcomix/ui.py:614
+#: mcomix/preferences_dialog.py:760 mcomix/preferences_dialog.py:954
+#: mcomix/preferences_dialog.py:1009 mcomix/ui.py:614
 msgid "Never"
 msgstr "从不"
 
-#: mcomix/preferences_dialog.py:756
+#: mcomix/preferences_dialog.py:761
 msgid "Only for title pages"
 msgstr "仅限第一页"
 
-#: mcomix/preferences_dialog.py:757
+#: mcomix/preferences_dialog.py:762
 msgid "Only for wide images"
 msgstr "仅限较宽的图片"
 
-#: mcomix/preferences_dialog.py:758 mcomix/preferences_dialog.py:950
+#: mcomix/preferences_dialog.py:763 mcomix/preferences_dialog.py:955
 msgid "Always"
 msgstr "总是"
 
-#: mcomix/preferences_dialog.py:765
+#: mcomix/preferences_dialog.py:770
 msgid ""
 "When showing the first page of an archive, or an image's width exceeds its "
 "height, only a single page will be displayed."
 msgstr "当是文件包的第一页或图片较宽时只显示一页。"
 
-#: mcomix/preferences_dialog.py:783
+#: mcomix/preferences_dialog.py:788
 msgid "Prefer same scale"
 msgstr "比例优先"
 
-#: mcomix/preferences_dialog.py:784
+#: mcomix/preferences_dialog.py:789
 msgid "Prefer same size"
 msgstr "尺寸优先"
 
-#: mcomix/preferences_dialog.py:785
+#: mcomix/preferences_dialog.py:790
 msgid "Fit to same size"
 msgstr "适应至同样大小"
 
-#: mcomix/preferences_dialog.py:792
+#: mcomix/preferences_dialog.py:797
 msgid "Maintain relative size or fit to same size."
 msgstr "保持相对大小，或缩放到相同大小。"
 
-#: mcomix/preferences_dialog.py:806 mcomix/preferences_dialog.py:818
+#: mcomix/preferences_dialog.py:811 mcomix/preferences_dialog.py:823
 msgid "No sorting"
 msgstr "不排序"
 
-#: mcomix/preferences_dialog.py:807
+#: mcomix/preferences_dialog.py:812
 msgid "File name"
 msgstr "文件名"
 
-#: mcomix/preferences_dialog.py:808
+#: mcomix/preferences_dialog.py:813
 msgid "File name (GLib)"
 msgstr "文件名（GLib）"
 
-#: mcomix/preferences_dialog.py:809 mcomix/library/book_area.py:501
+#: mcomix/preferences_dialog.py:814 mcomix/library/book_area.py:504
 msgid "File size"
 msgstr "文件大小"
 
-#: mcomix/preferences_dialog.py:810
+#: mcomix/preferences_dialog.py:815
 msgid "Last modified"
 msgstr "最后修改时间"
 
-#: mcomix/preferences_dialog.py:812
+#: mcomix/preferences_dialog.py:817
 msgid ""
 "Files will be opened and displayed according to the sort order specified "
 "here. This option does not affect ordering within archives."
 msgstr "文件将按指定的排序打开和显示，但不影响文件包内部原来的文件顺序。"
 
-#: mcomix/preferences_dialog.py:819
+#: mcomix/preferences_dialog.py:824
 msgid "Natural order"
 msgstr "自然数顺序"
 
-#: mcomix/preferences_dialog.py:820
+#: mcomix/preferences_dialog.py:825
 msgid "Literal order"
 msgstr "字符串顺序"
 
-#: mcomix/preferences_dialog.py:821
+#: mcomix/preferences_dialog.py:826
 msgid "GLib order"
 msgstr "GLib 顺序"
 
-#: mcomix/preferences_dialog.py:823
+#: mcomix/preferences_dialog.py:828
 msgid ""
 "Files within archives will be sorted according to the order specified here. "
 "Natural order will sort numbered files based on their natural order, i.e. 1, "
@@ -2312,63 +2325,63 @@ msgstr ""
 "件，即 1、2、……、10；字面顺序使用标准 C 排序，即 1、2、34、5。GLib 顺序使用 "
 "GLib/GTK 生成的排序键排列文件，许多其他 GTK 程序也使用它。"
 
-#: mcomix/preferences_dialog.py:840 mcomix/library/book_area.py:509
+#: mcomix/preferences_dialog.py:845 mcomix/library/book_area.py:512
 msgid "Ascending"
 msgstr "递增"
 
-#: mcomix/preferences_dialog.py:841 mcomix/library/book_area.py:510
+#: mcomix/preferences_dialog.py:846 mcomix/library/book_area.py:513
 msgid "Descending"
 msgstr "递减"
 
-#: mcomix/preferences_dialog.py:870
+#: mcomix/preferences_dialog.py:875
 msgid "Delete information about recently opened files?"
 msgstr "删除最近打开的文件的信息？"
 
-#: mcomix/preferences_dialog.py:871
+#: mcomix/preferences_dialog.py:876
 msgid ""
 "This will remove all entries from the \"Recent\" menu, and clear information "
 "about last read pages."
 msgstr "这将删除所有“最近打开的文件”目录下记录，并清除相应的最后阅读页信息。"
 
-#: mcomix/preferences_dialog.py:884
+#: mcomix/preferences_dialog.py:889
 msgid "Nearest (pixel art)"
 msgstr "最近邻 (像素画)"
 
-#: mcomix/preferences_dialog.py:885
+#: mcomix/preferences_dialog.py:890
 msgid "Normal (fast)"
 msgstr "正常 (快)"
 
-#: mcomix/preferences_dialog.py:886
+#: mcomix/preferences_dialog.py:891
 msgid "Bilinear"
 msgstr "双线性"
 
-#: mcomix/preferences_dialog.py:887
+#: mcomix/preferences_dialog.py:892
 msgid "Bicubic"
 msgstr "双三次"
 
-#: mcomix/preferences_dialog.py:888
+#: mcomix/preferences_dialog.py:893
 msgid "Lanczos (slow)"
 msgstr "Lanczos (慢)"
 
-#: mcomix/preferences_dialog.py:894
+#: mcomix/preferences_dialog.py:899
 msgid ""
 "Changes how images are scaled. Slower algorithms result in higher quality "
 "resizing, but longer page loading times."
 msgstr "图片缩放设置：较慢的算法带来更高质量的图片缩放但更长的加载时间。"
 
-#: mcomix/preferences_dialog.py:911
+#: mcomix/preferences_dialog.py:916
 msgid "Anywhere: the next page"
 msgstr "任意位置：下一页"
 
-#: mcomix/preferences_dialog.py:912
+#: mcomix/preferences_dialog.py:917
 msgid "Halves: back and forward"
 msgstr "两半：后退和前进"
 
-#: mcomix/preferences_dialog.py:913
+#: mcomix/preferences_dialog.py:918
 msgid "Thirds: back, fullscreen, forward"
 msgstr "三等分：后退、全屏、前进"
 
-#: mcomix/preferences_dialog.py:921
+#: mcomix/preferences_dialog.py:926
 msgid ""
 "With \"Flip pages with a left click\": the left half or third of the page "
 "turns back and the right one forward; the middle third enters or leaves "
@@ -2377,19 +2390,19 @@ msgstr ""
 "配合“左键单击翻页”：页面左半或左三分之一后退，右侧前进；中间三分之一进入或退"
 "出全屏。漫画模式下左右互换。"
 
-#: mcomix/preferences_dialog.py:927
+#: mcomix/preferences_dialog.py:932
 msgid "A ZIP, where it is one; others through Save As"
 msgstr "原本是 ZIP 则存为 ZIP；其他格式通过“另存为”"
 
-#: mcomix/preferences_dialog.py:929
+#: mcomix/preferences_dialog.py:934
 msgid "The format it was opened in"
 msgstr "打开时的格式"
 
-#: mcomix/preferences_dialog.py:931
+#: mcomix/preferences_dialog.py:936
 msgid "Always a ZIP, replacing other formats"
 msgstr "总是 ZIP，替换其他格式"
 
-#: mcomix/preferences_dialog.py:941
+#: mcomix/preferences_dialog.py:946
 msgid ""
 "Write an edited archive back as a ZIP, a tar, a 7z or a RAR, whichever it "
 "was read as. The last two need the 7z and rar programs, which MComix does "
@@ -2398,7 +2411,7 @@ msgstr ""
 "按读取时的格式将已编辑的压缩包写回为 ZIP、tar、7z 或 RAR。后两者需要 7z 和 "
 "rar 程序，而 MComix 不会安装它们；无法写入的格式将保存为 ZIP。"
 
-#: mcomix/preferences_dialog.py:942
+#: mcomix/preferences_dialog.py:947
 msgid ""
 "Every archive is written as a ZIP, and a RAR, 7z or tar book saved in place "
 "is replaced by a ZIP of its name ending in .cbz or .zip."
@@ -2406,15 +2419,15 @@ msgstr ""
 "每个归档都写为 ZIP，原地保存的 RAR、7z 或 tar 书会被同名、扩展名为 .cbz "
 "或 .zip 的 ZIP 替换。"
 
-#: mcomix/preferences_dialog.py:951
+#: mcomix/preferences_dialog.py:956
 msgid "For a few seconds after a page turn"
 msgstr "翻页后显示几秒钟"
 
-#: mcomix/preferences_dialog.py:956
+#: mcomix/preferences_dialog.py:961
 msgid "The pages on screen and the number of pages, in the lower right corner."
 msgstr "在右下角显示屏幕上的页面和总页数。"
 
-#: mcomix/preferences_dialog.py:977
+#: mcomix/preferences_dialog.py:982
 msgid ""
 "The ICC profile of the screen, such as one made by calibrating it. Pages are "
 "converted into it from sRGB. Leave it empty where the desktop already "
@@ -2423,27 +2436,27 @@ msgstr ""
 "屏幕的 ICC 特性文件，例如校准屏幕时生成的文件。页面会从 sRGB 转换到该文件。如"
 "果桌面环境已经为屏幕进行转换，请留空。"
 
-#: mcomix/preferences_dialog.py:978
+#: mcomix/preferences_dialog.py:983
 msgid "None"
 msgstr "无"
 
-#: mcomix/preferences_dialog.py:984
+#: mcomix/preferences_dialog.py:989
 msgid "Perceptual"
 msgstr "感知"
 
-#: mcomix/preferences_dialog.py:985
+#: mcomix/preferences_dialog.py:990
 msgid "Relative colorimetric"
 msgstr "相对色度"
 
-#: mcomix/preferences_dialog.py:986
+#: mcomix/preferences_dialog.py:991
 msgid "Saturation"
 msgstr "饱和度"
 
-#: mcomix/preferences_dialog.py:987
+#: mcomix/preferences_dialog.py:992
 msgid "Absolute colorimetric"
 msgstr "绝对色度"
 
-#: mcomix/preferences_dialog.py:998
+#: mcomix/preferences_dialog.py:1003
 msgid ""
 "How colours the screen cannot show are brought within its range, when a "
 "screen colour profile is set. Perceptual keeps the colours in proportion; "
@@ -2452,15 +2465,15 @@ msgstr ""
 "设置了屏幕色彩特性文件时，屏幕无法显示的颜色如何纳入其范围。感知保持颜色之间"
 "的比例；相对色度准确保留屏幕能够显示的颜色。"
 
-#: mcomix/preferences_dialog.py:1005 mcomix/library/book_area.py:517
+#: mcomix/preferences_dialog.py:1010 mcomix/library/book_area.py:520
 msgid "Normal"
 msgstr "正常"
 
-#: mcomix/preferences_dialog.py:1011
+#: mcomix/preferences_dialog.py:1016
 msgid "Controls how animated images should be displayed."
 msgstr "控制动图如何显示。"
 
-#: mcomix/preferences_dialog.py:1053
+#: mcomix/preferences_dialog.py:1058
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "
 "disk. Empty, the system's temporary folder. Takes effect with the next book "
@@ -2469,11 +2482,11 @@ msgstr ""
 "阅读时解压归档的文件夹，例如内存盘。留空则用系统临时文件夹。从下一本打开的书"
 "开始生效。"
 
-#: mcomix/preferences_dialog.py:1054
+#: mcomix/preferences_dialog.py:1059
 msgid "The temporary folder"
 msgstr "临时文件夹"
 
-#: mcomix/preferences_dialog.py:1059
+#: mcomix/preferences_dialog.py:1064
 msgid ""
 "Treat all files found within archives, that have one of these file endings, "
 "as comments."
@@ -2762,14 +2775,14 @@ msgstr "不缩小这些书"
 msgid "Delete the originals permanently"
 msgstr "永久删除原书"
 
-#: mcomix/shrink_dialog.py:259 mcomix/webp_dialog.py:285
+#: mcomix/shrink_dialog.py:259 mcomix/webp_dialog.py:292
 #: mcomix/library/add_progress_dialog.py:57
 #: mcomix/library/book_check_dialog.py:65
 #: mcomix/library/duplicates_dialog.py:166
 msgid "_Stop"
 msgstr "停止(_S)"
 
-#: mcomix/shrink_dialog.py:306 mcomix/webp_dialog.py:370
+#: mcomix/shrink_dialog.py:306 mcomix/webp_dialog.py:429
 msgid "open in the main window"
 msgstr "已在主窗口中打开"
 
@@ -3044,7 +3057,7 @@ msgstr "矢量图标"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "！ 无法保存缩略图 “%(thumbpath)s”：%(error)s"
 
-#: mcomix/ui.py:450 mcomix/library/book_area.py:373
+#: mcomix/ui.py:450 mcomix/library/book_area.py:376
 msgid "_Copy"
 msgstr "复制(_P)"
 
@@ -3093,15 +3106,15 @@ msgstr ""
 msgid "Rename arc_hive…"
 msgstr "重命名文件包(_I)…"
 
-#: mcomix/ui.py:473 mcomix/library/book_area.py:383
+#: mcomix/ui.py:473 mcomix/library/book_area.py:386
 msgid "Make pages smaller _without loss…"
 msgstr "无损缩小页面(_B)…"
 
-#: mcomix/ui.py:475 mcomix/library/book_area.py:385
+#: mcomix/ui.py:475 mcomix/library/book_area.py:388
 msgid "Shrin_k oversized pages…"
 msgstr "缩小过大的页面(_K)…"
 
-#: mcomix/ui.py:477 mcomix/library/book_area.py:387
+#: mcomix/ui.py:477 mcomix/library/book_area.py:390
 msgid "Repack as _ZIP…"
 msgstr "重新打包为 ZIP(_G)…"
 
@@ -3293,7 +3306,7 @@ msgstr "查看(_V)"
 msgid "_Image"
 msgstr "图像(_I)"
 
-#: mcomix/ui.py:557 mcomix/library/book_area.py:489
+#: mcomix/ui.py:557 mcomix/library/book_area.py:492
 msgid "Free up space"
 msgstr "释放空间"
 
@@ -3506,100 +3519,100 @@ msgstr "无法打开手册：%s"
 
 #. TRANSLATORS: Why a book was left as it was, after "3 books left as
 #. they were: ". So are the others here and "open in the main window".
-#: mcomix/webp_books.py:170
+#: mcomix/webp_books.py:174
 msgid "split into volumes"
 msgstr "分成了多卷"
 
-#: mcomix/webp_books.py:173 mcomix/library/book_check.py:34
+#: mcomix/webp_books.py:177 mcomix/library/book_check.py:34
 msgid "damaged, or not an archive"
 msgstr "已损坏，或不是归档"
 
 #. TRANSLATORS: Why a book was left as it was, as the others;
 #. %s is a format, such as "PDF document".
-#: mcomix/webp_books.py:179
+#: mcomix/webp_books.py:183
 #, python-format
 msgid "not an archive of picture files: %s"
 msgstr "不是图片文件的压缩包：%s"
 
-#: mcomix/webp_books.py:184
+#: mcomix/webp_books.py:188
 #, python-format
 msgid "a format MComix does not write: %s"
 msgstr "MComix 不写入的格式：%s"
 
-#: mcomix/webp_books.py:188
+#: mcomix/webp_books.py:192
 #, python-format
 msgid "the %s program that writes the format is not installed"
 msgstr "未安装写入此格式的 %s 程序"
 
-#: mcomix/webp_books.py:192 mcomix/library/book_check.py:36
+#: mcomix/webp_books.py:196 mcomix/library/book_check.py:36
 msgid "nothing installed here reads the format"
 msgstr "此处未安装可读取此格式的程序"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:213 mcomix/webp_books.py:220 mcomix/webp_books.py:334
+#: mcomix/webp_books.py:217 mcomix/webp_books.py:224 mcomix/webp_books.py:340
 msgid "no page over the limit"
 msgstr "没有超过上限的页面"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:321 mcomix/webp_books.py:536
+#: mcomix/webp_books.py:327 mcomix/webp_books.py:547
 msgid "a ZIP already, no smaller packed again"
 msgstr "已是 ZIP，重新打包也不会更小"
 
-#: mcomix/webp_books.py:335
+#: mcomix/webp_books.py:341
 msgid "no pages"
 msgstr "没有页面"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:344
+#: mcomix/webp_books.py:352
 msgid "a file in it could not be read, and would be lost"
 msgstr "其中一个文件无法读取，会丢失"
 
-#: mcomix/webp_books.py:376
+#: mcomix/webp_books.py:384
 msgid "no page made smaller"
 msgstr "没有页面变小"
 
 #. TRANSLATORS: Why a book was left as it was, as the others; %s is
 #. a file name, such as "Book.cbz".
-#: mcomix/webp_books.py:398 mcomix/webp_books.py:479 mcomix/webp_books.py:542
+#: mcomix/webp_books.py:408 mcomix/webp_books.py:489 mcomix/webp_books.py:553
 #, python-format
 msgid "%s is there already"
 msgstr "%s 已存在"
 
-#: mcomix/webp_books.py:406
+#: mcomix/webp_books.py:416
 #, python-format
 msgid "the trash refused it: %s"
 msgstr "回收站拒绝了它：%s"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:446
+#: mcomix/webp_books.py:456
 msgid "there is no trash for it"
 msgstr "没有可用的回收站"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:475
+#: mcomix/webp_books.py:485
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "符号链接，改名后将不再指向它"
 
-#: mcomix/webp_books.py:613 mcomix/webp_books.py:642 mcomix/webp_books.py:648
-#: mcomix/webp_books.py:668 mcomix/library/book_check.py:38
+#: mcomix/webp_books.py:624 mcomix/webp_books.py:653 mcomix/webp_books.py:659
+#: mcomix/webp_books.py:694 mcomix/library/book_check.py:38
 msgid "encrypted"
 msgstr "已加密"
 
-#: mcomix/webp_books.py:615
+#: mcomix/webp_books.py:626
 msgid "archives inside"
 msgstr "包含其他归档"
 
-#: mcomix/webp_books.py:623
+#: mcomix/webp_books.py:634
 msgid "no PNG, GIF or JPEG pages"
 msgstr "没有 PNG、GIF 或 JPEG 页面"
 
-#: mcomix/webp_dialog.py:124
+#: mcomix/webp_dialog.py:131
 #, python-format
 msgid "Repack %d book as a ZIP?"
 msgid_plural "Repack %d books as ZIP?"
 msgstr[0] "要将 %d 本书重新打包为 ZIP 吗？"
 
-#: mcomix/webp_dialog.py:126
+#: mcomix/webp_dialog.py:133
 msgid ""
 "Each book is written again as a ZIP, with every file in it as it was: pages "
 "already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
@@ -3611,17 +3624,17 @@ msgstr ""
 "缩。RAR、7z 或 tar 格式的书会被 ZIP 取代，扩展名 .cbr、.cb7 或 .cbt 改"
 "为 .cbz，其他扩展名改为 .zip。ZIP 格式的书只有在变小或读取更快时才会被取代。"
 
-#: mcomix/webp_dialog.py:132
+#: mcomix/webp_dialog.py:139
 msgid "_Repack"
 msgstr "重新打包(_R)"
 
-#: mcomix/webp_dialog.py:135
+#: mcomix/webp_dialog.py:142
 #, python-format
 msgid "Make the pages of %d book smaller?"
 msgid_plural "Make the pages of %d books smaller?"
 msgstr[0] "是否缩小 %d 本书的页面？"
 
-#: mcomix/webp_dialog.py:137
+#: mcomix/webp_dialog.py:144
 msgid ""
 "Each book is written again, with every PNG or GIF page that is smaller as a "
 "lossless WebP and every JPEG page optimised without loss. Some other comic "
@@ -3630,112 +3643,112 @@ msgstr ""
 "每本书都会重新写入：更小的 PNG 或 GIF 页面存为无损 WebP，JPEG 页面无损优化。"
 "有些其他漫画阅读器无法显示 WebP 页面。"
 
-#: mcomix/webp_dialog.py:141
+#: mcomix/webp_dialog.py:148
 msgid "_Make Smaller"
 msgstr "缩小(_S)"
 
-#: mcomix/webp_dialog.py:145
+#: mcomix/webp_dialog.py:152
 msgid "Also write books that have damaged files, leaving those files out"
 msgstr "也写入含有损坏文件的书，去掉这些文件"
 
-#: mcomix/webp_dialog.py:176
+#: mcomix/webp_dialog.py:183
 msgid "Also make the pages smaller without loss"
 msgstr "同时无损缩小页面"
 
-#: mcomix/webp_dialog.py:184
+#: mcomix/webp_dialog.py:191
 msgid "Also repack each book as a ZIP"
 msgstr "同时将每本书重新打包为 ZIP"
 
-#: mcomix/webp_dialog.py:212
+#: mcomix/webp_dialog.py:219
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
 msgid_plural "%(count)d books left as they were: %(reason)s"
 msgstr[0] "%(count)d 本书保持原样：%(reason)s"
 
-#: mcomix/webp_dialog.py:225
+#: mcomix/webp_dialog.py:232
 #, python-format
 msgid "Stopped with %d book not yet looked at"
 msgid_plural "Stopped with %d books not yet looked at"
 msgstr[0] "已停止，还有 %d 本书未查看"
 
-#: mcomix/webp_dialog.py:248
+#: mcomix/webp_dialog.py:255
 msgid "Shrinking pages"
 msgstr "正在缩小大页面"
 
-#: mcomix/webp_dialog.py:249
+#: mcomix/webp_dialog.py:256
 msgid "Repacking books as ZIP"
 msgstr "正在将书重新打包为 ZIP"
 
-#: mcomix/webp_dialog.py:250
+#: mcomix/webp_dialog.py:257
 msgid "Making pages smaller"
 msgstr "正在缩小页面"
 
-#: mcomix/webp_dialog.py:423
+#: mcomix/webp_dialog.py:482
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
 "room until it is emptied."
 msgstr "磁盘已满。原来的书在回收站中，清空回收站之前仍占用其空间。"
 
-#: mcomix/webp_dialog.py:425
+#: mcomix/webp_dialog.py:484
 msgid "The disk is full."
 msgstr "磁盘已满。"
 
-#: mcomix/webp_dialog.py:432
+#: mcomix/webp_dialog.py:491
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s larger"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
 msgstr[0] "已将 %(count)d 本书重新打包为 ZIP，增大 %(size)s"
 
-#: mcomix/webp_dialog.py:438
+#: mcomix/webp_dialog.py:497
 #, python-format
 msgid "%(count)d book shrunk, %(size)s smaller"
 msgid_plural "%(count)d books shrunk, %(size)s smaller"
 msgstr[0] "已缩小 %(count)d 本书，减小 %(size)s"
 
-#: mcomix/webp_dialog.py:441
+#: mcomix/webp_dialog.py:500
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s smaller"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
 msgstr[0] "已将 %(count)d 本书重新打包为 ZIP，减小 %(size)s"
 
-#: mcomix/webp_dialog.py:446
+#: mcomix/webp_dialog.py:505
 #, python-format
 msgid "%(count)d book stored with WebP pages, %(size)s smaller"
 msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
 msgstr[0] "%(count)d 本书已存为 WebP 页面，减小了 %(size)s"
 
-#: mcomix/webp_dialog.py:459
+#: mcomix/webp_dialog.py:518
 #, python-format
 msgid "%d book stored without its damaged files"
 msgid_plural "%d books stored without their damaged files"
 msgstr[0] "%d 本书已存储，不含其损坏的文件"
 
-#: mcomix/webp_dialog.py:473
+#: mcomix/webp_dialog.py:532
 #, python-format
 msgid "%(count)d original moved to %(folder)s"
 msgid_plural "%(count)d originals moved to %(folder)s"
 msgstr[0] "已将 %(count)d 本原书移到 %(folder)s"
 
-#: mcomix/webp_dialog.py:514
+#: mcomix/webp_dialog.py:572
 #, python-format
 msgid "About %d minute left"
 msgid_plural "About %d minutes left"
 msgstr[0] "大约还剩 %d 分钟"
 
-#: mcomix/webp_dialog.py:547 mcomix/webp_dialog.py:604
+#: mcomix/webp_dialog.py:605 mcomix/webp_dialog.py:662
 #, python-format
 msgid "Could not be written: %s"
 msgstr "无法写入：%s"
 
-#: mcomix/webp_dialog.py:565
+#: mcomix/webp_dialog.py:623
 msgid "_Save Log…"
 msgstr "保存日志(_S)…"
 
-#: mcomix/webp_dialog.py:570
+#: mcomix/webp_dialog.py:628
 msgid "Collect Books with _Errors"
 msgstr "收集有错误的书籍(_E)"
 
-#: mcomix/webp_dialog.py:619
+#: mcomix/webp_dialog.py:677
 msgid "Save the log as"
 msgstr "日志另存为"
 
@@ -3767,7 +3780,7 @@ msgstr "请输入密码："
 msgid "Extraction of %(archivefile)s might have failed: %(error)s"
 msgstr "%(archivefile)s 的解压缩可能失败了：%(error)s"
 
-#: mcomix/archive/zip.py:171
+#: mcomix/archive/zip.py:214
 #, python-format
 msgid ""
 "%(filename)s's extracted size is %(actual_size)d bytes, but should be "
@@ -3796,271 +3809,271 @@ msgstr "已添加的书籍："
 msgid "Adding '%s'…"
 msgstr "正在添加“%s”…"
 
-#: mcomix/library/backend.py:483
+#: mcomix/library/backend.py:491
 #, python-format
 msgid "! Non-existent book #%i"
 msgstr "！ #%i 不存在"
 
-#: mcomix/library/backend.py:547
+#: mcomix/library/backend.py:555
 #, python-format
 msgid "! Could not get cover for book \"%s\""
 msgstr "！ 无法获取“%s”的封页"
 
-#: mcomix/library/backend.py:686 mcomix/library/backend.py:703
-#: mcomix/library/backend.py:719 mcomix/library/backend.py:749
+#: mcomix/library/backend.py:694 mcomix/library/backend.py:711
+#: mcomix/library/backend.py:727 mcomix/library/backend.py:757
 msgid "Recent"
 msgstr "最近打开的"
 
-#: mcomix/library/backend.py:850 mcomix/library/backend.py:863
-#: mcomix/library/backend.py:873 mcomix/library/backend.py:911
+#: mcomix/library/backend.py:858 mcomix/library/backend.py:871
+#: mcomix/library/backend.py:881 mcomix/library/backend.py:919
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
 msgstr "！ 无法将“%s”添加到收藏库"
 
-#: mcomix/library/backend.py:942 mcomix/library/backend.py:1085
+#: mcomix/library/backend.py:950 mcomix/library/backend.py:1093
 #, python-format
 msgid "! Could not move book \"%s\" in the library"
 msgstr "! 无法在库中移动书籍 \"%s\""
 
-#: mcomix/library/backend.py:1135
+#: mcomix/library/backend.py:1143
 #, python-format
 msgid "! Could not add collection \"%s\""
 msgstr "！ 无法添加收藏库“%s”"
 
-#: mcomix/library/backend.py:1167
+#: mcomix/library/backend.py:1175
 #, python-format
 msgid "! Could not add book %(book)s to collection %(collection)s"
 msgstr "！ 无法将“%(book)s”添加到“%(collection)s”收藏库"
 
-#: mcomix/library/backend.py:1194
+#: mcomix/library/backend.py:1202
 #, python-format
 msgid "! Could not rename collection to \"%s\""
 msgstr "！ 无法将收藏库重命名为“%s”"
 
-#: mcomix/library/backend.py:1211 mcomix/library/backend.py:1213
+#: mcomix/library/backend.py:1219 mcomix/library/backend.py:1221
 msgid "(Copy)"
 msgstr "(复制)"
 
-#: mcomix/library/backend.py:1705
+#: mcomix/library/backend.py:1713
 msgid "Could not determine library database version!"
 msgstr "无法确定收藏库的数据库版本！"
 
-#: mcomix/library/backend.py:1758
+#: mcomix/library/backend.py:1766
 #, python-format
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "将收藏库数据库版本从 %(from)d 升级到 %(to)d 。"
 
-#: mcomix/library/backend_types.py:434 mcomix/library/book_area.py:529
+#: mcomix/library/backend_types.py:434 mcomix/library/book_area.py:532
 #: mcomix/library/collection_area.py:206 mcomix/library/control_area.py:95
 #: mcomix/library/shelf.py:235
 msgid "All books"
 msgstr "所有书籍"
 
-#: mcomix/library/backend_types.py:675 mcomix/library/backend_types.py:683
+#: mcomix/library/backend_types.py:681 mcomix/library/backend_types.py:693
 #, python-format
 msgid "! Could not scan for new books: %s"
 msgstr "！ 无法扫描新书：%s"
 
-#: mcomix/library/book_area.py:352
+#: mcomix/library/book_area.py:355
 msgid "Open among its fol_der's books"
 msgstr "在所在目录的书中打开(_D)"
 
-#: mcomix/library/book_area.py:354
+#: mcomix/library/book_area.py:357
 msgid "Open _without closing library"
 msgstr "打开书但不关闭收藏库(_W)"
 
-#: mcomix/library/book_area.py:356
+#: mcomix/library/book_area.py:359
 msgid "Open in a new w_indow"
 msgstr "在新窗口中打开(_I)"
 
-#: mcomix/library/book_area.py:358
+#: mcomix/library/book_area.py:361
 msgid "_Mark as read"
 msgstr "标记为已读(_M)"
 
-#: mcomix/library/book_area.py:359
+#: mcomix/library/book_area.py:362
 msgid "Mark as u_nread"
 msgstr "标记为未读(_N)"
 
-#: mcomix/library/book_area.py:360 mcomix/library/collection_area.py:135
+#: mcomix/library/book_area.py:363 mcomix/library/collection_area.py:135
 msgid "_Add…"
 msgstr "添加(_A)…"
 
-#: mcomix/library/book_area.py:363
+#: mcomix/library/book_area.py:366
 msgid "Remove _from this collection"
 msgstr "从该收藏中删除(_C)"
 
-#: mcomix/library/book_area.py:365 mcomix/library/duplicates_dialog.py:76
+#: mcomix/library/book_area.py:368 mcomix/library/duplicates_dialog.py:76
 msgid "Remove from the _library"
 msgstr "从收藏库中删除(_L)"
 
-#: mcomix/library/book_area.py:367 mcomix/library/duplicates_dialog.py:77
+#: mcomix/library/book_area.py:370 mcomix/library/duplicates_dialog.py:77
 msgid "_Remove and move to the trash"
 msgstr "删除并移动到回收站(_R)"
 
-#: mcomix/library/book_area.py:372 mcomix/library/collection_area.py:141
+#: mcomix/library/book_area.py:375 mcomix/library/collection_area.py:141
 msgid "Clean _up"
 msgstr "清除(_U)"
 
-#: mcomix/library/book_area.py:377
+#: mcomix/library/book_area.py:380
 msgid "R_ename"
 msgstr "重命名(_E)"
 
 #
 # File: src/ui.py, line: 121
-#: mcomix/library/book_area.py:380
+#: mcomix/library/book_area.py:383
 msgid "_Properties"
 msgstr "属性(_T)"
 
-#: mcomix/library/book_area.py:390
+#: mcomix/library/book_area.py:393
 msgid "Find _duplicates…"
 msgstr "查找重复(_F)…"
 
-#: mcomix/library/book_area.py:458
+#: mcomix/library/book_area.py:461
 msgid "Add to collection"
 msgstr "添加到收藏"
 
-#: mcomix/library/book_area.py:460
+#: mcomix/library/book_area.py:463
 msgid "Move to collection"
 msgstr "移动到收藏"
 
-#: mcomix/library/book_area.py:466
+#: mcomix/library/book_area.py:469
 msgid "Move _to"
 msgstr "移动到(_V)"
 
-#: mcomix/library/book_area.py:470
+#: mcomix/library/book_area.py:473
 msgid "Library books"
 msgstr "收藏库书籍"
 
-#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:503
+#: mcomix/library/book_area.py:491 mcomix/library/duplicates_dialog.py:503
 msgid "Remove"
 msgstr "删除"
 
-#: mcomix/library/book_area.py:499
+#: mcomix/library/book_area.py:502
 msgid "Book name"
 msgstr "书名"
 
-#: mcomix/library/book_area.py:500
+#: mcomix/library/book_area.py:503
 msgid "Full path"
 msgstr "完整路径"
 
-#: mcomix/library/book_area.py:502
+#: mcomix/library/book_area.py:505
 msgid "Pages"
 msgstr "页数"
 
-#: mcomix/library/book_area.py:503 mcomix/library/book_properties.py:102
+#: mcomix/library/book_area.py:506 mcomix/library/book_properties.py:102
 msgid "Date added"
 msgstr "加入时间"
 
-#: mcomix/library/book_area.py:504
+#: mcomix/library/book_area.py:507
 msgid "Date modified"
 msgstr "修改日期"
 
-#: mcomix/library/book_area.py:505 mcomix/library/book_properties.py:106
+#: mcomix/library/book_area.py:508 mcomix/library/book_properties.py:106
 msgid "Last read"
 msgstr "上次阅读"
 
-#: mcomix/library/book_area.py:506
+#: mcomix/library/book_area.py:509
 msgid "By hand"
 msgstr "手动"
 
-#: mcomix/library/book_area.py:515
+#: mcomix/library/book_area.py:518
 msgid "Huge"
 msgstr "极大"
 
-#: mcomix/library/book_area.py:516
+#: mcomix/library/book_area.py:519
 msgid "Large"
 msgstr "较大"
 
-#: mcomix/library/book_area.py:518
+#: mcomix/library/book_area.py:521
 msgid "Small"
 msgstr "较小"
 
-#: mcomix/library/book_area.py:519
+#: mcomix/library/book_area.py:522
 msgid "Tiny"
 msgstr "极小"
 
-#: mcomix/library/book_area.py:523
+#: mcomix/library/book_area.py:526
 msgid "Custom…"
 msgstr "自定义…"
 
-#: mcomix/library/book_area.py:531
+#: mcomix/library/book_area.py:534
 msgid "Books with no pages"
 msgstr "没有页面的书籍"
 
-#: mcomix/library/book_area.py:534
+#: mcomix/library/book_area.py:537
 msgid "Books whose file is not there"
 msgstr "文件不在原处的书籍"
 
-#: mcomix/library/book_area.py:536
+#: mcomix/library/book_area.py:539
 msgid "Books that cannot be read in full…"
 msgstr "无法完整读取的书…"
 
-#: mcomix/library/book_area.py:540
+#: mcomix/library/book_area.py:543
 msgid "Select books"
 msgstr "选择书籍"
 
-#: mcomix/library/book_area.py:541
+#: mcomix/library/book_area.py:544
 msgid "_Sort"
 msgstr "排序(_S)"
 
-#: mcomix/library/book_area.py:542
+#: mcomix/library/book_area.py:545
 msgid "Cover si_ze"
 msgstr "封面大小(_Z)"
 
-#: mcomix/library/book_area.py:1092
+#: mcomix/library/book_area.py:1095
 msgid "Set library cover size"
 msgstr "设置收藏库封面大小"
 
-#: mcomix/library/book_area.py:1403
+#: mcomix/library/book_area.py:1406
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
 msgstr[0] "从“%(collection)s”中删除了%(num)d本书。"
 
-#: mcomix/library/book_area.py:1432 mcomix/library/collection_area.py:276
-#: mcomix/library/main_dialog.py:257
+#: mcomix/library/book_area.py:1435 mcomix/library/collection_area.py:276
+#: mcomix/library/main_dialog.py:261
 #, python-format
 msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "从该收藏库删除了 %d 本书。"
 
-#: mcomix/library/book_area.py:1473 mcomix/library/book_area.py:1495
+#: mcomix/library/book_area.py:1476 mcomix/library/book_area.py:1498
 msgid "Remove books from the library?"
 msgstr "是否要从该收藏库中删除这些书？"
 
-#: mcomix/library/book_area.py:1474
+#: mcomix/library/book_area.py:1477
 msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
 msgstr ""
 "这些书将从该收藏库删除。位于没有回收站的目录中的书将被永久删除，无法恢复。"
 
-#: mcomix/library/book_area.py:1496
+#: mcomix/library/book_area.py:1499
 msgid ""
 "The selected books will be removed from the library and moved to the trash."
 msgstr "这些书将从该收藏库删除并移动到回收站。"
 
-#: mcomix/library/book_area.py:1536
+#: mcomix/library/book_area.py:1539
 #, python-format
 msgid "Delete %d book permanently?"
 msgid_plural "Delete %d books permanently?"
 msgstr[0] "确定永久删除 %d 本书？"
 
-#: mcomix/library/book_area.py:1685
+#: mcomix/library/book_area.py:1688
 #, python-format
 msgid "Remove the bookmarks in the deleted book?"
 msgid_plural "Remove the bookmarks in the %(count)d deleted books?"
 msgstr[0] "删除已删除的 %(count)d 本书中的书签？"
 
-#: mcomix/library/book_area.py:1908
+#: mcomix/library/book_area.py:1922
 msgid "New collection…"
 msgstr "新建收藏…"
 
-#: mcomix/library/book_area.py:1990
+#: mcomix/library/book_area.py:2004
 msgid "Open with"
 msgstr "打开方式"
 
-#: mcomix/library/book_area.py:2130
+#: mcomix/library/book_area.py:2144
 msgid "Books with errors"
 msgstr "有错误的书籍"
 
@@ -4380,27 +4393,27 @@ msgstr[0] ""
 "%d 本书是通过链接指向库中某本书文件的另一条路径。合并后保留最先添加的路径,并"
 "保留两者的收藏集和较晚阅读的页面。"
 
-#: mcomix/library/main_dialog.py:165
+#: mcomix/library/main_dialog.py:169
 msgid "Scanning for new books…"
 msgstr "正在扫描新书…"
 
-#: mcomix/library/main_dialog.py:236
+#: mcomix/library/main_dialog.py:240
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
 msgstr "已从 %(directory)s 目录下添加新书 %(bookname)s。"
 
-#: mcomix/library/main_dialog.py:243
+#: mcomix/library/main_dialog.py:247
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "已从 %(directory)s 目录下添加 %(count)d 本新书。"
 
-#: mcomix/library/main_dialog.py:253
+#: mcomix/library/main_dialog.py:257
 #, python-format
 msgid "No new books found in folder '%s'."
 msgstr "在 %s 目录下没有找到新书。"
 
-#: mcomix/library/main_dialog.py:367
+#: mcomix/library/main_dialog.py:405
 #, python-format
 msgid "Books relocated: %d"
 msgstr "已重新定位的书：%d"

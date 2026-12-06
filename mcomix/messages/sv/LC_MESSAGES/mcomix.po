@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-06 11:56+0100\n"
+"POT-Creation-Date: 2026-12-06 15:12+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -55,20 +55,20 @@ msgstr "! Kunde inte läsa %s"
 
 #
 # File: src/comment.py, line: 53
-#: mcomix/archive_packer.py:751 mcomix/file_actions.py:1666
-#: mcomix/library/book_area.py:1617
+#: mcomix/archive_packer.py:752 mcomix/file_actions.py:1666
+#: mcomix/library/book_area.py:1620
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
 msgstr "! Kunde inte ta bort %(file)s: %(error)s"
 
 #
 # File: src/library.py, line: 271
-#: mcomix/archive_packer.py:1425 mcomix/archive_packer.py:1460
+#: mcomix/archive_packer.py:1470 mcomix/archive_packer.py:1505
 #, python-format
 msgid "! Could not create archive at path \"%s\""
 msgstr "! Kunde inte skapa arkivet i sökvägen: \"%s\""
 
-#: mcomix/archive_packer.py:1450
+#: mcomix/archive_packer.py:1495
 #, python-format
 msgid ""
 "! Could not add file %(sourcefile)s to archive %(archivefile)s, aborting…"
@@ -105,7 +105,7 @@ msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! Kunde inte spara %(file)s till %(directory)s: %(error)s"
 
 #: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1429
-#: mcomix/webp_dialog.py:639
+#: mcomix/webp_dialog.py:697
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Kunde inte spara \"%(file)s\" till \"%(directory)s\""
@@ -131,7 +131,7 @@ msgstr "_Nej"
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
 #: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:173
 #: mcomix/shrink_dialog.py:369 mcomix/shrink_dialog.py:441
-#: mcomix/webp_dialog.py:153 mcomix/library/duplicates_dialog.py:318
+#: mcomix/webp_dialog.py:160 mcomix/library/duplicates_dialog.py:318
 #: mcomix/library/join_dialog.py:39
 msgid "_Cancel"
 msgstr "_Avbryt"
@@ -196,7 +196,7 @@ msgstr "_Ta bort"
 #: mcomix/bookmark_dialog.py:34 mcomix/comment_dialog.py:29
 #: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:105
 #: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:370
-#: mcomix/webp_dialog.py:562 mcomix/library/book_check_dialog.py:180
+#: mcomix/webp_dialog.py:620 mcomix/library/book_check_dialog.py:180
 #: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:413
 #: mcomix/library/watchlist.py:41
 msgid "_Close"
@@ -360,7 +360,7 @@ msgstr "_Verkställ"
 
 #
 # File: src/edit.py, line: 50
-#: mcomix/edit_dialog.py:113 mcomix/preferences_dialog.py:483
+#: mcomix/edit_dialog.py:113 mcomix/preferences_dialog.py:488
 msgid "Images"
 msgstr "Bilder"
 
@@ -374,7 +374,7 @@ msgstr "Kommentarer"
 #
 # File: src/library.py, line: 271
 #: mcomix/edit_dialog.py:332 mcomix/file_actions.py:1038
-#: mcomix/webp_dialog.py:385
+#: mcomix/webp_dialog.py:444
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Kunde inte spara arkivet %(archivefile)s: %(error)s"
@@ -574,7 +574,7 @@ msgstr ""
 "orientering skulle kunna roteras, och den följer MComix inte medan \"%s\" är "
 "avstängt."
 
-#: mcomix/file_actions.py:600 mcomix/preferences_dialog.py:486
+#: mcomix/file_actions.py:600 mcomix/preferences_dialog.py:491
 msgid "Automatically rotate images according to their metadata"
 msgstr "Rotera bilder automatiskt enligt deras metadata"
 
@@ -673,11 +673,11 @@ msgstr "Filen flyttas till papperskorgen."
 msgid "_Move to Trash"
 msgstr "_Flytta till papperskorgen"
 
-#: mcomix/file_actions.py:1501 mcomix/library/book_area.py:1540
+#: mcomix/file_actions.py:1501 mcomix/library/book_area.py:1543
 msgid "It does not go to the trash and cannot be restored."
 msgstr "Filen flyttas inte till papperskorgen och kan inte återställas."
 
-#: mcomix/file_actions.py:1509 mcomix/library/book_area.py:1532
+#: mcomix/file_actions.py:1509 mcomix/library/book_area.py:1535
 #, python-format
 msgid "Delete \"%s\" permanently?"
 msgstr "Ta bort \"%s\" permanent?"
@@ -687,7 +687,7 @@ msgstr "Ta bort \"%s\" permanent?"
 msgid "Could not move \"%s\" to the trash"
 msgstr "Kunde inte flytta \"%s\" till papperskorgen"
 
-#: mcomix/file_actions.py:1629 mcomix/library/book_area.py:1631
+#: mcomix/file_actions.py:1629 mcomix/library/book_area.py:1634
 #, python-format
 msgid "%d book could not be moved to the trash."
 msgid_plural "%d books could not be moved to the trash."
@@ -771,7 +771,7 @@ msgstr "Öppna"
 #
 # File: src/filechooser.py, line: 35
 # File: src/library.py, line: 489
-#: mcomix/file_chooser_base_dialog.py:238 mcomix/library/book_area.py:351
+#: mcomix/file_chooser_base_dialog.py:238 mcomix/library/book_area.py:354
 msgid "_Open"
 msgstr "Ö_ppna"
 
@@ -846,7 +846,7 @@ msgstr "! Kunde inte packa upp i %s; den tillfälliga mappen används."
 
 #
 # File: src/filehandler.py, line: 285
-#: mcomix/file_handler.py:713 mcomix/library/backend.py:875
+#: mcomix/file_handler.py:713 mcomix/library/backend.py:883
 #, python-format
 msgid "No images in '%s'"
 msgstr "Inga bilder i '%s'"
@@ -1057,7 +1057,7 @@ msgstr "Rulla till nedre vänstra"
 #: mcomix/keybindings.py:83 mcomix/keybindings.py:84 mcomix/keybindings.py:85
 #: mcomix/keybindings.py:87 mcomix/keybindings.py:88 mcomix/keybindings.py:89
 #: mcomix/keybindings.py:90 mcomix/keybindings.py:92 mcomix/keybindings.py:93
-#: mcomix/keybindings.py:117 mcomix/preferences_dialog.py:310
+#: mcomix/keybindings.py:117 mcomix/preferences_dialog.py:315
 msgid "Scroll"
 msgstr "Scrollning"
 
@@ -1194,7 +1194,7 @@ msgstr "Rotera automatiskt efter höjd"
 #
 # File: src/preferences.py, line: 177
 # File: src/ui.py, line: 296
-#: mcomix/keybindings.py:113 mcomix/preferences_dialog.py:436 mcomix/ui.py:568
+#: mcomix/keybindings.py:113 mcomix/preferences_dialog.py:441 mcomix/ui.py:568
 msgid "Double page mode"
 msgstr "Dubbelsidesläge"
 
@@ -1220,7 +1220,7 @@ msgstr "Titelsida ensam"
 msgid "Manga mode"
 msgstr "Mangaläge"
 
-#: mcomix/keybindings.py:116 mcomix/preferences_dialog.py:454 mcomix/ui.py:586
+#: mcomix/keybindings.py:116 mcomix/preferences_dialog.py:459 mcomix/ui.py:586
 msgid "Continuous mode"
 msgstr "Kontinuerligt läge"
 
@@ -1230,7 +1230,7 @@ msgstr "Vänd smart rullning"
 
 #
 # File: src/ui.py, line: 298
-#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:502 mcomix/ui.py:595
+#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:507 mcomix/ui.py:595
 msgid "Magnifying lens"
 msgstr "Förstoringsglas"
 
@@ -1386,7 +1386,7 @@ msgstr "Ta bort"
 msgid "File"
 msgstr "Fil"
 
-#: mcomix/keybindings.py:156 mcomix/ui.py:457 mcomix/library/book_area.py:370
+#: mcomix/keybindings.py:156 mcomix/ui.py:457 mcomix/library/book_area.py:373
 #: mcomix/library/duplicates_dialog.py:78
 msgid "Delete permanently"
 msgstr "Ta bort permanent"
@@ -1471,7 +1471,7 @@ msgid "Preferences"
 msgstr "Inställningar"
 
 #: mcomix/keybindings.py:179 mcomix/ui.py:459 mcomix/ui.py:462
-#: mcomix/library/book_area.py:374
+#: mcomix/library/book_area.py:377
 msgid "Open containing folder"
 msgstr "Öppna innehållande katalog"
 
@@ -1498,7 +1498,7 @@ msgstr "Lägg till bokmärke"
 #
 # File: src/ui.py, line: 64
 #: mcomix/keybindings.py:187 mcomix/keybindings.py:188
-#: mcomix/library/backend.py:717 mcomix/library/backend_types.py:494
+#: mcomix/library/backend.py:725 mcomix/library/backend_types.py:494
 #: mcomix/library/collection_area.py:209 mcomix/library/shelf.py:236
 msgid "Bookmarks"
 msgstr "Bokmärken"
@@ -2086,23 +2086,37 @@ msgstr ""
 "Ett sparat arkiv får ändrings- och åtkomstdatumen från arkivet det gjordes "
 "av, i stället för tiden då det sparades."
 
-#: mcomix/preferences_dialog.py:291
+#: mcomix/preferences_dialog.py:292
+msgid "Keep empty folders and comments when repacking as ZIP"
+msgstr "Behåll tomma mappar och kommentarer när ett arkiv packas om som ZIP"
+
+#: mcomix/preferences_dialog.py:294
+msgid ""
+"\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold no "
+"file, its comment and the comments of its files. The folders and comments of "
+"other formats are not read."
+msgstr ""
+"\"Packa om som ZIP…\" för över från en ZIP eller CBZ dess mappar utan filer, "
+"dess kommentar och dess filers kommentarer. Mappar och kommentarer i andra "
+"format läses inte."
+
+#: mcomix/preferences_dialog.py:296
 msgid "Comment file extensions:"
 msgstr "Kommentarsfiländelser:"
 
-#: mcomix/preferences_dialog.py:294
+#: mcomix/preferences_dialog.py:299
 msgid "Prompts answered for good"
 msgstr "Frågor som besvarats en gång för alla"
 
 #
 # File: src/preferences.py, line: 169
-#: mcomix/preferences_dialog.py:313
+#: mcomix/preferences_dialog.py:318
 msgid "Use smart scrolling"
 msgstr "Använd smart rullning"
 
 #
 # File: src/preferences.py, line: 174
-#: mcomix/preferences_dialog.py:315
+#: mcomix/preferences_dialog.py:320
 msgid ""
 "With this preference set, the space key and mouse wheel do not only scroll "
 "down or up, but also sideways and so try to follow the natural reading order "
@@ -2112,27 +2126,27 @@ msgstr ""
 "eller uppåt, utan även sidledes och så försöker du följa serietidningens "
 "naturliga läsorder."
 
-#: mcomix/preferences_dialog.py:319
+#: mcomix/preferences_dialog.py:324
 msgid "Arrow key step (in pixels):"
 msgstr "Antal pixlar att rulla med piltangenterna:"
 
-#: mcomix/preferences_dialog.py:323
+#: mcomix/preferences_dialog.py:328
 msgid "Set the number of pixels to scroll on a page when using the arrow keys."
 msgstr "Ange antal pixlar att scrolla på en sida med piltangenterna."
 
-#: mcomix/preferences_dialog.py:325
+#: mcomix/preferences_dialog.py:330
 msgid "Mouse wheel step (in pixels):"
 msgstr "Antal pixlar att rulla med mushjulet:"
 
-#: mcomix/preferences_dialog.py:329
+#: mcomix/preferences_dialog.py:334
 msgid "Set the number of pixels to scroll on a page when using a mouse wheel."
 msgstr "Ange antal pixlar att scrolla på en sida med mushjulet."
 
-#: mcomix/preferences_dialog.py:331
+#: mcomix/preferences_dialog.py:336
 msgid "Space key step (in percent of the page):"
 msgstr "Andel av sidan att rulla per tryck på mellanslag (i procent):"
 
-#: mcomix/preferences_dialog.py:335
+#: mcomix/preferences_dialog.py:340
 msgid ""
 "Sets the percentage by which the page will be scrolled down or up when the "
 "space key is pressed."
@@ -2140,15 +2154,15 @@ msgstr ""
 "Ställer in den procentandel som sidan ska rullas ner eller uppåt när "
 "mellanslagstangenten trycks ned."
 
-#: mcomix/preferences_dialog.py:338
+#: mcomix/preferences_dialog.py:343
 msgid "Page turning"
 msgstr "Bläddring"
 
-#: mcomix/preferences_dialog.py:341
+#: mcomix/preferences_dialog.py:346
 msgid "Turn the page when scrolling past its edge"
 msgstr "Vänd blad vid rullning förbi sidans kanter"
 
-#: mcomix/preferences_dialog.py:343
+#: mcomix/preferences_dialog.py:348
 msgid ""
 "Flip pages when scrolling \"off the page\" with the scroll wheel or with the "
 "arrow keys. It takes n consecutive \"steps\" with the scroll wheel or the "
@@ -2158,11 +2172,11 @@ msgstr ""
 "piltangenterna. Det krävs tre på varandra följande \"steg\" med scrollhjulet "
 "eller piltangenterna för att sidan ska vändas."
 
-#: mcomix/preferences_dialog.py:345
+#: mcomix/preferences_dialog.py:350
 msgid "Steps past the edge before the page turns:"
 msgstr "Antal nödvändiga \"steg\" innan bladet vänds:"
 
-#: mcomix/preferences_dialog.py:349
+#: mcomix/preferences_dialog.py:354
 msgid ""
 "Set the number of \"steps\" needed to flip to the next or previous page.  "
 "Less steps will allow for very fast page turning but you might find yourself "
@@ -2172,11 +2186,11 @@ msgstr ""
 "föregående blad. Färre steg medför snabbare vändning av blad men kan "
 "innebära att du bläddrar av misstag."
 
-#: mcomix/preferences_dialog.py:352
+#: mcomix/preferences_dialog.py:357
 msgid "Count the steps also when the page fits"
 msgstr "Räkna stegen även när sidan får plats"
 
-#: mcomix/preferences_dialog.py:354
+#: mcomix/preferences_dialog.py:359
 msgid ""
 "A page that fits the window turns on the first step past it. With this, it "
 "takes as many steps as above."
@@ -2184,22 +2198,22 @@ msgstr ""
 "En sida som får plats i fönstret vänds vid första steget förbi den. Med "
 "detta krävs lika många steg som ovan."
 
-#: mcomix/preferences_dialog.py:356
+#: mcomix/preferences_dialog.py:361
 msgid "Wheel pause after a page turn (in milliseconds):"
 msgstr "Millisekunder som mushjulet ignoreras efter att ha vänt blad:"
 
-#: mcomix/preferences_dialog.py:360
+#: mcomix/preferences_dialog.py:365
 msgid ""
 "Keeps a fast wheel from turning several pages at once. 0 ignores nothing."
 msgstr ""
 "Hindrar ett snabbt mushjul från att vända flera sidor på en gång. 0 "
 "ignorerar ingenting."
 
-#: mcomix/preferences_dialog.py:363
+#: mcomix/preferences_dialog.py:368
 msgid "Flip pages with a left click"
 msgstr "Vänd blad med ett vänsterklick"
 
-#: mcomix/preferences_dialog.py:365
+#: mcomix/preferences_dialog.py:370
 msgid ""
 "A left click on the page turns to the next one. Clicks with SHIFT or ALT "
 "turn pages either way."
@@ -2207,15 +2221,15 @@ msgstr ""
 "Ett vänsterklick på sidan går till nästa. Klick med SKIFT eller ALT vänder "
 "blad ändå."
 
-#: mcomix/preferences_dialog.py:367
+#: mcomix/preferences_dialog.py:372
 msgid "Where a click lands:"
 msgstr "Var ett klick hamnar:"
 
-#: mcomix/preferences_dialog.py:371
+#: mcomix/preferences_dialog.py:376
 msgid "Skip pages that cannot be shown"
 msgstr "Hoppa över sidor som inte kan visas"
 
-#: mcomix/preferences_dialog.py:373
+#: mcomix/preferences_dialog.py:378
 msgid ""
 "Turn past a page whose image is damaged or cannot be read, instead of "
 "showing the broken-image icon in its place."
@@ -2223,15 +2237,15 @@ msgstr ""
 "Hoppa över en sida vars bild är skadad eller inte kan läsas, i stället för "
 "att visa ikonen för trasig bild på dess plats."
 
-#: mcomix/preferences_dialog.py:375
+#: mcomix/preferences_dialog.py:380
 msgid "Between books"
 msgstr "Mellan böcker"
 
-#: mcomix/preferences_dialog.py:378
+#: mcomix/preferences_dialog.py:383
 msgid "Open the next book past the last page"
 msgstr "Öppna automatiskt nästa arkivet"
 
-#: mcomix/preferences_dialog.py:380
+#: mcomix/preferences_dialog.py:385
 msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
@@ -2239,11 +2253,11 @@ msgstr ""
 "Öppna automatiskt nästa arkiv i katalogen när vi bläddrar förbi den sista "
 "sidan, eller det föregående arkivet när vi bläddrar förbi den första sidan."
 
-#: mcomix/preferences_dialog.py:383
+#: mcomix/preferences_dialog.py:388
 msgid "Go on into the next folder"
 msgstr "Öppna automatiskt nästa katalog"
 
-#: mcomix/preferences_dialog.py:385
+#: mcomix/preferences_dialog.py:390
 msgid ""
 "Automatically open the first file in the next sibling directory when "
 "flipping past the last page of the last file in a directory, or the previous "
@@ -2253,31 +2267,31 @@ msgstr ""
 "över den sista sidan i den sista filen i en katalog eller i den tidigare "
 "katalogen när du bläddrar över första sidan av den första filen."
 
-#: mcomix/preferences_dialog.py:388
+#: mcomix/preferences_dialog.py:393
 msgid "Open the previous book at its first page"
 msgstr "Öppna den första filen när du går till föregående arkiv"
 
-#: mcomix/preferences_dialog.py:390
+#: mcomix/preferences_dialog.py:395
 msgid "Open the previous book at its first page rather than at its last."
 msgstr ""
 "Öppna automatiskt den första filen i föregående arkiv när du går dit, i "
 "stället för dess sista fil."
 
-#: mcomix/preferences_dialog.py:393
+#: mcomix/preferences_dialog.py:398
 msgid "Open the previous folder at its first page"
 msgstr "Öppna den första filen när du går till föregående katalog"
 
-#: mcomix/preferences_dialog.py:395
+#: mcomix/preferences_dialog.py:400
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
 "Öppna automatiskt den första filen i föregående katalog när du går dit, i "
 "stället för dess sista fil."
 
-#: mcomix/preferences_dialog.py:398
+#: mcomix/preferences_dialog.py:403
 msgid "Open a folder with the folders in it as one book"
 msgstr "Öppna en mapp med mapparna i den som en bok"
 
-#: mcomix/preferences_dialog.py:400
+#: mcomix/preferences_dialog.py:405
 msgid ""
 "The files of the folders in a folder, two levels down, follow its own. The "
 "next directory is then the one beside it."
@@ -2285,37 +2299,37 @@ msgstr ""
 "Filerna i mapparna i en mapp, två nivåer ned, följer efter mappens egna. "
 "Nästa katalog är då den bredvid."
 
-#: mcomix/preferences_dialog.py:402
+#: mcomix/preferences_dialog.py:407
 msgid "File order"
 msgstr "Filordning"
 
-#: mcomix/preferences_dialog.py:404
+#: mcomix/preferences_dialog.py:409
 msgid "Sort files in a folder by:"
 msgstr "Sortera filer och kataloger efter:"
 
-#: mcomix/preferences_dialog.py:407
+#: mcomix/preferences_dialog.py:412
 msgid "Sort pages inside an archive by:"
 msgstr "Sortera sidorna i ett arkiv efter:"
 
 #
 # File: src/preferences.py, line: 279
-#: mcomix/preferences_dialog.py:410 mcomix/slideshow.py:26
+#: mcomix/preferences_dialog.py:415 mcomix/slideshow.py:26
 msgid "Slideshow"
 msgstr "Bildspel"
 
 #
 # File: src/preferences.py, line: 280
-#: mcomix/preferences_dialog.py:412
+#: mcomix/preferences_dialog.py:417
 msgid "Slideshow delay (in seconds):"
 msgstr "Bildspelsfördröjning (i sekunder):"
 
 #
 # File: src/preferences.py, line: 280
-#: mcomix/preferences_dialog.py:417
+#: mcomix/preferences_dialog.py:422
 msgid "Slideshow step (in pixels):"
 msgstr "Bildspelssteg (i pixlar):"
 
-#: mcomix/preferences_dialog.py:421
+#: mcomix/preferences_dialog.py:426
 msgid ""
 "Specify the number of pixels to scroll while in slideshow mode. A positive "
 "value will scroll forward, a negative value will scroll backwards, and a "
@@ -2325,46 +2339,46 @@ msgstr ""
 "kommer scrolla frammåt, en negativa siffra kommer scrolla bakåt och siffran "
 "0 kommer göra att bildspelet alltid bläddrar till en ny sida."
 
-#: mcomix/preferences_dialog.py:424
+#: mcomix/preferences_dialog.py:429
 msgid "Let the slideshow go on to the next book"
 msgstr "Under ett bildspel öppnas automatiskt nästa arkiv"
 
-#: mcomix/preferences_dialog.py:426
+#: mcomix/preferences_dialog.py:431
 msgid "Past the last page during a slideshow, open the next book."
 msgstr "Vid bildspelsläge kommer nästa arkiv automatiskt öppnas."
 
-#: mcomix/preferences_dialog.py:439
+#: mcomix/preferences_dialog.py:444
 msgid "Turn two pages at a time"
 msgstr "Bläddra två sidor i dubbelsidesläge"
 
 #
 # File: src/preferences.py, line: 184
-#: mcomix/preferences_dialog.py:441
+#: mcomix/preferences_dialog.py:446
 msgid ""
 "Flip two pages, instead of one, each time we flip pages in double page mode."
 msgstr ""
 "Bläddra två sidor, istället för en, varje gång vi byter sida i "
 "dubbelsidesläge."
 
-#: mcomix/preferences_dialog.py:443
+#: mcomix/preferences_dialog.py:448
 msgid "Show a page alone:"
 msgstr "Visa endast en sida där det är lämpligt:"
 
-#: mcomix/preferences_dialog.py:446
+#: mcomix/preferences_dialog.py:451
 msgid "Page auto-resizing:"
 msgstr "Automatisk storleksändring av sidor:"
 
 #
 # File: src/preferences.py, line: 280
-#: mcomix/preferences_dialog.py:449
+#: mcomix/preferences_dialog.py:454
 msgid "Space between two pages (in pixels):"
 msgstr "Mellanrum mellan två sidor (i pixlar):"
 
-#: mcomix/preferences_dialog.py:457
+#: mcomix/preferences_dialog.py:462
 msgid "Open long strips in continuous mode"
 msgstr "Öppna långa remsor i kontinuerligt läge"
 
-#: mcomix/preferences_dialog.py:459
+#: mcomix/preferences_dialog.py:464
 msgid ""
 "A book most of whose first pages are at least twice as high as wide is shown "
 "in continuous mode. The View menu turns it off for that book."
@@ -2375,36 +2389,36 @@ msgstr ""
 #
 # File: src/preferences.py, line: 263
 # File: src/ui.py, line: 290
-#: mcomix/preferences_dialog.py:461 mcomix/ui.py:608
+#: mcomix/preferences_dialog.py:466 mcomix/ui.py:608
 msgid "Fit to size mode"
 msgstr "Anpassa till storleksläge"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:463
+#: mcomix/preferences_dialog.py:468
 msgid "Fixed width for wide pages:"
 msgstr "Fast bredd för breda sidor:"
 
 #
 # File: src/preferences.py, line: 264
 # File: src/ui.py, line: 292
-#: mcomix/preferences_dialog.py:468
+#: mcomix/preferences_dialog.py:473
 msgid "Fixed height for wide pages:"
 msgstr "Fast höjd för breda sidor:"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:473
+#: mcomix/preferences_dialog.py:478
 msgid "Fixed width for other pages:"
 msgstr "Fast bredd för övriga sidor:"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:478
+#: mcomix/preferences_dialog.py:483
 msgid "Fixed height for other pages:"
 msgstr "Fast höjd för övriga sidor:"
 
-#: mcomix/preferences_dialog.py:488
+#: mcomix/preferences_dialog.py:493
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
 "metadata, such as in an Exif tag."
@@ -2412,29 +2426,29 @@ msgstr ""
 "Rotera bilder automatisk om en orientering finns specificerad i bildens "
 "metadata, exempelvis i en Exif-tagg."
 
-#: mcomix/preferences_dialog.py:490
+#: mcomix/preferences_dialog.py:495
 msgid "Animation mode:"
 msgstr "Animeringsläge:"
 
-#: mcomix/preferences_dialog.py:493
+#: mcomix/preferences_dialog.py:498
 msgid "Scaling quality:"
 msgstr "Skaleringsläge:"
 
-#: mcomix/preferences_dialog.py:496
+#: mcomix/preferences_dialog.py:501
 msgid "Screen colour profile:"
 msgstr "Skärmens färgprofil:"
 
-#: mcomix/preferences_dialog.py:499
+#: mcomix/preferences_dialog.py:504
 msgid "Rendering intent:"
 msgstr "Återgivningsmetod:"
 
-#: mcomix/preferences_dialog.py:504
+#: mcomix/preferences_dialog.py:509
 msgid "Lens size (in pixels):"
 msgstr "Förstoringslenstorlek (i pixlar):"
 
 #
 # File: src/preferences.py, line: 131
-#: mcomix/preferences_dialog.py:508
+#: mcomix/preferences_dialog.py:513
 msgid ""
 "Set the size of the magnifying lens. It is a square with a side of this many "
 "pixels."
@@ -2444,25 +2458,25 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 133
-#: mcomix/preferences_dialog.py:510
+#: mcomix/preferences_dialog.py:515
 msgid "Magnification factor:"
 msgstr "Förstoringsfaktor:"
 
 #
 # File: src/preferences.py, line: 140
-#: mcomix/preferences_dialog.py:514
+#: mcomix/preferences_dialog.py:519
 msgid "Set the magnification factor of the magnifying lens."
 msgstr "Ange förstoringsfaktorn för förstoringsglaset."
 
-#: mcomix/preferences_dialog.py:524
+#: mcomix/preferences_dialog.py:529
 msgid "Extraction and cache"
 msgstr "Extraction och cacheminne"
 
-#: mcomix/preferences_dialog.py:532
+#: mcomix/preferences_dialog.py:537
 msgid "Extraction threads:"
 msgstr "Maximalt antal samtidiga extraktionsgängor:"
 
-#: mcomix/preferences_dialog.py:536
+#: mcomix/preferences_dialog.py:541
 msgid ""
 "Set the maximum number of concurrent threads for formats that support it. A "
 "value of 0 uses one thread for each processor. For PDFs, 0 also keeps within "
@@ -2472,11 +2486,11 @@ msgstr ""
 "0 använder en tråd per processor. För PDF-filer håller sig 0 också inom en "
 "sextondel av minnet."
 
-#: mcomix/preferences_dialog.py:538
+#: mcomix/preferences_dialog.py:543
 msgid "Thumbnail threads:"
 msgstr "Maximalt antal samtidiga trådar för miniatyrbilder:"
 
-#: mcomix/preferences_dialog.py:542
+#: mcomix/preferences_dialog.py:547
 msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. A "
 "value of 0 uses one thread for each processor. Takes effect the next time "
@@ -2486,15 +2500,15 @@ msgstr ""
 "miniatyrbilder. Värdet 0 använder en tråd per processor. Träder i kraft "
 "nästa gång MComix startas."
 
-#: mcomix/preferences_dialog.py:544
+#: mcomix/preferences_dialog.py:549
 msgid "Unpack books in:"
 msgstr "Packa upp böcker i:"
 
-#: mcomix/preferences_dialog.py:547
+#: mcomix/preferences_dialog.py:552
 msgid "Pages to keep in the cache:"
 msgstr "Maximalt antal sidor att lagra i cacheminnet:"
 
-#: mcomix/preferences_dialog.py:551
+#: mcomix/preferences_dialog.py:556
 msgid ""
 "Set the max number of pages to cache. A value of -1 will cache the entire "
 "archive."
@@ -2504,13 +2518,13 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 222
-#: mcomix/preferences_dialog.py:554
+#: mcomix/preferences_dialog.py:559
 msgid "Store thumbnails for opened files"
 msgstr "Lagra miniatyrbilder för öppnade filer"
 
 #
 # File: src/preferences.py, line: 227
-#: mcomix/preferences_dialog.py:556
+#: mcomix/preferences_dialog.py:561
 msgid ""
 "Store thumbnails for opened files according to the freedesktop.org "
 "specification. These thumbnails are shared by many other applications, such "
@@ -2520,29 +2534,29 @@ msgstr ""
 "specifikationen. Dessa miniatyrbilder delas av många andra program, "
 "exempelvis de flesta filhanterare."
 
-#: mcomix/preferences_dialog.py:576
+#: mcomix/preferences_dialog.py:581
 msgid "_Reset keys"
 msgstr "_Återställ tangenter"
 
-#: mcomix/preferences_dialog.py:578
+#: mcomix/preferences_dialog.py:583
 msgid "Resets all keyboard shortcuts to their default values."
 msgstr "Återställer alla tangentbordskortkommandon till standardvärdena."
 
-#: mcomix/preferences_dialog.py:581
+#: mcomix/preferences_dialog.py:586
 msgid "Clear _dialog choices"
 msgstr "Rensa _dialogval"
 
-#: mcomix/preferences_dialog.py:583
+#: mcomix/preferences_dialog.py:588
 msgid ""
 "Clears all dialog choices that you have previously chosen not to be asked "
 "again."
 msgstr "Rensar alla dialogval som du tidigare valt att inte bli ombedd igen."
 
-#: mcomix/preferences_dialog.py:625
+#: mcomix/preferences_dialog.py:630
 msgid "Ask every time"
 msgstr "Fråga varje gång"
 
-#: mcomix/preferences_dialog.py:630
+#: mcomix/preferences_dialog.py:635
 msgid ""
 "What MComix answers this prompt with instead of asking. This is what the "
 "prompt's \"Do not ask again\" box sets."
@@ -2550,27 +2564,27 @@ msgstr ""
 "Vad MComix svarar på den här frågan i stället för att ställa den. Det är "
 "detta som frågans ruta \"Fråga inte igen\" ställer in."
 
-#: mcomix/preferences_dialog.py:652
+#: mcomix/preferences_dialog.py:657
 msgid "Auto-detect (Default)"
 msgstr "Automatisk detektering (standard)"
 
-#: mcomix/preferences_dialog.py:694
+#: mcomix/preferences_dialog.py:699
 msgid "Follow the system"
 msgstr "Följ systemet"
 
-#: mcomix/preferences_dialog.py:695
+#: mcomix/preferences_dialog.py:700
 msgid "Light"
 msgstr "Ljust"
 
-#: mcomix/preferences_dialog.py:696
+#: mcomix/preferences_dialog.py:701
 msgid "Dark"
 msgstr "Mörkt"
 
-#: mcomix/preferences_dialog.py:697
+#: mcomix/preferences_dialog.py:702
 msgid "Pitch black"
 msgstr "Kolsvart"
 
-#: mcomix/preferences_dialog.py:703
+#: mcomix/preferences_dialog.py:708
 msgid ""
 "How MComix itself is painted, whatever the desktop asks for. Pitch black is "
 "the dark theme with black backgrounds, which a screen that lights its pixels "
@@ -2580,11 +2594,11 @@ msgstr ""
 "mörka temat med svarta bakgrunder, som en skärm som tänder sina bildpunkter "
 "en och en visar som inget ljus alls."
 
-#: mcomix/preferences_dialog.py:740
+#: mcomix/preferences_dialog.py:745
 msgid "Restart MComix in the language you picked?"
 msgstr "Starta om MComix på det valda språket?"
 
-#: mcomix/preferences_dialog.py:741
+#: mcomix/preferences_dialog.py:746
 msgid ""
 "MComix is translated as it starts, so most of the interface stays in the "
 "language it started in until it is started again. The book being read, its "
@@ -2594,24 +2608,24 @@ msgstr ""
 "det språk det startades med tills det startas om. Boken som läses, dess sida "
 "och fönstrets storlek behålls."
 
-#: mcomix/preferences_dialog.py:755 mcomix/preferences_dialog.py:949
-#: mcomix/preferences_dialog.py:1004 mcomix/ui.py:614
+#: mcomix/preferences_dialog.py:760 mcomix/preferences_dialog.py:954
+#: mcomix/preferences_dialog.py:1009 mcomix/ui.py:614
 msgid "Never"
 msgstr "Aldrig"
 
-#: mcomix/preferences_dialog.py:756
+#: mcomix/preferences_dialog.py:761
 msgid "Only for title pages"
 msgstr "Endast för titelsidor"
 
-#: mcomix/preferences_dialog.py:757
+#: mcomix/preferences_dialog.py:762
 msgid "Only for wide images"
 msgstr "Endast för breda bilder"
 
-#: mcomix/preferences_dialog.py:758 mcomix/preferences_dialog.py:950
+#: mcomix/preferences_dialog.py:763 mcomix/preferences_dialog.py:955
 msgid "Always"
 msgstr "Alltid"
 
-#: mcomix/preferences_dialog.py:765
+#: mcomix/preferences_dialog.py:770
 msgid ""
 "When showing the first page of an archive, or an image's width exceeds its "
 "height, only a single page will be displayed."
@@ -2621,48 +2635,48 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/preferences_dialog.py:783
+#: mcomix/preferences_dialog.py:788
 msgid "Prefer same scale"
 msgstr "Föredra samma skala"
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/preferences_dialog.py:784
+#: mcomix/preferences_dialog.py:789
 msgid "Prefer same size"
 msgstr "Föredra samma storlek"
 
 #
 # File: src/preferences.py, line: 263
 # File: src/ui.py, line: 290
-#: mcomix/preferences_dialog.py:785
+#: mcomix/preferences_dialog.py:790
 msgid "Fit to same size"
 msgstr "Anpassa till samma storlek"
 
-#: mcomix/preferences_dialog.py:792
+#: mcomix/preferences_dialog.py:797
 msgid "Maintain relative size or fit to same size."
 msgstr "Behåll den relativa storleken eller anpassa till samma storlek."
 
-#: mcomix/preferences_dialog.py:806 mcomix/preferences_dialog.py:818
+#: mcomix/preferences_dialog.py:811 mcomix/preferences_dialog.py:823
 msgid "No sorting"
 msgstr "Ingen sortering"
 
-#: mcomix/preferences_dialog.py:807
+#: mcomix/preferences_dialog.py:812
 msgid "File name"
 msgstr "Filnamn"
 
-#: mcomix/preferences_dialog.py:808
+#: mcomix/preferences_dialog.py:813
 msgid "File name (GLib)"
 msgstr "Filnamn (GLib)"
 
-#: mcomix/preferences_dialog.py:809 mcomix/library/book_area.py:501
+#: mcomix/preferences_dialog.py:814 mcomix/library/book_area.py:504
 msgid "File size"
 msgstr "Filstorlek"
 
-#: mcomix/preferences_dialog.py:810
+#: mcomix/preferences_dialog.py:815
 msgid "Last modified"
 msgstr "Senast ändrad"
 
-#: mcomix/preferences_dialog.py:812
+#: mcomix/preferences_dialog.py:817
 msgid ""
 "Files will be opened and displayed according to the sort order specified "
 "here. This option does not affect ordering within archives."
@@ -2670,19 +2684,19 @@ msgstr ""
 "Filerna öppnas och visas enligt den sorteringsordning som anges här. Det här "
 "alternativet påverkar inte ordningen inom arkiv."
 
-#: mcomix/preferences_dialog.py:819
+#: mcomix/preferences_dialog.py:824
 msgid "Natural order"
 msgstr "Naturlig ordning"
 
-#: mcomix/preferences_dialog.py:820
+#: mcomix/preferences_dialog.py:825
 msgid "Literal order"
 msgstr "Bokstavsordning"
 
-#: mcomix/preferences_dialog.py:821
+#: mcomix/preferences_dialog.py:826
 msgid "GLib order"
 msgstr "GLib-ordning"
 
-#: mcomix/preferences_dialog.py:823
+#: mcomix/preferences_dialog.py:828
 msgid ""
 "Files within archives will be sorted according to the order specified here. "
 "Natural order will sort numbered files based on their natural order, i.e. 1, "
@@ -2696,21 +2710,21 @@ msgstr ""
 "ordning sorterar filer med sorteringsnycklar som genereras av GLib/GTK och "
 "som många andra GTK-program använder."
 
-#: mcomix/preferences_dialog.py:840 mcomix/library/book_area.py:509
+#: mcomix/preferences_dialog.py:845 mcomix/library/book_area.py:512
 msgid "Ascending"
 msgstr "Stigande"
 
-#: mcomix/preferences_dialog.py:841 mcomix/library/book_area.py:510
+#: mcomix/preferences_dialog.py:846 mcomix/library/book_area.py:513
 msgid "Descending"
 msgstr "Fallande"
 
 #
 # File: src/preferences.py, line: 214
-#: mcomix/preferences_dialog.py:870
+#: mcomix/preferences_dialog.py:875
 msgid "Delete information about recently opened files?"
 msgstr "Ta bort information om nyligen öppnade filer?"
 
-#: mcomix/preferences_dialog.py:871
+#: mcomix/preferences_dialog.py:876
 msgid ""
 "This will remove all entries from the \"Recent\" menu, and clear information "
 "about last read pages."
@@ -2718,27 +2732,27 @@ msgstr ""
 "Detta tar bort alla poster från menyn \"Senaste\" och raderar information om "
 "senaste lästa sidor."
 
-#: mcomix/preferences_dialog.py:884
+#: mcomix/preferences_dialog.py:889
 msgid "Nearest (pixel art)"
 msgstr "Närmaste granne (pixelkonst)"
 
-#: mcomix/preferences_dialog.py:885
+#: mcomix/preferences_dialog.py:890
 msgid "Normal (fast)"
 msgstr "Normal (snabb)"
 
-#: mcomix/preferences_dialog.py:886
+#: mcomix/preferences_dialog.py:891
 msgid "Bilinear"
 msgstr "Bilinjär"
 
-#: mcomix/preferences_dialog.py:887
+#: mcomix/preferences_dialog.py:892
 msgid "Bicubic"
 msgstr "Bikubisk"
 
-#: mcomix/preferences_dialog.py:888
+#: mcomix/preferences_dialog.py:893
 msgid "Lanczos (slow)"
 msgstr "Lanczos (långsam)"
 
-#: mcomix/preferences_dialog.py:894
+#: mcomix/preferences_dialog.py:899
 msgid ""
 "Changes how images are scaled. Slower algorithms result in higher quality "
 "resizing, but longer page loading times."
@@ -2746,19 +2760,19 @@ msgstr ""
 "Ändrar hur bilderna skalas. Långsammare algoritmer resulterar i högre "
 "kvalitet storleksändring, men längre sidladdningstider."
 
-#: mcomix/preferences_dialog.py:911
+#: mcomix/preferences_dialog.py:916
 msgid "Anywhere: the next page"
 msgstr "Var som helst: nästa sida"
 
-#: mcomix/preferences_dialog.py:912
+#: mcomix/preferences_dialog.py:917
 msgid "Halves: back and forward"
 msgstr "Halvor: bakåt och framåt"
 
-#: mcomix/preferences_dialog.py:913
+#: mcomix/preferences_dialog.py:918
 msgid "Thirds: back, fullscreen, forward"
 msgstr "Tredjedelar: bakåt, helskärm, framåt"
 
-#: mcomix/preferences_dialog.py:921
+#: mcomix/preferences_dialog.py:926
 msgid ""
 "With \"Flip pages with a left click\": the left half or third of the page "
 "turns back and the right one forward; the middle third enters or leaves "
@@ -2768,21 +2782,21 @@ msgstr ""
 "bläddrar bakåt och den högra framåt; den mittersta tredjedelen växlar "
 "helskärmsläge. I mangaläge byter vänster och höger plats."
 
-#: mcomix/preferences_dialog.py:927
+#: mcomix/preferences_dialog.py:932
 msgid "A ZIP, where it is one; others through Save As"
 msgstr "En ZIP, där det är en; andra genom Spara som"
 
 #
 # File: src/library.py, line: 769
-#: mcomix/preferences_dialog.py:929
+#: mcomix/preferences_dialog.py:934
 msgid "The format it was opened in"
 msgstr "Formatet det öppnades i"
 
-#: mcomix/preferences_dialog.py:931
+#: mcomix/preferences_dialog.py:936
 msgid "Always a ZIP, replacing other formats"
 msgstr "Alltid en ZIP, i stället för andra format"
 
-#: mcomix/preferences_dialog.py:941
+#: mcomix/preferences_dialog.py:946
 msgid ""
 "Write an edited archive back as a ZIP, a tar, a 7z or a RAR, whichever it "
 "was read as. The last two need the 7z and rar programs, which MComix does "
@@ -2792,7 +2806,7 @@ msgstr ""
 "hur det lästes. De två sista kräver programmen 7z och rar, som MComix inte "
 "installerar; ett format som inte kan skrivas sparas som ZIP."
 
-#: mcomix/preferences_dialog.py:942
+#: mcomix/preferences_dialog.py:947
 msgid ""
 "Every archive is written as a ZIP, and a RAR, 7z or tar book saved in place "
 "is replaced by a ZIP of its name ending in .cbz or .zip."
@@ -2800,15 +2814,15 @@ msgstr ""
 "Varje arkiv skrivs som ZIP, och en RAR-, 7z- eller tar-bok som sparas på "
 "plats ersätts av en ZIP med dess namn som slutar på .cbz eller .zip."
 
-#: mcomix/preferences_dialog.py:951
+#: mcomix/preferences_dialog.py:956
 msgid "For a few seconds after a page turn"
 msgstr "Några sekunder efter att sidan vänts"
 
-#: mcomix/preferences_dialog.py:956
+#: mcomix/preferences_dialog.py:961
 msgid "The pages on screen and the number of pages, in the lower right corner."
 msgstr "Sidorna på skärmen och antalet sidor, i nedre högra hörnet."
 
-#: mcomix/preferences_dialog.py:977
+#: mcomix/preferences_dialog.py:982
 msgid ""
 "The ICC profile of the screen, such as one made by calibrating it. Pages are "
 "converted into it from sRGB. Leave it empty where the desktop already "
@@ -2818,27 +2832,27 @@ msgstr ""
 "Sidorna konverteras till den från sRGB. Lämna tomt där skrivbordsmiljön "
 "redan konverterar för skärmen."
 
-#: mcomix/preferences_dialog.py:978
+#: mcomix/preferences_dialog.py:983
 msgid "None"
 msgstr "Ingen"
 
-#: mcomix/preferences_dialog.py:984
+#: mcomix/preferences_dialog.py:989
 msgid "Perceptual"
 msgstr "Perceptuell"
 
-#: mcomix/preferences_dialog.py:985
+#: mcomix/preferences_dialog.py:990
 msgid "Relative colorimetric"
 msgstr "Relativ kolorimetri"
 
-#: mcomix/preferences_dialog.py:986
+#: mcomix/preferences_dialog.py:991
 msgid "Saturation"
 msgstr "Mättnad"
 
-#: mcomix/preferences_dialog.py:987
+#: mcomix/preferences_dialog.py:992
 msgid "Absolute colorimetric"
 msgstr "Absolut kolorimetri"
 
-#: mcomix/preferences_dialog.py:998
+#: mcomix/preferences_dialog.py:1003
 msgid ""
 "How colours the screen cannot show are brought within its range, when a "
 "screen colour profile is set. Perceptual keeps the colours in proportion; "
@@ -2848,15 +2862,15 @@ msgstr ""
 "färgprofil för skärmen är angiven. Perceptuell behåller färgernas "
 "proportioner; relativ kolorimetri behåller de färger skärmen kan visa exakt."
 
-#: mcomix/preferences_dialog.py:1005 mcomix/library/book_area.py:517
+#: mcomix/preferences_dialog.py:1010 mcomix/library/book_area.py:520
 msgid "Normal"
 msgstr "Normal"
 
-#: mcomix/preferences_dialog.py:1011
+#: mcomix/preferences_dialog.py:1016
 msgid "Controls how animated images should be displayed."
 msgstr "Kontrollerar hur animerade bilder ska visas."
 
-#: mcomix/preferences_dialog.py:1053
+#: mcomix/preferences_dialog.py:1058
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "
 "disk. Empty, the system's temporary folder. Takes effect with the next book "
@@ -2865,13 +2879,13 @@ msgstr ""
 "Mappen som arkiv packas upp i medan de läses, till exempel en RAM-disk. Tom: "
 "systemets tillfälliga mapp. Gäller från nästa bok som öppnas."
 
-#: mcomix/preferences_dialog.py:1054
+#: mcomix/preferences_dialog.py:1059
 msgid "The temporary folder"
 msgstr "Den tillfälliga mappen"
 
 #
 # File: src/preferences.py, line: 295
-#: mcomix/preferences_dialog.py:1059
+#: mcomix/preferences_dialog.py:1064
 msgid ""
 "Treat all files found within archives, that have one of these file endings, "
 "as comments."
@@ -3188,14 +3202,14 @@ msgstr "Krymp inte dessa böcker"
 msgid "Delete the originals permanently"
 msgstr "Ta bort originalen permanent"
 
-#: mcomix/shrink_dialog.py:259 mcomix/webp_dialog.py:285
+#: mcomix/shrink_dialog.py:259 mcomix/webp_dialog.py:292
 #: mcomix/library/add_progress_dialog.py:57
 #: mcomix/library/book_check_dialog.py:65
 #: mcomix/library/duplicates_dialog.py:166
 msgid "_Stop"
 msgstr "_Stoppa"
 
-#: mcomix/shrink_dialog.py:306 mcomix/webp_dialog.py:370
+#: mcomix/shrink_dialog.py:306 mcomix/webp_dialog.py:429
 msgid "open in the main window"
 msgstr "öppen i huvudfönstret"
 
@@ -3544,7 +3558,7 @@ msgstr "! Kunde inte spara miniatyrbild \"%(thumbpath)s\": %(error)s"
 #
 # File: src/librarybackend.py, line: 272
 # File: src/librarybackend.py, line: 274
-#: mcomix/ui.py:450 mcomix/library/book_area.py:373
+#: mcomix/ui.py:450 mcomix/library/book_area.py:376
 msgid "_Copy"
 msgstr "Kopi_era"
 
@@ -3593,15 +3607,15 @@ msgstr ""
 msgid "Rename arc_hive…"
 msgstr "Döp _om arkivet…"
 
-#: mcomix/ui.py:473 mcomix/library/book_area.py:383
+#: mcomix/ui.py:473 mcomix/library/book_area.py:386
 msgid "Make pages smaller _without loss…"
 msgstr "Gör sidorna mi_ndre utan förlust…"
 
-#: mcomix/ui.py:475 mcomix/library/book_area.py:385
+#: mcomix/ui.py:475 mcomix/library/book_area.py:388
 msgid "Shrin_k oversized pages…"
 msgstr "Krymp för stora s_idor…"
 
-#: mcomix/ui.py:477 mcomix/library/book_area.py:387
+#: mcomix/ui.py:477 mcomix/library/book_area.py:390
 msgid "Repack as _ZIP…"
 msgstr "Packa om som _ZIP…"
 
@@ -3827,7 +3841,7 @@ msgstr "_Visa"
 msgid "_Image"
 msgstr "B_ild"
 
-#: mcomix/ui.py:557 mcomix/library/book_area.py:489
+#: mcomix/ui.py:557 mcomix/library/book_area.py:492
 msgid "Free up space"
 msgstr "Frigör utrymme"
 
@@ -4096,101 +4110,101 @@ msgstr "Kunde inte öppna handboken: %s"
 
 #. TRANSLATORS: Why a book was left as it was, after "3 books left as
 #. they were: ". So are the others here and "open in the main window".
-#: mcomix/webp_books.py:170
+#: mcomix/webp_books.py:174
 msgid "split into volumes"
 msgstr "uppdelad i volymer"
 
-#: mcomix/webp_books.py:173 mcomix/library/book_check.py:34
+#: mcomix/webp_books.py:177 mcomix/library/book_check.py:34
 msgid "damaged, or not an archive"
 msgstr "skadad, eller inget arkiv"
 
 #. TRANSLATORS: Why a book was left as it was, as the others;
 #. %s is a format, such as "PDF document".
-#: mcomix/webp_books.py:179
+#: mcomix/webp_books.py:183
 #, python-format
 msgid "not an archive of picture files: %s"
 msgstr "inte ett arkiv med bildfiler: %s"
 
-#: mcomix/webp_books.py:184
+#: mcomix/webp_books.py:188
 #, python-format
 msgid "a format MComix does not write: %s"
 msgstr "ett format som MComix inte skriver: %s"
 
-#: mcomix/webp_books.py:188
+#: mcomix/webp_books.py:192
 #, python-format
 msgid "the %s program that writes the format is not installed"
 msgstr "programmet %s, som skriver formatet, är inte installerat"
 
-#: mcomix/webp_books.py:192 mcomix/library/book_check.py:36
+#: mcomix/webp_books.py:196 mcomix/library/book_check.py:36
 msgid "nothing installed here reads the format"
 msgstr "inget som läser formatet är installerat här"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:213 mcomix/webp_books.py:220 mcomix/webp_books.py:334
+#: mcomix/webp_books.py:217 mcomix/webp_books.py:224 mcomix/webp_books.py:340
 msgid "no page over the limit"
 msgstr "ingen sida över gränsen"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:321 mcomix/webp_books.py:536
+#: mcomix/webp_books.py:327 mcomix/webp_books.py:547
 msgid "a ZIP already, no smaller packed again"
 msgstr "redan en ZIP, inte mindre ompackad"
 
-#: mcomix/webp_books.py:335
+#: mcomix/webp_books.py:341
 msgid "no pages"
 msgstr "inga sidor"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:344
+#: mcomix/webp_books.py:352
 msgid "a file in it could not be read, and would be lost"
 msgstr "en fil i den kunde inte läsas och skulle gå förlorad"
 
-#: mcomix/webp_books.py:376
+#: mcomix/webp_books.py:384
 msgid "no page made smaller"
 msgstr "ingen sida blev mindre"
 
 #. TRANSLATORS: Why a book was left as it was, as the others; %s is
 #. a file name, such as "Book.cbz".
-#: mcomix/webp_books.py:398 mcomix/webp_books.py:479 mcomix/webp_books.py:542
+#: mcomix/webp_books.py:408 mcomix/webp_books.py:489 mcomix/webp_books.py:553
 #, python-format
 msgid "%s is there already"
 msgstr "%s finns redan"
 
-#: mcomix/webp_books.py:406
+#: mcomix/webp_books.py:416
 #, python-format
 msgid "the trash refused it: %s"
 msgstr "papperskorgen vägrade: %s"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:446
+#: mcomix/webp_books.py:456
 msgid "there is no trash for it"
 msgstr "det finns ingen papperskorg för den"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:475
+#: mcomix/webp_books.py:485
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "en symbolisk länk, som inte längre skulle leda dit"
 
-#: mcomix/webp_books.py:613 mcomix/webp_books.py:642 mcomix/webp_books.py:648
-#: mcomix/webp_books.py:668 mcomix/library/book_check.py:38
+#: mcomix/webp_books.py:624 mcomix/webp_books.py:653 mcomix/webp_books.py:659
+#: mcomix/webp_books.py:694 mcomix/library/book_check.py:38
 msgid "encrypted"
 msgstr "krypterad"
 
-#: mcomix/webp_books.py:615
+#: mcomix/webp_books.py:626
 msgid "archives inside"
 msgstr "innehåller andra arkiv"
 
-#: mcomix/webp_books.py:623
+#: mcomix/webp_books.py:634
 msgid "no PNG, GIF or JPEG pages"
 msgstr "inga PNG-, GIF- eller JPEG-sidor"
 
-#: mcomix/webp_dialog.py:124
+#: mcomix/webp_dialog.py:131
 #, python-format
 msgid "Repack %d book as a ZIP?"
 msgid_plural "Repack %d books as ZIP?"
 msgstr[0] "Packa om %d bok som ZIP?"
 msgstr[1] "Packa om %d böcker som ZIP?"
 
-#: mcomix/webp_dialog.py:126
+#: mcomix/webp_dialog.py:133
 msgid ""
 "Each book is written again as a ZIP, with every file in it as it was: pages "
 "already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
@@ -4204,18 +4218,18 @@ msgstr ""
 "eller .cbt och .zip i stället för alla andra filändelser. En ZIP ersätts där "
 "den då blir mindre eller snabbare att läsa."
 
-#: mcomix/webp_dialog.py:132
+#: mcomix/webp_dialog.py:139
 msgid "_Repack"
 msgstr "_Packa om"
 
-#: mcomix/webp_dialog.py:135
+#: mcomix/webp_dialog.py:142
 #, python-format
 msgid "Make the pages of %d book smaller?"
 msgid_plural "Make the pages of %d books smaller?"
 msgstr[0] "Göra sidorna i %d bok mindre?"
 msgstr[1] "Göra sidorna i %d böcker mindre?"
 
-#: mcomix/webp_dialog.py:137
+#: mcomix/webp_dialog.py:144
 msgid ""
 "Each book is written again, with every PNG or GIF page that is smaller as a "
 "lossless WebP and every JPEG page optimised without loss. Some other comic "
@@ -4225,49 +4239,49 @@ msgstr ""
 "förlustfri WebP, och varje JPEG-sida optimerad utan förlust. Vissa andra "
 "serieläsare kan inte visa WebP-sidor."
 
-#: mcomix/webp_dialog.py:141
+#: mcomix/webp_dialog.py:148
 msgid "_Make Smaller"
 msgstr "_Gör mindre"
 
-#: mcomix/webp_dialog.py:145
+#: mcomix/webp_dialog.py:152
 msgid "Also write books that have damaged files, leaving those files out"
 msgstr "Skriv även böcker med skadade filer, utan de filerna"
 
-#: mcomix/webp_dialog.py:176
+#: mcomix/webp_dialog.py:183
 msgid "Also make the pages smaller without loss"
 msgstr "Gör även sidorna mindre utan förlust"
 
-#: mcomix/webp_dialog.py:184
+#: mcomix/webp_dialog.py:191
 msgid "Also repack each book as a ZIP"
 msgstr "Packa även om varje bok som ZIP"
 
-#: mcomix/webp_dialog.py:212
+#: mcomix/webp_dialog.py:219
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
 msgid_plural "%(count)d books left as they were: %(reason)s"
 msgstr[0] "%(count)d bok lämnad som den var: %(reason)s"
 msgstr[1] "%(count)d böcker lämnade som de var: %(reason)s"
 
-#: mcomix/webp_dialog.py:225
+#: mcomix/webp_dialog.py:232
 #, python-format
 msgid "Stopped with %d book not yet looked at"
 msgid_plural "Stopped with %d books not yet looked at"
 msgstr[0] "Stoppad med %d bok ännu inte granskad"
 msgstr[1] "Stoppad med %d böcker ännu inte granskade"
 
-#: mcomix/webp_dialog.py:248
+#: mcomix/webp_dialog.py:255
 msgid "Shrinking pages"
 msgstr "Krymper stora sidor"
 
-#: mcomix/webp_dialog.py:249
+#: mcomix/webp_dialog.py:256
 msgid "Repacking books as ZIP"
 msgstr "Packar om böcker som ZIP"
 
-#: mcomix/webp_dialog.py:250
+#: mcomix/webp_dialog.py:257
 msgid "Making pages smaller"
 msgstr "Gör sidorna mindre"
 
-#: mcomix/webp_dialog.py:423
+#: mcomix/webp_dialog.py:482
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
 "room until it is emptied."
@@ -4275,73 +4289,73 @@ msgstr ""
 "Disken är full. Böckerna som de var ligger i papperskorgen, som tar upp "
 "deras utrymme tills den töms."
 
-#: mcomix/webp_dialog.py:425
+#: mcomix/webp_dialog.py:484
 msgid "The disk is full."
 msgstr "Disken är full."
 
-#: mcomix/webp_dialog.py:432
+#: mcomix/webp_dialog.py:491
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s larger"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
 msgstr[0] "%(count)d bok ompackad som ZIP, %(size)s större"
 msgstr[1] "%(count)d böcker ompackade som ZIP, %(size)s större"
 
-#: mcomix/webp_dialog.py:438
+#: mcomix/webp_dialog.py:497
 #, python-format
 msgid "%(count)d book shrunk, %(size)s smaller"
 msgid_plural "%(count)d books shrunk, %(size)s smaller"
 msgstr[0] "%(count)d bok krympt, %(size)s mindre"
 msgstr[1] "%(count)d böcker krympta, %(size)s mindre"
 
-#: mcomix/webp_dialog.py:441
+#: mcomix/webp_dialog.py:500
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s smaller"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
 msgstr[0] "%(count)d bok ompackad som ZIP, %(size)s mindre"
 msgstr[1] "%(count)d böcker ompackade som ZIP, %(size)s mindre"
 
-#: mcomix/webp_dialog.py:446
+#: mcomix/webp_dialog.py:505
 #, python-format
 msgid "%(count)d book stored with WebP pages, %(size)s smaller"
 msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
 msgstr[0] "%(count)d bok lagrad med WebP-sidor, %(size)s mindre"
 msgstr[1] "%(count)d böcker lagrade med WebP-sidor, %(size)s mindre"
 
-#: mcomix/webp_dialog.py:459
+#: mcomix/webp_dialog.py:518
 #, python-format
 msgid "%d book stored without its damaged files"
 msgid_plural "%d books stored without their damaged files"
 msgstr[0] "%d bok lagrad utan sina skadade filer"
 msgstr[1] "%d böcker lagrade utan sina skadade filer"
 
-#: mcomix/webp_dialog.py:473
+#: mcomix/webp_dialog.py:532
 #, python-format
 msgid "%(count)d original moved to %(folder)s"
 msgid_plural "%(count)d originals moved to %(folder)s"
 msgstr[0] "%(count)d original flyttat till %(folder)s"
 msgstr[1] "%(count)d original flyttade till %(folder)s"
 
-#: mcomix/webp_dialog.py:514
+#: mcomix/webp_dialog.py:572
 #, python-format
 msgid "About %d minute left"
 msgid_plural "About %d minutes left"
 msgstr[0] "Ungefär %d minut kvar"
 msgstr[1] "Ungefär %d minuter kvar"
 
-#: mcomix/webp_dialog.py:547 mcomix/webp_dialog.py:604
+#: mcomix/webp_dialog.py:605 mcomix/webp_dialog.py:662
 #, python-format
 msgid "Could not be written: %s"
 msgstr "Kunde inte skrivas: %s"
 
-#: mcomix/webp_dialog.py:565
+#: mcomix/webp_dialog.py:623
 msgid "_Save Log…"
 msgstr "_Spara loggen…"
 
-#: mcomix/webp_dialog.py:570
+#: mcomix/webp_dialog.py:628
 msgid "Collect Books with _Errors"
 msgstr "Samla böcker med _fel"
 
-#: mcomix/webp_dialog.py:619
+#: mcomix/webp_dialog.py:677
 msgid "Save the log as"
 msgstr "Spara loggen som"
 
@@ -4375,7 +4389,7 @@ msgstr "Ange lösenordet för att fortsätta:"
 msgid "Extraction of %(archivefile)s might have failed: %(error)s"
 msgstr "Uppackningen av %(archivefile)s kan ha misslyckats: %(error)s"
 
-#: mcomix/archive/zip.py:171
+#: mcomix/archive/zip.py:214
 #, python-format
 msgid ""
 "%(filename)s's extracted size is %(actual_size)d bytes, but should be "
@@ -4413,55 +4427,55 @@ msgstr "Tillagda böcker:"
 msgid "Adding '%s'…"
 msgstr "Lägger till '%s'…"
 
-#: mcomix/library/backend.py:483
+#: mcomix/library/backend.py:491
 #, python-format
 msgid "! Non-existent book #%i"
 msgstr "! Ickeexisterande bok #%i"
 
 #
 # File: src/library.py, line: 271
-#: mcomix/library/backend.py:547
+#: mcomix/library/backend.py:555
 #, python-format
 msgid "! Could not get cover for book \"%s\""
 msgstr "! Kunde inte hämta omslag för boken \"%s\""
 
 #
 # File: src/ui.py, line: 63
-#: mcomix/library/backend.py:686 mcomix/library/backend.py:703
-#: mcomix/library/backend.py:719 mcomix/library/backend.py:749
+#: mcomix/library/backend.py:694 mcomix/library/backend.py:711
+#: mcomix/library/backend.py:727 mcomix/library/backend.py:757
 msgid "Recent"
 msgstr "Senaste"
 
 #
 # File: src/comment.py, line: 53
-#: mcomix/library/backend.py:850 mcomix/library/backend.py:863
-#: mcomix/library/backend.py:873 mcomix/library/backend.py:911
+#: mcomix/library/backend.py:858 mcomix/library/backend.py:871
+#: mcomix/library/backend.py:881 mcomix/library/backend.py:919
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
 msgstr "! Kunde inte lägga till boken \"%s\" till biblioteket"
 
-#: mcomix/library/backend.py:942 mcomix/library/backend.py:1085
+#: mcomix/library/backend.py:950 mcomix/library/backend.py:1093
 #, python-format
 msgid "! Could not move book \"%s\" in the library"
 msgstr "! Kunde inte flytta boken \"%s\" i biblioteket"
 
 #
 # File: src/library.py, line: 285
-#: mcomix/library/backend.py:1135
+#: mcomix/library/backend.py:1143
 #, python-format
 msgid "! Could not add collection \"%s\""
 msgstr "Kunde inte lägga till samling \"%s\""
 
 #
 # File: src/library.py, line: 876
-#: mcomix/library/backend.py:1167
+#: mcomix/library/backend.py:1175
 #, python-format
 msgid "! Could not add book %(book)s to collection %(collection)s"
 msgstr "! Kunde inte lägga till boken %(book)s till samlingen %(collection)s"
 
 #
 # File: src/library.py, line: 285
-#: mcomix/library/backend.py:1194
+#: mcomix/library/backend.py:1202
 #, python-format
 msgid "! Could not rename collection to \"%s\""
 msgstr "Kunde inte döpa om samlingen till \"%s\""
@@ -4469,195 +4483,195 @@ msgstr "Kunde inte döpa om samlingen till \"%s\""
 #
 # File: src/librarybackend.py, line: 272
 # File: src/librarybackend.py, line: 274
-#: mcomix/library/backend.py:1211 mcomix/library/backend.py:1213
+#: mcomix/library/backend.py:1219 mcomix/library/backend.py:1221
 msgid "(Copy)"
 msgstr "(Kopia)"
 
-#: mcomix/library/backend.py:1705
+#: mcomix/library/backend.py:1713
 msgid "Could not determine library database version!"
 msgstr "Kunde inte bestämma biblioteksdatabasversionen!"
 
-#: mcomix/library/backend.py:1758
+#: mcomix/library/backend.py:1766
 #, python-format
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Uppgradering av biblioteksdatabasversionen från %(from)d till %(to)d."
 
 #
 # File: src/library.py, line: 202
-#: mcomix/library/backend_types.py:434 mcomix/library/book_area.py:529
+#: mcomix/library/backend_types.py:434 mcomix/library/book_area.py:532
 #: mcomix/library/collection_area.py:206 mcomix/library/control_area.py:95
 #: mcomix/library/shelf.py:235
 msgid "All books"
 msgstr "Alla böcker"
 
-#: mcomix/library/backend_types.py:675 mcomix/library/backend_types.py:683
+#: mcomix/library/backend_types.py:681 mcomix/library/backend_types.py:693
 #, python-format
 msgid "! Could not scan for new books: %s"
 msgstr "! Kunde inte leta efter nya böcker: %s"
 
-#: mcomix/library/book_area.py:352
+#: mcomix/library/book_area.py:355
 msgid "Open among its fol_der's books"
 msgstr "Öppna bland böckerna i dess katal_og"
 
-#: mcomix/library/book_area.py:354
+#: mcomix/library/book_area.py:357
 msgid "Open _without closing library"
 msgstr "_Öppna utan att stänga bibliotek"
 
-#: mcomix/library/book_area.py:356
+#: mcomix/library/book_area.py:359
 msgid "Open in a new w_indow"
 msgstr "Öppna i nytt _fönster"
 
-#: mcomix/library/book_area.py:358
+#: mcomix/library/book_area.py:361
 msgid "_Mark as read"
 msgstr "_Markera som läst"
 
-#: mcomix/library/book_area.py:359
+#: mcomix/library/book_area.py:362
 msgid "Mark as u_nread"
 msgstr "M_arkera som oläst"
 
-#: mcomix/library/book_area.py:360 mcomix/library/collection_area.py:135
+#: mcomix/library/book_area.py:363 mcomix/library/collection_area.py:135
 msgid "_Add…"
 msgstr "_Lägg till…"
 
 #
 # File: src/library.py, line: 492
-#: mcomix/library/book_area.py:363
+#: mcomix/library/book_area.py:366
 msgid "Remove _from this collection"
 msgstr "Ta bort från den här _samlingen"
 
 #
 # File: src/library.py, line: 495
-#: mcomix/library/book_area.py:365 mcomix/library/duplicates_dialog.py:76
+#: mcomix/library/book_area.py:368 mcomix/library/duplicates_dialog.py:76
 msgid "Remove from the _library"
 msgstr "Ta bort från _biblioteket"
 
-#: mcomix/library/book_area.py:367 mcomix/library/duplicates_dialog.py:77
+#: mcomix/library/book_area.py:370 mcomix/library/duplicates_dialog.py:77
 msgid "_Remove and move to the trash"
 msgstr "_Radera och flytta till papperskorgen"
 
-#: mcomix/library/book_area.py:372 mcomix/library/collection_area.py:141
+#: mcomix/library/book_area.py:375 mcomix/library/collection_area.py:141
 msgid "Clean _up"
 msgstr "Städa _upp"
 
-#: mcomix/library/book_area.py:377
+#: mcomix/library/book_area.py:380
 msgid "R_ename"
 msgstr "_Döpa om"
 
-#: mcomix/library/book_area.py:380
+#: mcomix/library/book_area.py:383
 msgid "_Properties"
 msgstr "E_genskaper"
 
-#: mcomix/library/book_area.py:390
+#: mcomix/library/book_area.py:393
 msgid "Find _duplicates…"
 msgstr "_Hitta dubbletter…"
 
-#: mcomix/library/book_area.py:458
+#: mcomix/library/book_area.py:461
 msgid "Add to collection"
 msgstr "Lägg till i samling"
 
-#: mcomix/library/book_area.py:460
+#: mcomix/library/book_area.py:463
 msgid "Move to collection"
 msgstr "Flytta till samling"
 
-#: mcomix/library/book_area.py:466
+#: mcomix/library/book_area.py:469
 msgid "Move _to"
 msgstr "Fl_ytta till"
 
-#: mcomix/library/book_area.py:470
+#: mcomix/library/book_area.py:473
 msgid "Library books"
 msgstr "Biblioteksböcker"
 
-#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:503
+#: mcomix/library/book_area.py:491 mcomix/library/duplicates_dialog.py:503
 msgid "Remove"
 msgstr "Ta bort"
 
-#: mcomix/library/book_area.py:499
+#: mcomix/library/book_area.py:502
 msgid "Book name"
 msgstr "Boknamn"
 
-#: mcomix/library/book_area.py:500
+#: mcomix/library/book_area.py:503
 msgid "Full path"
 msgstr "Fullständig sökväg"
 
-#: mcomix/library/book_area.py:502
+#: mcomix/library/book_area.py:505
 msgid "Pages"
 msgstr "Sidor"
 
-#: mcomix/library/book_area.py:503 mcomix/library/book_properties.py:102
+#: mcomix/library/book_area.py:506 mcomix/library/book_properties.py:102
 msgid "Date added"
 msgstr "Datum tillagd"
 
-#: mcomix/library/book_area.py:504
+#: mcomix/library/book_area.py:507
 msgid "Date modified"
 msgstr "Ändringsdatum"
 
-#: mcomix/library/book_area.py:505 mcomix/library/book_properties.py:106
+#: mcomix/library/book_area.py:508 mcomix/library/book_properties.py:106
 msgid "Last read"
 msgstr "Senast läst"
 
-#: mcomix/library/book_area.py:506
+#: mcomix/library/book_area.py:509
 msgid "By hand"
 msgstr "Manuellt"
 
-#: mcomix/library/book_area.py:515
+#: mcomix/library/book_area.py:518
 msgid "Huge"
 msgstr "Jättestor"
 
-#: mcomix/library/book_area.py:516
+#: mcomix/library/book_area.py:519
 msgid "Large"
 msgstr "Stor"
 
-#: mcomix/library/book_area.py:518
+#: mcomix/library/book_area.py:521
 msgid "Small"
 msgstr "Liten"
 
-#: mcomix/library/book_area.py:519
+#: mcomix/library/book_area.py:522
 msgid "Tiny"
 msgstr "Mycket liten"
 
-#: mcomix/library/book_area.py:523
+#: mcomix/library/book_area.py:526
 msgid "Custom…"
 msgstr "Anpassa…"
 
-#: mcomix/library/book_area.py:531
+#: mcomix/library/book_area.py:534
 msgid "Books with no pages"
 msgstr "Böcker utan sidor"
 
-#: mcomix/library/book_area.py:534
+#: mcomix/library/book_area.py:537
 msgid "Books whose file is not there"
 msgstr "Böcker vars fil inte finns där"
 
-#: mcomix/library/book_area.py:536
+#: mcomix/library/book_area.py:539
 msgid "Books that cannot be read in full…"
 msgstr "Böcker som inte kan läsas helt…"
 
-#: mcomix/library/book_area.py:540
+#: mcomix/library/book_area.py:543
 msgid "Select books"
 msgstr "Markera böcker"
 
-#: mcomix/library/book_area.py:541
+#: mcomix/library/book_area.py:544
 msgid "_Sort"
 msgstr "Sor_tera"
 
-#: mcomix/library/book_area.py:542
+#: mcomix/library/book_area.py:545
 msgid "Cover si_ze"
 msgstr "Omslagsstorle_k"
 
-#: mcomix/library/book_area.py:1092
+#: mcomix/library/book_area.py:1095
 msgid "Set library cover size"
 msgstr "Ställ in bibliotekets omslagsstorlek"
 
 #
 # File: src/library.py, line: 588
-#: mcomix/library/book_area.py:1403
+#: mcomix/library/book_area.py:1406
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
 msgstr[0] "Tog bort %(num)d bokr från '%(collection)s'."
 msgstr[1] "Tog bort %(num)d böcker från '%(collection)s'."
 
-#: mcomix/library/book_area.py:1432 mcomix/library/collection_area.py:276
-#: mcomix/library/main_dialog.py:257
+#: mcomix/library/book_area.py:1435 mcomix/library/collection_area.py:276
+#: mcomix/library/main_dialog.py:261
 #, python-format
 msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
@@ -4666,11 +4680,11 @@ msgstr[1] "Tog bort %d böcker från biblioteket."
 
 #
 # File: src/library.py, line: 597
-#: mcomix/library/book_area.py:1473 mcomix/library/book_area.py:1495
+#: mcomix/library/book_area.py:1476 mcomix/library/book_area.py:1498
 msgid "Remove books from the library?"
 msgstr "Ta bort böcker från biblioteket?"
 
-#: mcomix/library/book_area.py:1474
+#: mcomix/library/book_area.py:1477
 msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
@@ -4678,35 +4692,35 @@ msgstr ""
 "De valda böckerna tas bort från biblioteket. Böcker i en katalog utan "
 "papperskorg tas bort permanent och kan inte återställas."
 
-#: mcomix/library/book_area.py:1496
+#: mcomix/library/book_area.py:1499
 msgid ""
 "The selected books will be removed from the library and moved to the trash."
 msgstr ""
 "De valda böckerna tas bort från biblioteket och flyttas till papperskorgen."
 
-#: mcomix/library/book_area.py:1536
+#: mcomix/library/book_area.py:1539
 #, python-format
 msgid "Delete %d book permanently?"
 msgid_plural "Delete %d books permanently?"
 msgstr[0] "Ta bort %d bok permanent?"
 msgstr[1] "Ta bort %d böcker permanent?"
 
-#: mcomix/library/book_area.py:1685
+#: mcomix/library/book_area.py:1688
 #, python-format
 msgid "Remove the bookmarks in the deleted book?"
 msgid_plural "Remove the bookmarks in the %(count)d deleted books?"
 msgstr[0] "Ta bort bokmärkena i den borttagna boken?"
 msgstr[1] "Ta bort bokmärkena i de %(count)d borttagna böckerna?"
 
-#: mcomix/library/book_area.py:1908
+#: mcomix/library/book_area.py:1922
 msgid "New collection…"
 msgstr "Ny samling…"
 
-#: mcomix/library/book_area.py:1990
+#: mcomix/library/book_area.py:2004
 msgid "Open with"
 msgstr "Öppna med"
 
-#: mcomix/library/book_area.py:2130
+#: mcomix/library/book_area.py:2144
 msgid "Books with errors"
 msgstr "Böcker med fel"
 
@@ -5094,28 +5108,28 @@ msgstr[1] ""
 "biblioteket. Sammanslagningen behåller sökvägarna som lades till först, med "
 "samlingarna från båda och sidan som lästes senare."
 
-#: mcomix/library/main_dialog.py:165
+#: mcomix/library/main_dialog.py:169
 msgid "Scanning for new books…"
 msgstr "Letar efter nya böcker…"
 
-#: mcomix/library/main_dialog.py:236
+#: mcomix/library/main_dialog.py:240
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
 msgstr "Lade till ny bok '%(bookname)s' från katalogen '%(directory)s'."
 
-#: mcomix/library/main_dialog.py:243
+#: mcomix/library/main_dialog.py:247
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "Lade till %(count)d nya böcker från katalogen '%(directory)s'."
 msgstr[1] "Lade till %(count)d nya böcker från katalogen '%(directory)s'."
 
-#: mcomix/library/main_dialog.py:253
+#: mcomix/library/main_dialog.py:257
 #, python-format
 msgid "No new books found in folder '%s'."
 msgstr "Inga nya böcker hittades i katalogen '%s'."
 
-#: mcomix/library/main_dialog.py:367
+#: mcomix/library/main_dialog.py:405
 #, python-format
 msgid "Books relocated: %d"
 msgstr "Böcker med ny plats: %d"

@@ -14,9 +14,11 @@ book as it was to the trash: that one loses detail.  survey() first
 tells which books it would change, and by how much.
 
 "Repack as ZIP..." writes each book again as a ZIP, every file in it
-as it was and with its date, stored where it is compressed already and deflated where
-that pays (archive_packer._ZipWriter); a RAR, 7z or tar is replaced by
-the ZIP, which takes its name but for the extension.
+as it was and with its date, stored where it is compressed already and
+deflated where that pays (archive_packer._ZipWriter); a RAR, 7z or tar
+is replaced by the ZIP, which takes its name but for the extension.
+With the preference 'repack keeps folders and comments', a ZIP's
+comments and its folders that hold nothing go along as well.
 
 Nothing here touches GTK: convert() runs on a thread of its own, and
 what it answers with is the caller's to bring to the stores kept by a
@@ -45,7 +47,9 @@ from mcomix import portability
 from mcomix import tools
 from mcomix.archive import archive_base
 from mcomix.archive import password as archive_password
+from mcomix.archive import zip as zip_archive
 from mcomix.i18n import _
+from mcomix.preferences import prefs
 
 from collections.abc import Callable
 
@@ -306,6 +310,8 @@ def convert(path: str, stop: threading.Event,
     if lossless is None:
         lossless = shrink is None and not repack
     archive, archive_type, unwritable = _opened(path, repack)
+    keep_extras = repack and prefs['repack keeps folders and comments']
+    extras: "zip_archive.Extras | None" = None
     book = tools.replaced_path(path)
     make_trash = False
     try:
@@ -317,7 +323,7 @@ def convert(path: str, stop: threading.Event,
             if trash and not make_trash:
                 raise Skipped(no_trash())
         if repack and shrink is None and not lossless and becomes == path \
-                and _repacked_already(path, archive):
+                and _repacked_already(path, archive, keep_extras):
             raise Skipped(_('a ZIP already, no smaller packed again'))
     except BaseException:
         archive.close()
@@ -333,6 +339,8 @@ def convert(path: str, stop: threading.Event,
                 archive, directory, stop, progress, unwritable,
                 any_page=(_('no page over the limit') if shrink is not None
                           else _('no pages') if repack else ''))
+            if keep_extras and isinstance(archive, zip_archive.ZipArchive):
+                extras = archive.extras()
         finally:
             archive.close()
         if left_out and shrink is None and not without_damaged:
@@ -375,6 +383,8 @@ def convert(path: str, stop: threading.Event,
         except archive_packer.Unchanged:
             raise Skipped(_('no page made smaller')) from None
         if repack:
+            if extras is not None:
+                archive_packer.add_zip_extras(target, extras)
             archive_packer.check_zip(target, written.values())
         # Checked and renamed under the one lock: two books written at
         # once can be given the same new name, a.cbr and a.cb7 both
@@ -481,7 +491,8 @@ def _zip_target(path: str, archive_type: int) -> str:
     return becomes
 
 
-def _repacked_already(path: str, archive: archive_base.BaseArchive) -> bool:
+def _repacked_already(path: str, archive: archive_base.BaseArchive,
+                      keep_extras: bool = False) -> bool:
     """Whether the ZIP at <path>, read by <archive>, is one a repack
     would leave as it is, told without unpacking or writing it: packed
     as a repack packs it, and no larger than writing it again would make
@@ -508,8 +519,8 @@ def _repacked_already(path: str, archive: archive_base.BaseArchive) -> bool:
             if names != {member.filename for member in book.infolist()
                          if not member.is_dir()}:
                 return False
-            return archive_packer.zip_written_alike(book,
-                                                    os.stat(path).st_size)
+            return archive_packer.zip_written_alike(
+                book, os.stat(path).st_size, keep_extras)
     except (zipfile.BadZipFile, NotImplementedError):
         return False
 

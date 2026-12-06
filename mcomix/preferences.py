@@ -65,6 +65,7 @@ Preferences = TypedDict('Preferences', {
     'comment extensions': list[str],
     'png pages as webp when saving': bool,
     'keep dates when saving': bool,
+    'repack keeps folders and comments': bool,
     'save archive format': int,
     'write without damaged files': bool,
     'shrink page height': int,
@@ -233,6 +234,7 @@ _DEFAULTS: Preferences = {
     'comment extensions': constants.ACCEPTED_COMMENT_EXTENSIONS,
     'png pages as webp when saving': False,
     'keep dates when saving': False,
+    'repack keeps folders and comments': True,
     'save archive format': 0,  # constants.SAVE_ZIP_ONLY
     'write without damaged files': False,
     # "Shrink oversized pages...": twice the height of a 4K screen,

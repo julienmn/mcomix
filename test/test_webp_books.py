@@ -823,6 +823,57 @@ class RepackTest(_BookTest):
             self.assertEqual(dates, {info.filename: info.date_time
                                      for info in book.infolist()})
 
+    def _with_extras(self):
+        """A ZIP with a comment of its own and of a file, an empty
+        folder and one that holds a page, its text stored so that a
+        repack writes it again."""
+        path = os.path.join(self.directory, 'book.cbz')
+        with zipfile.ZipFile(path, 'w') as book:
+            book.comment = b'scanned by someone'
+            page = zipfile.ZipInfo('01.png', (2003, 4, 5, 6, 7, 8))
+            page.comment = b'the cover'
+            book.writestr(page, line_art_png())
+            book.writestr(zipfile.ZipInfo('empty/', (2004, 1, 2, 3, 4, 6)),
+                          b'')
+            book.mkdir('sub')
+            book.writestr('sub/02.png', line_art_png(size=(200, 300)))
+            book.writestr('notes.txt', self.TEXT)
+        return path
+
+    def test_comments_and_empty_folders_of_a_zip_go_along(self):
+        path = self._with_extras()
+        self.convert(path)
+        with zipfile.ZipFile(path) as book:
+            self.assertEqual(b'scanned by someone', book.comment)
+            self.assertEqual(
+                {'01.png': b'the cover', 'empty/': b'', 'sub/02.png': b'',
+                 'notes.txt': b''},
+                {info.filename: info.comment for info in book.infolist()})
+            self.assertEqual((2004, 1, 2, 3, 4, 6),
+                             book.getinfo('empty/').date_time)
+            self.assertTrue(book.getinfo('empty/').is_dir())
+            self.assertIsNone(book.testzip())
+            # Told to the byte, as for a ZIP without them.
+            length = os.path.getsize(path)
+            self.assertTrue(archive_packer.zip_written_alike(
+                book, length, keep_extras=True))
+            self.assertFalse(archive_packer.zip_written_alike(
+                book, length + 1, keep_extras=True))
+            self.assertFalse(archive_packer.zip_written_alike(book, length))
+        # Written so, it is left as it is the next time.
+        self.assertSkipped(path, 'a ZIP already, no smaller packed again')
+
+    def test_comments_and_empty_folders_are_dropped_when_unwanted(self):
+        self.enterContext(unittest.mock.patch.dict(
+            prefs, {'repack keeps folders and comments': False}))
+        path = self._with_extras()
+        self.convert(path)
+        with zipfile.ZipFile(path) as book:
+            self.assertEqual(b'', book.comment)
+            self.assertEqual(
+                {'01.png': b'', 'sub/02.png': b'', 'notes.txt': b''},
+                {info.filename: info.comment for info in book.infolist()})
+
     def test_a_tar_dated_before_1980_is_repacked_as_of_1980(self):
         # TarInfo dates a member 1970, before anything a ZIP records.
         path = self.tar_book({'01.png': line_art_png()})
@@ -919,7 +970,10 @@ class RepackTest(_BookTest):
         ZIP holds, or a text deflated less, makes it larger than written
         again: those go the whole way and are replaced."""
         def folder(book):
+            # A folder with a file in it; one that holds nothing goes
+            # along (test_comments_and_empty_folders_of_a_zip_go_along).
             book.mkdir('pages')
+            book.writestr('pages/02.png', line_art_png())
 
         def extra(book):
             info = zipfile.ZipInfo('02.png')

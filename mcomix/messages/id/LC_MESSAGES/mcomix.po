@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-06 11:56+0100\n"
+"POT-Creation-Date: 2026-12-06 15:12+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -56,18 +56,18 @@ msgstr "! Tidak dapat membaca %s"
 
 #
 # File: src/comment.py, line: 53
-#: mcomix/archive_packer.py:751 mcomix/file_actions.py:1666
-#: mcomix/library/book_area.py:1617
+#: mcomix/archive_packer.py:752 mcomix/file_actions.py:1666
+#: mcomix/library/book_area.py:1620
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
 msgstr "! Tidak dapat menghapus %(file)s: %(error)s"
 
-#: mcomix/archive_packer.py:1425 mcomix/archive_packer.py:1460
+#: mcomix/archive_packer.py:1470 mcomix/archive_packer.py:1505
 #, python-format
 msgid "! Could not create archive at path \"%s\""
 msgstr "! Tidak dapat membuat arsip di lokasi \"%s\""
 
-#: mcomix/archive_packer.py:1450
+#: mcomix/archive_packer.py:1495
 #, python-format
 msgid ""
 "! Could not add file %(sourcefile)s to archive %(archivefile)s, aborting…"
@@ -102,7 +102,7 @@ msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! Tidak dapat menyimpan %(file)s ke %(directory)s: %(error)s"
 
 #: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1429
-#: mcomix/webp_dialog.py:639
+#: mcomix/webp_dialog.py:697
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Tidak dapat menyimpan \"%(file)s\" ke \"%(directory)s\""
@@ -128,7 +128,7 @@ msgstr "_Tidak"
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
 #: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:173
 #: mcomix/shrink_dialog.py:369 mcomix/shrink_dialog.py:441
-#: mcomix/webp_dialog.py:153 mcomix/library/duplicates_dialog.py:318
+#: mcomix/webp_dialog.py:160 mcomix/library/duplicates_dialog.py:318
 #: mcomix/library/join_dialog.py:39
 msgid "_Cancel"
 msgstr "Ba_tal"
@@ -188,7 +188,7 @@ msgstr "_Hapus"
 #: mcomix/bookmark_dialog.py:34 mcomix/comment_dialog.py:29
 #: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:105
 #: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:370
-#: mcomix/webp_dialog.py:562 mcomix/library/book_check_dialog.py:180
+#: mcomix/webp_dialog.py:620 mcomix/library/book_check_dialog.py:180
 #: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:413
 #: mcomix/library/watchlist.py:41
 msgid "_Close"
@@ -352,7 +352,7 @@ msgstr "Tera_pkan"
 
 #
 # File: src/edit.py, line: 50
-#: mcomix/edit_dialog.py:113 mcomix/preferences_dialog.py:483
+#: mcomix/edit_dialog.py:113 mcomix/preferences_dialog.py:488
 msgid "Images"
 msgstr "Citra"
 
@@ -366,7 +366,7 @@ msgstr "Berkas komentar"
 #
 # File: src/library.py, line: 271
 #: mcomix/edit_dialog.py:332 mcomix/file_actions.py:1038
-#: mcomix/webp_dialog.py:385
+#: mcomix/webp_dialog.py:444
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Tidak dapat menyimpan arsip %(archivefile)s: %(error)s"
@@ -566,7 +566,7 @@ msgstr ""
 "Hanya orientasi Exif-nya yang dapat diputar, yang tidak diikuti MComix "
 "selama \"%s\" nonaktif."
 
-#: mcomix/file_actions.py:600 mcomix/preferences_dialog.py:486
+#: mcomix/file_actions.py:600 mcomix/preferences_dialog.py:491
 msgid "Automatically rotate images according to their metadata"
 msgstr "Putar gambar secara otomatis menurut metadatanya"
 
@@ -659,11 +659,11 @@ msgstr "Berkas dipindahkan ke Tong Sampah."
 msgid "_Move to Trash"
 msgstr "Pindahkan ke Tong Sa_mpah"
 
-#: mcomix/file_actions.py:1501 mcomix/library/book_area.py:1540
+#: mcomix/file_actions.py:1501 mcomix/library/book_area.py:1543
 msgid "It does not go to the trash and cannot be restored."
 msgstr "Berkas tidak dipindahkan ke Tong Sampah dan tidak dapat dipulihkan."
 
-#: mcomix/file_actions.py:1509 mcomix/library/book_area.py:1532
+#: mcomix/file_actions.py:1509 mcomix/library/book_area.py:1535
 #, python-format
 msgid "Delete \"%s\" permanently?"
 msgstr "Hapus \"%s\" secara permanen?"
@@ -673,7 +673,7 @@ msgstr "Hapus \"%s\" secara permanen?"
 msgid "Could not move \"%s\" to the trash"
 msgstr "Tidak dapat memindahkan \"%s\" ke Tong Sampah"
 
-#: mcomix/file_actions.py:1629 mcomix/library/book_area.py:1631
+#: mcomix/file_actions.py:1629 mcomix/library/book_area.py:1634
 #, python-format
 msgid "%d book could not be moved to the trash."
 msgid_plural "%d books could not be moved to the trash."
@@ -750,7 +750,7 @@ msgstr[0] "%d halaman"
 msgid "Open"
 msgstr "Buka"
 
-#: mcomix/file_chooser_base_dialog.py:238 mcomix/library/book_area.py:351
+#: mcomix/file_chooser_base_dialog.py:238 mcomix/library/book_area.py:354
 msgid "_Open"
 msgstr "Buk_a"
 
@@ -825,7 +825,7 @@ msgstr "! Tidak dapat membongkar ke %s; folder sementara dipakai."
 
 #
 # File: src/filehandler.py, line: 285
-#: mcomix/file_handler.py:713 mcomix/library/backend.py:875
+#: mcomix/file_handler.py:713 mcomix/library/backend.py:883
 #, python-format
 msgid "No images in '%s'"
 msgstr "Tak ada citra di '%s'"
@@ -1037,7 +1037,7 @@ msgstr "Ratakan ke kiri bawah"
 #: mcomix/keybindings.py:83 mcomix/keybindings.py:84 mcomix/keybindings.py:85
 #: mcomix/keybindings.py:87 mcomix/keybindings.py:88 mcomix/keybindings.py:89
 #: mcomix/keybindings.py:90 mcomix/keybindings.py:92 mcomix/keybindings.py:93
-#: mcomix/keybindings.py:117 mcomix/preferences_dialog.py:310
+#: mcomix/keybindings.py:117 mcomix/preferences_dialog.py:315
 msgid "Scroll"
 msgstr "Gulung"
 
@@ -1174,7 +1174,7 @@ msgstr "Putar otomatis menurut tinggi"
 #
 # File: src/preferences.py, line: 177
 # File: src/ui.py, line: 296
-#: mcomix/keybindings.py:113 mcomix/preferences_dialog.py:436 mcomix/ui.py:568
+#: mcomix/keybindings.py:113 mcomix/preferences_dialog.py:441 mcomix/ui.py:568
 msgid "Double page mode"
 msgstr "Mode halaman ganda"
 
@@ -1200,7 +1200,7 @@ msgstr "Halaman judul tersendiri"
 msgid "Manga mode"
 msgstr "Mode manga"
 
-#: mcomix/keybindings.py:116 mcomix/preferences_dialog.py:454 mcomix/ui.py:586
+#: mcomix/keybindings.py:116 mcomix/preferences_dialog.py:459 mcomix/ui.py:586
 msgid "Continuous mode"
 msgstr "Mode bersambung"
 
@@ -1210,7 +1210,7 @@ msgstr "Pembalikan gulir cerdas"
 
 #
 # File: src/ui.py, line: 298
-#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:502 mcomix/ui.py:595
+#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:507 mcomix/ui.py:595
 msgid "Magnifying lens"
 msgstr "Lensa Pembesar"
 
@@ -1366,7 +1366,7 @@ msgstr "Hapus"
 msgid "File"
 msgstr "Berkas"
 
-#: mcomix/keybindings.py:156 mcomix/ui.py:457 mcomix/library/book_area.py:370
+#: mcomix/keybindings.py:156 mcomix/ui.py:457 mcomix/library/book_area.py:373
 #: mcomix/library/duplicates_dialog.py:78
 msgid "Delete permanently"
 msgstr "Hapus permanen"
@@ -1451,7 +1451,7 @@ msgid "Preferences"
 msgstr "Pengaturan"
 
 #: mcomix/keybindings.py:179 mcomix/ui.py:459 mcomix/ui.py:462
-#: mcomix/library/book_area.py:374
+#: mcomix/library/book_area.py:377
 msgid "Open containing folder"
 msgstr "Buka direktori yang memuat"
 
@@ -1478,7 +1478,7 @@ msgstr "Tambah bookmark"
 #
 # File: src/ui.py, line: 64
 #: mcomix/keybindings.py:187 mcomix/keybindings.py:188
-#: mcomix/library/backend.py:717 mcomix/library/backend_types.py:494
+#: mcomix/library/backend.py:725 mcomix/library/backend_types.py:494
 #: mcomix/library/collection_area.py:209 mcomix/library/shelf.py:236
 msgid "Bookmarks"
 msgstr "Bookmark"
@@ -2072,23 +2072,37 @@ msgstr ""
 "Arsip yang disimpan mendapat tanggal diubah dan tanggal diakses dari arsip "
 "asalnya, bukan waktu penyimpanan."
 
-#: mcomix/preferences_dialog.py:291
+#: mcomix/preferences_dialog.py:292
+msgid "Keep empty folders and comments when repacking as ZIP"
+msgstr "Pertahankan folder kosong dan komentar saat mengemas ulang sebagai ZIP"
+
+#: mcomix/preferences_dialog.py:294
+msgid ""
+"\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold no "
+"file, its comment and the comments of its files. The folders and comments of "
+"other formats are not read."
+msgstr ""
+"\"Kemas ulang sebagai ZIP…\" membawa dari ZIP atau CBZ folder-foldernya yang "
+"tidak berisi berkas, komentarnya, dan komentar berkas-berkasnya. Folder dan "
+"komentar format lain tidak dibaca."
+
+#: mcomix/preferences_dialog.py:296
 msgid "Comment file extensions:"
 msgstr "Ekstensi berkas komentar:"
 
-#: mcomix/preferences_dialog.py:294
+#: mcomix/preferences_dialog.py:299
 msgid "Prompts answered for good"
 msgstr "Pertanyaan yang sudah dijawab untuk seterusnya"
 
 #
 # File: src/preferences.py, line: 169
-#: mcomix/preferences_dialog.py:313
+#: mcomix/preferences_dialog.py:318
 msgid "Use smart scrolling"
 msgstr "Gunakan gulir cerdas"
 
 #
 # File: src/preferences.py, line: 174
-#: mcomix/preferences_dialog.py:315
+#: mcomix/preferences_dialog.py:320
 msgid ""
 "With this preference set, the space key and mouse wheel do not only scroll "
 "down or up, but also sideways and so try to follow the natural reading order "
@@ -2098,27 +2112,27 @@ msgstr ""
 "ke bawah atau ke atas, tetapi juga ke samping, sehingga mengikuti urutan "
 "baca alami buku komik."
 
-#: mcomix/preferences_dialog.py:319
+#: mcomix/preferences_dialog.py:324
 msgid "Arrow key step (in pixels):"
 msgstr "Jumlah piksel gulir setiap penekanan tombol panah:"
 
-#: mcomix/preferences_dialog.py:323
+#: mcomix/preferences_dialog.py:328
 msgid "Set the number of pixels to scroll on a page when using the arrow keys."
 msgstr "Menentukan berapa piksel halaman bergulir saat memakai tombol panah."
 
-#: mcomix/preferences_dialog.py:325
+#: mcomix/preferences_dialog.py:330
 msgid "Mouse wheel step (in pixels):"
 msgstr "Jumlah piksel gulir setiap putaran roda tetikus:"
 
-#: mcomix/preferences_dialog.py:329
+#: mcomix/preferences_dialog.py:334
 msgid "Set the number of pixels to scroll on a page when using a mouse wheel."
 msgstr "Menentukan berapa piksel halaman bergulir saat memakai roda tetikus."
 
-#: mcomix/preferences_dialog.py:331
+#: mcomix/preferences_dialog.py:336
 msgid "Space key step (in percent of the page):"
 msgstr "Bagian halaman yang digulir setiap penekanan spasi (dalam persen):"
 
-#: mcomix/preferences_dialog.py:335
+#: mcomix/preferences_dialog.py:340
 msgid ""
 "Sets the percentage by which the page will be scrolled down or up when the "
 "space key is pressed."
@@ -2126,15 +2140,15 @@ msgstr ""
 "Menentukan berapa persen halaman bergulir ke bawah atau ke atas saat tombol "
 "spasi ditekan."
 
-#: mcomix/preferences_dialog.py:338
+#: mcomix/preferences_dialog.py:343
 msgid "Page turning"
 msgstr "Membalik halaman"
 
-#: mcomix/preferences_dialog.py:341
+#: mcomix/preferences_dialog.py:346
 msgid "Turn the page when scrolling past its edge"
 msgstr "Balik halaman saat menggulir melewati tepi halaman"
 
-#: mcomix/preferences_dialog.py:343
+#: mcomix/preferences_dialog.py:348
 msgid ""
 "Flip pages when scrolling \"off the page\" with the scroll wheel or with the "
 "arrow keys. It takes n consecutive \"steps\" with the scroll wheel or the "
@@ -2144,11 +2158,11 @@ msgstr ""
 "tombol panah. Diperlukan n \"langkah\" berturut-turut dengan roda atau "
 "tombol panah agar halaman terbalik."
 
-#: mcomix/preferences_dialog.py:345
+#: mcomix/preferences_dialog.py:350
 msgid "Steps past the edge before the page turns:"
 msgstr "Jumlah \"langkah\" sebelum halaman dibalik:"
 
-#: mcomix/preferences_dialog.py:349
+#: mcomix/preferences_dialog.py:354
 msgid ""
 "Set the number of \"steps\" needed to flip to the next or previous page.  "
 "Less steps will allow for very fast page turning but you might find yourself "
@@ -2158,11 +2172,11 @@ msgstr ""
 "berikutnya atau sebelumnya. Langkah yang lebih sedikit membuat perpindahan "
 "sangat cepat, tetapi lebih mudah terjadi tanpa sengaja."
 
-#: mcomix/preferences_dialog.py:352
+#: mcomix/preferences_dialog.py:357
 msgid "Count the steps also when the page fits"
 msgstr "Hitung langkah juga saat halaman muat"
 
-#: mcomix/preferences_dialog.py:354
+#: mcomix/preferences_dialog.py:359
 msgid ""
 "A page that fits the window turns on the first step past it. With this, it "
 "takes as many steps as above."
@@ -2170,22 +2184,22 @@ msgstr ""
 "Halaman yang muat di jendela dibalik pada langkah pertama melewatinya. "
 "Dengan ini, perlu langkah sebanyak di atas."
 
-#: mcomix/preferences_dialog.py:356
+#: mcomix/preferences_dialog.py:361
 msgid "Wheel pause after a page turn (in milliseconds):"
 msgstr "Milidetik roda tetikus diabaikan setelah membalik halaman:"
 
-#: mcomix/preferences_dialog.py:360
+#: mcomix/preferences_dialog.py:365
 msgid ""
 "Keeps a fast wheel from turning several pages at once. 0 ignores nothing."
 msgstr ""
 "Mencegah roda yang cepat membalik beberapa halaman sekaligus. 0 tidak "
 "mengabaikan apa pun."
 
-#: mcomix/preferences_dialog.py:363
+#: mcomix/preferences_dialog.py:368
 msgid "Flip pages with a left click"
 msgstr "Balik halaman dengan klik kiri"
 
-#: mcomix/preferences_dialog.py:365
+#: mcomix/preferences_dialog.py:370
 msgid ""
 "A left click on the page turns to the next one. Clicks with SHIFT or ALT "
 "turn pages either way."
@@ -2193,15 +2207,15 @@ msgstr ""
 "Klik kiri pada halaman berpindah ke halaman berikutnya. Klik dengan SHIFT "
 "atau ALT tetap membalik halaman."
 
-#: mcomix/preferences_dialog.py:367
+#: mcomix/preferences_dialog.py:372
 msgid "Where a click lands:"
 msgstr "Tempat klik mendarat:"
 
-#: mcomix/preferences_dialog.py:371
+#: mcomix/preferences_dialog.py:376
 msgid "Skip pages that cannot be shown"
 msgstr "Lewati halaman yang tidak dapat ditampilkan"
 
-#: mcomix/preferences_dialog.py:373
+#: mcomix/preferences_dialog.py:378
 msgid ""
 "Turn past a page whose image is damaged or cannot be read, instead of "
 "showing the broken-image icon in its place."
@@ -2209,15 +2223,15 @@ msgstr ""
 "Lewati halaman yang gambarnya rusak atau tidak dapat dibaca, alih-alih "
 "menampilkan ikon gambar rusak di tempatnya."
 
-#: mcomix/preferences_dialog.py:375
+#: mcomix/preferences_dialog.py:380
 msgid "Between books"
 msgstr "Antarbuku"
 
-#: mcomix/preferences_dialog.py:378
+#: mcomix/preferences_dialog.py:383
 msgid "Open the next book past the last page"
 msgstr "Buka arsip berikutnya secara otomatis"
 
-#: mcomix/preferences_dialog.py:380
+#: mcomix/preferences_dialog.py:385
 msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
@@ -2225,11 +2239,11 @@ msgstr ""
 "Otomatis membuka arsip berikutnya di direktori ketika melipat halaman "
 "terakhir, atau arsip sebelumnya ketika melipat halaman pertama."
 
-#: mcomix/preferences_dialog.py:383
+#: mcomix/preferences_dialog.py:388
 msgid "Go on into the next folder"
 msgstr "Buka direktori berikutnya secara otomatis"
 
-#: mcomix/preferences_dialog.py:385
+#: mcomix/preferences_dialog.py:390
 msgid ""
 "Automatically open the first file in the next sibling directory when "
 "flipping past the last page of the last file in a directory, or the previous "
@@ -2240,31 +2254,31 @@ msgstr ""
 "atau direktori sebelumnya ketika mundur melewati halaman pertama berkas "
 "pertama."
 
-#: mcomix/preferences_dialog.py:388
+#: mcomix/preferences_dialog.py:393
 msgid "Open the previous book at its first page"
 msgstr "Buka berkas pertama saat berpindah ke arsip sebelumnya"
 
-#: mcomix/preferences_dialog.py:390
+#: mcomix/preferences_dialog.py:395
 msgid "Open the previous book at its first page rather than at its last."
 msgstr ""
 "Saat berpindah ke arsip sebelumnya, membuka berkas pertamanya secara "
 "otomatis, bukan berkas terakhirnya."
 
-#: mcomix/preferences_dialog.py:393
+#: mcomix/preferences_dialog.py:398
 msgid "Open the previous folder at its first page"
 msgstr "Buka berkas pertama saat berpindah ke direktori sebelumnya"
 
-#: mcomix/preferences_dialog.py:395
+#: mcomix/preferences_dialog.py:400
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
 "Saat berpindah ke direktori sebelumnya, membuka berkas pertamanya secara "
 "otomatis, bukan berkas terakhirnya."
 
-#: mcomix/preferences_dialog.py:398
+#: mcomix/preferences_dialog.py:403
 msgid "Open a folder with the folders in it as one book"
 msgstr "Buka folder beserta folder di dalamnya sebagai satu buku"
 
-#: mcomix/preferences_dialog.py:400
+#: mcomix/preferences_dialog.py:405
 msgid ""
 "The files of the folders in a folder, two levels down, follow its own. The "
 "next directory is then the one beside it."
@@ -2273,37 +2287,37 @@ msgstr ""
 "bawah, menyusul berkasnya sendiri. Direktori berikutnya adalah yang di "
 "sebelahnya."
 
-#: mcomix/preferences_dialog.py:402
+#: mcomix/preferences_dialog.py:407
 msgid "File order"
 msgstr "Urutan berkas"
 
-#: mcomix/preferences_dialog.py:404
+#: mcomix/preferences_dialog.py:409
 msgid "Sort files in a folder by:"
 msgstr "Urutkan berkas dan direktori menurut:"
 
-#: mcomix/preferences_dialog.py:407
+#: mcomix/preferences_dialog.py:412
 msgid "Sort pages inside an archive by:"
 msgstr "Urutkan halaman di dalam arsip menurut:"
 
 #
 # File: src/preferences.py, line: 279
-#: mcomix/preferences_dialog.py:410 mcomix/slideshow.py:26
+#: mcomix/preferences_dialog.py:415 mcomix/slideshow.py:26
 msgid "Slideshow"
 msgstr "Presentasi"
 
 #
 # File: src/preferences.py, line: 280
-#: mcomix/preferences_dialog.py:412
+#: mcomix/preferences_dialog.py:417
 msgid "Slideshow delay (in seconds):"
 msgstr "Jeda presentasi (dalam detik):"
 
 #
 # File: src/preferences.py, line: 280
-#: mcomix/preferences_dialog.py:417
+#: mcomix/preferences_dialog.py:422
 msgid "Slideshow step (in pixels):"
 msgstr "Langkah presentasi (dalam piksel):"
 
-#: mcomix/preferences_dialog.py:421
+#: mcomix/preferences_dialog.py:426
 msgid ""
 "Specify the number of pixels to scroll while in slideshow mode. A positive "
 "value will scroll forward, a negative value will scroll backwards, and a "
@@ -2313,46 +2327,46 @@ msgstr ""
 "menggulir maju, nilai negatif mundur, dan nilai 0 membuat presentasi selalu "
 "berpindah ke halaman baru."
 
-#: mcomix/preferences_dialog.py:424
+#: mcomix/preferences_dialog.py:429
 msgid "Let the slideshow go on to the next book"
 msgstr "Selama presentasi, buka arsip berikutnya secara otomatis"
 
-#: mcomix/preferences_dialog.py:426
+#: mcomix/preferences_dialog.py:431
 msgid "Past the last page during a slideshow, open the next book."
 msgstr "Memungkinkan arsip berikutnya terbuka otomatis dalam mode presentasi."
 
-#: mcomix/preferences_dialog.py:439
+#: mcomix/preferences_dialog.py:444
 msgid "Turn two pages at a time"
 msgstr "Balik dua halaman dalam mode halaman ganda"
 
 #
 # File: src/preferences.py, line: 184
-#: mcomix/preferences_dialog.py:441
+#: mcomix/preferences_dialog.py:446
 msgid ""
 "Flip two pages, instead of one, each time we flip pages in double page mode."
 msgstr ""
 "Lipat dua halaman, ketimbang satu, tiap kali kami menggulung dalam mode "
 "halaman ganda."
 
-#: mcomix/preferences_dialog.py:443
+#: mcomix/preferences_dialog.py:448
 msgid "Show a page alone:"
 msgstr "Tampilkan hanya satu halaman bila sesuai:"
 
-#: mcomix/preferences_dialog.py:446
+#: mcomix/preferences_dialog.py:451
 msgid "Page auto-resizing:"
 msgstr "Pengubahan ukuran halaman otomatis:"
 
 #
 # File: src/preferences.py, line: 280
-#: mcomix/preferences_dialog.py:449
+#: mcomix/preferences_dialog.py:454
 msgid "Space between two pages (in pixels):"
 msgstr "Jarak antara dua halaman (dalam piksel):"
 
-#: mcomix/preferences_dialog.py:457
+#: mcomix/preferences_dialog.py:462
 msgid "Open long strips in continuous mode"
 msgstr "Buka strip panjang dalam mode bersambung"
 
-#: mcomix/preferences_dialog.py:459
+#: mcomix/preferences_dialog.py:464
 msgid ""
 "A book most of whose first pages are at least twice as high as wide is shown "
 "in continuous mode. The View menu turns it off for that book."
@@ -2364,36 +2378,36 @@ msgstr ""
 #
 # File: src/preferences.py, line: 263
 # File: src/ui.py, line: 290
-#: mcomix/preferences_dialog.py:461 mcomix/ui.py:608
+#: mcomix/preferences_dialog.py:466 mcomix/ui.py:608
 msgid "Fit to size mode"
 msgstr "Mode penyesuaian ke ukuran"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:463
+#: mcomix/preferences_dialog.py:468
 msgid "Fixed width for wide pages:"
 msgstr "Lebar tetap untuk halaman lebar:"
 
 #
 # File: src/preferences.py, line: 264
 # File: src/ui.py, line: 292
-#: mcomix/preferences_dialog.py:468
+#: mcomix/preferences_dialog.py:473
 msgid "Fixed height for wide pages:"
 msgstr "Tinggi tetap untuk halaman lebar:"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:473
+#: mcomix/preferences_dialog.py:478
 msgid "Fixed width for other pages:"
 msgstr "Lebar tetap untuk halaman lainnya:"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:478
+#: mcomix/preferences_dialog.py:483
 msgid "Fixed height for other pages:"
 msgstr "Tinggi tetap untuk halaman lainnya:"
 
-#: mcomix/preferences_dialog.py:488
+#: mcomix/preferences_dialog.py:493
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
 "metadata, such as in an Exif tag."
@@ -2401,29 +2415,29 @@ msgstr ""
 "Memutar gambar secara otomatis bila metadata gambar menyebutkan sebuah "
 "orientasi, misalnya pada tag Exif."
 
-#: mcomix/preferences_dialog.py:490
+#: mcomix/preferences_dialog.py:495
 msgid "Animation mode:"
 msgstr "Mode animasi:"
 
-#: mcomix/preferences_dialog.py:493
+#: mcomix/preferences_dialog.py:498
 msgid "Scaling quality:"
 msgstr "Mode penskalaan:"
 
-#: mcomix/preferences_dialog.py:496
+#: mcomix/preferences_dialog.py:501
 msgid "Screen colour profile:"
 msgstr "Profil warna layar:"
 
-#: mcomix/preferences_dialog.py:499
+#: mcomix/preferences_dialog.py:504
 msgid "Rendering intent:"
 msgstr "Maksud perenderan:"
 
-#: mcomix/preferences_dialog.py:504
+#: mcomix/preferences_dialog.py:509
 msgid "Lens size (in pixels):"
 msgstr "Ukuran lensa pembesar (dalam piksel):"
 
 #
 # File: src/preferences.py, line: 131
-#: mcomix/preferences_dialog.py:508
+#: mcomix/preferences_dialog.py:513
 msgid ""
 "Set the size of the magnifying lens. It is a square with a side of this many "
 "pixels."
@@ -2433,25 +2447,25 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 133
-#: mcomix/preferences_dialog.py:510
+#: mcomix/preferences_dialog.py:515
 msgid "Magnification factor:"
 msgstr "Faktor pembesaran:"
 
 #
 # File: src/preferences.py, line: 140
-#: mcomix/preferences_dialog.py:514
+#: mcomix/preferences_dialog.py:519
 msgid "Set the magnification factor of the magnifying lens."
 msgstr "Atur faktor pembesaran dari lensa pembesar."
 
-#: mcomix/preferences_dialog.py:524
+#: mcomix/preferences_dialog.py:529
 msgid "Extraction and cache"
 msgstr "Ekstraksi dan singgahan"
 
-#: mcomix/preferences_dialog.py:532
+#: mcomix/preferences_dialog.py:537
 msgid "Extraction threads:"
 msgstr "Jumlah maksimum utas ekstraksi serentak:"
 
-#: mcomix/preferences_dialog.py:536
+#: mcomix/preferences_dialog.py:541
 msgid ""
 "Set the maximum number of concurrent threads for formats that support it. A "
 "value of 0 uses one thread for each processor. For PDFs, 0 also keeps within "
@@ -2461,11 +2475,11 @@ msgstr ""
 "Nilai 0 memakai satu utas untuk setiap prosesor. Untuk PDF, 0 juga tetap "
 "dalam seperenam belas memori."
 
-#: mcomix/preferences_dialog.py:538
+#: mcomix/preferences_dialog.py:543
 msgid "Thumbnail threads:"
 msgstr "Jumlah maksimum utas serentak untuk miniatur gambar:"
 
-#: mcomix/preferences_dialog.py:542
+#: mcomix/preferences_dialog.py:547
 msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. A "
 "value of 0 uses one thread for each processor. Takes effect the next time "
@@ -2475,15 +2489,15 @@ msgstr ""
 "Nilai 0 memakai satu utas untuk setiap prosesor. Berlaku saat MComix "
 "dijalankan berikutnya."
 
-#: mcomix/preferences_dialog.py:544
+#: mcomix/preferences_dialog.py:549
 msgid "Unpack books in:"
 msgstr "Bongkar buku ke:"
 
-#: mcomix/preferences_dialog.py:547
+#: mcomix/preferences_dialog.py:552
 msgid "Pages to keep in the cache:"
 msgstr "Jumlah maksimum halaman yang disimpan dalam singgahan:"
 
-#: mcomix/preferences_dialog.py:551
+#: mcomix/preferences_dialog.py:556
 msgid ""
 "Set the max number of pages to cache. A value of -1 will cache the entire "
 "archive."
@@ -2493,13 +2507,13 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 222
-#: mcomix/preferences_dialog.py:554
+#: mcomix/preferences_dialog.py:559
 msgid "Store thumbnails for opened files"
 msgstr "Simpan miniatur gambar untuk berkas yang dibuka"
 
 #
 # File: src/preferences.py, line: 227
-#: mcomix/preferences_dialog.py:556
+#: mcomix/preferences_dialog.py:561
 msgid ""
 "Store thumbnails for opened files according to the freedesktop.org "
 "specification. These thumbnails are shared by many other applications, such "
@@ -2509,19 +2523,19 @@ msgstr ""
 "freedesktop.org. Miniatur ini dikongsikan oleh banyak aplikasi lain, seperti "
 "kebanyakan manajer berkas."
 
-#: mcomix/preferences_dialog.py:576
+#: mcomix/preferences_dialog.py:581
 msgid "_Reset keys"
 msgstr "_Kembalikan tombol"
 
-#: mcomix/preferences_dialog.py:578
+#: mcomix/preferences_dialog.py:583
 msgid "Resets all keyboard shortcuts to their default values."
 msgstr "Mengembalikan semua pintasan papan ketik ke nilai bawaannya."
 
-#: mcomix/preferences_dialog.py:581
+#: mcomix/preferences_dialog.py:586
 msgid "Clear _dialog choices"
 msgstr "Hapus pilihan _dialog"
 
-#: mcomix/preferences_dialog.py:583
+#: mcomix/preferences_dialog.py:588
 msgid ""
 "Clears all dialog choices that you have previously chosen not to be asked "
 "again."
@@ -2529,11 +2543,11 @@ msgstr ""
 "Menghapus semua jawaban dialog yang sebelumnya Anda pilih untuk tidak "
 "ditanyakan lagi."
 
-#: mcomix/preferences_dialog.py:625
+#: mcomix/preferences_dialog.py:630
 msgid "Ask every time"
 msgstr "Tanya setiap kali"
 
-#: mcomix/preferences_dialog.py:630
+#: mcomix/preferences_dialog.py:635
 msgid ""
 "What MComix answers this prompt with instead of asking. This is what the "
 "prompt's \"Do not ask again\" box sets."
@@ -2542,27 +2556,27 @@ msgstr ""
 "Inilah yang diatur oleh kotak \"Jangan tanya lagi.\" pada pertanyaan itu "
 "sendiri."
 
-#: mcomix/preferences_dialog.py:652
+#: mcomix/preferences_dialog.py:657
 msgid "Auto-detect (Default)"
 msgstr "Deteksi otomatis (bawaan)"
 
-#: mcomix/preferences_dialog.py:694
+#: mcomix/preferences_dialog.py:699
 msgid "Follow the system"
 msgstr "Ikuti sistem"
 
-#: mcomix/preferences_dialog.py:695
+#: mcomix/preferences_dialog.py:700
 msgid "Light"
 msgstr "Terang"
 
-#: mcomix/preferences_dialog.py:696
+#: mcomix/preferences_dialog.py:701
 msgid "Dark"
 msgstr "Gelap"
 
-#: mcomix/preferences_dialog.py:697
+#: mcomix/preferences_dialog.py:702
 msgid "Pitch black"
 msgstr "Hitam pekat"
 
-#: mcomix/preferences_dialog.py:703
+#: mcomix/preferences_dialog.py:708
 msgid ""
 "How MComix itself is painted, whatever the desktop asks for. Pitch black is "
 "the dark theme with black backgrounds, which a screen that lights its pixels "
@@ -2572,11 +2586,11 @@ msgstr ""
 "adalah tema gelap dengan latar hitam, yang pada layar yang menyalakan "
 "pikselnya satu per satu tampak sama sekali tanpa cahaya."
 
-#: mcomix/preferences_dialog.py:740
+#: mcomix/preferences_dialog.py:745
 msgid "Restart MComix in the language you picked?"
 msgstr "Mulai ulang MComix dalam bahasa yang Anda pilih?"
 
-#: mcomix/preferences_dialog.py:741
+#: mcomix/preferences_dialog.py:746
 msgid ""
 "MComix is translated as it starts, so most of the interface stays in the "
 "language it started in until it is started again. The book being read, its "
@@ -2586,24 +2600,24 @@ msgstr ""
 "tetap dalam bahasa saat dijalankan sampai dijalankan kembali. Buku yang "
 "sedang dibaca, halamannya, dan ukuran jendela tetap dipertahankan."
 
-#: mcomix/preferences_dialog.py:755 mcomix/preferences_dialog.py:949
-#: mcomix/preferences_dialog.py:1004 mcomix/ui.py:614
+#: mcomix/preferences_dialog.py:760 mcomix/preferences_dialog.py:954
+#: mcomix/preferences_dialog.py:1009 mcomix/ui.py:614
 msgid "Never"
 msgstr "Tidak pernah"
 
-#: mcomix/preferences_dialog.py:756
+#: mcomix/preferences_dialog.py:761
 msgid "Only for title pages"
 msgstr "Hanya untuk halaman judul"
 
-#: mcomix/preferences_dialog.py:757
+#: mcomix/preferences_dialog.py:762
 msgid "Only for wide images"
 msgstr "Hanya untuk gambar lebar"
 
-#: mcomix/preferences_dialog.py:758 mcomix/preferences_dialog.py:950
+#: mcomix/preferences_dialog.py:763 mcomix/preferences_dialog.py:955
 msgid "Always"
 msgstr "Selalu"
 
-#: mcomix/preferences_dialog.py:765
+#: mcomix/preferences_dialog.py:770
 msgid ""
 "When showing the first page of an archive, or an image's width exceeds its "
 "height, only a single page will be displayed."
@@ -2613,48 +2627,48 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/preferences_dialog.py:783
+#: mcomix/preferences_dialog.py:788
 msgid "Prefer same scale"
 msgstr "Utamakan skala yang sama"
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/preferences_dialog.py:784
+#: mcomix/preferences_dialog.py:789
 msgid "Prefer same size"
 msgstr "Utamakan ukuran yang sama"
 
 #
 # File: src/preferences.py, line: 263
 # File: src/ui.py, line: 290
-#: mcomix/preferences_dialog.py:785
+#: mcomix/preferences_dialog.py:790
 msgid "Fit to same size"
 msgstr "Sesuaikan ke ukuran yang sama"
 
-#: mcomix/preferences_dialog.py:792
+#: mcomix/preferences_dialog.py:797
 msgid "Maintain relative size or fit to same size."
 msgstr "Mempertahankan ukuran relatif atau menyesuaikan ke ukuran yang sama."
 
-#: mcomix/preferences_dialog.py:806 mcomix/preferences_dialog.py:818
+#: mcomix/preferences_dialog.py:811 mcomix/preferences_dialog.py:823
 msgid "No sorting"
 msgstr "Tanpa pengurutan"
 
-#: mcomix/preferences_dialog.py:807
+#: mcomix/preferences_dialog.py:812
 msgid "File name"
 msgstr "Nama berkas"
 
-#: mcomix/preferences_dialog.py:808
+#: mcomix/preferences_dialog.py:813
 msgid "File name (GLib)"
 msgstr "Nama berkas (GLib)"
 
-#: mcomix/preferences_dialog.py:809 mcomix/library/book_area.py:501
+#: mcomix/preferences_dialog.py:814 mcomix/library/book_area.py:504
 msgid "File size"
 msgstr "Ukuran berkas"
 
-#: mcomix/preferences_dialog.py:810
+#: mcomix/preferences_dialog.py:815
 msgid "Last modified"
 msgstr "Waktu perubahan"
 
-#: mcomix/preferences_dialog.py:812
+#: mcomix/preferences_dialog.py:817
 msgid ""
 "Files will be opened and displayed according to the sort order specified "
 "here. This option does not affect ordering within archives."
@@ -2662,19 +2676,19 @@ msgstr ""
 "Berkas akan dibuka dan ditampilkan menurut urutan yang ditentukan di sini. "
 "Pilihan ini tidak memengaruhi urutan di dalam arsip."
 
-#: mcomix/preferences_dialog.py:819
+#: mcomix/preferences_dialog.py:824
 msgid "Natural order"
 msgstr "Urutan alami"
 
-#: mcomix/preferences_dialog.py:820
+#: mcomix/preferences_dialog.py:825
 msgid "Literal order"
 msgstr "Urutan harfiah"
 
-#: mcomix/preferences_dialog.py:821
+#: mcomix/preferences_dialog.py:826
 msgid "GLib order"
 msgstr "Urutan GLib"
 
-#: mcomix/preferences_dialog.py:823
+#: mcomix/preferences_dialog.py:828
 msgid ""
 "Files within archives will be sorted according to the order specified here. "
 "Natural order will sort numbered files based on their natural order, i.e. 1, "
@@ -2688,21 +2702,21 @@ msgstr ""
 "5. Urutan GLib mengurutkan berkas dengan kunci pembanding yang dibuat GLib/"
 "GTK, yang juga dipakai banyak aplikasi GTK lain."
 
-#: mcomix/preferences_dialog.py:840 mcomix/library/book_area.py:509
+#: mcomix/preferences_dialog.py:845 mcomix/library/book_area.py:512
 msgid "Ascending"
 msgstr "Menaik"
 
-#: mcomix/preferences_dialog.py:841 mcomix/library/book_area.py:510
+#: mcomix/preferences_dialog.py:846 mcomix/library/book_area.py:513
 msgid "Descending"
 msgstr "Menurun"
 
 #
 # File: src/preferences.py, line: 214
-#: mcomix/preferences_dialog.py:870
+#: mcomix/preferences_dialog.py:875
 msgid "Delete information about recently opened files?"
 msgstr "Hapus informasi tentang berkas yang baru dibuka?"
 
-#: mcomix/preferences_dialog.py:871
+#: mcomix/preferences_dialog.py:876
 msgid ""
 "This will remove all entries from the \"Recent\" menu, and clear information "
 "about last read pages."
@@ -2710,27 +2724,27 @@ msgstr ""
 "Ini akan menghapus semua entri dari menu \"Terkini\" dan membersihkan "
 "informasi tentang halaman terakhir yang dibaca."
 
-#: mcomix/preferences_dialog.py:884
+#: mcomix/preferences_dialog.py:889
 msgid "Nearest (pixel art)"
 msgstr "Tetangga terdekat (seni piksel)"
 
-#: mcomix/preferences_dialog.py:885
+#: mcomix/preferences_dialog.py:890
 msgid "Normal (fast)"
 msgstr "Normal (cepat)"
 
-#: mcomix/preferences_dialog.py:886
+#: mcomix/preferences_dialog.py:891
 msgid "Bilinear"
 msgstr "Bilinear"
 
-#: mcomix/preferences_dialog.py:887
+#: mcomix/preferences_dialog.py:892
 msgid "Bicubic"
 msgstr "Bikubik"
 
-#: mcomix/preferences_dialog.py:888
+#: mcomix/preferences_dialog.py:893
 msgid "Lanczos (slow)"
 msgstr "Lanczos (lambat)"
 
-#: mcomix/preferences_dialog.py:894
+#: mcomix/preferences_dialog.py:899
 msgid ""
 "Changes how images are scaled. Slower algorithms result in higher quality "
 "resizing, but longer page loading times."
@@ -2738,19 +2752,19 @@ msgstr ""
 "Mengubah cara gambar diskalakan. Algoritme yang lebih lambat memberi "
 "kualitas lebih baik, tetapi halaman lebih lama dimuat."
 
-#: mcomix/preferences_dialog.py:911
+#: mcomix/preferences_dialog.py:916
 msgid "Anywhere: the next page"
 msgstr "Di mana saja: halaman berikutnya"
 
-#: mcomix/preferences_dialog.py:912
+#: mcomix/preferences_dialog.py:917
 msgid "Halves: back and forward"
 msgstr "Separuh: mundur dan maju"
 
-#: mcomix/preferences_dialog.py:913
+#: mcomix/preferences_dialog.py:918
 msgid "Thirds: back, fullscreen, forward"
 msgstr "Sepertiga: mundur, layar penuh, maju"
 
-#: mcomix/preferences_dialog.py:921
+#: mcomix/preferences_dialog.py:926
 msgid ""
 "With \"Flip pages with a left click\": the left half or third of the page "
 "turns back and the right one forward; the middle third enters or leaves "
@@ -2760,21 +2774,21 @@ msgstr ""
 "halaman mundur dan yang kanan maju; sepertiga tengah masuk atau keluar layar "
 "penuh. Dalam mode manga kiri dan kanan bertukar."
 
-#: mcomix/preferences_dialog.py:927
+#: mcomix/preferences_dialog.py:932
 msgid "A ZIP, where it is one; others through Save As"
 msgstr "ZIP, bila memang ZIP; lainnya lewat Simpan Sebagai"
 
 #
 # File: src/library.py, line: 769
-#: mcomix/preferences_dialog.py:929
+#: mcomix/preferences_dialog.py:934
 msgid "The format it was opened in"
 msgstr "Format saat dibuka"
 
-#: mcomix/preferences_dialog.py:931
+#: mcomix/preferences_dialog.py:936
 msgid "Always a ZIP, replacing other formats"
 msgstr "Selalu ZIP, menggantikan format lain"
 
-#: mcomix/preferences_dialog.py:941
+#: mcomix/preferences_dialog.py:946
 msgid ""
 "Write an edited archive back as a ZIP, a tar, a 7z or a RAR, whichever it "
 "was read as. The last two need the 7z and rar programs, which MComix does "
@@ -2785,7 +2799,7 @@ msgstr ""
 "tidak dipasang oleh MComix; format yang tidak dapat ditulis akan disimpan "
 "sebagai ZIP."
 
-#: mcomix/preferences_dialog.py:942
+#: mcomix/preferences_dialog.py:947
 msgid ""
 "Every archive is written as a ZIP, and a RAR, 7z or tar book saved in place "
 "is replaced by a ZIP of its name ending in .cbz or .zip."
@@ -2793,15 +2807,15 @@ msgstr ""
 "Setiap arsip ditulis sebagai ZIP, dan buku RAR, 7z, atau tar yang disimpan "
 "di tempat diganti dengan ZIP bernama sama berakhiran .cbz atau .zip."
 
-#: mcomix/preferences_dialog.py:951
+#: mcomix/preferences_dialog.py:956
 msgid "For a few seconds after a page turn"
 msgstr "Beberapa detik setelah halaman dibalik"
 
-#: mcomix/preferences_dialog.py:956
+#: mcomix/preferences_dialog.py:961
 msgid "The pages on screen and the number of pages, in the lower right corner."
 msgstr "Halaman di layar dan jumlah halaman, di pojok kanan bawah."
 
-#: mcomix/preferences_dialog.py:977
+#: mcomix/preferences_dialog.py:982
 msgid ""
 "The ICC profile of the screen, such as one made by calibrating it. Pages are "
 "converted into it from sRGB. Leave it empty where the desktop already "
@@ -2811,27 +2825,27 @@ msgstr ""
 "dikonversi ke profil itu dari sRGB. Biarkan kosong bila desktop sudah "
 "mengonversi untuk layar."
 
-#: mcomix/preferences_dialog.py:978
+#: mcomix/preferences_dialog.py:983
 msgid "None"
 msgstr "Nihil"
 
-#: mcomix/preferences_dialog.py:984
+#: mcomix/preferences_dialog.py:989
 msgid "Perceptual"
 msgstr "Persepsi"
 
-#: mcomix/preferences_dialog.py:985
+#: mcomix/preferences_dialog.py:990
 msgid "Relative colorimetric"
 msgstr "Kolorimetrik relatif"
 
-#: mcomix/preferences_dialog.py:986
+#: mcomix/preferences_dialog.py:991
 msgid "Saturation"
 msgstr "Saturasi"
 
-#: mcomix/preferences_dialog.py:987
+#: mcomix/preferences_dialog.py:992
 msgid "Absolute colorimetric"
 msgstr "Kolorimetrik absolut"
 
-#: mcomix/preferences_dialog.py:998
+#: mcomix/preferences_dialog.py:1003
 msgid ""
 "How colours the screen cannot show are brought within its range, when a "
 "screen colour profile is set. Perceptual keeps the colours in proportion; "
@@ -2842,15 +2856,15 @@ msgstr ""
 "warna; kolorimetrik relatif menjaga persis warna yang dapat ditampilkan "
 "layar."
 
-#: mcomix/preferences_dialog.py:1005 mcomix/library/book_area.py:517
+#: mcomix/preferences_dialog.py:1010 mcomix/library/book_area.py:520
 msgid "Normal"
 msgstr "Normal"
 
-#: mcomix/preferences_dialog.py:1011
+#: mcomix/preferences_dialog.py:1016
 msgid "Controls how animated images should be displayed."
 msgstr "Menentukan cara gambar beranimasi ditampilkan."
 
-#: mcomix/preferences_dialog.py:1053
+#: mcomix/preferences_dialog.py:1058
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "
 "disk. Empty, the system's temporary folder. Takes effect with the next book "
@@ -2859,13 +2873,13 @@ msgstr ""
 "Folder tempat arsip dibongkar selama dibaca, misalnya disk RAM. Kosong: "
 "folder sementara sistem. Berlaku mulai buku berikutnya yang dibuka."
 
-#: mcomix/preferences_dialog.py:1054
+#: mcomix/preferences_dialog.py:1059
 msgid "The temporary folder"
 msgstr "Folder sementara"
 
 #
 # File: src/preferences.py, line: 295
-#: mcomix/preferences_dialog.py:1059
+#: mcomix/preferences_dialog.py:1064
 msgid ""
 "Treat all files found within archives, that have one of these file endings, "
 "as comments."
@@ -3179,14 +3193,14 @@ msgstr "Jangan perkecil buku ini"
 msgid "Delete the originals permanently"
 msgstr "Hapus aslinya secara permanen"
 
-#: mcomix/shrink_dialog.py:259 mcomix/webp_dialog.py:285
+#: mcomix/shrink_dialog.py:259 mcomix/webp_dialog.py:292
 #: mcomix/library/add_progress_dialog.py:57
 #: mcomix/library/book_check_dialog.py:65
 #: mcomix/library/duplicates_dialog.py:166
 msgid "_Stop"
 msgstr "_Hentikan"
 
-#: mcomix/shrink_dialog.py:306 mcomix/webp_dialog.py:370
+#: mcomix/shrink_dialog.py:306 mcomix/webp_dialog.py:429
 msgid "open in the main window"
 msgstr "terbuka di jendela utama"
 
@@ -3531,7 +3545,7 @@ msgstr "! Tidak dapat menyimpan miniatur \"%(thumbpath)s\": %(error)s"
 #
 # File: src/librarybackend.py, line: 272
 # File: src/librarybackend.py, line: 274
-#: mcomix/ui.py:450 mcomix/library/book_area.py:373
+#: mcomix/ui.py:450 mcomix/library/book_area.py:376
 msgid "_Copy"
 msgstr "_Salin"
 
@@ -3581,15 +3595,15 @@ msgstr ""
 msgid "Rename arc_hive…"
 msgstr "Ganti nama _file arsip…"
 
-#: mcomix/ui.py:473 mcomix/library/book_area.py:383
+#: mcomix/ui.py:473 mcomix/library/book_area.py:386
 msgid "Make pages smaller _without loss…"
 msgstr "Perke_cil halaman tanpa kehilangan…"
 
-#: mcomix/ui.py:475 mcomix/library/book_area.py:385
+#: mcomix/ui.py:475 mcomix/library/book_area.py:388
 msgid "Shrin_k oversized pages…"
 msgstr "Perkecil halaman _yang terlalu besar…"
 
-#: mcomix/ui.py:477 mcomix/library/book_area.py:387
+#: mcomix/ui.py:477 mcomix/library/book_area.py:390
 msgid "Repack as _ZIP…"
 msgstr "Kemas ulang sebagai _ZIP…"
 
@@ -3813,7 +3827,7 @@ msgstr "_Tampilan"
 msgid "_Image"
 msgstr "_Gambar"
 
-#: mcomix/ui.py:557 mcomix/library/book_area.py:489
+#: mcomix/ui.py:557 mcomix/library/book_area.py:492
 msgid "Free up space"
 msgstr "Kosongkan ruang"
 
@@ -4079,100 +4093,100 @@ msgstr "Tidak dapat membuka panduan: %s"
 
 #. TRANSLATORS: Why a book was left as it was, after "3 books left as
 #. they were: ". So are the others here and "open in the main window".
-#: mcomix/webp_books.py:170
+#: mcomix/webp_books.py:174
 msgid "split into volumes"
 msgstr "terbagi menjadi beberapa volume"
 
-#: mcomix/webp_books.py:173 mcomix/library/book_check.py:34
+#: mcomix/webp_books.py:177 mcomix/library/book_check.py:34
 msgid "damaged, or not an archive"
 msgstr "rusak, atau bukan arsip"
 
 #. TRANSLATORS: Why a book was left as it was, as the others;
 #. %s is a format, such as "PDF document".
-#: mcomix/webp_books.py:179
+#: mcomix/webp_books.py:183
 #, python-format
 msgid "not an archive of picture files: %s"
 msgstr "bukan arsip berkas gambar: %s"
 
-#: mcomix/webp_books.py:184
+#: mcomix/webp_books.py:188
 #, python-format
 msgid "a format MComix does not write: %s"
 msgstr "format yang tidak ditulis MComix: %s"
 
-#: mcomix/webp_books.py:188
+#: mcomix/webp_books.py:192
 #, python-format
 msgid "the %s program that writes the format is not installed"
 msgstr "program %s yang menulis format ini tidak terpasang"
 
-#: mcomix/webp_books.py:192 mcomix/library/book_check.py:36
+#: mcomix/webp_books.py:196 mcomix/library/book_check.py:36
 msgid "nothing installed here reads the format"
 msgstr "tidak ada yang terpasang di sini untuk membaca format ini"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:213 mcomix/webp_books.py:220 mcomix/webp_books.py:334
+#: mcomix/webp_books.py:217 mcomix/webp_books.py:224 mcomix/webp_books.py:340
 msgid "no page over the limit"
 msgstr "tidak ada halaman di atas batas"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:321 mcomix/webp_books.py:536
+#: mcomix/webp_books.py:327 mcomix/webp_books.py:547
 msgid "a ZIP already, no smaller packed again"
 msgstr "sudah ZIP, tidak lebih kecil bila dikemas ulang"
 
-#: mcomix/webp_books.py:335
+#: mcomix/webp_books.py:341
 msgid "no pages"
 msgstr "tidak ada halaman"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:344
+#: mcomix/webp_books.py:352
 msgid "a file in it could not be read, and would be lost"
 msgstr "sebuah berkas di dalamnya tidak terbaca dan akan hilang"
 
-#: mcomix/webp_books.py:376
+#: mcomix/webp_books.py:384
 msgid "no page made smaller"
 msgstr "tidak ada halaman yang diperkecil"
 
 #. TRANSLATORS: Why a book was left as it was, as the others; %s is
 #. a file name, such as "Book.cbz".
-#: mcomix/webp_books.py:398 mcomix/webp_books.py:479 mcomix/webp_books.py:542
+#: mcomix/webp_books.py:408 mcomix/webp_books.py:489 mcomix/webp_books.py:553
 #, python-format
 msgid "%s is there already"
 msgstr "%s sudah ada"
 
-#: mcomix/webp_books.py:406
+#: mcomix/webp_books.py:416
 #, python-format
 msgid "the trash refused it: %s"
 msgstr "Tong Sampah menolaknya: %s"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:446
+#: mcomix/webp_books.py:456
 msgid "there is no trash for it"
 msgstr "tidak ada Tong Sampah untuknya"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:475
+#: mcomix/webp_books.py:485
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "tautan simbolis, yang tidak akan lagi mengarah ke sana"
 
-#: mcomix/webp_books.py:613 mcomix/webp_books.py:642 mcomix/webp_books.py:648
-#: mcomix/webp_books.py:668 mcomix/library/book_check.py:38
+#: mcomix/webp_books.py:624 mcomix/webp_books.py:653 mcomix/webp_books.py:659
+#: mcomix/webp_books.py:694 mcomix/library/book_check.py:38
 msgid "encrypted"
 msgstr "terenkripsi"
 
-#: mcomix/webp_books.py:615
+#: mcomix/webp_books.py:626
 msgid "archives inside"
 msgstr "berisi arsip lain"
 
-#: mcomix/webp_books.py:623
+#: mcomix/webp_books.py:634
 msgid "no PNG, GIF or JPEG pages"
 msgstr "tidak ada halaman PNG, GIF, atau JPEG"
 
-#: mcomix/webp_dialog.py:124
+#: mcomix/webp_dialog.py:131
 #, python-format
 msgid "Repack %d book as a ZIP?"
 msgid_plural "Repack %d books as ZIP?"
 msgstr[0] "Kemas ulang %d buku sebagai ZIP?"
 
-#: mcomix/webp_dialog.py:126
+#: mcomix/webp_dialog.py:133
 msgid ""
 "Each book is written again as a ZIP, with every file in it as it was: pages "
 "already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
@@ -4186,17 +4200,17 @@ msgstr ""
 "ganti .cbr, .cb7, atau .cbt, dan .zip sebagai ganti ekstensi lain. ZIP "
 "diganti bila hasilnya lebih kecil atau lebih cepat dibaca."
 
-#: mcomix/webp_dialog.py:132
+#: mcomix/webp_dialog.py:139
 msgid "_Repack"
 msgstr "_Kemas Ulang"
 
-#: mcomix/webp_dialog.py:135
+#: mcomix/webp_dialog.py:142
 #, python-format
 msgid "Make the pages of %d book smaller?"
 msgid_plural "Make the pages of %d books smaller?"
 msgstr[0] "Perkecil halaman dari %d buku?"
 
-#: mcomix/webp_dialog.py:137
+#: mcomix/webp_dialog.py:144
 msgid ""
 "Each book is written again, with every PNG or GIF page that is smaller as a "
 "lossless WebP and every JPEG page optimised without loss. Some other comic "
@@ -4207,47 +4221,47 @@ msgstr ""
 "tanpa kehilangan. Beberapa pembaca komik lain tidak dapat menampilkan "
 "halaman WebP."
 
-#: mcomix/webp_dialog.py:141
+#: mcomix/webp_dialog.py:148
 msgid "_Make Smaller"
 msgstr "_Perkecil"
 
-#: mcomix/webp_dialog.py:145
+#: mcomix/webp_dialog.py:152
 msgid "Also write books that have damaged files, leaving those files out"
 msgstr "Tulis juga buku yang berisi berkas rusak, tanpa berkas itu"
 
-#: mcomix/webp_dialog.py:176
+#: mcomix/webp_dialog.py:183
 msgid "Also make the pages smaller without loss"
 msgstr "Juga perkecil halaman tanpa kehilangan"
 
-#: mcomix/webp_dialog.py:184
+#: mcomix/webp_dialog.py:191
 msgid "Also repack each book as a ZIP"
 msgstr "Juga kemas ulang setiap buku sebagai ZIP"
 
-#: mcomix/webp_dialog.py:212
+#: mcomix/webp_dialog.py:219
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
 msgid_plural "%(count)d books left as they were: %(reason)s"
 msgstr[0] "%(count)d buku dibiarkan seperti semula: %(reason)s"
 
-#: mcomix/webp_dialog.py:225
+#: mcomix/webp_dialog.py:232
 #, python-format
 msgid "Stopped with %d book not yet looked at"
 msgid_plural "Stopped with %d books not yet looked at"
 msgstr[0] "Dihentikan dengan %d buku belum diperiksa"
 
-#: mcomix/webp_dialog.py:248
+#: mcomix/webp_dialog.py:255
 msgid "Shrinking pages"
 msgstr "Memperkecil halaman besar"
 
-#: mcomix/webp_dialog.py:249
+#: mcomix/webp_dialog.py:256
 msgid "Repacking books as ZIP"
 msgstr "Mengemas ulang buku sebagai ZIP"
 
-#: mcomix/webp_dialog.py:250
+#: mcomix/webp_dialog.py:257
 msgid "Making pages smaller"
 msgstr "Memperkecil halaman"
 
-#: mcomix/webp_dialog.py:423
+#: mcomix/webp_dialog.py:482
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
 "room until it is emptied."
@@ -4255,66 +4269,66 @@ msgstr ""
 "Disk penuh. Buku-buku dalam bentuk semula ada di tempat sampah, yang tetap "
 "memakai ruangnya sampai dikosongkan."
 
-#: mcomix/webp_dialog.py:425
+#: mcomix/webp_dialog.py:484
 msgid "The disk is full."
 msgstr "Disk penuh."
 
-#: mcomix/webp_dialog.py:432
+#: mcomix/webp_dialog.py:491
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s larger"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
 msgstr[0] "%(count)d buku dikemas ulang sebagai ZIP, %(size)s lebih besar"
 
-#: mcomix/webp_dialog.py:438
+#: mcomix/webp_dialog.py:497
 #, python-format
 msgid "%(count)d book shrunk, %(size)s smaller"
 msgid_plural "%(count)d books shrunk, %(size)s smaller"
 msgstr[0] "%(count)d buku diperkecil, %(size)s lebih kecil"
 
-#: mcomix/webp_dialog.py:441
+#: mcomix/webp_dialog.py:500
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s smaller"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
 msgstr[0] "%(count)d buku dikemas ulang sebagai ZIP, %(size)s lebih kecil"
 
-#: mcomix/webp_dialog.py:446
+#: mcomix/webp_dialog.py:505
 #, python-format
 msgid "%(count)d book stored with WebP pages, %(size)s smaller"
 msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
 msgstr[0] "%(count)d buku disimpan dengan halaman WebP, %(size)s lebih kecil"
 
-#: mcomix/webp_dialog.py:459
+#: mcomix/webp_dialog.py:518
 #, python-format
 msgid "%d book stored without its damaged files"
 msgid_plural "%d books stored without their damaged files"
 msgstr[0] "%d buku disimpan tanpa berkasnya yang rusak"
 
-#: mcomix/webp_dialog.py:473
+#: mcomix/webp_dialog.py:532
 #, python-format
 msgid "%(count)d original moved to %(folder)s"
 msgid_plural "%(count)d originals moved to %(folder)s"
 msgstr[0] "%(count)d berkas asli dipindahkan ke %(folder)s"
 
-#: mcomix/webp_dialog.py:514
+#: mcomix/webp_dialog.py:572
 #, python-format
 msgid "About %d minute left"
 msgid_plural "About %d minutes left"
 msgstr[0] "Sekitar %d menit lagi"
 
-#: mcomix/webp_dialog.py:547 mcomix/webp_dialog.py:604
+#: mcomix/webp_dialog.py:605 mcomix/webp_dialog.py:662
 #, python-format
 msgid "Could not be written: %s"
 msgstr "Tidak dapat ditulis: %s"
 
-#: mcomix/webp_dialog.py:565
+#: mcomix/webp_dialog.py:623
 msgid "_Save Log…"
 msgstr "_Simpan log…"
 
-#: mcomix/webp_dialog.py:570
+#: mcomix/webp_dialog.py:628
 msgid "Collect Books with _Errors"
 msgstr "Kumpulkan buku yang _galat"
 
-#: mcomix/webp_dialog.py:619
+#: mcomix/webp_dialog.py:677
 msgid "Save the log as"
 msgstr "Simpan log sebagai"
 
@@ -4348,7 +4362,7 @@ msgstr "Masukkan kata sandi untuk melanjutkan:"
 msgid "Extraction of %(archivefile)s might have failed: %(error)s"
 msgstr "Ekstraksi %(archivefile)s mungkin gagal: %(error)s"
 
-#: mcomix/archive/zip.py:171
+#: mcomix/archive/zip.py:214
 #, python-format
 msgid ""
 "%(filename)s's extracted size is %(actual_size)d bytes, but should be "
@@ -4384,43 +4398,43 @@ msgstr "Buku yang ditambahkan:"
 msgid "Adding '%s'…"
 msgstr "Menambah '%s'…"
 
-#: mcomix/library/backend.py:483
+#: mcomix/library/backend.py:491
 #, python-format
 msgid "! Non-existent book #%i"
 msgstr "! Buku #%i tidak ada"
 
-#: mcomix/library/backend.py:547
+#: mcomix/library/backend.py:555
 #, python-format
 msgid "! Could not get cover for book \"%s\""
 msgstr "! Tidak dapat mengambil sampul buku \"%s\""
 
-#: mcomix/library/backend.py:686 mcomix/library/backend.py:703
-#: mcomix/library/backend.py:719 mcomix/library/backend.py:749
+#: mcomix/library/backend.py:694 mcomix/library/backend.py:711
+#: mcomix/library/backend.py:727 mcomix/library/backend.py:757
 msgid "Recent"
 msgstr "Baru-baru Ini Dipakai"
 
-#: mcomix/library/backend.py:850 mcomix/library/backend.py:863
-#: mcomix/library/backend.py:873 mcomix/library/backend.py:911
+#: mcomix/library/backend.py:858 mcomix/library/backend.py:871
+#: mcomix/library/backend.py:881 mcomix/library/backend.py:919
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
 msgstr "! Tidak dapat menambahkan buku \"%s\" ke perpustakaan"
 
-#: mcomix/library/backend.py:942 mcomix/library/backend.py:1085
+#: mcomix/library/backend.py:950 mcomix/library/backend.py:1093
 #, python-format
 msgid "! Could not move book \"%s\" in the library"
 msgstr "! Tidak dapat memindahkan buku \"%s\" di pustaka"
 
-#: mcomix/library/backend.py:1135
+#: mcomix/library/backend.py:1143
 #, python-format
 msgid "! Could not add collection \"%s\""
 msgstr "! Tidak dapat menambahkan koleksi \"%s\""
 
-#: mcomix/library/backend.py:1167
+#: mcomix/library/backend.py:1175
 #, python-format
 msgid "! Could not add book %(book)s to collection %(collection)s"
 msgstr "! Tidak dapat menambahkan buku %(book)s ke koleksi %(collection)s"
 
-#: mcomix/library/backend.py:1194
+#: mcomix/library/backend.py:1202
 #, python-format
 msgid "! Could not rename collection to \"%s\""
 msgstr "! Tidak dapat mengganti nama koleksi menjadi \"%s\""
@@ -4428,192 +4442,192 @@ msgstr "! Tidak dapat mengganti nama koleksi menjadi \"%s\""
 #
 # File: src/librarybackend.py, line: 272
 # File: src/librarybackend.py, line: 274
-#: mcomix/library/backend.py:1211 mcomix/library/backend.py:1213
+#: mcomix/library/backend.py:1219 mcomix/library/backend.py:1221
 msgid "(Copy)"
 msgstr "(Salin)"
 
-#: mcomix/library/backend.py:1705
+#: mcomix/library/backend.py:1713
 msgid "Could not determine library database version!"
 msgstr "Tidak dapat menentukan versi basis data perpustakaan!"
 
-#: mcomix/library/backend.py:1758
+#: mcomix/library/backend.py:1766
 #, python-format
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Memutakhirkan versi basis data perpustakaan dari %(from)d ke %(to)d."
 
 #
 # File: src/library.py, line: 202
-#: mcomix/library/backend_types.py:434 mcomix/library/book_area.py:529
+#: mcomix/library/backend_types.py:434 mcomix/library/book_area.py:532
 #: mcomix/library/collection_area.py:206 mcomix/library/control_area.py:95
 #: mcomix/library/shelf.py:235
 msgid "All books"
 msgstr "Semua buku"
 
-#: mcomix/library/backend_types.py:675 mcomix/library/backend_types.py:683
+#: mcomix/library/backend_types.py:681 mcomix/library/backend_types.py:693
 #, python-format
 msgid "! Could not scan for new books: %s"
 msgstr "! Tidak dapat mencari buku baru: %s"
 
-#: mcomix/library/book_area.py:352
+#: mcomix/library/book_area.py:355
 msgid "Open among its fol_der's books"
 msgstr "B_uka di antara buku dalam direktorinya"
 
-#: mcomix/library/book_area.py:354
+#: mcomix/library/book_area.py:357
 msgid "Open _without closing library"
 msgstr "Buka tanpa menutup _perpustakaan"
 
-#: mcomix/library/book_area.py:356
+#: mcomix/library/book_area.py:359
 msgid "Open in a new w_indow"
 msgstr "Buka dalam _Jendela Baru"
 
-#: mcomix/library/book_area.py:358
+#: mcomix/library/book_area.py:361
 msgid "_Mark as read"
 msgstr "Tandai sudah _dibaca"
 
-#: mcomix/library/book_area.py:359
+#: mcomix/library/book_area.py:362
 msgid "Mark as u_nread"
 msgstr "_Tandai belum dibaca"
 
-#: mcomix/library/book_area.py:360 mcomix/library/collection_area.py:135
+#: mcomix/library/book_area.py:363 mcomix/library/collection_area.py:135
 msgid "_Add…"
 msgstr "Tam_bah…"
 
-#: mcomix/library/book_area.py:363
+#: mcomix/library/book_area.py:366
 msgid "Remove _from this collection"
 msgstr "Hapus dari _koleksi ini"
 
-#: mcomix/library/book_area.py:365 mcomix/library/duplicates_dialog.py:76
+#: mcomix/library/book_area.py:368 mcomix/library/duplicates_dialog.py:76
 msgid "Remove from the _library"
 msgstr "Hapus dari perpustakaa_n"
 
-#: mcomix/library/book_area.py:367 mcomix/library/duplicates_dialog.py:77
+#: mcomix/library/book_area.py:370 mcomix/library/duplicates_dialog.py:77
 msgid "_Remove and move to the trash"
 msgstr "_Hapus dan pindahkan ke Tong Sampah"
 
-#: mcomix/library/book_area.py:372 mcomix/library/collection_area.py:141
+#: mcomix/library/book_area.py:375 mcomix/library/collection_area.py:141
 msgid "Clean _up"
 msgstr "B_ersihkan"
 
-#: mcomix/library/book_area.py:377
+#: mcomix/library/book_area.py:380
 msgid "R_ename"
 msgstr "_Ganti nama"
 
 #
 # File: src/ui.py, line: 121
-#: mcomix/library/book_area.py:380
+#: mcomix/library/book_area.py:383
 msgid "_Properties"
 msgstr "Pr_operti"
 
-#: mcomix/library/book_area.py:390
+#: mcomix/library/book_area.py:393
 msgid "Find _duplicates…"
 msgstr "Te_mukan duplikat…"
 
-#: mcomix/library/book_area.py:458
+#: mcomix/library/book_area.py:461
 msgid "Add to collection"
 msgstr "Tambah ke koleksi"
 
-#: mcomix/library/book_area.py:460
+#: mcomix/library/book_area.py:463
 msgid "Move to collection"
 msgstr "Pindahkan ke koleksi"
 
-#: mcomix/library/book_area.py:466
+#: mcomix/library/book_area.py:469
 msgid "Move _to"
 msgstr "P_indahkan ke"
 
-#: mcomix/library/book_area.py:470
+#: mcomix/library/book_area.py:473
 msgid "Library books"
 msgstr "Buku perpustakaan"
 
-#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:503
+#: mcomix/library/book_area.py:491 mcomix/library/duplicates_dialog.py:503
 msgid "Remove"
 msgstr "Hapus"
 
-#: mcomix/library/book_area.py:499
+#: mcomix/library/book_area.py:502
 msgid "Book name"
 msgstr "Nama buku"
 
-#: mcomix/library/book_area.py:500
+#: mcomix/library/book_area.py:503
 msgid "Full path"
 msgstr "Lokasi lengkap"
 
-#: mcomix/library/book_area.py:502
+#: mcomix/library/book_area.py:505
 msgid "Pages"
 msgstr "Halaman"
 
-#: mcomix/library/book_area.py:503 mcomix/library/book_properties.py:102
+#: mcomix/library/book_area.py:506 mcomix/library/book_properties.py:102
 msgid "Date added"
 msgstr "Tanggal ditambahkan"
 
-#: mcomix/library/book_area.py:504
+#: mcomix/library/book_area.py:507
 msgid "Date modified"
 msgstr "Tanggal diubah"
 
-#: mcomix/library/book_area.py:505 mcomix/library/book_properties.py:106
+#: mcomix/library/book_area.py:508 mcomix/library/book_properties.py:106
 msgid "Last read"
 msgstr "Terakhir dibaca"
 
-#: mcomix/library/book_area.py:506
+#: mcomix/library/book_area.py:509
 msgid "By hand"
 msgstr "Manual"
 
-#: mcomix/library/book_area.py:515
+#: mcomix/library/book_area.py:518
 msgid "Huge"
 msgstr "Sangat besar"
 
-#: mcomix/library/book_area.py:516
+#: mcomix/library/book_area.py:519
 msgid "Large"
 msgstr "Besar"
 
-#: mcomix/library/book_area.py:518
+#: mcomix/library/book_area.py:521
 msgid "Small"
 msgstr "Kecil"
 
-#: mcomix/library/book_area.py:519
+#: mcomix/library/book_area.py:522
 msgid "Tiny"
 msgstr "Sangat kecil"
 
-#: mcomix/library/book_area.py:523
+#: mcomix/library/book_area.py:526
 msgid "Custom…"
 msgstr "Ubahan…"
 
-#: mcomix/library/book_area.py:531
+#: mcomix/library/book_area.py:534
 msgid "Books with no pages"
 msgstr "Buku tanpa halaman"
 
-#: mcomix/library/book_area.py:534
+#: mcomix/library/book_area.py:537
 msgid "Books whose file is not there"
 msgstr "Buku yang berkasnya tidak ada"
 
-#: mcomix/library/book_area.py:536
+#: mcomix/library/book_area.py:539
 msgid "Books that cannot be read in full…"
 msgstr "Buku yang tidak bisa dibaca seluruhnya…"
 
-#: mcomix/library/book_area.py:540
+#: mcomix/library/book_area.py:543
 msgid "Select books"
 msgstr "Pilih buku"
 
-#: mcomix/library/book_area.py:541
+#: mcomix/library/book_area.py:544
 msgid "_Sort"
 msgstr "U_rutkan"
 
-#: mcomix/library/book_area.py:542
+#: mcomix/library/book_area.py:545
 msgid "Cover si_ze"
 msgstr "Ukuran sampu_l"
 
-#: mcomix/library/book_area.py:1092
+#: mcomix/library/book_area.py:1095
 msgid "Set library cover size"
 msgstr "Menentukan ukuran sampul di perpustakaan"
 
 #
 # File: src/library.py, line: 588
-#: mcomix/library/book_area.py:1403
+#: mcomix/library/book_area.py:1406
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
 msgstr[0] "%(num)d buku dikeluarkan dari \"%(collection)s\"."
 
-#: mcomix/library/book_area.py:1432 mcomix/library/collection_area.py:276
-#: mcomix/library/main_dialog.py:257
+#: mcomix/library/book_area.py:1435 mcomix/library/collection_area.py:276
+#: mcomix/library/main_dialog.py:261
 #, python-format
 msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
@@ -4621,11 +4635,11 @@ msgstr[0] "%d buku dikeluarkan dari perpustakaan."
 
 #
 # File: src/library.py, line: 597
-#: mcomix/library/book_area.py:1473 mcomix/library/book_area.py:1495
+#: mcomix/library/book_area.py:1476 mcomix/library/book_area.py:1498
 msgid "Remove books from the library?"
 msgstr "Hapus buku dari pustaka?"
 
-#: mcomix/library/book_area.py:1474
+#: mcomix/library/book_area.py:1477
 msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
@@ -4633,34 +4647,34 @@ msgstr ""
 "Buku yang dipilih akan dikeluarkan dari perpustakaan. Buku dalam direktori "
 "tanpa Tong Sampah dihapus permanen dan tidak dapat dipulihkan."
 
-#: mcomix/library/book_area.py:1496
+#: mcomix/library/book_area.py:1499
 msgid ""
 "The selected books will be removed from the library and moved to the trash."
 msgstr ""
 "Buku yang dipilih akan dikeluarkan dari perpustakaan dan dipindahkan ke Tong "
 "Sampah."
 
-#: mcomix/library/book_area.py:1536
+#: mcomix/library/book_area.py:1539
 #, python-format
 msgid "Delete %d book permanently?"
 msgid_plural "Delete %d books permanently?"
 msgstr[0] "Hapus %d buku secara permanen?"
 
-#: mcomix/library/book_area.py:1685
+#: mcomix/library/book_area.py:1688
 #, python-format
 msgid "Remove the bookmarks in the deleted book?"
 msgid_plural "Remove the bookmarks in the %(count)d deleted books?"
 msgstr[0] "Hapus bookmark dalam %(count)d buku yang dihapus?"
 
-#: mcomix/library/book_area.py:1908
+#: mcomix/library/book_area.py:1922
 msgid "New collection…"
 msgstr "Koleksi baru…"
 
-#: mcomix/library/book_area.py:1990
+#: mcomix/library/book_area.py:2004
 msgid "Open with"
 msgstr "Buka dengan"
 
-#: mcomix/library/book_area.py:2130
+#: mcomix/library/book_area.py:2144
 msgid "Books with errors"
 msgstr "Buku yang galat"
 
@@ -5032,28 +5046,28 @@ msgstr[0] ""
 "Penggabungan mempertahankan jalur yang ditambahkan pertama, dengan koleksi "
 "keduanya dan halaman yang dibaca belakangan."
 
-#: mcomix/library/main_dialog.py:165
+#: mcomix/library/main_dialog.py:169
 msgid "Scanning for new books…"
 msgstr "Mencari buku baru…"
 
-#: mcomix/library/main_dialog.py:236
+#: mcomix/library/main_dialog.py:240
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
 msgstr ""
 "Buku baru \"%(bookname)s\" ditambahkan dari direktori \"%(directory)s\"."
 
-#: mcomix/library/main_dialog.py:243
+#: mcomix/library/main_dialog.py:247
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "%(count)d buku baru ditambahkan dari direktori \"%(directory)s\"."
 
-#: mcomix/library/main_dialog.py:253
+#: mcomix/library/main_dialog.py:257
 #, python-format
 msgid "No new books found in folder '%s'."
 msgstr "Tidak ditemukan buku baru di direktori \"%s\"."
 
-#: mcomix/library/main_dialog.py:367
+#: mcomix/library/main_dialog.py:405
 #, python-format
 msgid "Books relocated: %d"
 msgstr "Buku yang dipindahkan lokasinya: %d"

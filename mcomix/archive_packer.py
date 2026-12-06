@@ -17,6 +17,7 @@ from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from typing import BinaryIO, TYPE_CHECKING
 
 from mcomix import archive_tools
+from mcomix.archive import zip as zip_archive
 from mcomix import comicinfo
 from mcomix import constants
 from mcomix import i18n
@@ -835,7 +836,34 @@ def deflate_pays(sample: bytes) -> bool:
         len(zlib.compress(sample, 1)) <= len(sample) * (1 - _DEFLATE_GAIN)
 
 
-def zip_written_alike(book: zipfile.ZipFile, length: int) -> bool:
+def add_zip_extras(path: str, extras: "zip_archive.Extras") -> None:
+    """Give the ZIP at <path>, written with its files under the names
+    they were listed under, the comments and empty folders of <extras>,
+    taken from the ZIP it was made from.  zipfile writes the ZIP's
+    directory again at the end, with the comments; the files stay where
+    they were written."""
+    if not extras:
+        return
+    with zipfile.ZipFile(path, 'a') as book:
+        for info in book.infolist():
+            comment = extras.comments.get(info.filename)
+            if comment:
+                info.comment = comment
+        names = set(book.namelist())
+        for folder in extras.folders:
+            if folder.filename not in names:
+                made = zipfile.ZipInfo(folder.filename, folder.date_time)
+                made.external_attr = folder.external_attr
+                # Which zipfile's mkdir() reads before it sets them.
+                made.CRC = made.compress_size = made.file_size = 0
+                book.mkdir(made)
+        # Set even when empty: it is also what has zipfile write the
+        # directory again, where only the files' comments changed.
+        book.comment = extras.comment
+
+
+def zip_written_alike(book: zipfile.ZipFile, length: int,
+                      keep_extras: bool = False) -> bool:
     """Whether writing every file of the ZIP <book>, which is <length>
     bytes long, again as _ZipWriter writes it would come out packed
     alike and no smaller: each file stored or deflated as it is now,
@@ -847,17 +875,30 @@ def zip_written_alike(book: zipfile.ZipFile, length: int) -> bool:
     it against its checksum too.  False where that cannot be told: a
     folder or extra fields in it, a file or ZIP so large it would be
     written as ZIP64, or one that cannot be read whole; raises nothing
-    for what zipfile cannot read but OSError.
+    for what zipfile cannot read but OSError.  With <keep_extras>, the
+    comments and the folders that hold nothing are written again
+    (add_zip_extras()) and are no reason for False.
     """
     written = _END_OF_ZIP
     try:
         members = book.infolist()
-        if len(members) >= zipfile.ZIP_FILECOUNT_LIMIT or book.comment:
+        if len(members) >= zipfile.ZIP_FILECOUNT_LIMIT \
+                or (book.comment and not keep_extras):
             return False
+        written += len(book.comment)
+        within = zip_archive.holding_something(members)
         for member in members:
-            if member.is_dir() or member.extra or member.comment \
+            if member.is_dir() and keep_extras \
+                    and member.filename not in within \
+                    and not member.extra and not member.comment:
+                written += _MEMBER_HEADERS + 2 * len(
+                    member.filename.encode('utf-8'))
+                continue
+            if member.is_dir() or member.extra \
+                    or (member.comment and not keep_extras) \
                     or member.file_size * 1.05 > zipfile.ZIP64_LIMIT:
                 return False
+            written += len(member.comment)
             with book.open(member) as file:
                 start = file.read(_DEFLATE_SAMPLE)
                 deflate = deflate_pays(start)

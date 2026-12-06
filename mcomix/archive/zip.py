@@ -1,10 +1,11 @@
 """ Unicode-aware wrapper for zipfile.ZipFile. """
 
+import dataclasses
 import os
 import struct
 import zipfile
 import zlib
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Iterable, Iterator, Sequence
 
 from mcomix import log
 from mcomix import i18n
@@ -94,6 +95,32 @@ def _legacy_name_decoder(infos: Sequence[zipfile.ZipInfo]) \
     return decode
 
 
+@dataclasses.dataclass(frozen=True)
+class Extras:
+
+    """What a ZIP holds besides its files: its own comment, each file's
+    comment by the name the file is listed under, with '/' between
+    folders, and the records of its folders that hold nothing."""
+
+    comment: bytes = b''
+    comments: dict[str, bytes] = dataclasses.field(default_factory=dict)
+    folders: list[zipfile.ZipInfo] = dataclasses.field(default_factory=list)
+
+    def __bool__(self) -> bool:
+        return bool(self.comment or self.comments or self.folders)
+
+
+def holding_something(infos: Iterable[zipfile.ZipInfo]) -> set[str]:
+    """The folders, as 'a/b/', that a file or another folder of
+    <infos> is in."""
+    within = set()
+    for info in infos:
+        parts = info.filename.rstrip('/').split('/')[:-1]
+        for end in range(1, len(parts) + 1):
+            within.add('/'.join(parts[:end]) + '/')
+    return within
+
+
 class ZipArchive(archive_base.NonUnicodeArchive):
 
     """A ZIP file read through the standard library."""
@@ -154,6 +181,22 @@ class ZipArchive(archive_base.NonUnicodeArchive):
     def member_date(self, name: str) -> float | None:
         """When the member listed as <name> was last modified."""
         return self._dates.get(name)
+
+    def extras(self) -> Extras:
+        """The comments of the ZIP and of its files, and its folders
+        that hold nothing, which a repack carries over; read once its
+        members are listed."""
+        infos = self.zip.infolist()
+        within = holding_something(infos)
+        folders: dict[str, zipfile.ZipInfo] = {}
+        for info in infos:
+            if info.is_dir() and info.filename not in within:
+                folders.setdefault(info.filename, info)
+        return Extras(
+            self.zip.comment,
+            {name.replace(os.sep, '/'): info.comment
+             for name, info in self._members.items() if info.comment},
+            list(folders.values()))
 
     def extract(self, filename: str, destination_dir: str) -> None:
         """Write member <filename> into <destination_dir>."""

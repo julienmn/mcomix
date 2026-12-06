@@ -288,6 +288,11 @@ class _PreferencesDialog(Dialog):
             'keep dates when saving',
             _('A saved archive gets the modification and access dates of the archive it was made from, instead of the time of saving.')))
 
+        page.add_row(self._create_pref_check_button(
+            _('Keep empty folders and comments when repacking as ZIP'),
+            'repack keeps folders and comments',
+            _('"Repack as ZIP…" carries over from a ZIP or CBZ its folders that hold no file, its comment and the comments of its files. The folders and comments of other formats are not read.')))
+
         page.add_row(Gtk.Label(label=_('Comment file extensions:')),
                      self._create_extensions_entry())
 
