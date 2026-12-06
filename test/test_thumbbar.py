@@ -429,22 +429,45 @@ class ThumbnailSidebarTest(MComixTest):
             4, constants.TAR, datetime.datetime.now())
         self.assertEqual([], self._badged())
 
-    def test_a_bookmark_relocated_to_this_book_has_its_badge(self):
-        """Bookmarked where its folder used to be, the book is open
-        from where the folder is now; told so, the bookmarks are this
-        book's, and the sidebar showed none until one was next added
-        or removed."""
-        store = self._no_bookmarks()
+    def _bookmarked_before_a_move(self, store):
+        """Fill the sidebar, and bookmark page 2 of the open book where
+        its folder used to be.  Returns the book and that folder."""
         self._ready()
         book = self.window.filehandler.get_path_to_base()
         before = os.path.join(self.tmp_dir, 'before')
         store.add_bookmark_by_values(
             'moved', os.path.join(before, os.path.basename(book)), 2,
             self._pages(), constants.ZIP, datetime.datetime.now())
+        return book, before
+
+    def test_a_bookmark_relocated_to_this_book_has_its_badge(self):
+        """Bookmarked where its folder used to be, the book is open
+        from where the folder is now; told so, the bookmarks are this
+        book's, and the sidebar showed none until one was next added
+        or removed."""
+        store = self._no_bookmarks()
+        book, before = self._bookmarked_before_a_move(store)
         self.assertEqual([], self._badged())
         self.assertEqual(1, store.relocate(before, os.path.dirname(book)))
         self.assertEqual([2], self._badged())
         self.assertEqual(1, store.relocate(os.path.dirname(book), before))
+        self.assertEqual([], self._badged())
+
+    def test_clearing_the_bookmarks_takes_their_badges_off(self):
+        self._ready()
+        store = self._bookmark(2)
+        self.assertEqual([2], self._badged())
+        store.clear_bookmarks()
+        self.assertEqual([], self._badged())
+
+    def test_a_released_sidebar_hears_no_more_of_the_bookmarks(self):
+        store = self._no_bookmarks()
+        book, before = self._bookmarked_before_a_move(store)
+        self.sidebar.release()
+        store.add_bookmark_by_values(
+            'here', book, 3, self._pages(), constants.ZIP,
+            datetime.datetime.now())
+        self.assertEqual(1, store.relocate(before, os.path.dirname(book)))
         self.assertEqual([], self._badged())
 
     def _menu_for(self, page):

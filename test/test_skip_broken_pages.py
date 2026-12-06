@@ -232,6 +232,29 @@ class SkipBrokenPagesInTheSidebarTest(MainWindowLaterTest):
         self.sidebar.refilter()
         self.assertEqual([1, 4], self._rows())
 
+    def test_pages_mended_while_the_book_was_closed_are_listed(self):
+        """The pages that would not load are forgotten with their book."""
+        paths = self._book('oxxo')
+        self.window.filehandler.open_file(paths[0])
+        self.assertTrue(wait_for(
+            lambda: self.window.filehandler.file_loaded))
+        self.sidebar.load_thumbnails()
+        self.assertTrue(wait_for(lambda: self._rows() == [1, 4]))
+        self.window.filehandler.close_file()
+        pump()
+        for path in paths[1:3]:
+            shutil.copyfile(get_testfile_path('images', 'red.png'), path)
+        self.window.filehandler.open_file(paths[0])
+        self.assertTrue(wait_for(
+            lambda: self.window.filehandler.file_loaded
+            and self.window.imagehandler.get_number_of_pages() == 4))
+        self.sidebar.load_thumbnails()
+        self.assertTrue(wait_for(lambda: all(
+            item.thumbnail is not None
+            for item in self.sidebar._list.store)))
+        self._settled()
+        self.assertEqual([1, 2, 3, 4], self._rows())
+
     def test_the_row_selected_is_the_page_being_read(self):
         self.assertEqual(1, self._open('oxxo'))
         self.window.flip_page(1)
