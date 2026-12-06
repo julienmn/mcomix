@@ -2108,8 +2108,7 @@ class MainWindow(Gtk.Window):
             if prefs['continuous width'] == before:
                 return
         else:
-            wanted = zoom_log + round(math.log2(scale)
-                                      * zoom.USER_ZOOM_LOG_SCALE1)
+            wanted = zoom_log + self.zoom.steps_for_scale(scale)
             before = self.zoom.user_zoom_log
             self.zoom.user_zoom_log = wanted
             if self.zoom.user_zoom_log == before:

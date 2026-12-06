@@ -485,6 +485,14 @@ class _PreferencesDialog(Dialog):
                          'fit to size height other',
                          1, 10, constants.RENDER_SIZE_LIMIT, 10, 50, 0, None))
 
+        page.new_section(_('Zoom'))
+
+        page.add_row(Gtk.Label(label=_('Zoom step (in per cent):')),
+                     self._create_pref_spinner(
+                         'zoom step',
+                         1, 0.1, 100.0, 0.1, 1.0, 2,
+                         _('How much one step of zooming in enlarges, or one of zooming out shrinks, the pages, in per cent of the size they stand at. The zoom keys, CTRL with the mouse wheel, and a pinch all take steps of this size.')))
+
         page.new_section(_('Images'))
 
         page.add_row(self._create_pref_check_button(
@@ -1218,7 +1226,7 @@ class _PreferencesDialog(Dialog):
 
         # Most preferences are plain pixel/item counts; only those stored in
         # another unit than the spinner displays need converting.
-        if preference == 'lens magnification':
+        if preference in ('lens magnification', 'zoom step'):
             preferences.set_by_name(preference, value)
         elif preference in ('slideshow delay', 'pointer hide delay'):
             preferences.set_by_name(preference, round(value * 1000))

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-06 15:12+0100\n"
+"POT-Creation-Date: 2026-12-06 11:16-0500\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -219,7 +219,7 @@ msgstr "Имя"
 
 #
 # File: src/bookmark.py, line: 256
-#: mcomix/bookmark_dialog.py:65 mcomix/main.py:2770 mcomix/ui.py:554
+#: mcomix/bookmark_dialog.py:65 mcomix/main.py:2769 mcomix/ui.py:554
 #: mcomix/library/book_properties.py:107 mcomix/library/control_area.py:158
 msgid "Page"
 msgstr "Страница"
@@ -363,7 +363,7 @@ msgstr "_Применить"
 
 #
 # File: src/edit.py, line: 50
-#: mcomix/edit_dialog.py:113 mcomix/preferences_dialog.py:488
+#: mcomix/edit_dialog.py:113 mcomix/preferences_dialog.py:496
 msgid "Images"
 msgstr "Изображения"
 
@@ -577,7 +577,7 @@ msgstr ""
 "повернуть только ориентацию Exif, которой MComix не следует, пока «%s» "
 "выключено."
 
-#: mcomix/file_actions.py:600 mcomix/preferences_dialog.py:491
+#: mcomix/file_actions.py:600 mcomix/preferences_dialog.py:499
 msgid "Automatically rotate images according to their metadata"
 msgstr ""
 "Автоматически разворачивать изображения в соответствии с их метаданными"
@@ -1131,6 +1131,7 @@ msgstr "Увеличить масштаб"
 #
 # File: src/ui.py, line: 42
 #: mcomix/keybindings.py:96 mcomix/keybindings.py:97 mcomix/keybindings.py:98
+#: mcomix/preferences_dialog.py:488
 msgid "Zoom"
 msgstr "Масштаб"
 
@@ -1237,7 +1238,7 @@ msgstr "Обратить умную прокрутку"
 
 #
 # File: src/ui.py, line: 298
-#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:507 mcomix/ui.py:595
+#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:515 mcomix/ui.py:595
 msgid "Magnifying lens"
 msgstr "Лупа"
 
@@ -1572,7 +1573,7 @@ msgstr "Скорость анимации: %s"
 
 #
 # File: src/main.py, line: 666
-#: mcomix/main.py:2468
+#: mcomix/main.py:2467
 msgid "SLIDESHOW"
 msgstr "СЛАЙДШОУ"
 
@@ -2435,7 +2436,18 @@ msgstr "Фиксированная ширина для остальных стр
 msgid "Fixed height for other pages:"
 msgstr "Фиксированная высота для остальных страниц:"
 
-#: mcomix/preferences_dialog.py:493
+#: mcomix/preferences_dialog.py:490
+msgid "Zoom step (in per cent):"
+msgstr ""
+
+#: mcomix/preferences_dialog.py:494
+msgid ""
+"How much one step of zooming in enlarges, or one of zooming out shrinks, the "
+"pages, in per cent of the size they stand at. The zoom keys, CTRL with the "
+"mouse wheel, and a pinch all take steps of this size."
+msgstr ""
+
+#: mcomix/preferences_dialog.py:501
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
 "metadata, such as in an Exif tag."
@@ -2443,29 +2455,29 @@ msgstr ""
 "Автоматически разворачивать изображения, если ориентация указана в "
 "метаданных, например в Exif теге."
 
-#: mcomix/preferences_dialog.py:495
+#: mcomix/preferences_dialog.py:503
 msgid "Animation mode:"
 msgstr "Режим анимации:"
 
-#: mcomix/preferences_dialog.py:498
+#: mcomix/preferences_dialog.py:506
 msgid "Scaling quality:"
 msgstr "Режим масштабирования:"
 
-#: mcomix/preferences_dialog.py:501
+#: mcomix/preferences_dialog.py:509
 msgid "Screen colour profile:"
 msgstr "Цветовой профиль экрана:"
 
-#: mcomix/preferences_dialog.py:504
+#: mcomix/preferences_dialog.py:512
 msgid "Rendering intent:"
 msgstr "Схема цветопередачи:"
 
-#: mcomix/preferences_dialog.py:509
+#: mcomix/preferences_dialog.py:517
 msgid "Lens size (in pixels):"
 msgstr "Размер лупы (в пикселях):"
 
 #
 # File: src/preferences.py, line: 131
-#: mcomix/preferences_dialog.py:513
+#: mcomix/preferences_dialog.py:521
 msgid ""
 "Set the size of the magnifying lens. It is a square with a side of this many "
 "pixels."
@@ -2473,25 +2485,25 @@ msgstr "Устанавливает размер стороны квадратн�
 
 #
 # File: src/preferences.py, line: 133
-#: mcomix/preferences_dialog.py:515
+#: mcomix/preferences_dialog.py:523
 msgid "Magnification factor:"
 msgstr "Коэффициент увеличения:"
 
 #
 # File: src/preferences.py, line: 140
-#: mcomix/preferences_dialog.py:519
+#: mcomix/preferences_dialog.py:527
 msgid "Set the magnification factor of the magnifying lens."
 msgstr "Устанавливает коэффициент увеличения лупы."
 
-#: mcomix/preferences_dialog.py:529
+#: mcomix/preferences_dialog.py:537
 msgid "Extraction and cache"
 msgstr "Распаковка и кеш"
 
-#: mcomix/preferences_dialog.py:537
+#: mcomix/preferences_dialog.py:545
 msgid "Extraction threads:"
 msgstr "Максимальное число одновременных потоков распаковки:"
 
-#: mcomix/preferences_dialog.py:541
+#: mcomix/preferences_dialog.py:549
 msgid ""
 "Set the maximum number of concurrent threads for formats that support it. A "
 "value of 0 uses one thread for each processor. For PDFs, 0 also keeps within "
@@ -2501,11 +2513,11 @@ msgstr ""
 "поддерживают. Значение 0 задаёт один поток на каждый процессор. Для PDF "
 "значение 0 также не выходит за шестнадцатую часть памяти."
 
-#: mcomix/preferences_dialog.py:543
+#: mcomix/preferences_dialog.py:551
 msgid "Thumbnail threads:"
 msgstr "Максимальное число одновременных потоков для миниатюр:"
 
-#: mcomix/preferences_dialog.py:547
+#: mcomix/preferences_dialog.py:555
 msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. A "
 "value of 0 uses one thread for each processor. Takes effect the next time "
@@ -2515,15 +2527,15 @@ msgstr ""
 "Значение 0 задаёт один поток на каждый процессор. Вступает в силу при "
 "следующем запуске MComix."
 
-#: mcomix/preferences_dialog.py:549
+#: mcomix/preferences_dialog.py:557
 msgid "Unpack books in:"
 msgstr "Распаковывать книги в:"
 
-#: mcomix/preferences_dialog.py:552
+#: mcomix/preferences_dialog.py:560
 msgid "Pages to keep in the cache:"
 msgstr "Максимальное количество страниц, хранимое в кеше:"
 
-#: mcomix/preferences_dialog.py:556
+#: mcomix/preferences_dialog.py:564
 msgid ""
 "Set the max number of pages to cache. A value of -1 will cache the entire "
 "archive."
@@ -2532,13 +2544,13 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 222
-#: mcomix/preferences_dialog.py:559
+#: mcomix/preferences_dialog.py:567
 msgid "Store thumbnails for opened files"
 msgstr "Сохранять миниатюры для открытых файлов"
 
 #
 # File: src/preferences.py, line: 227
-#: mcomix/preferences_dialog.py:561
+#: mcomix/preferences_dialog.py:569
 msgid ""
 "Store thumbnails for opened files according to the freedesktop.org "
 "specification. These thumbnails are shared by many other applications, such "
@@ -2548,29 +2560,29 @@ msgstr ""
 "freedesktop.org. Эти миниатюры используются многими другими приложениями, "
 "например, большинством файловых менеджеров."
 
-#: mcomix/preferences_dialog.py:581
+#: mcomix/preferences_dialog.py:589
 msgid "_Reset keys"
 msgstr "_Сбросить клавиши"
 
-#: mcomix/preferences_dialog.py:583
+#: mcomix/preferences_dialog.py:591
 msgid "Resets all keyboard shortcuts to their default values."
 msgstr "Возвращает все комбинации клавиш к значениям по умолчанию."
 
-#: mcomix/preferences_dialog.py:586
+#: mcomix/preferences_dialog.py:594
 msgid "Clear _dialog choices"
 msgstr "Очистить выбор в _диалогах"
 
-#: mcomix/preferences_dialog.py:588
+#: mcomix/preferences_dialog.py:596
 msgid ""
 "Clears all dialog choices that you have previously chosen not to be asked "
 "again."
 msgstr "Очищает все ответы в диалогах, которые вы решили больше не показывать."
 
-#: mcomix/preferences_dialog.py:630
+#: mcomix/preferences_dialog.py:638
 msgid "Ask every time"
 msgstr "Спрашивать каждый раз"
 
-#: mcomix/preferences_dialog.py:635
+#: mcomix/preferences_dialog.py:643
 msgid ""
 "What MComix answers this prompt with instead of asking. This is what the "
 "prompt's \"Do not ask again\" box sets."
@@ -2578,27 +2590,27 @@ msgstr ""
 "Что MComix отвечает на этот вопрос вместо того, чтобы задавать его. Это же "
 "устанавливает флажок «Больше не спрашивать» в самом вопросе."
 
-#: mcomix/preferences_dialog.py:657
+#: mcomix/preferences_dialog.py:665
 msgid "Auto-detect (Default)"
 msgstr "Авто-определение (По умолчанию)"
 
-#: mcomix/preferences_dialog.py:699
+#: mcomix/preferences_dialog.py:707
 msgid "Follow the system"
 msgstr "Как в системе"
 
-#: mcomix/preferences_dialog.py:700
+#: mcomix/preferences_dialog.py:708
 msgid "Light"
 msgstr "Светлая"
 
-#: mcomix/preferences_dialog.py:701
+#: mcomix/preferences_dialog.py:709
 msgid "Dark"
 msgstr "Темная"
 
-#: mcomix/preferences_dialog.py:702
+#: mcomix/preferences_dialog.py:710
 msgid "Pitch black"
 msgstr "Совершенно чёрная"
 
-#: mcomix/preferences_dialog.py:708
+#: mcomix/preferences_dialog.py:716
 msgid ""
 "How MComix itself is painted, whatever the desktop asks for. Pitch black is "
 "the dark theme with black backgrounds, which a screen that lights its pixels "
@@ -2608,11 +2620,11 @@ msgstr ""
 "Совершенно чёрная — это тёмная тема с чёрным фоном, который экран, "
 "зажигающий пиксели по одному, показывает как полное отсутствие света."
 
-#: mcomix/preferences_dialog.py:745
+#: mcomix/preferences_dialog.py:753
 msgid "Restart MComix in the language you picked?"
 msgstr "Перезапустить MComix на выбранном языке?"
 
-#: mcomix/preferences_dialog.py:746
+#: mcomix/preferences_dialog.py:754
 msgid ""
 "MComix is translated as it starts, so most of the interface stays in the "
 "language it started in until it is started again. The book being read, its "
@@ -2622,24 +2634,24 @@ msgstr ""
 "языке, с которым он был запущен, до следующего запуска. Читаемая книга, её "
 "страница и размер окна сохраняются."
 
-#: mcomix/preferences_dialog.py:760 mcomix/preferences_dialog.py:954
-#: mcomix/preferences_dialog.py:1009 mcomix/ui.py:614
+#: mcomix/preferences_dialog.py:768 mcomix/preferences_dialog.py:962
+#: mcomix/preferences_dialog.py:1017 mcomix/ui.py:614
 msgid "Never"
 msgstr "Никогда"
 
-#: mcomix/preferences_dialog.py:761
+#: mcomix/preferences_dialog.py:769
 msgid "Only for title pages"
 msgstr "Только для титульных страниц"
 
-#: mcomix/preferences_dialog.py:762
+#: mcomix/preferences_dialog.py:770
 msgid "Only for wide images"
 msgstr "Только для широких изображений"
 
-#: mcomix/preferences_dialog.py:763 mcomix/preferences_dialog.py:955
+#: mcomix/preferences_dialog.py:771 mcomix/preferences_dialog.py:963
 msgid "Always"
 msgstr "Всегда"
 
-#: mcomix/preferences_dialog.py:770
+#: mcomix/preferences_dialog.py:778
 msgid ""
 "When showing the first page of an archive, or an image's width exceeds its "
 "height, only a single page will be displayed."
@@ -2649,48 +2661,48 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/preferences_dialog.py:788
+#: mcomix/preferences_dialog.py:796
 msgid "Prefer same scale"
 msgstr "Предпочитать одинаковый масштаб"
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/preferences_dialog.py:789
+#: mcomix/preferences_dialog.py:797
 msgid "Prefer same size"
 msgstr "Предпочитать одинаковый размер"
 
 #
 # File: src/preferences.py, line: 263
 # File: src/ui.py, line: 290
-#: mcomix/preferences_dialog.py:790
+#: mcomix/preferences_dialog.py:798
 msgid "Fit to same size"
 msgstr "Подогнать под одинаковый размер"
 
-#: mcomix/preferences_dialog.py:797
+#: mcomix/preferences_dialog.py:805
 msgid "Maintain relative size or fit to same size."
 msgstr "Сохраняет относительный размер или подгоняет под одинаковый размер."
 
-#: mcomix/preferences_dialog.py:811 mcomix/preferences_dialog.py:823
+#: mcomix/preferences_dialog.py:819 mcomix/preferences_dialog.py:831
 msgid "No sorting"
 msgstr "Без сортировки"
 
-#: mcomix/preferences_dialog.py:812
+#: mcomix/preferences_dialog.py:820
 msgid "File name"
 msgstr "Имя файла"
 
-#: mcomix/preferences_dialog.py:813
+#: mcomix/preferences_dialog.py:821
 msgid "File name (GLib)"
 msgstr "Имя файла (GLib)"
 
-#: mcomix/preferences_dialog.py:814 mcomix/library/book_area.py:504
+#: mcomix/preferences_dialog.py:822 mcomix/library/book_area.py:504
 msgid "File size"
 msgstr "Размер файла"
 
-#: mcomix/preferences_dialog.py:815
+#: mcomix/preferences_dialog.py:823
 msgid "Last modified"
 msgstr "По времени изменения"
 
-#: mcomix/preferences_dialog.py:817
+#: mcomix/preferences_dialog.py:825
 msgid ""
 "Files will be opened and displayed according to the sort order specified "
 "here. This option does not affect ordering within archives."
@@ -2698,19 +2710,19 @@ msgstr ""
 "Файлы будут открываться и показываться в указанном здесь порядке. Эта "
 "настройка не влияет на порядок внутри архивов."
 
-#: mcomix/preferences_dialog.py:824
+#: mcomix/preferences_dialog.py:832
 msgid "Natural order"
 msgstr "Естественный порядок"
 
-#: mcomix/preferences_dialog.py:825
+#: mcomix/preferences_dialog.py:833
 msgid "Literal order"
 msgstr "Буквальный порядок"
 
-#: mcomix/preferences_dialog.py:826
+#: mcomix/preferences_dialog.py:834
 msgid "GLib order"
 msgstr "Порядок GLib"
 
-#: mcomix/preferences_dialog.py:828
+#: mcomix/preferences_dialog.py:836
 msgid ""
 "Files within archives will be sorted according to the order specified here. "
 "Natural order will sort numbered files based on their natural order, i.e. 1, "
@@ -2724,21 +2736,21 @@ msgstr ""
 "2, 34, 5. Порядок GLib сортирует файлы по ключам сопоставления, которые "
 "создаёт GLib/GTK и которые использует множество других приложений GTK."
 
-#: mcomix/preferences_dialog.py:845 mcomix/library/book_area.py:512
+#: mcomix/preferences_dialog.py:853 mcomix/library/book_area.py:512
 msgid "Ascending"
 msgstr "По возрастанию"
 
-#: mcomix/preferences_dialog.py:846 mcomix/library/book_area.py:513
+#: mcomix/preferences_dialog.py:854 mcomix/library/book_area.py:513
 msgid "Descending"
 msgstr "По убыванию"
 
 #
 # File: src/preferences.py, line: 214
-#: mcomix/preferences_dialog.py:875
+#: mcomix/preferences_dialog.py:883
 msgid "Delete information about recently opened files?"
 msgstr "Удалить информацию о недавно открытых файлах?"
 
-#: mcomix/preferences_dialog.py:876
+#: mcomix/preferences_dialog.py:884
 msgid ""
 "This will remove all entries from the \"Recent\" menu, and clear information "
 "about last read pages."
@@ -2746,27 +2758,27 @@ msgstr ""
 "Это удалит все записи из меню «Недавние» и очистит сведения о последних "
 "прочитанных страницах."
 
-#: mcomix/preferences_dialog.py:889
+#: mcomix/preferences_dialog.py:897
 msgid "Nearest (pixel art)"
 msgstr "Ближайший сосед (пиксель-арт)"
 
-#: mcomix/preferences_dialog.py:890
+#: mcomix/preferences_dialog.py:898
 msgid "Normal (fast)"
 msgstr "Обычный (быстрый)"
 
-#: mcomix/preferences_dialog.py:891
+#: mcomix/preferences_dialog.py:899
 msgid "Bilinear"
 msgstr "Билинейный"
 
-#: mcomix/preferences_dialog.py:892
+#: mcomix/preferences_dialog.py:900
 msgid "Bicubic"
 msgstr "Бикубический"
 
-#: mcomix/preferences_dialog.py:893
+#: mcomix/preferences_dialog.py:901
 msgid "Lanczos (slow)"
 msgstr "Ланцош (медленный)"
 
-#: mcomix/preferences_dialog.py:899
+#: mcomix/preferences_dialog.py:907
 msgid ""
 "Changes how images are scaled. Slower algorithms result in higher quality "
 "resizing, but longer page loading times."
@@ -2774,19 +2786,19 @@ msgstr ""
 "Меняет способ масштабирования изображений. Более медленные алгоритмы дают "
 "лучшее качество, но страницы загружаются дольше."
 
-#: mcomix/preferences_dialog.py:916
+#: mcomix/preferences_dialog.py:924
 msgid "Anywhere: the next page"
 msgstr "Куда угодно: следующая страница"
 
-#: mcomix/preferences_dialog.py:917
+#: mcomix/preferences_dialog.py:925
 msgid "Halves: back and forward"
 msgstr "Половины: назад и вперёд"
 
-#: mcomix/preferences_dialog.py:918
+#: mcomix/preferences_dialog.py:926
 msgid "Thirds: back, fullscreen, forward"
 msgstr "Трети: назад, полный экран, вперёд"
 
-#: mcomix/preferences_dialog.py:926
+#: mcomix/preferences_dialog.py:934
 msgid ""
 "With \"Flip pages with a left click\": the left half or third of the page "
 "turns back and the right one forward; the middle third enters or leaves "
@@ -2796,21 +2808,21 @@ msgstr ""
 "листает назад, правая — вперёд; средняя треть включает или выключает "
 "полноэкранный режим. В режиме манги левая и правая стороны меняются местами."
 
-#: mcomix/preferences_dialog.py:932
+#: mcomix/preferences_dialog.py:940
 msgid "A ZIP, where it is one; others through Save As"
 msgstr "ZIP, если это ZIP; остальные через «Сохранить как»"
 
 #
 # File: src/library.py, line: 769
-#: mcomix/preferences_dialog.py:934
+#: mcomix/preferences_dialog.py:942
 msgid "The format it was opened in"
 msgstr "Формат, в котором он был открыт"
 
-#: mcomix/preferences_dialog.py:936
+#: mcomix/preferences_dialog.py:944
 msgid "Always a ZIP, replacing other formats"
 msgstr "Всегда ZIP, заменяя другие форматы"
 
-#: mcomix/preferences_dialog.py:946
+#: mcomix/preferences_dialog.py:954
 msgid ""
 "Write an edited archive back as a ZIP, a tar, a 7z or a RAR, whichever it "
 "was read as. The last two need the 7z and rar programs, which MComix does "
@@ -2821,7 +2833,7 @@ msgstr ""
 "которые MComix не устанавливает; формат, который не удаётся записать, "
 "сохраняется как ZIP."
 
-#: mcomix/preferences_dialog.py:947
+#: mcomix/preferences_dialog.py:955
 msgid ""
 "Every archive is written as a ZIP, and a RAR, 7z or tar book saved in place "
 "is replaced by a ZIP of its name ending in .cbz or .zip."
@@ -2829,15 +2841,15 @@ msgstr ""
 "Каждый архив записывается как ZIP, а книга RAR, 7z или tar, сохранённая на "
 "месте, заменяется ZIP с тем же именем и расширением .cbz или .zip."
 
-#: mcomix/preferences_dialog.py:956
+#: mcomix/preferences_dialog.py:964
 msgid "For a few seconds after a page turn"
 msgstr "Несколько секунд после перелистывания"
 
-#: mcomix/preferences_dialog.py:961
+#: mcomix/preferences_dialog.py:969
 msgid "The pages on screen and the number of pages, in the lower right corner."
 msgstr "Страницы на экране и число страниц, в правом нижнем углу."
 
-#: mcomix/preferences_dialog.py:982
+#: mcomix/preferences_dialog.py:990
 msgid ""
 "The ICC profile of the screen, such as one made by calibrating it. Pages are "
 "converted into it from sRGB. Leave it empty where the desktop already "
@@ -2847,27 +2859,27 @@ msgstr ""
 "преобразуются в него из sRGB. Оставьте пустым, если окружение рабочего стола "
 "уже преобразует цвета для экрана."
 
-#: mcomix/preferences_dialog.py:983
+#: mcomix/preferences_dialog.py:991
 msgid "None"
 msgstr "Нет"
 
-#: mcomix/preferences_dialog.py:989
+#: mcomix/preferences_dialog.py:997
 msgid "Perceptual"
 msgstr "Воспринимаемая"
 
-#: mcomix/preferences_dialog.py:990
+#: mcomix/preferences_dialog.py:998
 msgid "Relative colorimetric"
 msgstr "Относительная колориметрическая"
 
-#: mcomix/preferences_dialog.py:991
+#: mcomix/preferences_dialog.py:999
 msgid "Saturation"
 msgstr "Насыщенная"
 
-#: mcomix/preferences_dialog.py:992
+#: mcomix/preferences_dialog.py:1000
 msgid "Absolute colorimetric"
 msgstr "Абсолютная колориметрическая"
 
-#: mcomix/preferences_dialog.py:1003
+#: mcomix/preferences_dialog.py:1011
 msgid ""
 "How colours the screen cannot show are brought within its range, when a "
 "screen colour profile is set. Perceptual keeps the colours in proportion; "
@@ -2878,15 +2890,15 @@ msgstr ""
 "относительная колориметрическая точно сохраняет те, которые экран может "
 "показать."
 
-#: mcomix/preferences_dialog.py:1010 mcomix/library/book_area.py:520
+#: mcomix/preferences_dialog.py:1018 mcomix/library/book_area.py:520
 msgid "Normal"
 msgstr "Обычный"
 
-#: mcomix/preferences_dialog.py:1016
+#: mcomix/preferences_dialog.py:1024
 msgid "Controls how animated images should be displayed."
 msgstr "Определяет, как показывать анимированные изображения."
 
-#: mcomix/preferences_dialog.py:1058
+#: mcomix/preferences_dialog.py:1066
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "
 "disk. Empty, the system's temporary folder. Takes effect with the next book "
@@ -2895,13 +2907,13 @@ msgstr ""
 "Папка, в которую распаковываются архивы во время чтения, например RAM-диск. "
 "Пусто — временная папка системы. Действует со следующей открытой книги."
 
-#: mcomix/preferences_dialog.py:1059
+#: mcomix/preferences_dialog.py:1067
 msgid "The temporary folder"
 msgstr "Временная папка"
 
 #
 # File: src/preferences.py, line: 295
-#: mcomix/preferences_dialog.py:1064
+#: mcomix/preferences_dialog.py:1072
 msgid ""
 "Treat all files found within archives, that have one of these file endings, "
 "as comments."

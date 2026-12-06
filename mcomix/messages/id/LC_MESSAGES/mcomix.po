@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-06 15:12+0100\n"
+"POT-Creation-Date: 2026-12-06 11:16-0500\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -208,7 +208,7 @@ msgstr "Nama"
 
 #
 # File: src/bookmark.py, line: 256
-#: mcomix/bookmark_dialog.py:65 mcomix/main.py:2770 mcomix/ui.py:554
+#: mcomix/bookmark_dialog.py:65 mcomix/main.py:2769 mcomix/ui.py:554
 #: mcomix/library/book_properties.py:107 mcomix/library/control_area.py:158
 msgid "Page"
 msgstr "Halaman"
@@ -352,7 +352,7 @@ msgstr "Tera_pkan"
 
 #
 # File: src/edit.py, line: 50
-#: mcomix/edit_dialog.py:113 mcomix/preferences_dialog.py:488
+#: mcomix/edit_dialog.py:113 mcomix/preferences_dialog.py:496
 msgid "Images"
 msgstr "Citra"
 
@@ -566,7 +566,7 @@ msgstr ""
 "Hanya orientasi Exif-nya yang dapat diputar, yang tidak diikuti MComix "
 "selama \"%s\" nonaktif."
 
-#: mcomix/file_actions.py:600 mcomix/preferences_dialog.py:491
+#: mcomix/file_actions.py:600 mcomix/preferences_dialog.py:499
 msgid "Automatically rotate images according to their metadata"
 msgstr "Putar gambar secara otomatis menurut metadatanya"
 
@@ -1104,6 +1104,7 @@ msgstr "Perbesar"
 #
 # File: src/ui.py, line: 42
 #: mcomix/keybindings.py:96 mcomix/keybindings.py:97 mcomix/keybindings.py:98
+#: mcomix/preferences_dialog.py:488
 msgid "Zoom"
 msgstr "Perbesaran"
 
@@ -1210,7 +1211,7 @@ msgstr "Pembalikan gulir cerdas"
 
 #
 # File: src/ui.py, line: 298
-#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:507 mcomix/ui.py:595
+#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:515 mcomix/ui.py:595
 msgid "Magnifying lens"
 msgstr "Lensa Pembesar"
 
@@ -1540,7 +1541,7 @@ msgstr "Kecepatan animasi: %s"
 
 #
 # File: src/main.py, line: 666
-#: mcomix/main.py:2468
+#: mcomix/main.py:2467
 msgid "SLIDESHOW"
 msgstr "SALINDIA"
 
@@ -2407,7 +2408,18 @@ msgstr "Lebar tetap untuk halaman lainnya:"
 msgid "Fixed height for other pages:"
 msgstr "Tinggi tetap untuk halaman lainnya:"
 
-#: mcomix/preferences_dialog.py:493
+#: mcomix/preferences_dialog.py:490
+msgid "Zoom step (in per cent):"
+msgstr ""
+
+#: mcomix/preferences_dialog.py:494
+msgid ""
+"How much one step of zooming in enlarges, or one of zooming out shrinks, the "
+"pages, in per cent of the size they stand at. The zoom keys, CTRL with the "
+"mouse wheel, and a pinch all take steps of this size."
+msgstr ""
+
+#: mcomix/preferences_dialog.py:501
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
 "metadata, such as in an Exif tag."
@@ -2415,29 +2427,29 @@ msgstr ""
 "Memutar gambar secara otomatis bila metadata gambar menyebutkan sebuah "
 "orientasi, misalnya pada tag Exif."
 
-#: mcomix/preferences_dialog.py:495
+#: mcomix/preferences_dialog.py:503
 msgid "Animation mode:"
 msgstr "Mode animasi:"
 
-#: mcomix/preferences_dialog.py:498
+#: mcomix/preferences_dialog.py:506
 msgid "Scaling quality:"
 msgstr "Mode penskalaan:"
 
-#: mcomix/preferences_dialog.py:501
+#: mcomix/preferences_dialog.py:509
 msgid "Screen colour profile:"
 msgstr "Profil warna layar:"
 
-#: mcomix/preferences_dialog.py:504
+#: mcomix/preferences_dialog.py:512
 msgid "Rendering intent:"
 msgstr "Maksud perenderan:"
 
-#: mcomix/preferences_dialog.py:509
+#: mcomix/preferences_dialog.py:517
 msgid "Lens size (in pixels):"
 msgstr "Ukuran lensa pembesar (dalam piksel):"
 
 #
 # File: src/preferences.py, line: 131
-#: mcomix/preferences_dialog.py:513
+#: mcomix/preferences_dialog.py:521
 msgid ""
 "Set the size of the magnifying lens. It is a square with a side of this many "
 "pixels."
@@ -2447,25 +2459,25 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 133
-#: mcomix/preferences_dialog.py:515
+#: mcomix/preferences_dialog.py:523
 msgid "Magnification factor:"
 msgstr "Faktor pembesaran:"
 
 #
 # File: src/preferences.py, line: 140
-#: mcomix/preferences_dialog.py:519
+#: mcomix/preferences_dialog.py:527
 msgid "Set the magnification factor of the magnifying lens."
 msgstr "Atur faktor pembesaran dari lensa pembesar."
 
-#: mcomix/preferences_dialog.py:529
+#: mcomix/preferences_dialog.py:537
 msgid "Extraction and cache"
 msgstr "Ekstraksi dan singgahan"
 
-#: mcomix/preferences_dialog.py:537
+#: mcomix/preferences_dialog.py:545
 msgid "Extraction threads:"
 msgstr "Jumlah maksimum utas ekstraksi serentak:"
 
-#: mcomix/preferences_dialog.py:541
+#: mcomix/preferences_dialog.py:549
 msgid ""
 "Set the maximum number of concurrent threads for formats that support it. A "
 "value of 0 uses one thread for each processor. For PDFs, 0 also keeps within "
@@ -2475,11 +2487,11 @@ msgstr ""
 "Nilai 0 memakai satu utas untuk setiap prosesor. Untuk PDF, 0 juga tetap "
 "dalam seperenam belas memori."
 
-#: mcomix/preferences_dialog.py:543
+#: mcomix/preferences_dialog.py:551
 msgid "Thumbnail threads:"
 msgstr "Jumlah maksimum utas serentak untuk miniatur gambar:"
 
-#: mcomix/preferences_dialog.py:547
+#: mcomix/preferences_dialog.py:555
 msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. A "
 "value of 0 uses one thread for each processor. Takes effect the next time "
@@ -2489,15 +2501,15 @@ msgstr ""
 "Nilai 0 memakai satu utas untuk setiap prosesor. Berlaku saat MComix "
 "dijalankan berikutnya."
 
-#: mcomix/preferences_dialog.py:549
+#: mcomix/preferences_dialog.py:557
 msgid "Unpack books in:"
 msgstr "Bongkar buku ke:"
 
-#: mcomix/preferences_dialog.py:552
+#: mcomix/preferences_dialog.py:560
 msgid "Pages to keep in the cache:"
 msgstr "Jumlah maksimum halaman yang disimpan dalam singgahan:"
 
-#: mcomix/preferences_dialog.py:556
+#: mcomix/preferences_dialog.py:564
 msgid ""
 "Set the max number of pages to cache. A value of -1 will cache the entire "
 "archive."
@@ -2507,13 +2519,13 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 222
-#: mcomix/preferences_dialog.py:559
+#: mcomix/preferences_dialog.py:567
 msgid "Store thumbnails for opened files"
 msgstr "Simpan miniatur gambar untuk berkas yang dibuka"
 
 #
 # File: src/preferences.py, line: 227
-#: mcomix/preferences_dialog.py:561
+#: mcomix/preferences_dialog.py:569
 msgid ""
 "Store thumbnails for opened files according to the freedesktop.org "
 "specification. These thumbnails are shared by many other applications, such "
@@ -2523,19 +2535,19 @@ msgstr ""
 "freedesktop.org. Miniatur ini dikongsikan oleh banyak aplikasi lain, seperti "
 "kebanyakan manajer berkas."
 
-#: mcomix/preferences_dialog.py:581
+#: mcomix/preferences_dialog.py:589
 msgid "_Reset keys"
 msgstr "_Kembalikan tombol"
 
-#: mcomix/preferences_dialog.py:583
+#: mcomix/preferences_dialog.py:591
 msgid "Resets all keyboard shortcuts to their default values."
 msgstr "Mengembalikan semua pintasan papan ketik ke nilai bawaannya."
 
-#: mcomix/preferences_dialog.py:586
+#: mcomix/preferences_dialog.py:594
 msgid "Clear _dialog choices"
 msgstr "Hapus pilihan _dialog"
 
-#: mcomix/preferences_dialog.py:588
+#: mcomix/preferences_dialog.py:596
 msgid ""
 "Clears all dialog choices that you have previously chosen not to be asked "
 "again."
@@ -2543,11 +2555,11 @@ msgstr ""
 "Menghapus semua jawaban dialog yang sebelumnya Anda pilih untuk tidak "
 "ditanyakan lagi."
 
-#: mcomix/preferences_dialog.py:630
+#: mcomix/preferences_dialog.py:638
 msgid "Ask every time"
 msgstr "Tanya setiap kali"
 
-#: mcomix/preferences_dialog.py:635
+#: mcomix/preferences_dialog.py:643
 msgid ""
 "What MComix answers this prompt with instead of asking. This is what the "
 "prompt's \"Do not ask again\" box sets."
@@ -2556,27 +2568,27 @@ msgstr ""
 "Inilah yang diatur oleh kotak \"Jangan tanya lagi.\" pada pertanyaan itu "
 "sendiri."
 
-#: mcomix/preferences_dialog.py:657
+#: mcomix/preferences_dialog.py:665
 msgid "Auto-detect (Default)"
 msgstr "Deteksi otomatis (bawaan)"
 
-#: mcomix/preferences_dialog.py:699
+#: mcomix/preferences_dialog.py:707
 msgid "Follow the system"
 msgstr "Ikuti sistem"
 
-#: mcomix/preferences_dialog.py:700
+#: mcomix/preferences_dialog.py:708
 msgid "Light"
 msgstr "Terang"
 
-#: mcomix/preferences_dialog.py:701
+#: mcomix/preferences_dialog.py:709
 msgid "Dark"
 msgstr "Gelap"
 
-#: mcomix/preferences_dialog.py:702
+#: mcomix/preferences_dialog.py:710
 msgid "Pitch black"
 msgstr "Hitam pekat"
 
-#: mcomix/preferences_dialog.py:708
+#: mcomix/preferences_dialog.py:716
 msgid ""
 "How MComix itself is painted, whatever the desktop asks for. Pitch black is "
 "the dark theme with black backgrounds, which a screen that lights its pixels "
@@ -2586,11 +2598,11 @@ msgstr ""
 "adalah tema gelap dengan latar hitam, yang pada layar yang menyalakan "
 "pikselnya satu per satu tampak sama sekali tanpa cahaya."
 
-#: mcomix/preferences_dialog.py:745
+#: mcomix/preferences_dialog.py:753
 msgid "Restart MComix in the language you picked?"
 msgstr "Mulai ulang MComix dalam bahasa yang Anda pilih?"
 
-#: mcomix/preferences_dialog.py:746
+#: mcomix/preferences_dialog.py:754
 msgid ""
 "MComix is translated as it starts, so most of the interface stays in the "
 "language it started in until it is started again. The book being read, its "
@@ -2600,24 +2612,24 @@ msgstr ""
 "tetap dalam bahasa saat dijalankan sampai dijalankan kembali. Buku yang "
 "sedang dibaca, halamannya, dan ukuran jendela tetap dipertahankan."
 
-#: mcomix/preferences_dialog.py:760 mcomix/preferences_dialog.py:954
-#: mcomix/preferences_dialog.py:1009 mcomix/ui.py:614
+#: mcomix/preferences_dialog.py:768 mcomix/preferences_dialog.py:962
+#: mcomix/preferences_dialog.py:1017 mcomix/ui.py:614
 msgid "Never"
 msgstr "Tidak pernah"
 
-#: mcomix/preferences_dialog.py:761
+#: mcomix/preferences_dialog.py:769
 msgid "Only for title pages"
 msgstr "Hanya untuk halaman judul"
 
-#: mcomix/preferences_dialog.py:762
+#: mcomix/preferences_dialog.py:770
 msgid "Only for wide images"
 msgstr "Hanya untuk gambar lebar"
 
-#: mcomix/preferences_dialog.py:763 mcomix/preferences_dialog.py:955
+#: mcomix/preferences_dialog.py:771 mcomix/preferences_dialog.py:963
 msgid "Always"
 msgstr "Selalu"
 
-#: mcomix/preferences_dialog.py:770
+#: mcomix/preferences_dialog.py:778
 msgid ""
 "When showing the first page of an archive, or an image's width exceeds its "
 "height, only a single page will be displayed."
@@ -2627,48 +2639,48 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/preferences_dialog.py:788
+#: mcomix/preferences_dialog.py:796
 msgid "Prefer same scale"
 msgstr "Utamakan skala yang sama"
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/preferences_dialog.py:789
+#: mcomix/preferences_dialog.py:797
 msgid "Prefer same size"
 msgstr "Utamakan ukuran yang sama"
 
 #
 # File: src/preferences.py, line: 263
 # File: src/ui.py, line: 290
-#: mcomix/preferences_dialog.py:790
+#: mcomix/preferences_dialog.py:798
 msgid "Fit to same size"
 msgstr "Sesuaikan ke ukuran yang sama"
 
-#: mcomix/preferences_dialog.py:797
+#: mcomix/preferences_dialog.py:805
 msgid "Maintain relative size or fit to same size."
 msgstr "Mempertahankan ukuran relatif atau menyesuaikan ke ukuran yang sama."
 
-#: mcomix/preferences_dialog.py:811 mcomix/preferences_dialog.py:823
+#: mcomix/preferences_dialog.py:819 mcomix/preferences_dialog.py:831
 msgid "No sorting"
 msgstr "Tanpa pengurutan"
 
-#: mcomix/preferences_dialog.py:812
+#: mcomix/preferences_dialog.py:820
 msgid "File name"
 msgstr "Nama berkas"
 
-#: mcomix/preferences_dialog.py:813
+#: mcomix/preferences_dialog.py:821
 msgid "File name (GLib)"
 msgstr "Nama berkas (GLib)"
 
-#: mcomix/preferences_dialog.py:814 mcomix/library/book_area.py:504
+#: mcomix/preferences_dialog.py:822 mcomix/library/book_area.py:504
 msgid "File size"
 msgstr "Ukuran berkas"
 
-#: mcomix/preferences_dialog.py:815
+#: mcomix/preferences_dialog.py:823
 msgid "Last modified"
 msgstr "Waktu perubahan"
 
-#: mcomix/preferences_dialog.py:817
+#: mcomix/preferences_dialog.py:825
 msgid ""
 "Files will be opened and displayed according to the sort order specified "
 "here. This option does not affect ordering within archives."
@@ -2676,19 +2688,19 @@ msgstr ""
 "Berkas akan dibuka dan ditampilkan menurut urutan yang ditentukan di sini. "
 "Pilihan ini tidak memengaruhi urutan di dalam arsip."
 
-#: mcomix/preferences_dialog.py:824
+#: mcomix/preferences_dialog.py:832
 msgid "Natural order"
 msgstr "Urutan alami"
 
-#: mcomix/preferences_dialog.py:825
+#: mcomix/preferences_dialog.py:833
 msgid "Literal order"
 msgstr "Urutan harfiah"
 
-#: mcomix/preferences_dialog.py:826
+#: mcomix/preferences_dialog.py:834
 msgid "GLib order"
 msgstr "Urutan GLib"
 
-#: mcomix/preferences_dialog.py:828
+#: mcomix/preferences_dialog.py:836
 msgid ""
 "Files within archives will be sorted according to the order specified here. "
 "Natural order will sort numbered files based on their natural order, i.e. 1, "
@@ -2702,21 +2714,21 @@ msgstr ""
 "5. Urutan GLib mengurutkan berkas dengan kunci pembanding yang dibuat GLib/"
 "GTK, yang juga dipakai banyak aplikasi GTK lain."
 
-#: mcomix/preferences_dialog.py:845 mcomix/library/book_area.py:512
+#: mcomix/preferences_dialog.py:853 mcomix/library/book_area.py:512
 msgid "Ascending"
 msgstr "Menaik"
 
-#: mcomix/preferences_dialog.py:846 mcomix/library/book_area.py:513
+#: mcomix/preferences_dialog.py:854 mcomix/library/book_area.py:513
 msgid "Descending"
 msgstr "Menurun"
 
 #
 # File: src/preferences.py, line: 214
-#: mcomix/preferences_dialog.py:875
+#: mcomix/preferences_dialog.py:883
 msgid "Delete information about recently opened files?"
 msgstr "Hapus informasi tentang berkas yang baru dibuka?"
 
-#: mcomix/preferences_dialog.py:876
+#: mcomix/preferences_dialog.py:884
 msgid ""
 "This will remove all entries from the \"Recent\" menu, and clear information "
 "about last read pages."
@@ -2724,27 +2736,27 @@ msgstr ""
 "Ini akan menghapus semua entri dari menu \"Terkini\" dan membersihkan "
 "informasi tentang halaman terakhir yang dibaca."
 
-#: mcomix/preferences_dialog.py:889
+#: mcomix/preferences_dialog.py:897
 msgid "Nearest (pixel art)"
 msgstr "Tetangga terdekat (seni piksel)"
 
-#: mcomix/preferences_dialog.py:890
+#: mcomix/preferences_dialog.py:898
 msgid "Normal (fast)"
 msgstr "Normal (cepat)"
 
-#: mcomix/preferences_dialog.py:891
+#: mcomix/preferences_dialog.py:899
 msgid "Bilinear"
 msgstr "Bilinear"
 
-#: mcomix/preferences_dialog.py:892
+#: mcomix/preferences_dialog.py:900
 msgid "Bicubic"
 msgstr "Bikubik"
 
-#: mcomix/preferences_dialog.py:893
+#: mcomix/preferences_dialog.py:901
 msgid "Lanczos (slow)"
 msgstr "Lanczos (lambat)"
 
-#: mcomix/preferences_dialog.py:899
+#: mcomix/preferences_dialog.py:907
 msgid ""
 "Changes how images are scaled. Slower algorithms result in higher quality "
 "resizing, but longer page loading times."
@@ -2752,19 +2764,19 @@ msgstr ""
 "Mengubah cara gambar diskalakan. Algoritme yang lebih lambat memberi "
 "kualitas lebih baik, tetapi halaman lebih lama dimuat."
 
-#: mcomix/preferences_dialog.py:916
+#: mcomix/preferences_dialog.py:924
 msgid "Anywhere: the next page"
 msgstr "Di mana saja: halaman berikutnya"
 
-#: mcomix/preferences_dialog.py:917
+#: mcomix/preferences_dialog.py:925
 msgid "Halves: back and forward"
 msgstr "Separuh: mundur dan maju"
 
-#: mcomix/preferences_dialog.py:918
+#: mcomix/preferences_dialog.py:926
 msgid "Thirds: back, fullscreen, forward"
 msgstr "Sepertiga: mundur, layar penuh, maju"
 
-#: mcomix/preferences_dialog.py:926
+#: mcomix/preferences_dialog.py:934
 msgid ""
 "With \"Flip pages with a left click\": the left half or third of the page "
 "turns back and the right one forward; the middle third enters or leaves "
@@ -2774,21 +2786,21 @@ msgstr ""
 "halaman mundur dan yang kanan maju; sepertiga tengah masuk atau keluar layar "
 "penuh. Dalam mode manga kiri dan kanan bertukar."
 
-#: mcomix/preferences_dialog.py:932
+#: mcomix/preferences_dialog.py:940
 msgid "A ZIP, where it is one; others through Save As"
 msgstr "ZIP, bila memang ZIP; lainnya lewat Simpan Sebagai"
 
 #
 # File: src/library.py, line: 769
-#: mcomix/preferences_dialog.py:934
+#: mcomix/preferences_dialog.py:942
 msgid "The format it was opened in"
 msgstr "Format saat dibuka"
 
-#: mcomix/preferences_dialog.py:936
+#: mcomix/preferences_dialog.py:944
 msgid "Always a ZIP, replacing other formats"
 msgstr "Selalu ZIP, menggantikan format lain"
 
-#: mcomix/preferences_dialog.py:946
+#: mcomix/preferences_dialog.py:954
 msgid ""
 "Write an edited archive back as a ZIP, a tar, a 7z or a RAR, whichever it "
 "was read as. The last two need the 7z and rar programs, which MComix does "
@@ -2799,7 +2811,7 @@ msgstr ""
 "tidak dipasang oleh MComix; format yang tidak dapat ditulis akan disimpan "
 "sebagai ZIP."
 
-#: mcomix/preferences_dialog.py:947
+#: mcomix/preferences_dialog.py:955
 msgid ""
 "Every archive is written as a ZIP, and a RAR, 7z or tar book saved in place "
 "is replaced by a ZIP of its name ending in .cbz or .zip."
@@ -2807,15 +2819,15 @@ msgstr ""
 "Setiap arsip ditulis sebagai ZIP, dan buku RAR, 7z, atau tar yang disimpan "
 "di tempat diganti dengan ZIP bernama sama berakhiran .cbz atau .zip."
 
-#: mcomix/preferences_dialog.py:956
+#: mcomix/preferences_dialog.py:964
 msgid "For a few seconds after a page turn"
 msgstr "Beberapa detik setelah halaman dibalik"
 
-#: mcomix/preferences_dialog.py:961
+#: mcomix/preferences_dialog.py:969
 msgid "The pages on screen and the number of pages, in the lower right corner."
 msgstr "Halaman di layar dan jumlah halaman, di pojok kanan bawah."
 
-#: mcomix/preferences_dialog.py:982
+#: mcomix/preferences_dialog.py:990
 msgid ""
 "The ICC profile of the screen, such as one made by calibrating it. Pages are "
 "converted into it from sRGB. Leave it empty where the desktop already "
@@ -2825,27 +2837,27 @@ msgstr ""
 "dikonversi ke profil itu dari sRGB. Biarkan kosong bila desktop sudah "
 "mengonversi untuk layar."
 
-#: mcomix/preferences_dialog.py:983
+#: mcomix/preferences_dialog.py:991
 msgid "None"
 msgstr "Nihil"
 
-#: mcomix/preferences_dialog.py:989
+#: mcomix/preferences_dialog.py:997
 msgid "Perceptual"
 msgstr "Persepsi"
 
-#: mcomix/preferences_dialog.py:990
+#: mcomix/preferences_dialog.py:998
 msgid "Relative colorimetric"
 msgstr "Kolorimetrik relatif"
 
-#: mcomix/preferences_dialog.py:991
+#: mcomix/preferences_dialog.py:999
 msgid "Saturation"
 msgstr "Saturasi"
 
-#: mcomix/preferences_dialog.py:992
+#: mcomix/preferences_dialog.py:1000
 msgid "Absolute colorimetric"
 msgstr "Kolorimetrik absolut"
 
-#: mcomix/preferences_dialog.py:1003
+#: mcomix/preferences_dialog.py:1011
 msgid ""
 "How colours the screen cannot show are brought within its range, when a "
 "screen colour profile is set. Perceptual keeps the colours in proportion; "
@@ -2856,15 +2868,15 @@ msgstr ""
 "warna; kolorimetrik relatif menjaga persis warna yang dapat ditampilkan "
 "layar."
 
-#: mcomix/preferences_dialog.py:1010 mcomix/library/book_area.py:520
+#: mcomix/preferences_dialog.py:1018 mcomix/library/book_area.py:520
 msgid "Normal"
 msgstr "Normal"
 
-#: mcomix/preferences_dialog.py:1016
+#: mcomix/preferences_dialog.py:1024
 msgid "Controls how animated images should be displayed."
 msgstr "Menentukan cara gambar beranimasi ditampilkan."
 
-#: mcomix/preferences_dialog.py:1058
+#: mcomix/preferences_dialog.py:1066
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "
 "disk. Empty, the system's temporary folder. Takes effect with the next book "
@@ -2873,13 +2885,13 @@ msgstr ""
 "Folder tempat arsip dibongkar selama dibaca, misalnya disk RAM. Kosong: "
 "folder sementara sistem. Berlaku mulai buku berikutnya yang dibuka."
 
-#: mcomix/preferences_dialog.py:1059
+#: mcomix/preferences_dialog.py:1067
 msgid "The temporary folder"
 msgstr "Folder sementara"
 
 #
 # File: src/preferences.py, line: 295
-#: mcomix/preferences_dialog.py:1064
+#: mcomix/preferences_dialog.py:1072
 msgid ""
 "Treat all files found within archives, that have one of these file endings, "
 "as comments."
