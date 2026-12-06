@@ -28,6 +28,8 @@ import concurrent.futures
 import errno
 import math
 import os
+import shutil
+import tempfile
 import threading
 import time
 
@@ -75,6 +77,11 @@ _SUMMARY_HEIGHT = 320
 #: and three 11.4 s; over four of 96 pages, 25.4 s and 22.3 s; eight of
 #: 24 PNG pages made lossless WebP, 63.0 s and 59.3 s.
 _BOOKS_AT_ONCE = 2
+
+#: The share of the free room in the folder books are unpacked in that
+#: the books being written at once may take.  The folder is often a
+#: tmpfs, in memory: a repack of many large books at once would fill it.
+_UNPACK_SHARE = 0.5
 
 #: What _ProgressDialog._write() answers with for a book: what was done
 #: to it, why it was left alone, or None where it failed; the error that
@@ -318,37 +325,89 @@ class _ProgressDialog(Dialog):
         self._thread.start()
         self.set_visible(True)
 
+    def _books_at_once(self) -> int:
+        """How many books are written at once.  A repack alone makes no
+        page: each book takes one processor, to unpack, check and pack
+        it, so one per processor are written at once.  Over eight books
+        of 24 JPEG pages on 24 processors (at 0cc5708a), from 7z one at
+        a time took 11.4 s, two 5.5 s, four 3.0 s and eight 1.7 s; from
+        RAR 10.3, 5.1, 2.9 and 2.0 s.  Anything else makes pages, a
+        thread for each processor already: _BOOKS_AT_ONCE."""
+        if self._shrink is None and self._repack and not self._lossless:
+            return tools.thread_count(0)
+        return _BOOKS_AT_ONCE
+
+    @staticmethod
+    def _unpack_room() -> "int | None":
+        """How many bytes the books being written at once may take
+        between them, by their size: a share of the room in the folder
+        they are unpacked in, or None where that cannot be told."""
+        try:
+            free = shutil.disk_usage(archive_packer.working_folder()
+                                     or tempfile.gettempdir()).free
+        except OSError:
+            return None
+        return int(free * _UNPACK_SHARE)
+
     def _run(self) -> None:
-        """Write the books, _BOOKS_AT_ONCE at a time, and hand each over
-        in the order given; on the thread."""
+        """Write the books, _books_at_once() at a time while they fit in
+        _unpack_room(), and hand each over in the order given; on the
+        thread.  The next book is begun as soon as any is done, so that
+        a large one does not hold the others up."""
         books = iter(enumerate(self._books))
+        at_once = self._books_at_once()
+        room = self._unpack_room()
         writing: collections.deque[
-            tuple[str, "concurrent.futures.Future[_Written | None]"]] \
+            tuple[str, int, "concurrent.futures.Future[_Written | None]"]] \
             = collections.deque()
+        drawn: "tuple[int, str] | None" = None
         with concurrent.futures.ThreadPoolExecutor(
-                min(_BOOKS_AT_ONCE, len(self._books)),
+                max(1, min(at_once, len(self._books))),
                 thread_name_prefix='webp-book') as pool:
 
-            def begin_next() -> None:
+            def begin_more() -> None:
                 # None begun once stopped or the disk is full: the books
                 # after are left unread.
-                if self._stop.is_set() or self._disk_full:
-                    return
-                for index, path in books:
-                    writing.append((path, pool.submit(self._write, index,
-                                                      path)))
-                    return
-            for _book in range(_BOOKS_AT_ONCE):
-                begin_next()
+                nonlocal drawn
+                while not (self._stop.is_set() or self._disk_full):
+                    running = [(size, future) for _path, size, future
+                               in writing if not future.done()]
+                    if len(running) >= at_once:
+                        return
+                    if drawn is None:
+                        drawn = next(books, None)
+                        if drawn is None:
+                            return
+                    index, path = drawn
+                    try:
+                        size = os.path.getsize(path)
+                    except OSError:
+                        size = 0
+                    # One book is begun however large it is.
+                    if running and room is not None \
+                            and sum(taken for taken, _future in running) \
+                            + size > room:
+                        return
+                    writing.append((path, size,
+                                    pool.submit(self._write, index, path)))
+                    drawn = None
+
+            begin_more()
             while writing:
-                path, future = writing.popleft()
-                written = future.result()
-                self._index += 1
-                # A book written beside the one stopped is handed over
-                # all the same: it is no longer what it was.
-                if written is not None:
-                    GLib.idle_add(self._book_done, path, *written)
-                begin_next()
+                running = [future for _path, _size, future in writing
+                           if not future.done()]
+                if not writing[0][2].done():
+                    concurrent.futures.wait(
+                        running, return_when=concurrent.futures.FIRST_COMPLETED)
+                while writing and writing[0][2].done():
+                    path, _size, future = writing.popleft()
+                    written = future.result()
+                    self._index += 1
+                    # A book written beside the one stopped is handed
+                    # over all the same: it is no longer what it was.
+                    if written is not None:
+                        GLib.idle_add(self._book_done, path, *written)
+                begin_more()
         GLib.idle_add(self._finished)
 
     def _write(self, index: int, path: str) -> "_Written | None":
@@ -503,8 +562,7 @@ class _ProgressDialog(Dialog):
         self._book.set_text('%d / %d · %s' % (
             index + 1, count, i18n.to_display_string(
                 os.path.basename(self._books[index]))))
-        done = (handed + sum(self._fractions[handed:handed + _BOOKS_AT_ONCE])
-                ) / count
+        done = (handed + sum(self._fractions[handed:])) / count
         self._bar.set_fraction(done)
         status = self._done_line()
         elapsed = time.monotonic() - self._started

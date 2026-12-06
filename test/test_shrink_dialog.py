@@ -11,7 +11,7 @@ import zipfile
 from gi.repository import GLib, Gtk
 from PIL import Image
 
-from . import drawn_page, encoded, pump, visible_prompts, wait_for
+from . import MComixTest, drawn_page, encoded, pump, visible_prompts, wait_for
 from .test_library_dialog import _LibraryWindowTest
 from mcomix import constants
 from mcomix import shrink_dialog
@@ -385,3 +385,59 @@ class ShrinkPagesTest(_LibraryWindowTest):
             asked.get_widget_for_response(Response.OK).get_sensitive())
 
 # vim: expandtab:sw=4:ts=4
+
+
+class BooksAtOnceTest(MComixTest):
+
+    """How many books the progress window writes at once, and the order
+    it lists them in whichever is done first."""
+
+    def setUp(self):
+        super().setUp()
+        self.books = []
+        for number in range(3):
+            path = os.path.join(self.tmp_dir, '%d.cbr' % number)
+            with open(path, 'wb') as book:
+                book.write(b'x' * 100)
+            self.books.append(path)
+        self.parent = Gtk.Window()
+        self.addCleanup(self.parent.destroy)
+        self.enterContext(unittest.mock.patch.object(
+            webp_dialog.tools, 'thread_count', lambda *args: 4))
+
+    def _waits(self, seconds, **kwargs):
+        """Write the books with <kwargs>, the first waiting up to
+        <seconds> for the third to be begun; answer whether it was, once
+        every book is listed in the order given."""
+        third = threading.Event()
+        waited = []
+
+        def convert(path, *args):
+            if path == self.books[0]:
+                waited.append(third.wait(seconds))
+            elif path == self.books[2]:
+                third.set()
+            raise webp_books.Skipped('looked at')
+        with unittest.mock.patch.object(webp_dialog.webp_books, 'convert',
+                                        convert):
+            progress = webp_dialog._ProgressDialog(
+                self.parent, list(self.books), lambda: None,
+                lambda path, converted: None, lambda: None, **kwargs)
+            self.addCleanup(progress.destroy)
+            self.assertTrue(wait_for(lambda: progress.finished, seconds=10))
+        self.assertEqual(self.books, progress._left['looked at'])
+        return waited == [True]
+
+    def test_a_repack_alone_writes_a_book_for_each_processor(self):
+        self.assertTrue(self._waits(5, repack=True))
+
+    def test_a_book_waited_on_does_not_hold_the_next_one_back(self):
+        """Two at once, the third is begun when the second is done, not
+        once the first is."""
+        self.assertTrue(self._waits(5, repack=True, lossless=True))
+
+    def test_books_are_begun_only_while_they_fit_in_the_unpack_folder(self):
+        with unittest.mock.patch.object(
+                webp_dialog._ProgressDialog, '_unpack_room',
+                staticmethod(lambda: 150)):
+            self.assertFalse(self._waits(0.5, repack=True))
