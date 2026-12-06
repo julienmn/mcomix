@@ -413,6 +413,12 @@ def menu_item(label: str, action: str, accelerator: str | None = None,
     return item
 
 
+class _MenuKeyWatch(Gtk.EventControllerKey):
+
+    """What watch_menu_clicks() leaves on a popover beside the gesture:
+    a key pressed in a menu clears what a press of the mouse set."""
+
+
 class _MenuClickGesture(Gtk.GestureClick):
 
     """What watch_menu_clicks() leaves on a popover.
@@ -857,6 +863,14 @@ def _menu_button_pressed(button: int) -> None:
     _middle_click = button == Gdk.BUTTON_MIDDLE
 
 
+def _menu_key_pressed(controller: Gtk.EventControllerKey, keyval: int,
+                      keycode: int, state: Gdk.ModifierType) -> bool:
+    """Forget the button a menu was last pressed with, and let the key
+    on to the menu."""
+    _menu_button_pressed(0)
+    return False
+
+
 def watch_menu_clicks(root: Gtk.Widget) -> None:
     """Note which mouse button presses the menus under <root>.
 
@@ -891,6 +905,13 @@ def watch_menu_clicks(root: Gtk.Widget) -> None:
             lambda gesture, presses, x, y:
             _menu_button_pressed(gesture.get_current_button()))
         popover.add_controller(gesture)
+        # A middle press on an entry that does nothing (one disabled, a
+        # separator) is taken by no action, and the entry then picked
+        # with the keys would be handed it.
+        keys = _MenuKeyWatch()
+        keys.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+        keys.connect('key-pressed', _menu_key_pressed)
+        popover.add_controller(keys)
 
 
 def take_middle_click() -> bool:

@@ -316,6 +316,18 @@ class MenuClickTest(MComixTest):
         widgets._menu_button_pressed(Gdk.BUTTON_PRIMARY)
         self.assertFalse(widgets.take_middle_click())
 
+    def test_a_key_pressed_in_a_menu_clears_a_middle_press(self):
+        """A middle press on an entry that does nothing is taken by no
+        action: the entry picked next with the keys is no middle click.
+        """
+        widgets.watch_menu_clicks(self.menubar)
+        popover = self._popovers()[0]
+        keys, = [controller for controller in popover.observe_controllers()
+                 if isinstance(controller, widgets._MenuKeyWatch)]
+        widgets._menu_button_pressed(Gdk.BUTTON_MIDDLE)
+        keys.emit('key-pressed', Gdk.KEY_Return, 36, 0)
+        self.assertFalse(widgets.take_middle_click())
+
     def test_the_right_button_is_not_the_middle_one(self):
         widgets._menu_button_pressed(Gdk.BUTTON_SECONDARY)
         self.assertFalse(widgets.take_middle_click())
