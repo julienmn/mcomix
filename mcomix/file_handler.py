@@ -966,7 +966,7 @@ class FileHandler:
 
         if isinstance(path, list) and not path:
             # This is a programming error and does not need translation.
-            assert False, "Tried to open an empty list of files."
+            raise AssertionError("Tried to open an empty list of files.")
 
         elif isinstance(path, list) and path:
             # A list of files was passed - open only these files.

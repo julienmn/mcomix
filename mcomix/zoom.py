@@ -323,7 +323,7 @@ class ZoomModel:
             elif fitmode == constants.ZoomMode.HEIGHT:
                 axis = constants.PageAxis.HEIGHT
             else:
-                assert False, 'Cannot map fitmode to axis'
+                raise AssertionError('Cannot map fitmode to axis')
             result[axis] = screen_size[axis]
         return result
 
