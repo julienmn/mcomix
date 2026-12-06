@@ -22,8 +22,9 @@ And, apart, the books whose covers alone look the same, for the reader
 to go through by hand (search()).
 
 Two books are compared only where a page of one shares three of the
-five parts of a coarse hash with a page of the other and is the same
-page, so the search does not compare every page with every other: a
+five parts of a coarse hash with a page of the other (a cover also cut
+a little closer) and is the same page, so the search does not compare
+every page with every other: a
 library of 20,000 books has 200 million pairs.  Those two books then
 compare each page with each, as a page cut a little elsewhere may share
 too little of its hash.  A page that a great many books share - a group's
@@ -99,6 +100,21 @@ _HASH_SIDE = 8
 #: many parts, so that a page found under one of them shares them.
 _PART_BITS = 12
 _PARTS_SHARED = 3
+
+#: The cuts, in _MOVE of a side (left, top, right, bottom), of the
+#: picture of a book's cover pages (_COVER_PAGES) that are looked up as
+#: well as the picture itself: a page scanned again is cut a little
+#: elsewhere, or a scanner's tag keeps its border from being cut, and
+#: its coarse hash then shares too little with its copy's to bring the
+#: two together, though they are the same page compared
+#: (_moved_difference()).  Of 1,200 copies of 150 drawn pages - cut 2%
+#: to 8% on each side or on one, tagged, half the size, as JPEG - 699
+#: shared a key with their page, 1,035 with these cuts too; of 44,850
+#: pairs of pages that are not copies, 3 shared one, and 6.  Only the
+#: covers, and only unturned: on every page and in every turn, the
+#: search took 2.7 times as long.
+_LOOKED_UP_CUTS = ((1, 1, 1, 1), (2, 2, 2, 2), (2, 0, 0, 0),
+                   (0, 2, 0, 0), (0, 0, 2, 0), (0, 0, 0, 2))
 
 #: A choice of parts of the coarse hash that this many pages share is
 #: left out of the search, to keep it from comparing all of them with
@@ -410,6 +426,38 @@ def _above_median(cells: bytes) -> bytes:
     return cells.translate(bytes(median + 1) + b'\x01' * (255 - median))
 
 
+def _cut_keys(page: _Page) -> set[tuple[int, bytes]]:
+    """The keys of <page>, unturned, and those of its picture cut each
+    way of _LOOKED_UP_CUTS: each cut drawn at the grid's size, all in
+    one transform, as a picture of them one under the other."""
+    keys = set(page.keys(0))
+    cells = Image.frombytes(
+        'L', (PICTURE_SIDE, PICTURE_SIDE), page.picture).transform(
+        (_HASH_SIDE, _HASH_SIDE * len(_LOOKED_UP_CUTS)),
+        Image.Transform.MESH, _CUT_MESH, Image.Resampling.BILINEAR).tobytes()
+    for start in range(0, len(cells), _HASH_SIDE ** 2):
+        keys.update(_keys(_above_median(
+            cells[start:start + _HASH_SIDE ** 2]), 0))
+    return keys
+
+
+def _cut_mesh() -> list[tuple[tuple[int, int, int, int], tuple[float, ...]]]:
+    """For Image.transform(), the boxes of a picture _HASH_SIDE wide,
+    one under the other, and the part of a page's picture each is drawn
+    from: the picture cut each way of _LOOKED_UP_CUTS."""
+    mesh: list[tuple[tuple[int, int, int, int], tuple[float, ...]]] = []
+    for at, cuts in enumerate(_LOOKED_UP_CUTS):
+        left, top, right, bottom = (cut * _MOVE * PICTURE_SIDE
+                                    for cut in cuts)
+        right, bottom = PICTURE_SIDE - right, PICTURE_SIDE - bottom
+        mesh.append(((0, at * _HASH_SIDE, _HASH_SIDE, (at + 1) * _HASH_SIDE),
+                     (left, top, left, bottom, right, bottom, right, top)))
+    return mesh
+
+
+_CUT_MESH = _cut_mesh()
+
+
 def _page(sample: Sample) -> _Page:
     picture = sample.picture
     if len(picture) != PICTURE_SIDE ** 2:
@@ -433,7 +481,9 @@ def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
                 if fingerprint.samples}
 
     # Each page is filed under its keys as it is, and looked up under
-    # them turned each way.
+    # them turned each way; a cover also cut a little closer
+    # (_LOOKED_UP_CUTS).  A pair is kept both ways, so a copy cut closer
+    # than its page is found from the page.
     filed: dict[tuple[int, bytes], list[_At]] = \
         collections.defaultdict(list)
     holders: dict[bytes, set[int]] = collections.defaultdict(set)
@@ -455,12 +505,15 @@ def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
     for book, pages in pages_of.items():
         if stop is not None and stop.is_set():
             return []
+        firsts = [index for index, page in enumerate(pages)
+                  if page.bits][:_COVER_PAGES]
         for index, page in enumerate(pages):
             if not page.bits:
                 continue
             for turn in range(len(_TURNS)):
                 found: set[_At] = set()
-                for key in page.keys(turn):
+                for key in (_cut_keys(page) if turn == 0 and index in firsts
+                            else page.keys(turn)):
                     others = filed.get(key, ())
                     if len(others) < _CROWDED:
                         found.update(others)

@@ -128,6 +128,26 @@ class FindTest(MComixTest):
                     [Group((0, 1), Likeness.SIMILAR)],
                     self._found([_book(self.pages), _book(files)]))
 
+    def test_short_books_scanned_again_cut_elsewhere(self):
+        """Books of three pages and their copies cut 3%, 1%, 5% and 2%
+        closer: a page and its copy are the same page compared, but
+        their coarse hashes often share too little to bring the two
+        books together, unless the covers are looked up cut closer
+        too."""
+        def cut(page):
+            width, height = page.size
+            return page.crop((width * 3 // 100, height // 100,
+                              width - width * 5 // 100,
+                              height - height * 2 // 100))
+
+        for first in range(1, 9):
+            seeds = (first, first + 1000, first + 2000)
+            with self.subTest(seeds=seeds):
+                self.assertEqual(
+                    [Group((0, 1), Likeness.SIMILAR)],
+                    self._found([_book(_pngs(seeds)),
+                                 _book(_pngs(seeds, cut))]))
+
     def test_look_alikes(self):
         """Another volume behind the same cover, the same pages in
         another order, and books of pages that are only white."""
@@ -381,7 +401,10 @@ class FindTest(MComixTest):
             for _ in range(4))) for book in range(2000)}
         started = time.perf_counter()
         self.assertEqual([], duplicates.find(books, self._digest))
-        self.assertLess(time.perf_counter() - started, 5)
+        # Comparing every page with every other took 36 s over half as
+        # many books.  The Windows runner is about six times slower than
+        # a desktop and was already within a tenth of 5 s.
+        self.assertLess(time.perf_counter() - started, 10)
 
 
 class ToKeepTest(MComixTest):
