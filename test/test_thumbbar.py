@@ -198,22 +198,28 @@ class ThumbnailSidebarTest(MComixTest):
         self.sidebar._mouse_press_event(gesture, 1, 0, 0)
         gesture.set_state.assert_not_called()
 
-    def _click(self, state, pressed=1, released=None):
-        """Press on the row of page <pressed> and let go on the row of
-        <released>, the same one unless said, with <state> held."""
+    def _gesture(self, state):
         self.window.was_out_of_focus = False
         gesture = unittest.mock.Mock()
         gesture.get_current_button.return_value = Gdk.BUTTON_PRIMARY
         gesture.get_current_event_state.return_value = state
-        rows = {page: self.sidebar._list.row_of(page)
-                for page in (pressed, released or pressed)}
+        return gesture
+
+    def _at(self, handler, gesture, page):
+        """Call <handler> with the pointer over the row of <page>, over
+        no row if None."""
+        row = -1 if page is None else self.sidebar._list.row_of(page)
         with unittest.mock.patch.object(self.sidebar._list, 'position_at',
-                                        return_value=rows[pressed]):
-            self.sidebar._mouse_press_event(gesture, 1, 0, 0)
-        with unittest.mock.patch.object(
-                self.sidebar._list, 'position_at',
-                return_value=rows[released or pressed]):
-            self.sidebar._mouse_release_event(gesture, 1, 0, 0)
+                                        return_value=row):
+            handler(gesture, 1, 0, 0)
+
+    def _click(self, state, pressed=1, released=None):
+        """Press on the row of page <pressed> and let go on the row of
+        <released>, the same one unless said, with <state> held."""
+        gesture = self._gesture(state)
+        self._at(self.sidebar._mouse_press_event, gesture, pressed)
+        self._at(self.sidebar._mouse_release_event, gesture,
+                 released or pressed)
         return gesture
 
     def test_ctrl_and_a_click_picks_a_thumbnails_page_out_and_turns_nothing(self):
@@ -510,6 +516,8 @@ class ThumbnailSidebarTest(MComixTest):
                                            'show_page_menu') as shown:
             self.sidebar._menu_click(gesture, 1, 10, 20)
         shown.assert_called_once_with(self.sidebar._list, 10, 20, 3)
+        gesture.set_state.assert_called_once_with(
+            Gtk.EventSequenceState.CLAIMED)
 
     def test_a_right_click_beside_the_thumbnails_opens_nothing(self):
         self._ready()
@@ -546,6 +554,188 @@ class ThumbnailSidebarTest(MComixTest):
         self.assertTrue(timer.running)
         self.sidebar.clear()
         self.assertFalse(timer.running)
+
+    # -- Clicks, rows and drags ---------------------------------------------
+
+    CTRL = Gdk.ModifierType.CONTROL_MASK
+    SWAP = Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK
+
+    def _clicks_of(self, kind, button=None):
+        return [controller for controller
+                in self.sidebar._list.observe_controllers()
+                if isinstance(controller, kind)
+                and (button is None or controller.get_button() == button)]
+
+    def test_the_sidebar_hears_every_button_before_the_rows_do(self):
+        (clicks,) = self._clicks_of(Gtk.GestureClick, 0)
+        self.assertEqual(Gtk.PropagationPhase.CAPTURE,
+                         clicks.get_propagation_phase())
+
+    def test_the_page_menu_is_for_the_secondary_button(self):
+        self.assertEqual(1, len(self._clicks_of(Gtk.GestureClick,
+                                                Gdk.BUTTON_SECONDARY)))
+
+    def test_a_drag_out_of_the_sidebar_copies(self):
+        (drag,) = self._clicks_of(Gtk.DragSource)
+        self.assertEqual(Gdk.DragAction.COPY, drag.get_actions())
+
+    def test_activating_a_row_of_the_list_turns_to_its_page(self):
+        self.sidebar.load_thumbnails()
+        with unittest.mock.patch.object(self.window,
+                                        'jump_to_page') as jumped:
+            self.sidebar._list.emit('activate', 2)
+        jumped.assert_called_once_with(3)
+
+    def test_letting_go_of_the_button_ends_a_pick(self):
+        self.sidebar._pressed_page = 2
+        (clicks,) = self._clicks_of(Gtk.GestureClick, 0)
+        clicks.emit('released', 1, 0, 0)
+        self.assertIsNone(self.sidebar._pressed_page)
+
+    def test_an_activated_row_is_selected_and_turned_to(self):
+        self.sidebar.load_thumbnails()
+        with unittest.mock.patch.object(self.window,
+                                        'jump_to_page') as jumped:
+            self.sidebar._row_activated(self.sidebar._list, 2)
+        jumped.assert_called_once_with(3)
+        self.assertEqual(2, self.sidebar._list.get_selected_row())
+
+    def test_activating_beside_the_thumbnails_turns_nowhere(self):
+        self.sidebar.load_thumbnails()
+        with unittest.mock.patch.object(self.window,
+                                        'jump_to_page') as jumped:
+            self.sidebar._row_activated(self.sidebar._list, -1)
+        jumped.assert_not_called()
+
+    def test_a_page_selected_before_the_rows_are_loaded_does_not_scroll(self):
+        self.sidebar.clear()
+        with unittest.mock.patch.object(self.sidebar._list,
+                                        'select_row') as selected:
+            self.sidebar._select_page(2)
+        selected.assert_called_once_with(unittest.mock.ANY, scroll=False)
+
+    def test_a_press_forgets_the_page_an_earlier_one_named(self):
+        self._at(self.sidebar._mouse_press_event, self._gesture(self.CTRL), 2)
+        self._at(self.sidebar._mouse_press_event, self._gesture(0), 2)
+        with unittest.mock.patch.object(self.window,
+                                        'select_page') as picked:
+            self._at(self.sidebar._mouse_release_event,
+                     self._gesture(self.CTRL), 2)
+        picked.assert_not_called()
+
+    def test_letting_go_twice_picks_the_page_once(self):
+        with unittest.mock.patch.object(self.window,
+                                        'select_page') as picked:
+            self._click(self.CTRL, 2)
+            self._at(self.sidebar._mouse_release_event,
+                     self._gesture(self.CTRL), 2)
+        picked.assert_called_once_with(2)
+
+    def test_letting_go_where_nothing_was_pressed_does_nothing(self):
+        for state in (self.CTRL, self.SWAP):
+            with self.subTest(state=state), \
+                    unittest.mock.patch.object(self.window,
+                                               'select_page') as picked, \
+                    unittest.mock.patch.object(self.window,
+                                               'mark_for_swap') as marked:
+                self._at(self.sidebar._mouse_release_event,
+                         self._gesture(state), None)
+                picked.assert_not_called()
+                marked.assert_not_called()
+
+    def test_a_swap_dragged_off_the_thumbnails_swaps_nothing(self):
+        with unittest.mock.patch.object(self.window.file_actions,
+                                        'swap_pages') as swapped:
+            gesture = self._gesture(self.SWAP)
+            self._at(self.sidebar._mouse_press_event, gesture, 2)
+            self._at(self.sidebar._mouse_release_event, gesture, None)
+        swapped.assert_not_called()
+
+    def test_a_page_is_picked_out_only_with_ctrl_held_at_the_end(self):
+        gesture = self._gesture(self.CTRL)
+        self._at(self.sidebar._mouse_press_event, gesture, 2)
+        with unittest.mock.patch.object(self.window,
+                                        'select_page') as picked:
+            self._at(self.sidebar._mouse_release_event, self._gesture(0), 2)
+        picked.assert_not_called()
+
+    def test_a_thumbnail_dragged_with_nothing_selected_offers_nothing(self):
+        with unittest.mock.patch.object(self.sidebar, '_get_selected_page',
+                                        return_value=None):
+            self.assertIsNone(self.sidebar._drag_prepare(None, 0, 0))
+
+    def test_a_page_with_no_file_is_offered_as_nothing(self):
+        self.sidebar.load_thumbnails()
+        self._hover(2)
+        with unittest.mock.patch.object(self.window.imagehandler,
+                                        'get_path_to_page',
+                                        return_value=None):
+            self.assertIsNone(self.sidebar._drag_prepare(None, 0, 0))
+
+    def test_a_thumbnail_not_made_yet_sets_no_drag_icon(self):
+        self.sidebar.load_thumbnails()
+        source = unittest.mock.Mock()
+        with unittest.mock.patch.object(
+                self.sidebar._list, 'get_item',
+                return_value=unittest.mock.Mock(thumbnail=None)):
+            self.sidebar._drag_begin(source, None)
+        source.set_icon.assert_not_called()
+
+    # -- Making a thumbnail ----------------------------------------------------
+
+    def _generated(self, scale, frame):
+        """Page 1's thumbnail made at <scale> with a frame of <frame>:
+        the answer, and what the image handler was asked for."""
+        prefs['thumbnail border width'] = frame
+        self.sidebar._list.device_scale = scale
+        made = GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB, True, 8, 10, 10)
+        handler = self.window.imagehandler
+        with unittest.mock.patch.object(handler, 'get_thumbnail',
+                                        return_value=made) as asked, \
+                unittest.mock.patch.object(
+                    self.window.enhancer, 'enhance',
+                    side_effect=lambda pixbuf: pixbuf.copy()) as enhanced:
+            result = self.sidebar._generate_thumbnail(1)
+        return result, made, asked, enhanced
+
+    def test_a_thumbnail_is_asked_for_at_the_screens_size_without_waiting(self):
+        size = round(self.sidebar._thumbnail_size * 1.5)
+        result, made, asked, enhanced = self._generated(1.5, 0)
+        asked.assert_called_once_with(1, size, size, nowait=True)
+
+    def test_a_thumbnail_is_enhanced(self):
+        result, made, asked, enhanced = self._generated(1, 0)
+        enhanced.assert_called_once_with(made)
+        self.assertIsNot(made, result)
+
+    def test_a_thumbnail_has_the_frame_in_the_screens_pixels(self):
+        result, made, asked, enhanced = self._generated(1.5, 1)
+        self.assertEqual(10 + 2 * 2, result.get_width())
+
+    def test_a_thumbnail_without_a_frame_is_left_as_it_is(self):
+        with unittest.mock.patch.object(thumbbar.image_tools,
+                                        'add_border') as bordered:
+            result, made, asked, enhanced = self._generated(1, 0)
+        bordered.assert_not_called()
+        self.assertEqual(10, result.get_width())
+
+    def _badge_asked_for(self, size):
+        prefs['thumbnail size'] = size
+        self._ready()
+        with unittest.mock.patch.object(
+                bookmark_backend.BookmarksStore, 'pages_marked',
+                return_value={2}), \
+                unittest.mock.patch.object(thumbbar, '_bookmark_badge',
+                                           return_value=None) as badge:
+            self.sidebar._mark_bookmarks()
+        return badge.call_args.args[0]
+
+    def test_the_badge_is_a_quarter_of_the_thumbnail_tall(self):
+        asked = self._badge_asked_for(400)
+        self.assertEqual(self.sidebar._thumbnail_size // 4, asked)
+
+    def test_the_badge_is_never_under_eight_pixels_tall(self):
+        self.assertEqual(8, self._badge_asked_for(20))
 
 
 class BookmarkBadgeTest(MComixTest):
