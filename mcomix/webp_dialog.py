@@ -106,7 +106,7 @@ def offer(parent: Gtk.Window, books: Sequence[str],
     given what starts the work, to call when the books are ready to be
     read, or never.  <finished> is called on the main thread once the
     work has ended, however it ended.  Where <select> is given, the
-    summary offers to select the books it found faults in, and it is
+    summary offers to show the books it found faults in, and it is
     called with their paths.
 
     With <chain>, as the library asks, the question offers the other
@@ -567,7 +567,7 @@ class _ProgressDialog(Dialog):
             if isinstance(row, Gtk.Box):
                 row.reorder_child_after(save, None)
             if self._select is not None and self.faulty():
-                select = self.add_button(_('Select Books with _Errors'),
+                select = self.add_button(_('Collect Books with _Errors'),
                                          _SELECT)
                 if isinstance(row, Gtk.Box):
                     row.reorder_child_after(select, save)

@@ -3136,11 +3136,13 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
                          sections[3].splitlines())
         self.assertEqual(4, len(sections))
 
-    def test_the_books_with_errors_can_be_selected(self):
+    def test_the_books_with_errors_are_put_in_a_collection(self):
         """A run over a whole library ends with a few books to move or
         remove: those that could not be written, written without their
         damaged files, or not readable at all.  Those left alone for
-        want of PNG pages are no fault."""
+        want of PNG pages are no fault.  Selected among thousands of
+        covers, they were out of sight and lost at the next click: they
+        are put in a collection of their own, shown and selected."""
         failing, damaged, unreadable = self._copies(3, 'book')
         self._failing(failing, damaged=damaged,
                       left_out={'02.png': 'Bad CRC-32'})
@@ -3162,11 +3164,19 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
         self.assertEqual(sorted([failing, damaged, unreadable]),
                          sorted(progress.faulty()))
         select = progress.get_widget_for_response(webp_dialog._SELECT)
-        self.assertEqual('Select Books with _Errors', select.get_label())
+        self.assertEqual('Collect Books with _Errors', select.get_label())
         self.dialog.book_area._covers.unselect_all()
         progress.response(webp_dialog._SELECT)
         pump()
         self.assertFalse(progress.get_visible())
+        collection = self.dialog.backend.get_collection_by_name(
+            'Books with errors')
+        self.assertIsNotNone(collection)
+        self.assertEqual(
+            collection.id,
+            self.dialog.collection_area.get_current_collection())
+        self.assertEqual(sorted([failing, damaged, unreadable]),
+                         sorted(self.dialog.book_area.shown_paths()))
         selected = {item.path for item in
                     self.dialog.book_area._selected_items()}
         self.assertEqual({failing, damaged, unreadable}, selected)

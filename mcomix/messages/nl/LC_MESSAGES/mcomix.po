@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-06 10:44+0100\n"
+"POT-Creation-Date: 2026-12-06 11:56+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -121,7 +121,7 @@ msgstr "_Nee"
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
 #: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:173
 #: mcomix/shrink_dialog.py:369 mcomix/shrink_dialog.py:441
-#: mcomix/webp_dialog.py:153 mcomix/library/duplicates_dialog.py:313
+#: mcomix/webp_dialog.py:153 mcomix/library/duplicates_dialog.py:318
 #: mcomix/library/join_dialog.py:39
 msgid "_Cancel"
 msgstr "A_nnuleren"
@@ -173,7 +173,7 @@ msgstr "Bladwij_zers wissen…"
 
 #: mcomix/bookmark_dialog.py:33 mcomix/main.py:1570 mcomix/openwith.py:429
 #: mcomix/library/collection_area.py:143
-#: mcomix/library/duplicates_dialog.py:314 mcomix/library/watchlist.py:69
+#: mcomix/library/duplicates_dialog.py:319 mcomix/library/watchlist.py:69
 msgid "_Remove"
 msgstr "_Verwijderen"
 
@@ -183,7 +183,7 @@ msgstr "_Verwijderen"
 #: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:105
 #: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:370
 #: mcomix/webp_dialog.py:562 mcomix/library/book_check_dialog.py:180
-#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:408
+#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:413
 #: mcomix/library/watchlist.py:41
 msgid "_Close"
 msgstr "_Sluiten"
@@ -727,7 +727,7 @@ msgstr "Kon \"%(file)s\" niet naar \"%(directory)s\" verplaatsen"
 #: mcomix/file_chooser_base_dialog.py:76 mcomix/file_chooser_base_dialog.py:893
 #: mcomix/properties_dialog.py:137 mcomix/library/book_properties.py:95
 #: mcomix/library/book_properties.py:158 mcomix/library/control_area.py:161
-#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:544
+#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:549
 #, python-format
 msgid "%d page"
 msgid_plural "%d pages"
@@ -1354,7 +1354,7 @@ msgid "File"
 msgstr "Bestand"
 
 #: mcomix/keybindings.py:156 mcomix/ui.py:457 mcomix/library/book_area.py:370
-#: mcomix/library/duplicates_dialog.py:73
+#: mcomix/library/duplicates_dialog.py:78
 msgid "Delete permanently"
 msgstr "Definitief verwijderen"
 
@@ -3134,7 +3134,7 @@ msgstr "Originelen definitief verwijderen"
 #: mcomix/shrink_dialog.py:259 mcomix/webp_dialog.py:285
 #: mcomix/library/add_progress_dialog.py:57
 #: mcomix/library/book_check_dialog.py:65
-#: mcomix/library/duplicates_dialog.py:161
+#: mcomix/library/duplicates_dialog.py:166
 msgid "_Stop"
 msgstr "_Stoppen"
 
@@ -4284,8 +4284,8 @@ msgid "_Save Log…"
 msgstr "Logboek _opslaan…"
 
 #: mcomix/webp_dialog.py:570
-msgid "Select Books with _Errors"
-msgstr "Boeken met _fouten selecteren"
+msgid "Collect Books with _Errors"
+msgstr "Boeken met _fouten verzamelen"
 
 #: mcomix/webp_dialog.py:619
 msgid "Save the log as"
@@ -4456,11 +4456,11 @@ msgstr "_Toevoegen…"
 msgid "Remove _from this collection"
 msgstr "Uit deze co_llectie verwijderen"
 
-#: mcomix/library/book_area.py:365 mcomix/library/duplicates_dialog.py:71
+#: mcomix/library/book_area.py:365 mcomix/library/duplicates_dialog.py:76
 msgid "Remove from the _library"
 msgstr "Uit de _bibliotheek verwijderen"
 
-#: mcomix/library/book_area.py:367 mcomix/library/duplicates_dialog.py:72
+#: mcomix/library/book_area.py:367 mcomix/library/duplicates_dialog.py:77
 msgid "_Remove and move to the trash"
 msgstr "_Verwijderen en naar prullenbak verplaatsen"
 
@@ -4496,7 +4496,7 @@ msgstr "Verplaat_sen naar"
 msgid "Library books"
 msgstr "Boeken in de bibliotheek"
 
-#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:498
+#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:503
 msgid "Remove"
 msgstr "Verwijderen"
 
@@ -4635,6 +4635,10 @@ msgstr "Nieuwe collectie…"
 msgid "Open with"
 msgstr "Openen met"
 
+#: mcomix/library/book_area.py:2130
+msgid "Books with errors"
+msgstr "Boeken met fouten"
+
 #: mcomix/library/book_check_dialog.py:50
 msgid "Books that cannot be read in full"
 msgstr "Boeken die niet volledig te lezen zijn"
@@ -4658,7 +4662,7 @@ msgid "Every book can be read in full."
 msgstr "Elk boek is volledig te lezen."
 
 #: mcomix/library/book_check_dialog.py:159
-#: mcomix/library/duplicates_dialog.py:400
+#: mcomix/library/duplicates_dialog.py:405
 #, python-format
 msgid "Stopped with %d book not yet read."
 msgid_plural "Stopped with %d books not yet read."
@@ -4673,7 +4677,7 @@ msgstr[0] "%d boek kon niet worden gecontroleerd: zie het logboek."
 msgstr[1] "%d boeken konden niet worden gecontroleerd: zie het logboek."
 
 #: mcomix/library/book_check_dialog.py:184
-#: mcomix/library/duplicates_dialog.py:414
+#: mcomix/library/duplicates_dialog.py:419
 msgid "_Select in Library"
 msgstr "_In bibliotheek selecteren"
 
@@ -4899,34 +4903,34 @@ msgstr "Het gekozen boek openen."
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "Uitgelezen op %(date)s, %(time)s"
 
-#: mcomix/library/duplicates_dialog.py:82
+#: mcomix/library/duplicates_dialog.py:87
 msgid "The same file"
 msgstr "Hetzelfde bestand"
 
-#: mcomix/library/duplicates_dialog.py:83
+#: mcomix/library/duplicates_dialog.py:88
 msgid "The same pages packed again"
 msgstr "Dezelfde pagina's opnieuw ingepakt"
 
 #
 # File: src/ui.py, line: 284
-#: mcomix/library/duplicates_dialog.py:84
+#: mcomix/library/duplicates_dialog.py:89
 msgid "Pages that look the same"
 msgstr "Pagina's die er hetzelfde uitzien"
 
-#: mcomix/library/duplicates_dialog.py:85
+#: mcomix/library/duplicates_dialog.py:90
 msgid "Covers that look the same"
 msgstr "Omslagen die er hetzelfde uitzien"
 
-#: mcomix/library/duplicates_dialog.py:110
-#: mcomix/library/duplicates_dialog.py:292
+#: mcomix/library/duplicates_dialog.py:115
+#: mcomix/library/duplicates_dialog.py:297
 msgid "Duplicates"
 msgstr "Dubbele boeken"
 
-#: mcomix/library/duplicates_dialog.py:169
+#: mcomix/library/duplicates_dialog.py:174
 msgid "Also list books whose _covers alone look the same"
 msgstr "Ook boeken tonen waarvan alleen de _omslagen er hetzelfde uitzien"
 
-#: mcomix/library/duplicates_dialog.py:171
+#: mcomix/library/duplicates_dialog.py:176
 msgid ""
 "Such books may be another volume or edition behind the same picture, so none "
 "of them is ticked."
@@ -4934,48 +4938,48 @@ msgstr ""
 "Zulke boeken kunnen een ander deel of een andere uitgave achter dezelfde "
 "afbeelding zijn, dus geen ervan is aangevinkt."
 
-#: mcomix/library/duplicates_dialog.py:240
+#: mcomix/library/duplicates_dialog.py:245
 msgid "Comparing the books…"
 msgstr "Boeken vergelijken…"
 
-#: mcomix/library/duplicates_dialog.py:245
+#: mcomix/library/duplicates_dialog.py:250
 #, python-format
 msgid "Reading %(done)d of %(count)d book"
 msgid_plural "Reading %(done)d of %(count)d books"
 msgstr[0] "Lezen: %(done)d van %(count)d boek"
 msgstr[1] "Lezen: %(done)d van %(count)d boeken"
 
-#: mcomix/library/duplicates_dialog.py:309
+#: mcomix/library/duplicates_dialog.py:314
 #, python-format
 msgid "Remove %d book from the library?"
 msgid_plural "Remove %d books from the library?"
 msgstr[0] "%d boek uit de bibliotheek verwijderen?"
 msgstr[1] "%d boeken uit de bibliotheek verwijderen?"
 
-#: mcomix/library/duplicates_dialog.py:312
+#: mcomix/library/duplicates_dialog.py:317
 msgid "Their files are left where they are."
 msgstr "Hun bestanden blijven waar ze zijn."
 
-#: mcomix/library/duplicates_dialog.py:415
+#: mcomix/library/duplicates_dialog.py:420
 msgid "Put All in a Collection"
 msgstr "Alles in een collectie plaatsen"
 
-#: mcomix/library/duplicates_dialog.py:440
+#: mcomix/library/duplicates_dialog.py:445
 msgid "No copies found."
 msgstr "Geen kopieën gevonden."
 
-#: mcomix/library/duplicates_dialog.py:443
+#: mcomix/library/duplicates_dialog.py:448
 #, python-format
 msgid "%d group of copies found."
 msgid_plural "%d groups of copies found."
 msgstr[0] "%d groep kopieën gevonden."
 msgstr[1] "%d groepen kopieën gevonden."
 
-#: mcomix/library/duplicates_dialog.py:472
+#: mcomix/library/duplicates_dialog.py:477
 msgid "Tick _Recommended"
 msgstr "_Aanbevolen aanvinken"
 
-#: mcomix/library/duplicates_dialog.py:474
+#: mcomix/library/duplicates_dialog.py:479
 msgid ""
 "Tick every copy but the one to keep. A group whose ticks were changed by "
 "hand gets back the ticks given it."
@@ -4983,11 +4987,11 @@ msgstr ""
 "Vinkt elke kopie aan behalve die te houden is. Een groep waarvan de vinkjes "
 "met de hand zijn veranderd, krijgt de vinkjes terug die hem gegeven zijn."
 
-#: mcomix/library/duplicates_dialog.py:478
+#: mcomix/library/duplicates_dialog.py:483
 msgid "_Untick All"
 msgstr "Alles _uitvinken"
 
-#: mcomix/library/duplicates_dialog.py:550
+#: mcomix/library/duplicates_dialog.py:555
 msgid "the copy to keep"
 msgstr "de kopie om te bewaren"
 
@@ -5095,6 +5099,9 @@ msgstr "Met submappen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#~ msgid "Select Books with _Errors"
+#~ msgstr "Boeken met _fouten selecteren"
 
 #~ msgid "the trash takes no files from its folder"
 #~ msgstr "de prullenbak neemt geen bestanden uit zijn eigen map aan"

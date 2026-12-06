@@ -2004,7 +2004,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             [item.path for item in self._selected_items()],
             self._stored_as_webp,
             open_book=self._library.main_window.filehandler.get_path_to_base,
-            select=self._select_paths, chain=True)
+            select=self._collect_faulty, chain=True)
 
     def repack_as_zip(self, *args: object) -> None:
         """Offer to write the selected books again as ZIP: see
@@ -2015,7 +2015,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             [item.path for item in self._selected_items()],
             self._stored_as_webp,
             open_book=self._library.main_window.filehandler.get_path_to_base,
-            select=self._select_paths, repack=True, chain=True)
+            select=self._collect_faulty, repack=True, chain=True)
 
     def shrink_pages(self, *args: object) -> None:
         """Offer to shrink the pages of the selected books that are over
@@ -2027,7 +2027,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         shrink_dialog.ShrinkDialog(
             self._library.window, books, self._stored_as_webp,
             open_book=self._library.main_window.filehandler.get_path_to_base,
-            select=self._select_paths)
+            select=self._collect_faulty)
 
     def find_duplicates(self, *args: object) -> None:
         """Look for copies among the books on show: see
@@ -2108,11 +2108,41 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             if item.pages == 0)
 
     def _select_paths(self, paths: list[str]) -> None:
-        """Select the books on show at <paths>, and nothing else."""
+        """Select the books on show at <paths>, and nothing else, and
+        scroll to the first: among thousands of covers, the books
+        selected were otherwise out of sight."""
         wanted = {os.path.abspath(path) for path in paths}
-        self._covers.select_positions(
-            position for position, item in enumerate(self._each_item())
-            if os.path.abspath(item.path) in wanted)
+        positions = [position for position, item
+                     in enumerate(self._each_item())
+                     if os.path.abspath(item.path) in wanted]
+        self._covers.select_positions(positions)
+        if positions:
+            self._covers.scroll_to(positions[0], Gtk.ListScrollFlags.FOCUS,
+                                   None)
+
+    def _collect_faulty(self, paths: list[str]) -> None:
+        """Put the books at <paths> into the collection "Books with
+        errors", made where there is none, show it, and select them
+        there: a run over a large library leaves a few books to see to
+        among thousands, which a selection alone kept only until the
+        next click.  A book already in it stays there once."""
+        backend = self._library.backend
+        name = _('Books with errors')
+        held = backend.get_collection_by_name(name)
+        collection = held.id if held is not None \
+            else backend.add_collection(name)
+        if collection is None:
+            return
+        for path in paths:
+            book = backend.get_book_by_path(path)
+            if book is not None:
+                backend.add_book_to_collection(book.id, collection)
+        # Chosen first, so that the collection's row, selected as the
+        # list is drawn again, asks for no second drawing of the covers.
+        prefs['last library collection'] = collection
+        self._library.collection_area.display_collections(reload_books=False)
+        self.display_covers(collection)
+        self._select_paths(paths)
 
     def _select_absent(self, *args: object) -> None:
         """Select the books on show whose file is not where the library
