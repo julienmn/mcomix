@@ -23,6 +23,8 @@ thread as soon as each book is written, so a stop or a crash later loses
 none of it.
 """
 
+import collections
+import concurrent.futures
 import errno
 import math
 import os
@@ -64,6 +66,20 @@ _CHARACTERS = 40
 
 #: How high the summary grows before it scrolls, in pixels.
 _SUMMARY_HEIGHT = 320
+
+#: How many books are written at once.  A book's pages are made several
+#: at once, a thread for each processor, but its last ones are made
+#: with the processors idle beside them, and its unpacking and packing
+#: take one: the next book is begun meanwhile.  Over eight books of 24
+#: pages shrunk on 24 processors, one at a time took 16.5 s, two 12.2 s
+#: and three 11.4 s; over four of 96 pages, 25.4 s and 22.3 s; eight of
+#: 24 PNG pages made lossless WebP, 63.0 s and 59.3 s.
+_BOOKS_AT_ONCE = 2
+
+#: What _ProgressDialog._write() answers with for a book: what was done
+#: to it, why it was left alone, or None where it failed; the error that
+#: says why; whether a file in it could not be read.
+_Written = tuple["webp_books.Converted | str | None", str, bool]
 
 #: What answers "Save Log".
 _SAVE_LOG = Response.APPLY
@@ -248,8 +264,9 @@ class _ProgressDialog(Dialog):
         self._stop = threading.Event()
         # Written by the thread, read by the tick; a read between two
         # writes is a moment out of date, nothing worse.
+        #: The books handed over, and how far each book is.
         self._index = 0
-        self._fraction = 0.0
+        self._fractions = [0.0] * len(books)
         # Kept on the main thread, from what the thread hands over.
         #: The books written, each with what was done to it.
         self._stored: list[tuple[str, webp_books.Converted]] = []
@@ -302,57 +319,87 @@ class _ProgressDialog(Dialog):
         self.set_visible(True)
 
     def _run(self) -> None:
-        """Write the books, one after another; on the thread."""
-        for index, path in enumerate(self._books):
-            if self._stop.is_set():
-                break
-            self._index, self._fraction = index, 0.0
-            # The book written, why it was left alone, or None where
-            # it could not be written, for the <error> that says why.
-            outcome: "webp_books.Converted | str | None"
-            error = ''
-            unreadable = False
-            try:
-                open_book = self._open_book()
-                if open_book is not None and \
-                        os.path.abspath(open_book) == os.path.abspath(path):
-                    raise webp_books.Skipped(_('open in the main window'))
-                outcome = webp_books.convert(path, self._stop,
-                                             self._progress, self._shrink,
-                                             self._repack,
-                                             self._without_damaged,
-                                             self._trash, self._lossless,
-                                             self._refused)
-            except archive_packer.Cancelled:
-                break
-            except webp_books.Skipped as reason:
-                outcome = str(reason)
-                unreadable = reason.damaged
-                log.info('Left "%s" as it was: %s',
-                         i18n.to_display_string(path), reason)
-            except OSError as failure:
-                outcome, error = None, str(failure)
-                log.warning(_('! Could not save the archive %(archivefile)s: '
-                              '%(error)s'),
-                            {'archivefile': path, 'error': failure})
-                # Each book after it would be unpacked only to fail the
-                # same way, filling the folder it is unpacked in too.
-                self._disk_full = failure.errno in _NO_ROOM
-            except Exception as failure:
-                # A fault of MComix's own: uncaught, it ended the thread,
-                # and the window waited for the books ever after, Stop
-                # and all.  The book is as it was (convert() writes over
-                # it only once all of it is written).
-                outcome, error = None, str(failure) or type(failure).__name__
-                log.error('Could not write "%s"', i18n.to_display_string(path),
-                          exc_info=failure)
-            GLib.idle_add(self._book_done, path, outcome, error, unreadable)
-            if self._disk_full:
-                break
+        """Write the books, _BOOKS_AT_ONCE at a time, and hand each over
+        in the order given; on the thread."""
+        books = iter(enumerate(self._books))
+        writing: collections.deque[
+            tuple[str, "concurrent.futures.Future[_Written | None]"]] \
+            = collections.deque()
+        with concurrent.futures.ThreadPoolExecutor(
+                min(_BOOKS_AT_ONCE, len(self._books)),
+                thread_name_prefix='webp-book') as pool:
+
+            def begin_next() -> None:
+                # None begun once stopped or the disk is full: the books
+                # after are left unread.
+                if self._stop.is_set() or self._disk_full:
+                    return
+                for index, path in books:
+                    writing.append((path, pool.submit(self._write, index,
+                                                      path)))
+                    return
+            for _book in range(_BOOKS_AT_ONCE):
+                begin_next()
+            while writing:
+                path, future = writing.popleft()
+                written = future.result()
+                self._index += 1
+                # A book written beside the one stopped is handed over
+                # all the same: it is no longer what it was.
+                if written is not None:
+                    GLib.idle_add(self._book_done, path, *written)
+                begin_next()
         GLib.idle_add(self._finished)
 
-    def _progress(self, fraction: float) -> None:
-        self._fraction = fraction
+    def _write(self, index: int, path: str) -> "_Written | None":
+        """Write the book at <path>, the <index>th, and answer with what
+        _book_done() is to be told of it; None once stopped first.  On a
+        thread of the pool."""
+        # The book written, why it was left alone, or None where it could
+        # not be written, for the error that says why.
+        outcome: "webp_books.Converted | str | None"
+        error = ''
+        unreadable = False
+
+        def progress(fraction: float) -> None:
+            self._fractions[index] = fraction
+        try:
+            open_book = self._open_book()
+            if open_book is not None and \
+                    os.path.abspath(open_book) == os.path.abspath(path):
+                raise webp_books.Skipped(_('open in the main window'))
+            outcome = webp_books.convert(path, self._stop, progress,
+                                         self._shrink, self._repack,
+                                         self._without_damaged,
+                                         self._trash, self._lossless,
+                                         self._refused)
+        except archive_packer.Cancelled:
+            return None
+        except webp_books.Skipped as reason:
+            outcome = str(reason)
+            unreadable = reason.damaged
+            log.info('Left "%s" as it was: %s',
+                     i18n.to_display_string(path), reason)
+        except OSError as failure:
+            outcome, error = None, str(failure)
+            log.warning(_('! Could not save the archive %(archivefile)s: '
+                          '%(error)s'),
+                        {'archivefile': path, 'error': failure})
+            # Each book after it would be unpacked only to fail the same
+            # way, filling the folder it is unpacked in too.
+            if failure.errno in _NO_ROOM:
+                self._disk_full = True
+        except Exception as failure:
+            # A fault of MComix's own: uncaught, it ended the thread, and
+            # the window waited for the books ever after, Stop and all.
+            # The book is as it was (convert() writes over it only once
+            # all of it is written).
+            outcome, error = None, str(failure) or type(failure).__name__
+            log.error('Could not write "%s"', i18n.to_display_string(path),
+                      exc_info=failure)
+        finally:
+            self._fractions[index] = 1.0
+        return outcome, error, unreadable
 
     def _book_done(self, path: str,
                    outcome: "webp_books.Converted | str | None",
@@ -450,11 +497,14 @@ class _ProgressDialog(Dialog):
 
     def _show_progress(self) -> bool:
         count = len(self._books)
-        index = min(self._index, count - 1)
+        handed = self._index
+        # Named: the first book not yet done.
+        index = min(handed, count - 1)
         self._book.set_text('%d / %d · %s' % (
             index + 1, count, i18n.to_display_string(
                 os.path.basename(self._books[index]))))
-        done = (self._index + self._fraction) / count
+        done = (handed + sum(self._fractions[handed:handed + _BOOKS_AT_ONCE])
+                ) / count
         self._bar.set_fraction(done)
         status = self._done_line()
         elapsed = time.monotonic() - self._started

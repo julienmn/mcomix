@@ -922,6 +922,23 @@ class RepackTest(_BookTest):
                 self.assertLess(converted.after, converted.before)
                 os.remove(path)
 
+    def test_a_book_takes_its_place_under_the_lock(self):
+        """Two books written at once may be given the same new name,
+        a.tar and a.tar.gz both a.zip: the check that the name is free
+        and the rename that takes it are made under one lock."""
+        path = self.tar_book({'01.png': line_art_png()}, 'a.tar')
+        held = []
+        real = webp_books.portability.rename_once_closed
+
+        def rename(rename, old, new):
+            if os.path.basename(new) == 'a.zip':
+                held.append(webp_books._placing.locked())
+            return real(rename, old, new)
+        with unittest.mock.patch.object(webp_books.portability,
+                                        'rename_once_closed', rename):
+            self.convert(path)
+        self.assertEqual([True], held)
+
     def test_a_book_whose_zip_name_is_taken_is_left(self):
         path = self.tar_book({'01.png': line_art_png()})
         taken = self.zip_book({'01.png': b'another book'})

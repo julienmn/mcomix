@@ -2987,6 +2987,7 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
                       progress._status.get_text())
 
     def test_a_stop_keeps_the_book_done_and_counts_the_rest(self):
+        """The second book, written beside the first, is stopped too."""
         second = os.path.join(self.tmp_dir, 'second.cbz')
         shutil.copy(self.book, second)
         with open(second, 'rb') as book:
@@ -2996,6 +2997,9 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
         def first_then_stop(path, stop, progress, shrink=None, repack=False,
                     without_damaged=False, trash=True, lossless=None,
                     refused=webp_books.Refused.LEAVE):
+            if path == second:
+                stop.wait(10)
+                return real(path, stop, progress, shrink)
             converted = real(path, stop, progress, shrink)
             stop.set()
             return converted
@@ -3010,6 +3014,30 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
             self.assertEqual(before, book.read())
         self.assertIn('Stopped with 1 book not yet looked at',
                       progress._status.get_text())
+
+    def test_two_books_are_written_at_once_and_told_in_order(self):
+        """The second book is begun while the first is written, and the
+        first is still the first told of, though done last."""
+        second = os.path.join(self.tmp_dir, 'second.cbz')
+        shutil.copy(self.book, second)
+        begun = threading.Event()
+        waited = []
+        real = webp_books.convert
+
+        def second_first(path, stop, progress, shrink=None, repack=False,
+                    without_damaged=False, trash=True, lossless=None,
+                    refused=webp_books.Refused.LEAVE):
+            if path == second:
+                begun.set()
+            else:
+                waited.append(begun.wait(5))
+            return real(path, stop, progress, shrink)
+        self.enterContext(unittest.mock.patch.object(
+            webp_books, 'convert', second_first))
+        progress = self._store(self.book, second)
+        self.assertEqual([True], waited)
+        self.assertEqual([self.book, second],
+                         [path for path, _converted in progress._stored])
 
     def test_closing_the_window_stops_and_shows_the_summary(self):
         started = threading.Event()

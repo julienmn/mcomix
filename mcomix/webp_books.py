@@ -118,6 +118,10 @@ class Converted:
     kept_in: "str | None" = None
 
 
+#: Held while a book written takes its place (convert()).
+_placing = threading.Lock()
+
+
 def _ignore_progress(done: float) -> None:
     pass
 
@@ -372,45 +376,51 @@ def convert(path: str, stop: threading.Event,
             raise Skipped(_('no page made smaller')) from None
         if repack:
             archive_packer.check_zip(target, written.values())
-        if repack and (shrink is None or not trash):
-            # The archive it replaces is removed for good: it holds what
-            # the old one did, or the old one is not to be kept.
-            _repacked_in_place(path, target, becomes, before)
-            target = path
-        elif target != path and not trash:
-            # One rename: the book as it was is gone once it is done, and
-            # still there if it fails.
-            portability.rename_once_closed(os.replace, target,
-                                           tools.replaced_path(path))
-            target = path
-        elif target != path:
-            into = book if becomes == path else becomes
-            if into != book and os.path.lexists(into):
-                # Made while the book was being written.
-                raise Skipped(_('%s is there already') % i18n.to_display_string(
-                    os.path.basename(into)))
-            try:
-                if not make_trash:
-                    tools.move_to_trash(book)
-            except GLib.Error as error:
-                if refused is not Refused.KEEP:
-                    raise Skipped(_('the trash refused it: %s')
-                                  % error.message) from None
-                make_trash = True
-            if make_trash:
-                kept_in = tools.move_to_made_trash(book)
-            # The book as it was is in the trash: the new one is all that
-            # is left in its folder, kept where it was written if it
-            # cannot take the book's name.
-            written_to, target = target, path
-            try:
-                portability.rename_once_closed(os.replace, written_to, into)
-            except OSError as failure:
-                log.warning('"%s" went to the trash, but "%s", written in '
-                            'its place, could not take its name: %s',
-                            i18n.to_display_string(book),
-                            i18n.to_display_string(written_to), failure)
-                raise
+        # Checked and renamed under the one lock: two books written at
+        # once can be given the same new name, a.cbr and a.cb7 both
+        # a.cbz, and the second would replace the first's.
+        with _placing:
+            if repack and (shrink is None or not trash):
+                # The archive it replaces is removed for good: it holds what
+                # the old one did, or the old one is not to be kept.
+                _repacked_in_place(path, target, becomes, before)
+                target = path
+            elif target != path and not trash:
+                # One rename: the book as it was is gone once it is done, and
+                # still there if it fails.
+                portability.rename_once_closed(os.replace, target,
+                                               tools.replaced_path(path))
+                target = path
+            elif target != path:
+                into = book if becomes == path else becomes
+                if into != book and os.path.lexists(into):
+                    # Made while the book was being written.
+                    raise Skipped(_('%s is there already')
+                                  % i18n.to_display_string(
+                                      os.path.basename(into)))
+                try:
+                    if not make_trash:
+                        tools.move_to_trash(book)
+                except GLib.Error as error:
+                    if refused is not Refused.KEEP:
+                        raise Skipped(_('the trash refused it: %s')
+                                      % error.message) from None
+                    make_trash = True
+                if make_trash:
+                    kept_in = tools.move_to_made_trash(book)
+                # The book as it was is in the trash: the new one is all that
+                # is left in its folder, kept where it was written if it
+                # cannot take the book's name.
+                written_to, target = target, path
+                try:
+                    portability.rename_once_closed(os.replace, written_to,
+                                                   into)
+                except OSError as failure:
+                    log.warning('"%s" went to the trash, but "%s", written in '
+                                'its place, could not take its name: %s',
+                                i18n.to_display_string(book),
+                                i18n.to_display_string(written_to), failure)
+                    raise
         progress(1.0)
         for name, why in left_out.items():
             log.warning('Left "%s" out of "%s": it could not be read: %s',
