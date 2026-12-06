@@ -185,6 +185,19 @@ class FindTest(MComixTest):
         self.assertEqual([Group((0, 1, 2), Likeness.SIMILAR)], self._found([
             _book(self.pages), cover, _book(_pngs((1,), ImageOps.mirror))]))
 
+    def test_a_book_of_one_picture_and_blank_pages(self):
+        """A blank page matches no other, so a book of one picture and
+        blank pages needs only that picture alike, as a book of one
+        page does: its copy as JPEG is found."""
+        white = encoded(Image.new('L', (600, 900), 255), 'PNG')
+        for blanks in (1, 3):
+            with self.subTest(blanks=blanks):
+                self.assertEqual([Group((0, 1), Likeness.SIMILAR)],
+                                 self._found([
+                    _book(_pngs((1,)) + [white] * blanks),
+                    _book([encoded(drawn_page(1), 'JPEG', quality=40)]
+                          + [white] * blanks)]))
+
     def test_books_whose_covers_alone_look_the_same(self):
         """A copy whose pages after the cover were taken out shares only
         its cover: no copy, but listed apart where asked for, and so

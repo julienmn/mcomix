@@ -14,8 +14,9 @@ the surest:
   mirrored the same way - a book scanned again, cut a little closer,
   with a scanner's tag, compressed again, resized, in grey, with a
   frame, a page put in front or added at the end, or mirrored for the
-  other reading direction.  A book of a single sampled page needs that
-  page alone, and joins no group where it is alike books of two.
+  other reading direction.  A book of a single page with something on
+  it among those sampled needs that page alone, and joins no group
+  where it is alike books of two.
 
 And, apart, the books whose covers alone look the same, for the reader
 to go through by hand (search()).
@@ -490,7 +491,7 @@ def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
                   lambda index, at: telling(book, index)
                   and telling(other, at),
                   lambda index: bool(holding(book, index) - {other})):
-            if min(len(pages_of[book]), len(pages_of[other])) == 1:
+            if min(_drawn(pages_of[book]), _drawn(pages_of[other])) == 1:
                 lone.append((book, other))
             else:
                 joined.join(book, other, Likeness.SIMILAR)
@@ -517,14 +518,14 @@ def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
 
 def _join_lone(links: list[tuple[int, int]],
                pages_of: Mapping[int, list[_Page]], joined: _Joins) -> None:
-    """Join the books of one page sampled by their <links> to books
-    alike: to each other, then each group of them to the one group of
-    longer books they are alike, but to none where they are alike books
-    of two groups, which they would join though those are no copies of
-    each other - a cover alone, of a book and of another that holds the
-    same picture."""
+    """Join the books of one page with something on it by their <links>
+    to books alike: to each other, then each group of them to the one
+    group of longer books they are alike, but to none where they are
+    alike books of two groups, which they would join though those are
+    no copies of each other - a cover alone, of a book and of another
+    that holds the same picture."""
     def is_lone(book: int) -> bool:
-        return len(pages_of[book]) == 1
+        return _drawn(pages_of[book]) == 1
 
     for book, other in links:
         if is_lone(book) and is_lone(other):
@@ -549,7 +550,8 @@ def _alike(one: list[_Page], other: list[_Page], turn: int,
     them that may (the index of one's page, of the other's), counting
     only those pairs that are <telling>.
 
-    Two pages are enough, or one of a book of one page.  Where both
+    Two pages are enough, or one of a book of one page with something
+    on it: a blank page matches none, so it is not counted.  Where both
     books have more, two pages that are both <shared>, held by a third
     book as well, are not: the chapters of one series, each behind the
     same credits and recruitment page, were taken for copies of each
@@ -557,10 +559,11 @@ def _alike(one: list[_Page], other: list[_Page], turn: int,
     match on more of their pages than that, or hold pages no third book
     does.
     """
-    wanted = min(2, len(one), len(other))
+    drawn = (_drawn(one), _drawn(other))
+    wanted = min(2, *drawn)
     if len({index for index, _ in pairs}) < wanted:
         return False
-    least = min(3, len(one), len(other))
+    least = min(3, *drawn)
     # The longest run of matches in order in both books, no page of
     # either counted twice: a cover that the other book repeats as its
     # second page is one page alike, not two.  By (index, at), each
@@ -579,6 +582,12 @@ def _alike(one: list[_Page], other: list[_Page], turn: int,
             return True
         matches.append((index, at, run, own))
     return False
+
+
+def _drawn(pages: Sequence[_Page]) -> int:
+    """How many of <pages> are not plain: a book's sample of blank
+    pages besides the others matches no page, as _same_page() says."""
+    return sum(not page.plain for page in pages)
 
 
 def _same_page(page: _Page, other: _Page, turn: int) -> bool:
