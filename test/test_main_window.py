@@ -1775,6 +1775,25 @@ class MainWindowTest(MComixTest):
         self.assertEqual('4 / %d' % pages, counter.text())
         self.assertTrue(counter._timer.running)
 
+    def test_the_time_can_stand_beside_the_page_number(self):
+        """Fullscreen hides the desktop's clock: the counter can carry
+        the time, and one that stays puts the next minute on it."""
+        prefs['page counter clock'] = True
+        pages = self._counter_in_fullscreen(osd.PageCounter.ALWAYS)
+        counter = self.window.page_counter
+        page, now = counter.text().split('   ')
+        self.assertEqual('3 / %d' % pages, page)
+        self.assertRegex(now, r'^\d{1,2}:\d\d')
+        self.assertTrue(counter._clock.running)
+        with unittest.mock.patch.object(self.window, 'is_fullscreen',
+                                        return_value=False):
+            counter.update()
+        self.assertFalse(counter._clock.running)
+
+    def test_the_time_of_day_has_no_seconds(self):
+        when = GLib.DateTime.new_local(2026, 12, 6, 21, 5, 42)
+        self.assertIn(osd.time_of_day(when), ('21:05', '9:05 PM'))
+
     def test_the_page_number_stays_unless_it_is_to_go(self):
         self._counter_in_fullscreen(osd.PageCounter.ALWAYS)
         self.assertFalse(self.window.page_counter._timer.running)

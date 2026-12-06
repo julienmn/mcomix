@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-06 04:16+0100\n"
+"POT-Creation-Date: 2026-12-06 04:19+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -347,7 +347,7 @@ msgstr "_Εφαρμογή"
 
 #
 # File: src/edit.py, line: 50
-#: mcomix/edit_dialog.py:113 mcomix/preferences_dialog.py:477
+#: mcomix/edit_dialog.py:113 mcomix/preferences_dialog.py:483
 msgid "Images"
 msgstr "Εικόνες"
 
@@ -555,7 +555,7 @@ msgstr ""
 "απώλειες. Μόνο ο προσανατολισμός Exif θα μπορούσε να περιστραφεί, τον οποίο "
 "το MComix δεν ακολουθεί όσο το «%s» είναι ανενεργό."
 
-#: mcomix/file_actions.py:600 mcomix/preferences_dialog.py:480
+#: mcomix/file_actions.py:600 mcomix/preferences_dialog.py:486
 msgid "Automatically rotate images according to their metadata"
 msgstr "Αυτόματη περιστροφή των εικόνων σύμφωνα με τα μεταδεδομένα τους"
 
@@ -1027,7 +1027,7 @@ msgstr "Στοίχιση κάτω αριστερά"
 #: mcomix/keybindings.py:83 mcomix/keybindings.py:84 mcomix/keybindings.py:85
 #: mcomix/keybindings.py:87 mcomix/keybindings.py:88 mcomix/keybindings.py:89
 #: mcomix/keybindings.py:90 mcomix/keybindings.py:92 mcomix/keybindings.py:93
-#: mcomix/keybindings.py:117 mcomix/preferences_dialog.py:304
+#: mcomix/keybindings.py:117 mcomix/preferences_dialog.py:310
 msgid "Scroll"
 msgstr "Κύλιση"
 
@@ -1165,7 +1165,7 @@ msgstr "Αυτόματη περιστροφή καθ’ ύψος"
 #
 # File: src/preferences.py, line: 177
 # File: src/ui.py, line: 296
-#: mcomix/keybindings.py:113 mcomix/preferences_dialog.py:430 mcomix/ui.py:568
+#: mcomix/keybindings.py:113 mcomix/preferences_dialog.py:436 mcomix/ui.py:568
 msgid "Double page mode"
 msgstr "Προβολή διπλής σελίδας"
 
@@ -1191,7 +1191,7 @@ msgstr "Σελίδα τίτλου μόνη"
 msgid "Manga mode"
 msgstr "Προβολή Magna"
 
-#: mcomix/keybindings.py:116 mcomix/preferences_dialog.py:448 mcomix/ui.py:586
+#: mcomix/keybindings.py:116 mcomix/preferences_dialog.py:454 mcomix/ui.py:586
 msgid "Continuous mode"
 msgstr "Συνεχής προβολή"
 
@@ -1201,7 +1201,7 @@ msgstr "Αντιστροφή έξυπνης κύλισης"
 
 #
 # File: src/ui.py, line: 298
-#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:496 mcomix/ui.py:595
+#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:502 mcomix/ui.py:595
 msgid "Magnifying lens"
 msgstr "Μεγεθυντικός φακός"
 
@@ -1248,7 +1248,7 @@ msgstr "Λειτουργία προσαρμογής στο μέγεθος"
 msgid "Manual zoom mode"
 msgstr "Χειροκίνητη προβολή ζουμ"
 
-#: mcomix/keybindings.py:130 mcomix/osd.py:273 mcomix/ui.py:514
+#: mcomix/keybindings.py:130 mcomix/osd.py:295 mcomix/ui.py:514
 msgid "Leave fullscreen"
 msgstr "Έξοδος από την πλήρη οθόνη"
 
@@ -1923,16 +1923,20 @@ msgstr "Αυτόματη απόκρυψη όλων των γραμμών σε π
 msgid "Page number in fullscreen:"
 msgstr "Αριθμός σελίδας σε πλήρη οθόνη:"
 
-#: mcomix/preferences_dialog.py:240
+#: mcomix/preferences_dialog.py:231
+msgid "Show the time beside the page number"
+msgstr "Εμφάνιση της ώρας δίπλα στον αριθμό σελίδας"
+
+#: mcomix/preferences_dialog.py:246
 msgid "Startup"
 msgstr "Εκκίνηση"
 
-#: mcomix/preferences_dialog.py:243
+#: mcomix/preferences_dialog.py:249
 msgid "Reopen the last book read"
 msgstr "Αυτόματο άνοιγμα του τελευταίου αρχείου κατά την εκκίνηση"
 
 #
-#: mcomix/preferences_dialog.py:245
+#: mcomix/preferences_dialog.py:251
 msgid ""
 "Automatically open, on startup, the file that was open when MComix was last "
 "closed."
@@ -1940,15 +1944,15 @@ msgstr ""
 "Ανοίγει αυτόματα κατά την εκκίνηση το αρχείο που ήταν ανοιχτό όταν έκλεισε "
 "τελευταία φορά το MComix."
 
-#: mcomix/preferences_dialog.py:248
+#: mcomix/preferences_dialog.py:254
 msgid "Open the library on startup"
 msgstr "Άνοιγμα της βιβλιοθήκης κατά την εκκίνηση"
 
-#: mcomix/preferences_dialog.py:252
+#: mcomix/preferences_dialog.py:258
 msgid "Show the library while no book is open"
 msgstr "Εμφάνιση της βιβλιοθήκης όσο δεν είναι ανοιχτό κανένα βιβλίο"
 
-#: mcomix/preferences_dialog.py:254
+#: mcomix/preferences_dialog.py:260
 msgid ""
 "The window shows the covers of the books last read, or of every book in the "
 "library, where the pages would be. A double click on one opens it."
@@ -1957,11 +1961,11 @@ msgstr ""
 "όλων των βιβλίων της βιβλιοθήκης, εκεί όπου θα ήταν οι σελίδες. Ένα διπλό "
 "κλικ σε ένα το ανοίγει."
 
-#: mcomix/preferences_dialog.py:257
+#: mcomix/preferences_dialog.py:263
 msgid "Open files in the window that is already open"
 msgstr "Άνοιγμα αρχείων στο παράθυρο που είναι ήδη ανοιχτό"
 
-#: mcomix/preferences_dialog.py:259
+#: mcomix/preferences_dialog.py:265
 msgid ""
 "A book opened from a file manager or a command line goes to the MComix that "
 "is running, instead of starting another. Takes effect when MComix is next "
@@ -1973,15 +1977,15 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 196
-#: mcomix/preferences_dialog.py:261
+#: mcomix/preferences_dialog.py:267
 msgid "Files"
 msgstr "Αρχεία"
 
-#: mcomix/preferences_dialog.py:264
+#: mcomix/preferences_dialog.py:270
 msgid "Remember recently opened files"
 msgstr "Απομνημόνευση των πρόσφατα ανοιγμένων αρχείων"
 
-#: mcomix/preferences_dialog.py:266
+#: mcomix/preferences_dialog.py:272
 msgid ""
 "Add information about all files opened from within MComix to the shared "
 "recent files list."
@@ -1989,25 +1993,25 @@ msgstr ""
 "Προσθέτει πληροφορίες για όλα τα αρχεία που ανοίγονται μέσα από το MComix "
 "στην κοινή λίστα πρόσφατων αρχείων."
 
-#: mcomix/preferences_dialog.py:268
+#: mcomix/preferences_dialog.py:274
 msgid "Save page as opens at the last folder saved into"
 msgstr "Η «Αποθήκευση ως» ανοίγει στον τελευταίο κατάλογο αποθήκευσης"
 
-#: mcomix/preferences_dialog.py:270
+#: mcomix/preferences_dialog.py:276
 msgid "Open the save dialog at the folder the last page was saved into."
 msgstr ""
 "Ανοίγει τον διάλογο «Αποθήκευση ως» στον κατάλογο όπου αποθηκεύτηκε το "
 "τελευταίο αρχείο."
 
-#: mcomix/preferences_dialog.py:272
+#: mcomix/preferences_dialog.py:278
 msgid "Save an edited archive as:"
 msgstr "Αποθήκευση επεξεργασμένου αρχείου ως:"
 
-#: mcomix/preferences_dialog.py:276
+#: mcomix/preferences_dialog.py:282
 msgid "Make pages smaller without loss when saving an archive"
 msgstr "Σμίκρυνση σελίδων χωρίς απώλειες κατά την αποθήκευση αρχείου"
 
-#: mcomix/preferences_dialog.py:278
+#: mcomix/preferences_dialog.py:284
 msgid ""
 "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
 "and each JPEG page with optimised tables, where that is smaller and keeps "
@@ -2018,11 +2022,11 @@ msgstr ""
 "έτσι γίνεται μικρότερη και διατηρεί κάθε εικονοστοιχείο. Ορισμένα άλλα "
 "προγράμματα ανάγνωσης κόμικ δεν μπορούν να εμφανίσουν WebP."
 
-#: mcomix/preferences_dialog.py:281
+#: mcomix/preferences_dialog.py:287
 msgid "Keep the original dates when saving an archive"
 msgstr "Διατήρηση των αρχικών ημερομηνιών κατά την αποθήκευση αρχείου"
 
-#: mcomix/preferences_dialog.py:283
+#: mcomix/preferences_dialog.py:289
 msgid ""
 "A saved archive gets the modification and access dates of the archive it was "
 "made from, instead of the time of saving."
@@ -2030,20 +2034,20 @@ msgstr ""
 "Ένα αποθηκευμένο αρχείο παίρνει τις ημερομηνίες τροποποίησης και πρόσβασης "
 "του αρχείου από το οποίο προήλθε, αντί για την ώρα αποθήκευσης."
 
-#: mcomix/preferences_dialog.py:285
+#: mcomix/preferences_dialog.py:291
 msgid "Comment file extensions:"
 msgstr "Καταλήξεις αρχείων σχολίων:"
 
-#: mcomix/preferences_dialog.py:288
+#: mcomix/preferences_dialog.py:294
 msgid "Prompts answered for good"
 msgstr "Ερωτήσεις που απαντήθηκαν οριστικά"
 
 #
-#: mcomix/preferences_dialog.py:307
+#: mcomix/preferences_dialog.py:313
 msgid "Use smart scrolling"
 msgstr "Χρήση έξυπνης κύλισης"
 
-#: mcomix/preferences_dialog.py:309
+#: mcomix/preferences_dialog.py:315
 msgid ""
 "With this preference set, the space key and mouse wheel do not only scroll "
 "down or up, but also sideways and so try to follow the natural reading order "
@@ -2053,27 +2057,27 @@ msgstr ""
 "ποντικιού δεν κυλούν μόνο πάνω και κάτω αλλά και πλάγια, ώστε να ακολουθούν "
 "τη φυσική σειρά ανάγνωσης του κόμικ."
 
-#: mcomix/preferences_dialog.py:313
+#: mcomix/preferences_dialog.py:319
 msgid "Arrow key step (in pixels):"
 msgstr "Εικονοστοιχεία κύλισης ανά πάτημα βέλους:"
 
-#: mcomix/preferences_dialog.py:317
+#: mcomix/preferences_dialog.py:323
 msgid "Set the number of pixels to scroll on a page when using the arrow keys."
 msgstr "Ορίζει πόσα εικονοστοιχεία κυλά η σελίδα με τα πλήκτρα βελών."
 
-#: mcomix/preferences_dialog.py:319
+#: mcomix/preferences_dialog.py:325
 msgid "Mouse wheel step (in pixels):"
 msgstr "Εικονοστοιχεία κύλισης ανά στροφή της ροδέλας:"
 
-#: mcomix/preferences_dialog.py:323
+#: mcomix/preferences_dialog.py:329
 msgid "Set the number of pixels to scroll on a page when using a mouse wheel."
 msgstr "Ορίζει πόσα εικονοστοιχεία κυλά η σελίδα με τη ροδέλα του ποντικιού."
 
-#: mcomix/preferences_dialog.py:325
+#: mcomix/preferences_dialog.py:331
 msgid "Space key step (in percent of the page):"
 msgstr "Τμήμα της σελίδας ανά πάτημα διαστήματος (επί τοις εκατό):"
 
-#: mcomix/preferences_dialog.py:329
+#: mcomix/preferences_dialog.py:335
 msgid ""
 "Sets the percentage by which the page will be scrolled down or up when the "
 "space key is pressed."
@@ -2081,16 +2085,16 @@ msgstr ""
 "Ορίζει το ποσοστό κατά το οποίο κυλά η σελίδα πάνω ή κάτω με το πλήκτρο "
 "διαστήματος."
 
-#: mcomix/preferences_dialog.py:332
+#: mcomix/preferences_dialog.py:338
 msgid "Page turning"
 msgstr "Αλλαγή σελίδας"
 
-#: mcomix/preferences_dialog.py:335
+#: mcomix/preferences_dialog.py:341
 msgid "Turn the page when scrolling past its edge"
 msgstr "Αλλαγή σελίδας όταν η κύλιση περνά τα άκρα της σελίδας"
 
 #
-#: mcomix/preferences_dialog.py:337
+#: mcomix/preferences_dialog.py:343
 msgid ""
 "Flip pages when scrolling \"off the page\" with the scroll wheel or with the "
 "arrow keys. It takes n consecutive \"steps\" with the scroll wheel or the "
@@ -2100,11 +2104,11 @@ msgstr ""
 "Χρειάζονται n διαδοχικά «βήματα» με τη ροδέλα ή τα βέλη για να αλλάξει η "
 "σελίδα."
 
-#: mcomix/preferences_dialog.py:339
+#: mcomix/preferences_dialog.py:345
 msgid "Steps past the edge before the page turns:"
 msgstr "Αριθμός «βημάτων» πριν την αλλαγή σελίδας:"
 
-#: mcomix/preferences_dialog.py:343
+#: mcomix/preferences_dialog.py:349
 msgid ""
 "Set the number of \"steps\" needed to flip to the next or previous page.  "
 "Less steps will allow for very fast page turning but you might find yourself "
@@ -2114,11 +2118,11 @@ msgstr ""
 "σελίδα. Με λιγότερα βήματα αλλάζετε σελίδα πολύ γρήγορα, αλλά και πιο εύκολα "
 "κατά λάθος."
 
-#: mcomix/preferences_dialog.py:346
+#: mcomix/preferences_dialog.py:352
 msgid "Count the steps also when the page fits"
 msgstr "Μέτρηση βημάτων και όταν η σελίδα χωρά"
 
-#: mcomix/preferences_dialog.py:348
+#: mcomix/preferences_dialog.py:354
 msgid ""
 "A page that fits the window turns on the first step past it. With this, it "
 "takes as many steps as above."
@@ -2126,23 +2130,23 @@ msgstr ""
 "Μια σελίδα που χωρά στο παράθυρο αλλάζει με το πρώτο βήμα πέρα από αυτήν. Με "
 "αυτό, χρειάζονται τόσα βήματα όσα παραπάνω."
 
-#: mcomix/preferences_dialog.py:350
+#: mcomix/preferences_dialog.py:356
 msgid "Wheel pause after a page turn (in milliseconds):"
 msgstr ""
 "Χιλιοστά του δευτερολέπτου που αγνοείται η ροδέλα μετά από αλλαγή σελίδας:"
 
-#: mcomix/preferences_dialog.py:354
+#: mcomix/preferences_dialog.py:360
 msgid ""
 "Keeps a fast wheel from turning several pages at once. 0 ignores nothing."
 msgstr ""
 "Εμποδίζει μια γρήγορη ροδέλα να αλλάξει πολλές σελίδες μαζί. Το 0 δεν αγνοεί "
 "τίποτα."
 
-#: mcomix/preferences_dialog.py:357
+#: mcomix/preferences_dialog.py:363
 msgid "Flip pages with a left click"
 msgstr "Αλλαγή σελίδας με αριστερό κλικ"
 
-#: mcomix/preferences_dialog.py:359
+#: mcomix/preferences_dialog.py:365
 msgid ""
 "A left click on the page turns to the next one. Clicks with SHIFT or ALT "
 "turn pages either way."
@@ -2150,15 +2154,15 @@ msgstr ""
 "Ένα αριστερό κλικ στη σελίδα πηγαίνει στην επόμενη. Τα κλικ με SHIFT ή ALT "
 "αλλάζουν σελίδα σε κάθε περίπτωση."
 
-#: mcomix/preferences_dialog.py:361
+#: mcomix/preferences_dialog.py:367
 msgid "Where a click lands:"
 msgstr "Πού πέφτει το κλικ:"
 
-#: mcomix/preferences_dialog.py:365
+#: mcomix/preferences_dialog.py:371
 msgid "Skip pages that cannot be shown"
 msgstr "Παράλειψη σελίδων που δεν μπορούν να εμφανιστούν"
 
-#: mcomix/preferences_dialog.py:367
+#: mcomix/preferences_dialog.py:373
 msgid ""
 "Turn past a page whose image is damaged or cannot be read, instead of "
 "showing the broken-image icon in its place."
@@ -2167,15 +2171,15 @@ msgstr ""
 "να διαβαστεί, αντί να εμφανίζεται στη θέση της το εικονίδιο κατεστραμμένης "
 "εικόνας."
 
-#: mcomix/preferences_dialog.py:369
+#: mcomix/preferences_dialog.py:375
 msgid "Between books"
 msgstr "Μεταξύ βιβλίων"
 
-#: mcomix/preferences_dialog.py:372
+#: mcomix/preferences_dialog.py:378
 msgid "Open the next book past the last page"
 msgstr "Αυτόματο άνοιγμα του επόμενου αρχείου"
 
-#: mcomix/preferences_dialog.py:374
+#: mcomix/preferences_dialog.py:380
 msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
@@ -2183,11 +2187,11 @@ msgstr ""
 "Ανοίγει αυτόματα το επόμενο αρχείο του καταλόγου όταν περνάτε την τελευταία "
 "σελίδα, ή το προηγούμενο όταν γυρίζετε πριν την πρώτη."
 
-#: mcomix/preferences_dialog.py:377
+#: mcomix/preferences_dialog.py:383
 msgid "Go on into the next folder"
 msgstr "Αυτόματο άνοιγμα του επόμενου καταλόγου"
 
-#: mcomix/preferences_dialog.py:379
+#: mcomix/preferences_dialog.py:385
 msgid ""
 "Automatically open the first file in the next sibling directory when "
 "flipping past the last page of the last file in a directory, or the previous "
@@ -2197,31 +2201,31 @@ msgstr ""
 "περνάτε την τελευταία σελίδα του τελευταίου αρχείου ενός καταλόγου, ή τον "
 "προηγούμενο κατάλογο όταν γυρίζετε πριν την πρώτη σελίδα του πρώτου αρχείου."
 
-#: mcomix/preferences_dialog.py:382
+#: mcomix/preferences_dialog.py:388
 msgid "Open the previous book at its first page"
 msgstr "Άνοιγμα του πρώτου αρχείου κατά τη μετάβαση στο προηγούμενο αρχείο"
 
-#: mcomix/preferences_dialog.py:384
+#: mcomix/preferences_dialog.py:390
 msgid "Open the previous book at its first page rather than at its last."
 msgstr ""
 "Κατά τη μετάβαση στο προηγούμενο αρχείο ανοίγει αυτόματα το πρώτο του αρχείο "
 "αντί για το τελευταίο."
 
-#: mcomix/preferences_dialog.py:387
+#: mcomix/preferences_dialog.py:393
 msgid "Open the previous folder at its first page"
 msgstr "Άνοιγμα του πρώτου αρχείου κατά τη μετάβαση στον προηγούμενο κατάλογο"
 
-#: mcomix/preferences_dialog.py:389
+#: mcomix/preferences_dialog.py:395
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
 "Κατά τη μετάβαση στον προηγούμενο κατάλογο ανοίγει αυτόματα το πρώτο του "
 "αρχείο αντί για το τελευταίο."
 
-#: mcomix/preferences_dialog.py:392
+#: mcomix/preferences_dialog.py:398
 msgid "Open a folder with the folders in it as one book"
 msgstr "Άνοιγμα φακέλου μαζί με τους φακέλους του ως ένα βιβλίο"
 
-#: mcomix/preferences_dialog.py:394
+#: mcomix/preferences_dialog.py:400
 msgid ""
 "The files of the folders in a folder, two levels down, follow its own. The "
 "next directory is then the one beside it."
@@ -2229,35 +2233,35 @@ msgstr ""
 "Τα αρχεία των φακέλων μέσα σε έναν φάκελο, έως δύο επίπεδα κάτω, ακολουθούν "
 "τα δικά του. Ο επόμενος κατάλογος είναι τότε ο διπλανός του."
 
-#: mcomix/preferences_dialog.py:396
+#: mcomix/preferences_dialog.py:402
 msgid "File order"
 msgstr "Σειρά αρχείων"
 
-#: mcomix/preferences_dialog.py:398
+#: mcomix/preferences_dialog.py:404
 msgid "Sort files in a folder by:"
 msgstr "Ταξινόμηση αρχείων και καταλόγων κατά:"
 
-#: mcomix/preferences_dialog.py:401
+#: mcomix/preferences_dialog.py:407
 msgid "Sort pages inside an archive by:"
 msgstr "Ταξινόμηση σελίδων μέσα σε αρχείο κατά:"
 
 #
 # File: src/preferences.py, line: 279
-#: mcomix/preferences_dialog.py:404 mcomix/slideshow.py:26
+#: mcomix/preferences_dialog.py:410 mcomix/slideshow.py:26
 msgid "Slideshow"
 msgstr "Προβολή εναλλαγής εικόνων"
 
 #
-#: mcomix/preferences_dialog.py:406
+#: mcomix/preferences_dialog.py:412
 msgid "Slideshow delay (in seconds):"
 msgstr "Καθυστέρηση προβολής εναλλαγής (σε δευτερόλεπτα):"
 
 #
-#: mcomix/preferences_dialog.py:411
+#: mcomix/preferences_dialog.py:417
 msgid "Slideshow step (in pixels):"
 msgstr "Βήμα προβολής εναλλαγής (σε εικονοστοιχεία):"
 
-#: mcomix/preferences_dialog.py:415
+#: mcomix/preferences_dialog.py:421
 msgid ""
 "Specify the number of pixels to scroll while in slideshow mode. A positive "
 "value will scroll forward, a negative value will scroll backwards, and a "
@@ -2267,46 +2271,46 @@ msgstr ""
 "μπροστά, αρνητική πίσω, και η τιμή 0 κάνει την προβολή να αλλάζει πάντα "
 "σελίδα."
 
-#: mcomix/preferences_dialog.py:418
+#: mcomix/preferences_dialog.py:424
 msgid "Let the slideshow go on to the next book"
 msgstr "Κατά την προβολή εναλλαγής αυτόματο άνοιγμα του επόμενου αρχείου"
 
-#: mcomix/preferences_dialog.py:420
+#: mcomix/preferences_dialog.py:426
 msgid "Past the last page during a slideshow, open the next book."
 msgstr ""
 "Επιτρέπει στη λειτουργία προβολής εναλλαγής να ανοίγει αυτόματα το επόμενο "
 "αρχείο."
 
-#: mcomix/preferences_dialog.py:433
+#: mcomix/preferences_dialog.py:439
 msgid "Turn two pages at a time"
 msgstr "Αλλαγή δύο σελίδων στη λειτουργία διπλής σελίδας"
 
 #
 # File: src/preferences.py, line: 184
-#: mcomix/preferences_dialog.py:435
+#: mcomix/preferences_dialog.py:441
 msgid ""
 "Flip two pages, instead of one, each time we flip pages in double page mode."
 msgstr ""
 "Αλλάζει δύο σελίδες αντί για μία κάθε φορά στη λειτουργία διπλής σελίδας."
 
-#: mcomix/preferences_dialog.py:437
+#: mcomix/preferences_dialog.py:443
 msgid "Show a page alone:"
 msgstr "Εμφάνιση μόνο μίας σελίδας όπου αρμόζει:"
 
-#: mcomix/preferences_dialog.py:440
+#: mcomix/preferences_dialog.py:446
 msgid "Page auto-resizing:"
 msgstr "Αυτόματη αλλαγή μεγέθους σελίδων:"
 
 #
-#: mcomix/preferences_dialog.py:443
+#: mcomix/preferences_dialog.py:449
 msgid "Space between two pages (in pixels):"
 msgstr "Απόσταση μεταξύ δύο σελίδων (σε εικονοστοιχεία):"
 
-#: mcomix/preferences_dialog.py:451
+#: mcomix/preferences_dialog.py:457
 msgid "Open long strips in continuous mode"
 msgstr "Άνοιγμα μακριών λωρίδων σε συνεχή προβολή"
 
-#: mcomix/preferences_dialog.py:453
+#: mcomix/preferences_dialog.py:459
 msgid ""
 "A book most of whose first pages are at least twice as high as wide is shown "
 "in continuous mode. The View menu turns it off for that book."
@@ -2316,36 +2320,36 @@ msgstr ""
 "απενεργοποιεί για αυτό το βιβλίο."
 
 #
-#: mcomix/preferences_dialog.py:455 mcomix/ui.py:608
+#: mcomix/preferences_dialog.py:461 mcomix/ui.py:608
 msgid "Fit to size mode"
 msgstr "Λειτουργία προσαρμογής στο μέγεθος"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:457
+#: mcomix/preferences_dialog.py:463
 msgid "Fixed width for wide pages:"
 msgstr "Σταθερό πλάτος για τις πλατιές σελίδες:"
 
 #
 # File: src/preferences.py, line: 264
 # File: src/ui.py, line: 292
-#: mcomix/preferences_dialog.py:462
+#: mcomix/preferences_dialog.py:468
 msgid "Fixed height for wide pages:"
 msgstr "Σταθερό ύψος για τις πλατιές σελίδες:"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:467
+#: mcomix/preferences_dialog.py:473
 msgid "Fixed width for other pages:"
 msgstr "Σταθερό πλάτος για τις υπόλοιπες σελίδες:"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:472
+#: mcomix/preferences_dialog.py:478
 msgid "Fixed height for other pages:"
 msgstr "Σταθερό ύψος για τις υπόλοιπες σελίδες:"
 
-#: mcomix/preferences_dialog.py:482
+#: mcomix/preferences_dialog.py:488
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
 "metadata, such as in an Exif tag."
@@ -2353,29 +2357,29 @@ msgstr ""
 "Περιστρέφει αυτόματα τις εικόνες όταν τα μεταδεδομένα τους ορίζουν "
 "προσανατολισμό, για παράδειγμα σε ετικέτα Exif."
 
-#: mcomix/preferences_dialog.py:484
+#: mcomix/preferences_dialog.py:490
 msgid "Animation mode:"
 msgstr "Λειτουργία κίνησης:"
 
-#: mcomix/preferences_dialog.py:487
+#: mcomix/preferences_dialog.py:493
 msgid "Scaling quality:"
 msgstr "Λειτουργία κλιμάκωσης:"
 
-#: mcomix/preferences_dialog.py:490
+#: mcomix/preferences_dialog.py:496
 msgid "Screen colour profile:"
 msgstr "Χρωματική κατατομή οθόνης:"
 
-#: mcomix/preferences_dialog.py:493
+#: mcomix/preferences_dialog.py:499
 msgid "Rendering intent:"
 msgstr "Στόχος χρωματικής απόδοσης:"
 
-#: mcomix/preferences_dialog.py:498
+#: mcomix/preferences_dialog.py:504
 msgid "Lens size (in pixels):"
 msgstr "Μέγεθος μεγεθυντικού φακού (σε εικονοστοιχεία):"
 
 #
 # File: src/preferences.py, line: 131
-#: mcomix/preferences_dialog.py:502
+#: mcomix/preferences_dialog.py:508
 msgid ""
 "Set the size of the magnifying lens. It is a square with a side of this many "
 "pixels."
@@ -2384,25 +2388,25 @@ msgstr ""
 "εικονοστοιχεία."
 
 #
-#: mcomix/preferences_dialog.py:504
+#: mcomix/preferences_dialog.py:510
 msgid "Magnification factor:"
 msgstr "Συντελεστής μεγέθυνσης:"
 
 #
 # File: src/preferences.py, line: 140
-#: mcomix/preferences_dialog.py:508
+#: mcomix/preferences_dialog.py:514
 msgid "Set the magnification factor of the magnifying lens."
 msgstr "Ορίζει τον συντελεστή μεγέθυνσης του μεγεθυντικού φακού."
 
-#: mcomix/preferences_dialog.py:518
+#: mcomix/preferences_dialog.py:524
 msgid "Extraction and cache"
 msgstr "Αποσυμπίεση και λανθάνουσα μνήμη"
 
-#: mcomix/preferences_dialog.py:526
+#: mcomix/preferences_dialog.py:532
 msgid "Extraction threads:"
 msgstr "Μέγιστος αριθμός ταυτόχρονων νημάτων αποσυμπίεσης:"
 
-#: mcomix/preferences_dialog.py:530
+#: mcomix/preferences_dialog.py:536
 msgid ""
 "Set the maximum number of concurrent threads for formats that support it. A "
 "value of 0 uses one thread for each processor. For PDFs, 0 also keeps within "
@@ -2412,11 +2416,11 @@ msgstr ""
 "υποστηρίζουν. Η τιμή 0 χρησιμοποιεί ένα νήμα για κάθε επεξεργαστή. Για τα "
 "PDF, το 0 περιορίζεται επίσης στο ένα δέκατο έκτο της μνήμης."
 
-#: mcomix/preferences_dialog.py:532
+#: mcomix/preferences_dialog.py:538
 msgid "Thumbnail threads:"
 msgstr "Μέγιστος αριθμός ταυτόχρονων νημάτων για τις προεπισκοπήσεις:"
 
-#: mcomix/preferences_dialog.py:536
+#: mcomix/preferences_dialog.py:542
 msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. A "
 "value of 0 uses one thread for each processor. Takes effect the next time "
@@ -2426,15 +2430,15 @@ msgstr ""
 "προεπισκοπήσεων. Η τιμή 0 χρησιμοποιεί ένα νήμα για κάθε επεξεργαστή. Ισχύει "
 "από την επόμενη εκκίνηση του MComix."
 
-#: mcomix/preferences_dialog.py:538
+#: mcomix/preferences_dialog.py:544
 msgid "Unpack books in:"
 msgstr "Αποσυμπίεση βιβλίων στο:"
 
-#: mcomix/preferences_dialog.py:541
+#: mcomix/preferences_dialog.py:547
 msgid "Pages to keep in the cache:"
 msgstr "Μέγιστος αριθμός σελίδων στη λανθάνουσα μνήμη:"
 
-#: mcomix/preferences_dialog.py:545
+#: mcomix/preferences_dialog.py:551
 msgid ""
 "Set the max number of pages to cache. A value of -1 will cache the entire "
 "archive."
@@ -2443,13 +2447,13 @@ msgstr ""
 "ολόκληρο το αρχείο."
 
 #
-#: mcomix/preferences_dialog.py:548
+#: mcomix/preferences_dialog.py:554
 msgid "Store thumbnails for opened files"
 msgstr "Αποθήκευση προεπισκοπήσεων για τα ανοιγμένα αρχεία"
 
 #
 # File: src/preferences.py, line: 227
-#: mcomix/preferences_dialog.py:550
+#: mcomix/preferences_dialog.py:556
 msgid ""
 "Store thumbnails for opened files according to the freedesktop.org "
 "specification. These thumbnails are shared by many other applications, such "
@@ -2459,20 +2463,20 @@ msgstr ""
 "freedesktop.org. Τις προεπισκοπήσεις αυτές χρησιμοποιούν και πολλές άλλες "
 "εφαρμογές, όπως οι περισσότεροι διαχειριστές αρχείων."
 
-#: mcomix/preferences_dialog.py:570
+#: mcomix/preferences_dialog.py:576
 msgid "_Reset keys"
 msgstr "_Επαναφορά πλήκτρων"
 
-#: mcomix/preferences_dialog.py:572
+#: mcomix/preferences_dialog.py:578
 msgid "Resets all keyboard shortcuts to their default values."
 msgstr ""
 "Επαναφέρει όλες τις συντομεύσεις πληκτρολογίου στις προεπιλεγμένες τιμές."
 
-#: mcomix/preferences_dialog.py:575
+#: mcomix/preferences_dialog.py:581
 msgid "Clear _dialog choices"
 msgstr "Εκκαθάριση επιλογών _διαλόγων"
 
-#: mcomix/preferences_dialog.py:577
+#: mcomix/preferences_dialog.py:583
 msgid ""
 "Clears all dialog choices that you have previously chosen not to be asked "
 "again."
@@ -2480,11 +2484,11 @@ msgstr ""
 "Καθαρίζει όλες τις απαντήσεις σε διαλόγους για τους οποίους είχατε επιλέξει "
 "να μην ερωτηθείτε ξανά."
 
-#: mcomix/preferences_dialog.py:619
+#: mcomix/preferences_dialog.py:625
 msgid "Ask every time"
 msgstr "Ερώτηση κάθε φορά"
 
-#: mcomix/preferences_dialog.py:624
+#: mcomix/preferences_dialog.py:630
 msgid ""
 "What MComix answers this prompt with instead of asking. This is what the "
 "prompt's \"Do not ask again\" box sets."
@@ -2492,27 +2496,27 @@ msgstr ""
 "Η απάντηση που δίνει το MComix σε αυτή την ερώτηση αντί να τη θέσει. Αυτό "
 "ορίζει το πλαίσιο «Να μην ερωτηθώ ξανά.» της ίδιας της ερώτησης."
 
-#: mcomix/preferences_dialog.py:646
+#: mcomix/preferences_dialog.py:652
 msgid "Auto-detect (Default)"
 msgstr "Αυτόματος εντοπισμός (προεπιλογή)"
 
-#: mcomix/preferences_dialog.py:688
+#: mcomix/preferences_dialog.py:694
 msgid "Follow the system"
 msgstr "Ακολουθία του συστήματος"
 
-#: mcomix/preferences_dialog.py:689
+#: mcomix/preferences_dialog.py:695
 msgid "Light"
 msgstr "Φωτεινό"
 
-#: mcomix/preferences_dialog.py:690
+#: mcomix/preferences_dialog.py:696
 msgid "Dark"
 msgstr "Σκοτεινό"
 
-#: mcomix/preferences_dialog.py:691
+#: mcomix/preferences_dialog.py:697
 msgid "Pitch black"
 msgstr "Κατάμαυρο"
 
-#: mcomix/preferences_dialog.py:697
+#: mcomix/preferences_dialog.py:703
 msgid ""
 "How MComix itself is painted, whatever the desktop asks for. Pitch black is "
 "the dark theme with black backgrounds, which a screen that lights its pixels "
@@ -2523,11 +2527,11 @@ msgstr ""
 "οθόνη η οποία ανάβει τα εικονοστοιχεία ένα προς ένα δείχνει χωρίς καθόλου "
 "φως."
 
-#: mcomix/preferences_dialog.py:734
+#: mcomix/preferences_dialog.py:740
 msgid "Restart MComix in the language you picked?"
 msgstr "Επανεκκίνηση του MComix στη γλώσσα που επιλέξατε;"
 
-#: mcomix/preferences_dialog.py:735
+#: mcomix/preferences_dialog.py:741
 msgid ""
 "MComix is translated as it starts, so most of the interface stays in the "
 "language it started in until it is started again. The book being read, its "
@@ -2538,24 +2542,24 @@ msgstr ""
 "ξανά. Το βιβλίο που διαβάζετε, η σελίδα του και το μέγεθος του παραθύρου "
 "διατηρούνται."
 
-#: mcomix/preferences_dialog.py:749 mcomix/preferences_dialog.py:943
-#: mcomix/preferences_dialog.py:998 mcomix/ui.py:614
+#: mcomix/preferences_dialog.py:755 mcomix/preferences_dialog.py:949
+#: mcomix/preferences_dialog.py:1004 mcomix/ui.py:614
 msgid "Never"
 msgstr "Ποτέ"
 
-#: mcomix/preferences_dialog.py:750
+#: mcomix/preferences_dialog.py:756
 msgid "Only for title pages"
 msgstr "Μόνο για τις σελίδες τίτλου"
 
-#: mcomix/preferences_dialog.py:751
+#: mcomix/preferences_dialog.py:757
 msgid "Only for wide images"
 msgstr "Μόνο για τις πλατιές εικόνες"
 
-#: mcomix/preferences_dialog.py:752 mcomix/preferences_dialog.py:944
+#: mcomix/preferences_dialog.py:758 mcomix/preferences_dialog.py:950
 msgid "Always"
 msgstr "Πάντα"
 
-#: mcomix/preferences_dialog.py:759
+#: mcomix/preferences_dialog.py:765
 msgid ""
 "When showing the first page of an archive, or an image's width exceeds its "
 "height, only a single page will be displayed."
@@ -2565,46 +2569,46 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/preferences_dialog.py:777
+#: mcomix/preferences_dialog.py:783
 msgid "Prefer same scale"
 msgstr "Προτίμηση στην ίδια κλίμακα"
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/preferences_dialog.py:778
+#: mcomix/preferences_dialog.py:784
 msgid "Prefer same size"
 msgstr "Προτίμηση στο ίδιο μέγεθος"
 
 #
-#: mcomix/preferences_dialog.py:779
+#: mcomix/preferences_dialog.py:785
 msgid "Fit to same size"
 msgstr "Προσαρμογή στο ίδιο μέγεθος"
 
-#: mcomix/preferences_dialog.py:786
+#: mcomix/preferences_dialog.py:792
 msgid "Maintain relative size or fit to same size."
 msgstr "Διατηρεί το σχετικό μέγεθος ή προσαρμόζει στο ίδιο μέγεθος."
 
-#: mcomix/preferences_dialog.py:800 mcomix/preferences_dialog.py:812
+#: mcomix/preferences_dialog.py:806 mcomix/preferences_dialog.py:818
 msgid "No sorting"
 msgstr "Χωρίς ταξινόμηση"
 
-#: mcomix/preferences_dialog.py:801
+#: mcomix/preferences_dialog.py:807
 msgid "File name"
 msgstr "Όνομα αρχείου"
 
-#: mcomix/preferences_dialog.py:802
+#: mcomix/preferences_dialog.py:808
 msgid "File name (GLib)"
 msgstr "Όνομα αρχείου (GLib)"
 
-#: mcomix/preferences_dialog.py:803 mcomix/library/book_area.py:501
+#: mcomix/preferences_dialog.py:809 mcomix/library/book_area.py:501
 msgid "File size"
 msgstr "Μέγεθος αρχείου"
 
-#: mcomix/preferences_dialog.py:804
+#: mcomix/preferences_dialog.py:810
 msgid "Last modified"
 msgstr "Ώρα τροποποίησης"
 
-#: mcomix/preferences_dialog.py:806
+#: mcomix/preferences_dialog.py:812
 msgid ""
 "Files will be opened and displayed according to the sort order specified "
 "here. This option does not affect ordering within archives."
@@ -2612,19 +2616,19 @@ msgstr ""
 "Τα αρχεία θα ανοίγονται και θα εμφανίζονται με τη σειρά που ορίζεται εδώ. Η "
 "επιλογή αυτή δεν επηρεάζει τη σειρά μέσα στα αρχεία."
 
-#: mcomix/preferences_dialog.py:813
+#: mcomix/preferences_dialog.py:819
 msgid "Natural order"
 msgstr "Φυσική σειρά"
 
-#: mcomix/preferences_dialog.py:814
+#: mcomix/preferences_dialog.py:820
 msgid "Literal order"
 msgstr "Κατά γράμμα σειρά"
 
-#: mcomix/preferences_dialog.py:815
+#: mcomix/preferences_dialog.py:821
 msgid "GLib order"
 msgstr "Σειρά GLib"
 
-#: mcomix/preferences_dialog.py:817
+#: mcomix/preferences_dialog.py:823
 msgid ""
 "Files within archives will be sorted according to the order specified here. "
 "Natural order will sort numbered files based on their natural order, i.e. 1, "
@@ -2639,20 +2643,20 @@ msgstr ""
 "κλειδιά σύγκρισης που παράγει το GLib/GTK και που χρησιμοποιούν και πολλές "
 "άλλες εφαρμογές GTK."
 
-#: mcomix/preferences_dialog.py:834 mcomix/library/book_area.py:509
+#: mcomix/preferences_dialog.py:840 mcomix/library/book_area.py:509
 msgid "Ascending"
 msgstr "Αύξουσα"
 
-#: mcomix/preferences_dialog.py:835 mcomix/library/book_area.py:510
+#: mcomix/preferences_dialog.py:841 mcomix/library/book_area.py:510
 msgid "Descending"
 msgstr "Φθίνουσα"
 
 #
-#: mcomix/preferences_dialog.py:864
+#: mcomix/preferences_dialog.py:870
 msgid "Delete information about recently opened files?"
 msgstr "Διαγραφή των πληροφοριών για τα πρόσφατα ανοιγμένα αρχεία;"
 
-#: mcomix/preferences_dialog.py:865
+#: mcomix/preferences_dialog.py:871
 msgid ""
 "This will remove all entries from the \"Recent\" menu, and clear information "
 "about last read pages."
@@ -2660,29 +2664,29 @@ msgstr ""
 "Αυτό θα αφαιρέσει όλες τις καταχωρίσεις από το μενού «Πρόσφατα» και θα "
 "σβήσει τις πληροφορίες για τις τελευταίες σελίδες που διαβάστηκαν."
 
-#: mcomix/preferences_dialog.py:878
+#: mcomix/preferences_dialog.py:884
 msgid "Nearest (pixel art)"
 msgstr "Πλησιέστερος γείτονας (pixel art)"
 
 #
-#: mcomix/preferences_dialog.py:879
+#: mcomix/preferences_dialog.py:885
 msgid "Normal (fast)"
 msgstr "Κανονική (γρήγορη)"
 
 #
-#: mcomix/preferences_dialog.py:880
+#: mcomix/preferences_dialog.py:886
 msgid "Bilinear"
 msgstr "Διγραμμική"
 
-#: mcomix/preferences_dialog.py:881
+#: mcomix/preferences_dialog.py:887
 msgid "Bicubic"
 msgstr "Δικυβική"
 
-#: mcomix/preferences_dialog.py:882
+#: mcomix/preferences_dialog.py:888
 msgid "Lanczos (slow)"
 msgstr "Lanczos (αργή)"
 
-#: mcomix/preferences_dialog.py:888
+#: mcomix/preferences_dialog.py:894
 msgid ""
 "Changes how images are scaled. Slower algorithms result in higher quality "
 "resizing, but longer page loading times."
@@ -2690,19 +2694,19 @@ msgstr ""
 "Αλλάζει τον τρόπο κλιμάκωσης των εικόνων. Οι πιο αργοί αλγόριθμοι δίνουν "
 "καλύτερη ποιότητα, αλλά οι σελίδες φορτώνουν πιο αργά."
 
-#: mcomix/preferences_dialog.py:905
+#: mcomix/preferences_dialog.py:911
 msgid "Anywhere: the next page"
 msgstr "Οπουδήποτε: επόμενη σελίδα"
 
-#: mcomix/preferences_dialog.py:906
+#: mcomix/preferences_dialog.py:912
 msgid "Halves: back and forward"
 msgstr "Μισά: πίσω και μπροστά"
 
-#: mcomix/preferences_dialog.py:907
+#: mcomix/preferences_dialog.py:913
 msgid "Thirds: back, fullscreen, forward"
 msgstr "Τρίτα: πίσω, πλήρης οθόνη, μπροστά"
 
-#: mcomix/preferences_dialog.py:915
+#: mcomix/preferences_dialog.py:921
 msgid ""
 "With \"Flip pages with a left click\": the left half or third of the page "
 "turns back and the right one forward; the middle third enters or leaves "
@@ -2712,19 +2716,19 @@ msgstr ""
 "σελίδας γυρίζει πίσω και το δεξί μπροστά· το μεσαίο τρίτο μπαίνει ή βγαίνει "
 "από την πλήρη οθόνη. Σε λειτουργία manga αριστερά και δεξιά αλλάζουν θέση."
 
-#: mcomix/preferences_dialog.py:921
+#: mcomix/preferences_dialog.py:927
 msgid "A ZIP, where it is one; others through Save As"
 msgstr "ZIP, όπου είναι ήδη· τα άλλα με Αποθήκευση ως"
 
-#: mcomix/preferences_dialog.py:923
+#: mcomix/preferences_dialog.py:929
 msgid "The format it was opened in"
 msgstr "Η μορφή στην οποία άνοιξε"
 
-#: mcomix/preferences_dialog.py:925
+#: mcomix/preferences_dialog.py:931
 msgid "Always a ZIP, replacing other formats"
 msgstr "Πάντα ZIP, αντικαθιστώντας τις άλλες μορφές"
 
-#: mcomix/preferences_dialog.py:935
+#: mcomix/preferences_dialog.py:941
 msgid ""
 "Write an edited archive back as a ZIP, a tar, a 7z or a RAR, whichever it "
 "was read as. The last two need the 7z and rar programs, which MComix does "
@@ -2735,7 +2739,7 @@ msgstr ""
 "οποία δεν εγκαθιστά το MComix· μια μορφή που δεν μπορεί να γραφτεί "
 "αποθηκεύεται ως ZIP."
 
-#: mcomix/preferences_dialog.py:936
+#: mcomix/preferences_dialog.py:942
 msgid ""
 "Every archive is written as a ZIP, and a RAR, 7z or tar book saved in place "
 "is replaced by a ZIP of its name ending in .cbz or .zip."
@@ -2744,15 +2748,15 @@ msgstr ""
 "στη θέση του αντικαθίσταται από ένα ZIP με το όνομά του και κατάληξη .cbz "
 "ή .zip."
 
-#: mcomix/preferences_dialog.py:945
+#: mcomix/preferences_dialog.py:951
 msgid "For a few seconds after a page turn"
 msgstr "Για λίγα δευτερόλεπτα μετά την αλλαγή σελίδας"
 
-#: mcomix/preferences_dialog.py:950
+#: mcomix/preferences_dialog.py:956
 msgid "The pages on screen and the number of pages, in the lower right corner."
 msgstr "Οι σελίδες στην οθόνη και ο αριθμός σελίδων, στην κάτω δεξιά γωνία."
 
-#: mcomix/preferences_dialog.py:971
+#: mcomix/preferences_dialog.py:977
 msgid ""
 "The ICC profile of the screen, such as one made by calibrating it. Pages are "
 "converted into it from sRGB. Leave it empty where the desktop already "
@@ -2762,27 +2766,27 @@ msgstr ""
 "σελίδες μετατρέπονται σε αυτή από sRGB. Αφήστε το κενό όπου το περιβάλλον "
 "εργασίας ήδη μετατρέπει για την οθόνη."
 
-#: mcomix/preferences_dialog.py:972
+#: mcomix/preferences_dialog.py:978
 msgid "None"
 msgstr "Καμία"
 
-#: mcomix/preferences_dialog.py:978
+#: mcomix/preferences_dialog.py:984
 msgid "Perceptual"
 msgstr "Διαισθητική"
 
-#: mcomix/preferences_dialog.py:979
+#: mcomix/preferences_dialog.py:985
 msgid "Relative colorimetric"
 msgstr "Σχετική χρωματομετρία"
 
-#: mcomix/preferences_dialog.py:980
+#: mcomix/preferences_dialog.py:986
 msgid "Saturation"
 msgstr "Κορεσμός"
 
-#: mcomix/preferences_dialog.py:981
+#: mcomix/preferences_dialog.py:987
 msgid "Absolute colorimetric"
 msgstr "Απόλυτη χρωματομετρία"
 
-#: mcomix/preferences_dialog.py:992
+#: mcomix/preferences_dialog.py:998
 msgid ""
 "How colours the screen cannot show are brought within its range, when a "
 "screen colour profile is set. Perceptual keeps the colours in proportion; "
@@ -2793,15 +2797,15 @@ msgstr ""
 "χρώματα σε αναλογία· η σχετική χρωματομετρία κρατά ακριβή όσα η οθόνη μπορεί "
 "να δείξει."
 
-#: mcomix/preferences_dialog.py:999 mcomix/library/book_area.py:517
+#: mcomix/preferences_dialog.py:1005 mcomix/library/book_area.py:517
 msgid "Normal"
 msgstr "Κανονική"
 
-#: mcomix/preferences_dialog.py:1005
+#: mcomix/preferences_dialog.py:1011
 msgid "Controls how animated images should be displayed."
 msgstr "Καθορίζει πώς εμφανίζονται οι κινούμενες εικόνες."
 
-#: mcomix/preferences_dialog.py:1047
+#: mcomix/preferences_dialog.py:1053
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "
 "disk. Empty, the system's temporary folder. Takes effect with the next book "
@@ -2811,13 +2815,13 @@ msgstr ""
 "RAM. Κενό: ο προσωρινός φάκελος του συστήματος. Ισχύει από το επόμενο βιβλίο "
 "που ανοίγει."
 
-#: mcomix/preferences_dialog.py:1048
+#: mcomix/preferences_dialog.py:1054
 msgid "The temporary folder"
 msgstr "Ο προσωρινός φάκελος"
 
 #
 # File: src/preferences.py, line: 295
-#: mcomix/preferences_dialog.py:1053
+#: mcomix/preferences_dialog.py:1059
 msgid ""
 "Treat all files found within archives, that have one of these file endings, "
 "as comments."

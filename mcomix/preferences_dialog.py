@@ -227,6 +227,12 @@ class _PreferencesDialog(Dialog):
 
         page.add_row(Gtk.Label(label=_('Page number in fullscreen:')),
                      self._create_page_counter_combobox())
+        clock = self._create_pref_check_button(
+            _('Show the time beside the page number'), 'page counter clock',
+            None)
+        clock.connect('toggled', lambda button:
+                      self._window.page_counter.update(again=True))
+        page.add_row(clock)
 
         return page
 

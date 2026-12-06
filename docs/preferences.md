@@ -24,6 +24,7 @@ Thumbnail border width (in pixels) | The frame round the sidebar's thumbnails (b
 Start in fullscreen |
 Automatically hide all toolbars in fullscreen | Menu bar, toolbar, status bar, thumbnails and scrollbars go away in fullscreen.
 Page number in fullscreen | The pages on screen and the number of pages, in the lower right corner: "Never" (the default), "Always", or "For a few seconds after a page turn", three seconds.
+Show the time beside the page number | The hour and minute after the page number, for reading in fullscreen without the desktop's clock. Off by default.
 
 ## Behaviour tab
 

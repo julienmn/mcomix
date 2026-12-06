@@ -131,6 +131,7 @@ Preferences = TypedDict('Preferences', {
     'hide all in fullscreen': bool,
     'pointer hide delay': int,
     'page counter': int,
+    'page counter clock': bool,
     'path of last browsed in filechooser': str,
     'store last saved in directory': bool,
     'path of last saved in filechooser': str,
@@ -309,6 +310,8 @@ _DEFAULTS: Preferences = {
     'pointer hide delay': 2000,
     # Off, always, or after a page turn: osd.PageCounter has the names.
     'page counter': 0,
+    # The time of day beside the page counter.
+    'page counter clock': False,
     'path of last browsed in filechooser': constants.HOME_DIR,
     'store last saved in directory': True,
     'path of last saved in filechooser': constants.HOME_DIR,

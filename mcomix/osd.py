@@ -2,7 +2,7 @@
 
 import textwrap
 
-from gi.repository import Graphene, Gtk
+from gi.repository import GLib, Graphene, Gtk
 from gi.repository import Pango, PangoCairo
 
 from mcomix import image_tools
@@ -161,6 +161,15 @@ class OnScreenDisplay:
 
         self._window.page_area.set_overlay(self._OVERLAY, draw)
 
+def time_of_day(now: GLib.DateTime) -> str:
+    """The hour and minute of <now>, on a twelve-hour clock with AM or
+    PM where the language writes one, on a 24-hour clock elsewhere: the
+    locale's own time format carries the seconds too."""
+    if now.format('%p'):
+        return now.format('%-I:%M %p') or ''
+    return now.format('%H:%M') or ''
+
+
 class PageCounter:
 
     """The pages on screen and the book's length, in the corner of the
@@ -184,9 +193,13 @@ class PageCounter:
 
     def __init__(self, window: "main.MainWindow") -> None:
         self._window = window
+        #: The pages the counter last showed, the time left out.
+        self._pages = ''
         self._text = ''
         self._shown = False
         self._timer = widgets.Timer(self._hide)
+        #: Puts the next minute on a counter that stays.
+        self._clock = widgets.Timer(lambda: self.update(again=True))
 
     def update(self, again: bool = False) -> None:
         """Show the counter, or take it away, as the window now asks.
@@ -202,13 +215,23 @@ class PageCounter:
             else []
         if not (prefs['page counter'] != self.NEVER and pages
                 and window.is_fullscreen()):
-            self._text = ''
+            self._pages = self._text = ''
             self._hide()
             return
         text = status.format_page_number(
             pages, window.imagehandler.get_number_of_pages())
-        if text == self._text and not again:
+        if text == self._pages and not again:
             return
+        self._pages = text
+        self._clock.stop()
+        now = GLib.DateTime.new_now_local() \
+            if prefs['page counter clock'] else None
+        if now is not None:
+            text = '%s   %s' % (text, time_of_day(now))
+            if prefs['page counter'] == self.ALWAYS:
+                self._clock.start(
+                    (60 - now.get_second()) * 1000
+                    - now.get_microsecond() // 1000)
         self._text = text
         layout = window.page_area.create_pango_layout(text)
         window.page_area.set_overlay(
@@ -227,6 +250,7 @@ class PageCounter:
         """Take the counter off the page, keeping what it said, so that
         the same pages drawn again do not put it back."""
         self._timer.stop()
+        self._clock.stop()
         self._shown = False
         self._window.page_area.set_overlay(self._OVERLAY, None)
 
