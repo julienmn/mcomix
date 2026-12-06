@@ -132,6 +132,7 @@ Preferences = TypedDict('Preferences', {
     'pointer hide delay': int,
     'page counter': int,
     'page counter clock': bool,
+    'duplicates by cover': bool,
     'path of last browsed in filechooser': str,
     'store last saved in directory': bool,
     'path of last saved in filechooser': str,
@@ -312,6 +313,7 @@ _DEFAULTS: Preferences = {
     'page counter': 0,
     # The time of day beside the page counter.
     'page counter clock': False,
+    'duplicates by cover': False,
     'path of last browsed in filechooser': constants.HOME_DIR,
     'store last saved in directory': True,
     'path of last saved in filechooser': constants.HOME_DIR,

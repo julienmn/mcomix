@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-06 04:19+0100\n"
+"POT-Creation-Date: 2026-12-06 10:44+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -118,7 +118,7 @@ msgstr "아니요(_N)"
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
 #: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:173
 #: mcomix/shrink_dialog.py:369 mcomix/shrink_dialog.py:441
-#: mcomix/webp_dialog.py:153 mcomix/library/duplicates_dialog.py:292
+#: mcomix/webp_dialog.py:153 mcomix/library/duplicates_dialog.py:313
 #: mcomix/library/join_dialog.py:39
 msgid "_Cancel"
 msgstr "취소(_C)"
@@ -164,7 +164,7 @@ msgstr "책갈피 모두 지우기…(_L)"
 
 #: mcomix/bookmark_dialog.py:33 mcomix/main.py:1570 mcomix/openwith.py:429
 #: mcomix/library/collection_area.py:143
-#: mcomix/library/duplicates_dialog.py:293 mcomix/library/watchlist.py:69
+#: mcomix/library/duplicates_dialog.py:314 mcomix/library/watchlist.py:69
 msgid "_Remove"
 msgstr "제거(_R)"
 
@@ -172,7 +172,7 @@ msgstr "제거(_R)"
 #: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:105
 #: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:370
 #: mcomix/webp_dialog.py:562 mcomix/library/book_check_dialog.py:180
-#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:403
+#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:408
 #: mcomix/library/watchlist.py:41
 msgid "_Close"
 msgstr "닫기(_C)"
@@ -658,7 +658,7 @@ msgstr "\"%(file)s\"을(를) \"%(directory)s\"(으)로 이동할 수 없습니�
 #: mcomix/file_chooser_base_dialog.py:76 mcomix/file_chooser_base_dialog.py:893
 #: mcomix/properties_dialog.py:137 mcomix/library/book_properties.py:95
 #: mcomix/library/book_properties.py:158 mcomix/library/control_area.py:161
-#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:489
+#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:544
 #, python-format
 msgid "%d page"
 msgid_plural "%d pages"
@@ -1088,7 +1088,7 @@ msgstr "고정 크기 맞춤"
 msgid "Manual zoom mode"
 msgstr "수동 확대/축소 조절"
 
-#: mcomix/keybindings.py:130 mcomix/osd.py:295 mcomix/ui.py:514
+#: mcomix/keybindings.py:130 mcomix/osd.py:297 mcomix/ui.py:514
 msgid "Leave fullscreen"
 msgstr "전체화면에서 나가기"
 
@@ -2807,7 +2807,7 @@ msgstr "원본을 영구히 삭제"
 #: mcomix/shrink_dialog.py:259 mcomix/webp_dialog.py:285
 #: mcomix/library/add_progress_dialog.py:57
 #: mcomix/library/book_check_dialog.py:65
-#: mcomix/library/duplicates_dialog.py:148
+#: mcomix/library/duplicates_dialog.py:161
 msgid "_Stop"
 msgstr "중지(_S)"
 
@@ -3983,7 +3983,7 @@ msgstr "이동 위치(_V)"
 msgid "Library books"
 msgstr "라이브러리 북"
 
-#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:451
+#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:498
 msgid "Remove"
 msgstr "제거"
 
@@ -4134,7 +4134,7 @@ msgid "Every book can be read in full."
 msgstr "모든 책을 끝까지 읽을 수 있습니다."
 
 #: mcomix/library/book_check_dialog.py:159
-#: mcomix/library/duplicates_dialog.py:384
+#: mcomix/library/duplicates_dialog.py:400
 #, python-format
 msgid "Stopped with %d book not yet read."
 msgid_plural "Stopped with %d books not yet read."
@@ -4147,7 +4147,7 @@ msgid_plural "%d books could not be checked: see the log."
 msgstr[0] "책 %d권을 확인할 수 없었습니다: 로그를 보십시오."
 
 #: mcomix/library/book_check_dialog.py:184
-#: mcomix/library/duplicates_dialog.py:409
+#: mcomix/library/duplicates_dialog.py:414
 msgid "_Select in Library"
 msgstr "라이브러리에서 선택(_S)"
 
@@ -4340,50 +4340,66 @@ msgstr "다시 묶은 같은 페이지"
 msgid "Pages that look the same"
 msgstr "같아 보이는 페이지"
 
-#: mcomix/library/duplicates_dialog.py:109
-#: mcomix/library/duplicates_dialog.py:271
+#: mcomix/library/duplicates_dialog.py:85
+msgid "Covers that look the same"
+msgstr "같아 보이는 커버"
+
+#: mcomix/library/duplicates_dialog.py:110
+#: mcomix/library/duplicates_dialog.py:292
 msgid "Duplicates"
 msgstr "중복"
 
-#: mcomix/library/duplicates_dialog.py:219
+#: mcomix/library/duplicates_dialog.py:169
+msgid "Also list books whose _covers alone look the same"
+msgstr "커버만 같아 보이는 책도 표시(_C)"
+
+#: mcomix/library/duplicates_dialog.py:171
+msgid ""
+"Such books may be another volume or edition behind the same picture, so none "
+"of them is ticked."
+msgstr ""
+"이런 책은 같은 그림을 쓴 다른 권이나 판일 수 있으므로 하나도 체크하지 않습니"
+"다."
+
+#: mcomix/library/duplicates_dialog.py:240
 msgid "Comparing the books…"
 msgstr "책 비교 중…"
 
-#: mcomix/library/duplicates_dialog.py:224
+#: mcomix/library/duplicates_dialog.py:245
 #, python-format
 msgid "Reading %(done)d of %(count)d book"
 msgid_plural "Reading %(done)d of %(count)d books"
 msgstr[0] "책 %(count)d권 중 %(done)d권 읽는 중"
 
-#: mcomix/library/duplicates_dialog.py:288
+#: mcomix/library/duplicates_dialog.py:309
 #, python-format
 msgid "Remove %d book from the library?"
 msgid_plural "Remove %d books from the library?"
 msgstr[0] "책 %d권을 라이브러리에서 제거할까요?"
 
-#: mcomix/library/duplicates_dialog.py:291
+#: mcomix/library/duplicates_dialog.py:312
 msgid "Their files are left where they are."
 msgstr "파일은 그대로 남습니다."
 
-#: mcomix/library/duplicates_dialog.py:377
+#: mcomix/library/duplicates_dialog.py:415
+msgid "Put All in a Collection"
+msgstr "모두 모음집에 넣기"
+
+#: mcomix/library/duplicates_dialog.py:440
 msgid "No copies found."
 msgstr "사본을 찾지 못했습니다."
 
-#: mcomix/library/duplicates_dialog.py:380
+#: mcomix/library/duplicates_dialog.py:443
 #, python-format
 msgid "%d group of copies found."
 msgid_plural "%d groups of copies found."
 msgstr[0] "사본 묶음 %d개를 찾았습니다."
 
-#: mcomix/library/duplicates_dialog.py:410
-msgid "Put All in a Collection"
-msgstr "모두 모음집에 넣기"
-
-#: mcomix/library/duplicates_dialog.py:425
+#: mcomix/library/duplicates_dialog.py:472
 msgid "Tick _Recommended"
 msgstr "권장 항목 체크(_R)"
 
-#: mcomix/library/duplicates_dialog.py:427
+#: mcomix/library/duplicates_dialog.py:474
 msgid ""
 "Tick every copy but the one to keep. A group whose ticks were changed by "
 "hand gets back the ticks given it."
@@ -4391,11 +4407,11 @@ msgstr ""
 "남길 사본을 제외한 모든 사본을 체크합니다. 손으로 체크를 바꾼 그룹은 그때 준 "
 "체크를 되돌려 받습니다."
 
-#: mcomix/library/duplicates_dialog.py:431
+#: mcomix/library/duplicates_dialog.py:478
 msgid "_Untick All"
 msgstr "모두 체크 해제(_U)"
 
-#: mcomix/library/duplicates_dialog.py:495
+#: mcomix/library/duplicates_dialog.py:550
 msgid "the copy to keep"
 msgstr "남길 사본"
 

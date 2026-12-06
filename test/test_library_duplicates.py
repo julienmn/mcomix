@@ -185,6 +185,35 @@ class FindTest(MComixTest):
         self.assertEqual([Group((0, 1, 2), Likeness.SIMILAR)], self._found([
             _book(self.pages), cover, _book(_pngs((1,), ImageOps.mirror))]))
 
+    def test_books_whose_covers_alone_look_the_same(self):
+        """A copy whose pages after the cover were taken out shares only
+        its cover: no copy, but listed apart where asked for, and so
+        are three scans behind one cover; a cover behind a page in
+        front too.  Not the chapters behind one group's credits page,
+        once there are more of them than three scans."""
+        def found(books):
+            return duplicates.search(dict(enumerate(books)), self._digest)
+
+        cover_only = [_book(_pngs((1, 30, 31, 32, 33, 34))),
+                      _book(_pngs((1, 2, 3, 4, 5, 6)))]
+        self.assertEqual(duplicates.Found(
+            [], [Group((0, 1), Likeness.SAME_COVER)]), found(cover_only))
+        self.assertEqual([], self._found(cover_only))
+        scans = [_book(_pngs((1, 40 + scan, 50 + scan)))
+                 for scan in range(3)] + [_book(_pngs((60, 1, 41)))]
+        self.assertEqual([Group((0, 1, 2, 3), Likeness.SAME_COVER)],
+                         found(scans).with_covers)
+        copies = [_book(self.pages),
+                  _book(_pngs((1, 2, 3, 4), ImageOps.mirror)),
+                  _book(_pngs((1, 70, 71)))]
+        self.assertEqual(duplicates.Found(
+            [Group((0, 1), Likeness.SIMILAR)],
+            [Group((0, 1, 2), Likeness.SAME_COVER)]), found(copies))
+        credits = _pngs((80,))
+        chapters = [_book(credits + _pngs((90 + book, 100 + book)))
+                    for book in range(duplicates._COVER_HOLDERS + 3)]
+        self.assertEqual(duplicates.Found([], []), found(chapters))
+
     def test_a_page_many_books_share_tells_nothing(self):
         """A scanner's credits, behind the cover of each of
         _COMMON + 5 books: the three that share their cover besides are

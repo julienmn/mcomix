@@ -14,8 +14,11 @@ the surest:
   mirrored the same way - a book scanned again, cut a little closer,
   with a scanner's tag, compressed again, resized, in grey, with a
   frame, a page put in front or added at the end, or mirrored for the
-  other reading direction.  A book of a single sampled page needs that page alone,
-  and joins no group where it is alike books of two.
+  other reading direction.  A book of a single sampled page needs that
+  page alone, and joins no group where it is alike books of two.
+
+And, apart, the books whose covers alone look the same, for the reader
+to go through by hand (search()).
 
 Two books are compared only where a page of one shares three of the
 five parts of a coarse hash with a page of the other and is the same
@@ -67,6 +70,16 @@ _MOVES = 4
 #: The spread of grey levels, as their standard deviation, that pages
 #: are evened out to before they are compared moved.
 _EVEN_SPREAD = 50.0
+
+#: How many books besides the two, and their copies, may hold a cover
+#: they share for them to be joined as SAME_COVER: three scans of one
+#: book are, the chapters behind one group's credits page are not, once
+#: there are more than four of them.
+_COVER_HOLDERS = 2
+
+#: How many of a book's first pages with something on them may be its
+#: cover: a page of credits may be put in front.
+_COVER_PAGES = 2
 
 #: A page close to pages of more books than this is one they share
 #: without being copies, and is no reason to take them for copies.
@@ -125,6 +138,10 @@ class Likeness(enum.IntEnum):
     SAME_FILE = 0
     SAME_PAGES = 1
     SIMILAR = 2
+    #: Only the covers look the same: another volume or edition behind
+    #: the same picture as likely as a copy, offered to be gone through
+    #: by hand (search()).
+    SAME_COVER = 3
 
 
 @dataclasses.dataclass(frozen=True)
@@ -136,22 +153,60 @@ class Group:
     likeness: Likeness
 
 
+@dataclasses.dataclass(frozen=True)
+class Found:
+    """What search() found: the <groups> of copies, and the same
+    <with_covers> joined to the books whose covers alone look the same
+    as theirs, and to each other."""
+    groups: list[Group]
+    with_covers: list[Group]
+
+
 def find(fingerprints: Mapping[int, Fingerprint],
          digest_of: Callable[[int, Fingerprint], bytes | None],
-         stop: threading.Event | None = None) -> list[Group]:
+         stop: threading.Event | None = None,
+         covers: bool = False) -> list[Group]:
     """The groups of copies among the books of <fingerprints>, by their
-    ids, the largest group first.
+    ids, the largest group first; with <covers>, joined to the books
+    whose covers alone look the same (search())."""
+    found = search(fingerprints, digest_of, stop)
+    return found.with_covers if covers else found.groups
+
+
+def search(fingerprints: Mapping[int, Fingerprint],
+           digest_of: Callable[[int, Fingerprint], bytes | None],
+           stop: threading.Event | None = None) -> Found:
+    """The groups of copies among the books of <fingerprints>, by their
+    ids, the largest group first, without and with the books whose
+    covers alone look the same.
 
     <digest_of> answers with the hash of a book's whole file, or None
     where it has none (the file is gone, or the search was stopped); it
     is asked only of books whose size another shares.  Once <stop> is
     set the search ends with the groups found so far.
+
+    A copy whose pages after the cover were taken out, or whose pages
+    are another scan's than its cover, shares only its cover: one page,
+    which joins no copies, as another volume behind the same picture
+    shares it too.  So those books are joined apart, as SAME_COVER, for
+    the reader to go through: books whose first or second page with
+    something on it is the same page, which no more than
+    _COVER_HOLDERS books besides theirs hold - not a group's credits in
+    front of each of its books.
     """
     joined = _Joins()
     _join_same_files(fingerprints, digest_of, joined, stop)
     _join_same_pages(fingerprints, joined)
+    covers: list[tuple[int, int]] = []
     if stop is None or not stop.is_set():
-        _join_similar(fingerprints, joined, stop)
+        covers = _join_similar(fingerprints, joined, stop)
+    groups = _groups(joined)
+    for book, other in covers:
+        joined.join(book, other, Likeness.SAME_COVER)
+    return Found(groups, _groups(joined))
+
+
+def _groups(joined: "_Joins") -> list[Group]:
     groups = [Group(tuple(sorted(books)), likeness)
               for books, likeness in joined.groups()]
     groups.sort(key=lambda group: (-len(group.books), group.books))
@@ -340,7 +395,9 @@ _At = tuple[int, int]
 
 
 def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
-                  stop: threading.Event | None) -> None:
+                  stop: threading.Event | None) -> list[tuple[int, int]]:
+    """Join the books whose pages look the same; the pairs of books
+    whose covers alone do (search()), not joined."""
     pages_of = {book: [_page(sample) for sample in fingerprint.samples]
                 for book, fingerprint in fingerprints.items()
                 if fingerprint.samples}
@@ -364,7 +421,7 @@ def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
         collections.defaultdict(list)
     for book, pages in pages_of.items():
         if stop is not None and stop.is_set():
-            return
+            return []
         for index, page in enumerate(pages):
             if not page.bits:
                 continue
@@ -417,7 +474,7 @@ def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
     lone: list[tuple[int, int]] = []
     for (book, other, turn), pairs in close.items():
         if stop is not None and stop.is_set():
-            return
+            return []
         if joined.same(book, other):
             continue
         # The pages the coarse hash brought together tell which books
@@ -438,6 +495,24 @@ def _join_similar(fingerprints: Mapping[int, Fingerprint], joined: _Joins,
             else:
                 joined.join(book, other, Likeness.SIMILAR)
     _join_lone(lone, pages_of, joined)
+
+    def cover_of(book: int) -> list[int]:
+        return [index for index, page in enumerate(pages_of[book])
+                if not page.plain][:_COVER_PAGES]
+
+    covers = []
+    for book, other, turn in close:
+        if book > other or joined.same(book, other):
+            continue
+        theirs = {joined.root(book), joined.root(other)}
+        if any(_same_page(pages_of[book][index], pages_of[other][at], turn)
+               and telling(book, index) and telling(other, at)
+               and len({held for held in holding(book, index)
+                        if joined.root(held) not in theirs})
+               <= _COVER_HOLDERS
+               for index in cover_of(book) for at in cover_of(other)):
+            covers.append((book, other))
+    return covers
 
 
 def _join_lone(links: list[tuple[int, int]],

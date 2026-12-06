@@ -98,13 +98,18 @@ class FindDuplicatesTest(_LibraryWindowTest):
                                  backend.get_all_collections())
             if name == 'Duplicates'])
 
-    def test_the_books_ticked_are_removed_once_asked(self):
-        found = self._found(self.first, self.same, self.longer, self.other)
+    @staticmethod
+    def _remove_ticked(found):
+        """Remove the books ticked from the library, answering Remove."""
         found.response(duplicates_dialog._REMOVE)
         pump()
         prompt, = visible_prompts()
         prompt.response(Response.OK)
         pump()
+
+    def test_the_books_ticked_are_removed_once_asked(self):
+        found = self._found(self.first, self.same, self.longer, self.other)
+        self._remove_ticked(found)
         self.assertEqual({self.longer, self.other},
                          set(self.library.book_area.shown_paths()))
         for path in (self.first, self.same):
@@ -183,6 +188,43 @@ class FindDuplicatesTest(_LibraryWindowTest):
         found.untick_all()
         found.tick_recommended()
         self.assertEqual(mine, self._ticks(found))
+
+    def test_books_whose_covers_alone_look_the_same_when_asked(self):
+        """A book behind the same cover, with other pages after it,
+        joins the copies of that cover once asked for, which is kept:
+        unticked, all of them; a book removed meanwhile stays greyed
+        out."""
+        cover = self._book('cover.cbz', (1, 20, 21, 22, 23, 24, 25))
+        found = self._found(self.first, self.same, self.longer, cover)
+        self.assertEqual({self._id(self.first), self._id(self.same),
+                          self._id(self.longer)}, set(found._ticks))
+        first = self._id(self.first)
+        found._ticks[self._id(self.same)].set_active(False)
+        self._remove_ticked(found)
+        found._by_cover.set_active(True)
+        self.assertTrue(prefs['duplicates by cover'])
+        self.assertEqual({self._id(self.same): False,
+                          self._id(self.longer): False,
+                          self._id(cover): False},
+                         {book: tick.get_active()
+                          for book, tick in found._ticks.items()})
+        self.assertIn('1 group', found._status.get_text())
+        rows = [row for row in descendants(found)
+                if isinstance(row, Gtk.ListBoxRow)
+                and found._row_books.get(row) == first]
+        self.assertEqual([False], [row.get_sensitive() for row in rows])
+        # Off again, the ticks start again as recommended.
+        found._by_cover.set_active(False)
+        self.assertEqual({self._id(self.same): True,
+                          self._id(self.longer): False},
+                         {book: tick.get_active()
+                          for book, tick in found._ticks.items()})
+        prefs['duplicates by cover'] = True
+        found.destroy()
+        pump()
+        again = self._found()
+        self.assertTrue(again._by_cover.get_active())
+        self.assertEqual(3, len(again._ticks))
 
     def test_the_remove_menu_holds_the_covers_three_removals(self):
         found = self._found(self.first, self.same, self.longer, self.other)

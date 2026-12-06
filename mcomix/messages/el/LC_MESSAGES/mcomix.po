@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-06 04:19+0100\n"
+"POT-Creation-Date: 2026-12-06 10:44+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -125,7 +125,7 @@ msgstr "Ό_χι"
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
 #: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:173
 #: mcomix/shrink_dialog.py:369 mcomix/shrink_dialog.py:441
-#: mcomix/webp_dialog.py:153 mcomix/library/duplicates_dialog.py:292
+#: mcomix/webp_dialog.py:153 mcomix/library/duplicates_dialog.py:313
 #: mcomix/library/join_dialog.py:39
 msgid "_Cancel"
 msgstr "_Ακύρωση"
@@ -178,7 +178,7 @@ msgstr "Εκκα_θάριση σελιδοδεικτών…"
 
 #: mcomix/bookmark_dialog.py:33 mcomix/main.py:1570 mcomix/openwith.py:429
 #: mcomix/library/collection_area.py:143
-#: mcomix/library/duplicates_dialog.py:293 mcomix/library/watchlist.py:69
+#: mcomix/library/duplicates_dialog.py:314 mcomix/library/watchlist.py:69
 msgid "_Remove"
 msgstr "Α_φαίρεση"
 
@@ -188,7 +188,7 @@ msgstr "Α_φαίρεση"
 #: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:105
 #: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:370
 #: mcomix/webp_dialog.py:562 mcomix/library/book_check_dialog.py:180
-#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:403
+#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:408
 #: mcomix/library/watchlist.py:41
 msgid "_Close"
 msgstr "_Κλείσιμο"
@@ -732,7 +732,7 @@ msgstr "Δεν ήταν δυνατή η μετακίνηση του «%(file)s»
 #: mcomix/file_chooser_base_dialog.py:76 mcomix/file_chooser_base_dialog.py:893
 #: mcomix/properties_dialog.py:137 mcomix/library/book_properties.py:95
 #: mcomix/library/book_properties.py:158 mcomix/library/control_area.py:161
-#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:489
+#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:544
 #, python-format
 msgid "%d page"
 msgid_plural "%d pages"
@@ -1248,7 +1248,7 @@ msgstr "Λειτουργία προσαρμογής στο μέγεθος"
 msgid "Manual zoom mode"
 msgstr "Χειροκίνητη προβολή ζουμ"
 
-#: mcomix/keybindings.py:130 mcomix/osd.py:295 mcomix/ui.py:514
+#: mcomix/keybindings.py:130 mcomix/osd.py:297 mcomix/ui.py:514
 msgid "Leave fullscreen"
 msgstr "Έξοδος από την πλήρη οθόνη"
 
@@ -3143,7 +3143,7 @@ msgstr "Οριστική διαγραφή των πρωτοτύπων"
 #: mcomix/shrink_dialog.py:259 mcomix/webp_dialog.py:285
 #: mcomix/library/add_progress_dialog.py:57
 #: mcomix/library/book_check_dialog.py:65
-#: mcomix/library/duplicates_dialog.py:148
+#: mcomix/library/duplicates_dialog.py:161
 msgid "_Stop"
 msgstr "_Διακοπή"
 
@@ -4513,7 +4513,7 @@ msgstr "Μετακ_ίνηση σε"
 msgid "Library books"
 msgstr "Βιβλία της βιβλιοθήκης"
 
-#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:451
+#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:498
 msgid "Remove"
 msgstr "Αφαίρεση"
 
@@ -4675,7 +4675,7 @@ msgid "Every book can be read in full."
 msgstr "Όλα τα βιβλία διαβάζονται ολόκληρα."
 
 #: mcomix/library/book_check_dialog.py:159
-#: mcomix/library/duplicates_dialog.py:384
+#: mcomix/library/duplicates_dialog.py:400
 #, python-format
 msgid "Stopped with %d book not yet read."
 msgid_plural "Stopped with %d books not yet read."
@@ -4690,7 +4690,7 @@ msgstr[0] "%d βιβλίο δεν ήταν δυνατό να ελεγχθεί: �
 msgstr[1] "%d βιβλία δεν ήταν δυνατό να ελεγχθούν: δείτε το αρχείο καταγραφής."
 
 #: mcomix/library/book_check_dialog.py:184
-#: mcomix/library/duplicates_dialog.py:409
+#: mcomix/library/duplicates_dialog.py:414
 msgid "_Select in Library"
 msgstr "_Επιλογή στη βιβλιοθήκη"
 
@@ -4930,53 +4930,69 @@ msgstr "Οι ίδιες σελίδες συσκευασμένες ξανά"
 msgid "Pages that look the same"
 msgstr "Σελίδες που μοιάζουν ίδιες"
 
-#: mcomix/library/duplicates_dialog.py:109
-#: mcomix/library/duplicates_dialog.py:271
+#: mcomix/library/duplicates_dialog.py:85
+msgid "Covers that look the same"
+msgstr "Εξώφυλλα που μοιάζουν ίδια"
+
+#: mcomix/library/duplicates_dialog.py:110
+#: mcomix/library/duplicates_dialog.py:292
 msgid "Duplicates"
 msgstr "Διπλότυπα"
 
-#: mcomix/library/duplicates_dialog.py:219
+#: mcomix/library/duplicates_dialog.py:169
+msgid "Also list books whose _covers alone look the same"
+msgstr "Να εμφανίζονται και βιβλία που μόνο τα _εξώφυλλά τους μοιάζουν ίδια"
+
+#: mcomix/library/duplicates_dialog.py:171
+msgid ""
+"Such books may be another volume or edition behind the same picture, so none "
+"of them is ticked."
+msgstr ""
+"Τέτοια βιβλία μπορεί να είναι άλλος τόμος ή άλλη έκδοση με την ίδια εικόνα, "
+"γι' αυτό κανένα δεν είναι σημειωμένο."
+
+#: mcomix/library/duplicates_dialog.py:240
 msgid "Comparing the books…"
 msgstr "Σύγκριση των βιβλίων…"
 
-#: mcomix/library/duplicates_dialog.py:224
+#: mcomix/library/duplicates_dialog.py:245
 #, python-format
 msgid "Reading %(done)d of %(count)d book"
 msgid_plural "Reading %(done)d of %(count)d books"
 msgstr[0] "Ανάγνωση %(done)d από %(count)d βιβλίο"
 msgstr[1] "Ανάγνωση %(done)d από %(count)d βιβλία"
 
-#: mcomix/library/duplicates_dialog.py:288
+#: mcomix/library/duplicates_dialog.py:309
 #, python-format
 msgid "Remove %d book from the library?"
 msgid_plural "Remove %d books from the library?"
 msgstr[0] "Αφαίρεση %d βιβλίου από τη βιβλιοθήκη;"
 msgstr[1] "Αφαίρεση %d βιβλίων από τη βιβλιοθήκη;"
 
-#: mcomix/library/duplicates_dialog.py:291
+#: mcomix/library/duplicates_dialog.py:312
 msgid "Their files are left where they are."
 msgstr "Τα αρχεία τους μένουν εκεί που είναι."
 
-#: mcomix/library/duplicates_dialog.py:377
+#: mcomix/library/duplicates_dialog.py:415
+msgid "Put All in a Collection"
+msgstr "Τοποθέτηση όλων σε συλλογή"
+
+#: mcomix/library/duplicates_dialog.py:440
 msgid "No copies found."
 msgstr "Δεν βρέθηκαν αντίγραφα."
 
-#: mcomix/library/duplicates_dialog.py:380
+#: mcomix/library/duplicates_dialog.py:443
 #, python-format
 msgid "%d group of copies found."
 msgid_plural "%d groups of copies found."
 msgstr[0] "Βρέθηκε %d ομάδα αντιγράφων."
 msgstr[1] "Βρέθηκαν %d ομάδες αντιγράφων."
 
-#: mcomix/library/duplicates_dialog.py:410
-msgid "Put All in a Collection"
-msgstr "Τοποθέτηση όλων σε συλλογή"
-
-#: mcomix/library/duplicates_dialog.py:425
+#: mcomix/library/duplicates_dialog.py:472
 msgid "Tick _Recommended"
 msgstr "Σήμανση _προτεινόμενων"
 
-#: mcomix/library/duplicates_dialog.py:427
+#: mcomix/library/duplicates_dialog.py:474
 msgid ""
 "Tick every copy but the one to keep. A group whose ticks were changed by "
 "hand gets back the ticks given it."
@@ -4984,11 +5000,11 @@ msgstr ""
 "Σημαίνει κάθε αντίγραφο εκτός από αυτό που θα κρατηθεί. Μια ομάδα της οποίας "
 "οι σημάνσεις άλλαξαν με το χέρι παίρνει πίσω τις σημάνσεις που της δόθηκαν."
 
-#: mcomix/library/duplicates_dialog.py:431
+#: mcomix/library/duplicates_dialog.py:478
 msgid "_Untick All"
 msgstr "_Αποσήμανση όλων"
 
-#: mcomix/library/duplicates_dialog.py:495
+#: mcomix/library/duplicates_dialog.py:550
 msgid "the copy to keep"
 msgstr "το αντίγραφο που κρατιέται"
 

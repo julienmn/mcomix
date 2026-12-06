@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-06 04:19+0100\n"
+"POT-Creation-Date: 2026-12-06 10:44+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -126,7 +126,7 @@ msgstr "_Ne"
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
 #: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:173
 #: mcomix/shrink_dialog.py:369 mcomix/shrink_dialog.py:441
-#: mcomix/webp_dialog.py:153 mcomix/library/duplicates_dialog.py:292
+#: mcomix/webp_dialog.py:153 mcomix/library/duplicates_dialog.py:313
 #: mcomix/library/join_dialog.py:39
 msgid "_Cancel"
 msgstr "O_dustani"
@@ -179,7 +179,7 @@ msgstr "_Očisti oznake…"
 
 #: mcomix/bookmark_dialog.py:33 mcomix/main.py:1570 mcomix/openwith.py:429
 #: mcomix/library/collection_area.py:143
-#: mcomix/library/duplicates_dialog.py:293 mcomix/library/watchlist.py:69
+#: mcomix/library/duplicates_dialog.py:314 mcomix/library/watchlist.py:69
 msgid "_Remove"
 msgstr "_Ukloni"
 
@@ -189,7 +189,7 @@ msgstr "_Ukloni"
 #: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:105
 #: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:370
 #: mcomix/webp_dialog.py:562 mcomix/library/book_check_dialog.py:180
-#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:403
+#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:408
 #: mcomix/library/watchlist.py:41
 msgid "_Close"
 msgstr "_Zatvori"
@@ -743,7 +743,7 @@ msgstr "Nije moguće premjestiti „%(file)s” u „%(directory)s”"
 #: mcomix/file_chooser_base_dialog.py:76 mcomix/file_chooser_base_dialog.py:893
 #: mcomix/properties_dialog.py:137 mcomix/library/book_properties.py:95
 #: mcomix/library/book_properties.py:158 mcomix/library/control_area.py:161
-#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:489
+#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:544
 #, python-format
 msgid "%d page"
 msgid_plural "%d pages"
@@ -1263,7 +1263,7 @@ msgstr "Način prilagodbe veličini"
 msgid "Manual zoom mode"
 msgstr "Ručno uvećanje"
 
-#: mcomix/keybindings.py:130 mcomix/osd.py:295 mcomix/ui.py:514
+#: mcomix/keybindings.py:130 mcomix/osd.py:297 mcomix/ui.py:514
 msgid "Leave fullscreen"
 msgstr "Izađi iz cijelog zaslona"
 
@@ -3183,7 +3183,7 @@ msgstr "Obriši izvornike trajno"
 #: mcomix/shrink_dialog.py:259 mcomix/webp_dialog.py:285
 #: mcomix/library/add_progress_dialog.py:57
 #: mcomix/library/book_check_dialog.py:65
-#: mcomix/library/duplicates_dialog.py:148
+#: mcomix/library/duplicates_dialog.py:161
 msgid "_Stop"
 msgstr "_Zaustavi"
 
@@ -4558,7 +4558,7 @@ msgstr "P_remjesti u"
 msgid "Library books"
 msgstr "Knjige biblioteke"
 
-#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:451
+#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:498
 msgid "Remove"
 msgstr "Ukloni"
 
@@ -4725,7 +4725,7 @@ msgid "Every book can be read in full."
 msgstr "Sve se knjige mogu pročitati u cijelosti."
 
 #: mcomix/library/book_check_dialog.py:159
-#: mcomix/library/duplicates_dialog.py:384
+#: mcomix/library/duplicates_dialog.py:400
 #, python-format
 msgid "Stopped with %d book not yet read."
 msgid_plural "Stopped with %d books not yet read."
@@ -4742,7 +4742,7 @@ msgstr[1] "%d knjige nisu se mogle provjeriti: pogledajte zapisnik."
 msgstr[2] "%d knjiga nije se moglo provjeriti: pogledajte zapisnik."
 
 #: mcomix/library/book_check_dialog.py:184
-#: mcomix/library/duplicates_dialog.py:409
+#: mcomix/library/duplicates_dialog.py:414
 msgid "_Select in Library"
 msgstr "_Odaberi u biblioteci"
 
@@ -4986,16 +4986,32 @@ msgstr "Iste stranice ponovno pakirane"
 msgid "Pages that look the same"
 msgstr "Stranice koje izgledaju isto"
 
-#: mcomix/library/duplicates_dialog.py:109
-#: mcomix/library/duplicates_dialog.py:271
+#: mcomix/library/duplicates_dialog.py:85
+msgid "Covers that look the same"
+msgstr "Naslovnice koje izgledaju isto"
+
+#: mcomix/library/duplicates_dialog.py:110
+#: mcomix/library/duplicates_dialog.py:292
 msgid "Duplicates"
 msgstr "Duplikati"
 
-#: mcomix/library/duplicates_dialog.py:219
+#: mcomix/library/duplicates_dialog.py:169
+msgid "Also list books whose _covers alone look the same"
+msgstr "Navedi i knjige kojima samo _naslovnice izgledaju isto"
+
+#: mcomix/library/duplicates_dialog.py:171
+msgid ""
+"Such books may be another volume or edition behind the same picture, so none "
+"of them is ticked."
+msgstr ""
+"Takve knjige mogu biti drugi svezak ili izdanje s istom slikom, pa nijedna "
+"nije označena."
+
+#: mcomix/library/duplicates_dialog.py:240
 msgid "Comparing the books…"
 msgstr "Uspoređivanje knjiga…"
 
-#: mcomix/library/duplicates_dialog.py:224
+#: mcomix/library/duplicates_dialog.py:245
 #, python-format
 msgid "Reading %(done)d of %(count)d book"
 msgid_plural "Reading %(done)d of %(count)d books"
@@ -5003,7 +5019,7 @@ msgstr[0] "Čitanje %(done)d od %(count)d knjige"
 msgstr[1] "Čitanje %(done)d od %(count)d knjige"
 msgstr[2] "Čitanje %(done)d od %(count)d knjiga"
 
-#: mcomix/library/duplicates_dialog.py:288
+#: mcomix/library/duplicates_dialog.py:309
 #, python-format
 msgid "Remove %d book from the library?"
 msgid_plural "Remove %d books from the library?"
@@ -5011,15 +5027,19 @@ msgstr[0] "Ukloniti %d knjigu iz biblioteke?"
 msgstr[1] "Ukloniti %d knjige iz biblioteke?"
 msgstr[2] "Ukloniti %d knjiga iz biblioteke?"
 
-#: mcomix/library/duplicates_dialog.py:291
+#: mcomix/library/duplicates_dialog.py:312
 msgid "Their files are left where they are."
 msgstr "Njihove datoteke ostaju gdje jesu."
 
-#: mcomix/library/duplicates_dialog.py:377
+#: mcomix/library/duplicates_dialog.py:415
+msgid "Put All in a Collection"
+msgstr "Stavi sve u zbirku"
+
+#: mcomix/library/duplicates_dialog.py:440
 msgid "No copies found."
 msgstr "Nisu pronađene kopije."
 
-#: mcomix/library/duplicates_dialog.py:380
+#: mcomix/library/duplicates_dialog.py:443
 #, python-format
 msgid "%d group of copies found."
 msgid_plural "%d groups of copies found."
@@ -5027,15 +5047,11 @@ msgstr[0] "Pronađena je %d grupa kopija."
 msgstr[1] "Pronađene su %d grupe kopija."
 msgstr[2] "Pronađeno je %d grupa kopija."
 
-#: mcomix/library/duplicates_dialog.py:410
-msgid "Put All in a Collection"
-msgstr "Stavi sve u zbirku"
-
-#: mcomix/library/duplicates_dialog.py:425
+#: mcomix/library/duplicates_dialog.py:472
 msgid "Tick _Recommended"
 msgstr "Označi _preporučene"
 
-#: mcomix/library/duplicates_dialog.py:427
+#: mcomix/library/duplicates_dialog.py:474
 msgid ""
 "Tick every copy but the one to keep. A group whose ticks were changed by "
 "hand gets back the ticks given it."
@@ -5043,11 +5059,11 @@ msgstr ""
 "Označava svaku kopiju osim one koju treba zadržati. Skupina čije su oznake "
 "promijenjene ručno dobiva natrag oznake koje su joj dane."
 
-#: mcomix/library/duplicates_dialog.py:431
+#: mcomix/library/duplicates_dialog.py:478
 msgid "_Untick All"
 msgstr "Poništi _sve oznake"
 
-#: mcomix/library/duplicates_dialog.py:495
+#: mcomix/library/duplicates_dialog.py:550
 msgid "the copy to keep"
 msgstr "kopija koja se zadržava"
 

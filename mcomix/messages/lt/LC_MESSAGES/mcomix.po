@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-06 04:19+0100\n"
+"POT-Creation-Date: 2026-12-06 10:44+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -122,7 +122,7 @@ msgstr "_Ne"
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
 #: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:173
 #: mcomix/shrink_dialog.py:369 mcomix/shrink_dialog.py:441
-#: mcomix/webp_dialog.py:153 mcomix/library/duplicates_dialog.py:292
+#: mcomix/webp_dialog.py:153 mcomix/library/duplicates_dialog.py:313
 #: mcomix/library/join_dialog.py:39
 msgid "_Cancel"
 msgstr "Atšau_kti"
@@ -169,7 +169,7 @@ msgstr "Iš_valyti žymeles…"
 
 #: mcomix/bookmark_dialog.py:33 mcomix/main.py:1570 mcomix/openwith.py:429
 #: mcomix/library/collection_area.py:143
-#: mcomix/library/duplicates_dialog.py:293 mcomix/library/watchlist.py:69
+#: mcomix/library/duplicates_dialog.py:314 mcomix/library/watchlist.py:69
 msgid "_Remove"
 msgstr "Pa_šalinti"
 
@@ -177,7 +177,7 @@ msgstr "Pa_šalinti"
 #: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:105
 #: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:370
 #: mcomix/webp_dialog.py:562 mcomix/library/book_check_dialog.py:180
-#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:403
+#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:408
 #: mcomix/library/watchlist.py:41
 msgid "_Close"
 msgstr "Už_daryti"
@@ -676,7 +676,7 @@ msgstr "Nepavyko perkelti „%(file)s“ į „%(directory)s“"
 #: mcomix/file_chooser_base_dialog.py:76 mcomix/file_chooser_base_dialog.py:893
 #: mcomix/properties_dialog.py:137 mcomix/library/book_properties.py:95
 #: mcomix/library/book_properties.py:158 mcomix/library/control_area.py:161
-#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:489
+#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:544
 #, python-format
 msgid "%d page"
 msgid_plural "%d pages"
@@ -1107,7 +1107,7 @@ msgstr "Talpinimo pagal dydį veiksena"
 msgid "Manual zoom mode"
 msgstr "Rankinio mastelio veiksena"
 
-#: mcomix/keybindings.py:130 mcomix/osd.py:295 mcomix/ui.py:514
+#: mcomix/keybindings.py:130 mcomix/osd.py:297 mcomix/ui.py:514
 msgid "Leave fullscreen"
 msgstr "Išeiti iš viso ekrano"
 
@@ -2851,7 +2851,7 @@ msgstr "Ištrinti originalus negrįžtamai"
 #: mcomix/shrink_dialog.py:259 mcomix/webp_dialog.py:285
 #: mcomix/library/add_progress_dialog.py:57
 #: mcomix/library/book_check_dialog.py:65
-#: mcomix/library/duplicates_dialog.py:148
+#: mcomix/library/duplicates_dialog.py:161
 msgid "_Stop"
 msgstr "_Sustabdyti"
 
@@ -4064,7 +4064,7 @@ msgstr "Perke_lti į"
 msgid "Library books"
 msgstr "Bibliotekos knygos"
 
-#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:451
+#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:498
 msgid "Remove"
 msgstr "Pašalinti"
 
@@ -4228,7 +4228,7 @@ msgid "Every book can be read in full."
 msgstr "Visas knygas galima perskaityti visas."
 
 #: mcomix/library/book_check_dialog.py:159
-#: mcomix/library/duplicates_dialog.py:384
+#: mcomix/library/duplicates_dialog.py:400
 #, python-format
 msgid "Stopped with %d book not yet read."
 msgid_plural "Stopped with %d books not yet read."
@@ -4245,7 +4245,7 @@ msgstr[1] "%d knygų nepavyko patikrinti: žr. žurnalą."
 msgstr[2] "%d knygų nepavyko patikrinti: žr. žurnalą."
 
 #: mcomix/library/book_check_dialog.py:184
-#: mcomix/library/duplicates_dialog.py:409
+#: mcomix/library/duplicates_dialog.py:414
 msgid "_Select in Library"
 msgstr "_Pažymėti bibliotekoje"
 
@@ -4445,16 +4445,32 @@ msgstr "Tie patys puslapiai, supakuoti iš naujo"
 msgid "Pages that look the same"
 msgstr "Puslapiai, kurie atrodo vienodai"
 
-#: mcomix/library/duplicates_dialog.py:109
-#: mcomix/library/duplicates_dialog.py:271
+#: mcomix/library/duplicates_dialog.py:85
+msgid "Covers that look the same"
+msgstr "Viršeliai, kurie atrodo vienodai"
+
+#: mcomix/library/duplicates_dialog.py:110
+#: mcomix/library/duplicates_dialog.py:292
 msgid "Duplicates"
 msgstr "Dublikatai"
 
-#: mcomix/library/duplicates_dialog.py:219
+#: mcomix/library/duplicates_dialog.py:169
+msgid "Also list books whose _covers alone look the same"
+msgstr "Rodyti ir knygas, kurių tik _viršeliai atrodo vienodai"
+
+#: mcomix/library/duplicates_dialog.py:171
+msgid ""
+"Such books may be another volume or edition behind the same picture, so none "
+"of them is ticked."
+msgstr ""
+"Tokios knygos gali būti kitas tomas ar leidimas su tuo pačiu paveikslėliu, "
+"todėl nė viena nepažymėta."
+
+#: mcomix/library/duplicates_dialog.py:240
 msgid "Comparing the books…"
 msgstr "Lyginamos knygos…"
 
-#: mcomix/library/duplicates_dialog.py:224
+#: mcomix/library/duplicates_dialog.py:245
 #, python-format
 msgid "Reading %(done)d of %(count)d book"
 msgid_plural "Reading %(done)d of %(count)d books"
@@ -4462,7 +4478,7 @@ msgstr[0] "Skaitoma %(done)d iš %(count)d knygos"
 msgstr[1] "Skaitoma %(done)d iš %(count)d knygų"
 msgstr[2] "Skaitoma %(done)d iš %(count)d knygų"
 
-#: mcomix/library/duplicates_dialog.py:288
+#: mcomix/library/duplicates_dialog.py:309
 #, python-format
 msgid "Remove %d book from the library?"
 msgid_plural "Remove %d books from the library?"
@@ -4470,15 +4486,19 @@ msgstr[0] "Pašalinti %d knygą iš bibliotekos?"
 msgstr[1] "Pašalinti %d knygas iš bibliotekos?"
 msgstr[2] "Pašalinti %d knygų iš bibliotekos?"
 
-#: mcomix/library/duplicates_dialog.py:291
+#: mcomix/library/duplicates_dialog.py:312
 msgid "Their files are left where they are."
 msgstr "Jų failai lieka, kur yra."
 
-#: mcomix/library/duplicates_dialog.py:377
+#: mcomix/library/duplicates_dialog.py:415
+msgid "Put All in a Collection"
+msgstr "Įdėti visas į kolekciją"
+
+#: mcomix/library/duplicates_dialog.py:440
 msgid "No copies found."
 msgstr "Kopijų nerasta."
 
-#: mcomix/library/duplicates_dialog.py:380
+#: mcomix/library/duplicates_dialog.py:443
 #, python-format
 msgid "%d group of copies found."
 msgid_plural "%d groups of copies found."
@@ -4486,15 +4506,11 @@ msgstr[0] "Rasta %d kopijų grupė."
 msgstr[1] "Rastos %d kopijų grupės."
 msgstr[2] "Rasta %d kopijų grupių."
 
-#: mcomix/library/duplicates_dialog.py:410
-msgid "Put All in a Collection"
-msgstr "Įdėti visas į kolekciją"
-
-#: mcomix/library/duplicates_dialog.py:425
+#: mcomix/library/duplicates_dialog.py:472
 msgid "Tick _Recommended"
 msgstr "Pažymėti _rekomenduojamus"
 
-#: mcomix/library/duplicates_dialog.py:427
+#: mcomix/library/duplicates_dialog.py:474
 msgid ""
 "Tick every copy but the one to keep. A group whose ticks were changed by "
 "hand gets back the ticks given it."
@@ -4502,11 +4518,11 @@ msgstr ""
 "Pažymi kiekvieną kopiją, išskyrus tą, kurią reikia palikti. Grupė, kurios "
 "žymės pakeistos ranka, atgauna jai duotas žymes."
 
-#: mcomix/library/duplicates_dialog.py:431
+#: mcomix/library/duplicates_dialog.py:478
 msgid "_Untick All"
 msgstr "_Atžymėti visus"
 
-#: mcomix/library/duplicates_dialog.py:495
+#: mcomix/library/duplicates_dialog.py:550
 msgid "the copy to keep"
 msgstr "kopija, kurią palikti"
 

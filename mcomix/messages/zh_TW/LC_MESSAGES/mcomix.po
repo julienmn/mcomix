@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-06 04:19+0100\n"
+"POT-Creation-Date: 2026-12-06 10:44+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -125,7 +125,7 @@ msgstr "否(_N)"
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
 #: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:173
 #: mcomix/shrink_dialog.py:369 mcomix/shrink_dialog.py:441
-#: mcomix/webp_dialog.py:153 mcomix/library/duplicates_dialog.py:292
+#: mcomix/webp_dialog.py:153 mcomix/library/duplicates_dialog.py:313
 #: mcomix/library/join_dialog.py:39
 msgid "_Cancel"
 msgstr "取消(_C)"
@@ -168,7 +168,7 @@ msgstr "清除書籤…(_L)"
 
 #: mcomix/bookmark_dialog.py:33 mcomix/main.py:1570 mcomix/openwith.py:429
 #: mcomix/library/collection_area.py:143
-#: mcomix/library/duplicates_dialog.py:293 mcomix/library/watchlist.py:69
+#: mcomix/library/duplicates_dialog.py:314 mcomix/library/watchlist.py:69
 msgid "_Remove"
 msgstr "移除(_R)"
 
@@ -176,7 +176,7 @@ msgstr "移除(_R)"
 #: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:105
 #: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:370
 #: mcomix/webp_dialog.py:562 mcomix/library/book_check_dialog.py:180
-#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:403
+#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:408
 #: mcomix/library/watchlist.py:41
 msgid "_Close"
 msgstr "關閉(_C)"
@@ -657,7 +657,7 @@ msgstr "無法將 \"%(file)s\" 移動到 \"%(directory)s\""
 #: mcomix/file_chooser_base_dialog.py:76 mcomix/file_chooser_base_dialog.py:893
 #: mcomix/properties_dialog.py:137 mcomix/library/book_properties.py:95
 #: mcomix/library/book_properties.py:158 mcomix/library/control_area.py:161
-#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:489
+#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:544
 #, python-format
 msgid "%d page"
 msgid_plural "%d pages"
@@ -1084,7 +1084,7 @@ msgstr "符合大小模式"
 msgid "Manual zoom mode"
 msgstr "手動縮放模式"
 
-#: mcomix/keybindings.py:130 mcomix/osd.py:295 mcomix/ui.py:514
+#: mcomix/keybindings.py:130 mcomix/osd.py:297 mcomix/ui.py:514
 msgid "Leave fullscreen"
 msgstr "離開全螢幕模式"
 
@@ -2756,7 +2756,7 @@ msgstr "永久刪除原本的書"
 #: mcomix/shrink_dialog.py:259 mcomix/webp_dialog.py:285
 #: mcomix/library/add_progress_dialog.py:57
 #: mcomix/library/book_check_dialog.py:65
-#: mcomix/library/duplicates_dialog.py:148
+#: mcomix/library/duplicates_dialog.py:161
 msgid "_Stop"
 msgstr "停止(_S)"
 
@@ -3918,7 +3918,7 @@ msgstr "移動到(_V)"
 msgid "Library books"
 msgstr "書庫的書"
 
-#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:451
+#: mcomix/library/book_area.py:488 mcomix/library/duplicates_dialog.py:498
 msgid "Remove"
 msgstr "移除"
 
@@ -4068,7 +4068,7 @@ msgid "Every book can be read in full."
 msgstr "每本書都能完整讀取。"
 
 #: mcomix/library/book_check_dialog.py:159
-#: mcomix/library/duplicates_dialog.py:384
+#: mcomix/library/duplicates_dialog.py:400
 #, python-format
 msgid "Stopped with %d book not yet read."
 msgid_plural "Stopped with %d books not yet read."
@@ -4081,7 +4081,7 @@ msgid_plural "%d books could not be checked: see the log."
 msgstr[0] "%d 本書無法檢查：請查看日誌。"
 
 #: mcomix/library/book_check_dialog.py:184
-#: mcomix/library/duplicates_dialog.py:409
+#: mcomix/library/duplicates_dialog.py:414
 msgid "_Select in Library"
 msgstr "在書庫中選取(_S)"
 
@@ -4269,50 +4269,64 @@ msgstr "重新封裝的相同頁面"
 msgid "Pages that look the same"
 msgstr "看起來相同的頁面"
 
-#: mcomix/library/duplicates_dialog.py:109
-#: mcomix/library/duplicates_dialog.py:271
+#: mcomix/library/duplicates_dialog.py:85
+msgid "Covers that look the same"
+msgstr "看起來相同的封面"
+
+#: mcomix/library/duplicates_dialog.py:110
+#: mcomix/library/duplicates_dialog.py:292
 msgid "Duplicates"
 msgstr "重複"
 
-#: mcomix/library/duplicates_dialog.py:219
+#: mcomix/library/duplicates_dialog.py:169
+msgid "Also list books whose _covers alone look the same"
+msgstr "也列出只有封面看起來相同的書(_C)"
+
+#: mcomix/library/duplicates_dialog.py:171
+msgid ""
+"Such books may be another volume or edition behind the same picture, so none "
+"of them is ticked."
+msgstr "這樣的書可能是同一圖片下的另一冊或另一版本，因此都不勾選。"
+
+#: mcomix/library/duplicates_dialog.py:240
 msgid "Comparing the books…"
 msgstr "正在比較書籍…"
 
-#: mcomix/library/duplicates_dialog.py:224
+#: mcomix/library/duplicates_dialog.py:245
 #, python-format
 msgid "Reading %(done)d of %(count)d book"
 msgid_plural "Reading %(done)d of %(count)d books"
 msgstr[0] "正在讀取第 %(done)d 本，共 %(count)d 本"
 
-#: mcomix/library/duplicates_dialog.py:288
+#: mcomix/library/duplicates_dialog.py:309
 #, python-format
 msgid "Remove %d book from the library?"
 msgid_plural "Remove %d books from the library?"
 msgstr[0] "要從這個書庫中移除 %d 本書嗎？"
 
-#: mcomix/library/duplicates_dialog.py:291
+#: mcomix/library/duplicates_dialog.py:312
 msgid "Their files are left where they are."
 msgstr "檔案仍會留在原處。"
 
-#: mcomix/library/duplicates_dialog.py:377
+#: mcomix/library/duplicates_dialog.py:415
+msgid "Put All in a Collection"
+msgstr "全部放入一個書集"
+
+#: mcomix/library/duplicates_dialog.py:440
 msgid "No copies found."
 msgstr "找不到副本。"
 
-#: mcomix/library/duplicates_dialog.py:380
+#: mcomix/library/duplicates_dialog.py:443
 #, python-format
 msgid "%d group of copies found."
 msgid_plural "%d groups of copies found."
 msgstr[0] "找到 %d 組副本。"
 
-#: mcomix/library/duplicates_dialog.py:410
-msgid "Put All in a Collection"
-msgstr "全部放入一個書集"
-
-#: mcomix/library/duplicates_dialog.py:425
+#: mcomix/library/duplicates_dialog.py:472
 msgid "Tick _Recommended"
 msgstr "勾選建議項目(_R)"
 
-#: mcomix/library/duplicates_dialog.py:427
+#: mcomix/library/duplicates_dialog.py:474
 msgid ""
 "Tick every copy but the one to keep. A group whose ticks were changed by "
 "hand gets back the ticks given it."
@@ -4320,11 +4334,11 @@ msgstr ""
 "勾選除了要保留的副本以外的所有副本。勾選曾被手動變更的群組會恢復手動給予的勾"
 "選。"
 
-#: mcomix/library/duplicates_dialog.py:431
+#: mcomix/library/duplicates_dialog.py:478
 msgid "_Untick All"
 msgstr "全部取消勾選(_U)"
 
-#: mcomix/library/duplicates_dialog.py:495
+#: mcomix/library/duplicates_dialog.py:550
 msgid "the copy to keep"
 msgstr "要保留的副本"
 

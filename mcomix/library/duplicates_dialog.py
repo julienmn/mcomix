@@ -18,6 +18,11 @@ ticked are then selected in the library, where every command for books
 selected is at hand, or removed from it; a book is opened by activating
 its row.  What a group's books are is left to the reader to see: none
 is removed, let alone deleted, without being asked for.
+
+Where asked for, the books whose covers alone look the same are listed
+too, joined to the groups of their copies, none of them ticked: another
+volume behind the same picture as likely as a copy whose pages after
+the cover were taken out.
 """
 
 import os
@@ -82,6 +87,7 @@ _LIKENESS = {
     duplicates.Likeness.SAME_FILE: lambda: _('The same file'),
     duplicates.Likeness.SAME_PAGES: lambda: _('The same pages packed again'),
     duplicates.Likeness.SIMILAR: lambda: _('Pages that look the same'),
+    duplicates.Likeness.SAME_COVER: lambda: _('Covers that look the same'),
 }
 
 
@@ -142,6 +148,18 @@ class DuplicatesDialog(Dialog):
         self._ticking = False
         #: The "Remove" button, once the groups are shown.
         self._removing: Gtk.MenuButton | None = None
+        #: What the search found, once it has.
+        self._result: duplicates.Found | None = None
+        self._found: Mapping[int, fingerprint.Fingerprint] = {}
+        self._covers: Mapping[int, GdkPixbuf.Pixbuf | None] = {}
+        #: What the status says of a search stopped short, or nothing.
+        self._stopped = ''
+        #: The books gone from the library while the window was open.
+        self._left: set[int] = set()
+        #: "Tick Recommended" and "Untick All", and the groups listed,
+        #: once there are any.
+        self._ticking_buttons: Gtk.Widget | None = None
+        self._listing: Gtk.Widget | None = None
         #: Whether the search is done, or stopped, and the groups shown.
         self.finished = False
 
@@ -152,6 +170,14 @@ class DuplicatesDialog(Dialog):
         self.connect('response', self._response)
 
         self._box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        self._by_cover = Gtk.CheckButton.new_with_mnemonic(
+            _('Also list books whose _covers alone look the same'))
+        self._by_cover.set_tooltip_text(_(
+            'Such books may be another volume or edition behind the same '
+            'picture, so none of them is ticked.'))
+        self._by_cover.set_active(prefs['duplicates by cover'])
+        self._by_cover.connect('toggled', self._by_cover_toggled)
+        self._box.append(self._by_cover)
         self._status = Gtk.Label(xalign=0, wrap=True,
                                  wrap_mode=Pango.WrapMode.WORD_CHAR)
         self._bar = Gtk.ProgressBar(show_text=True)
@@ -183,11 +209,11 @@ class DuplicatesDialog(Dialog):
             self._backend.store_fingerprint, self._stop, self._progress,
             prefs['max threads'])
         self._comparing = True
-        groups = duplicates.find(found, self._digest, self._closing)
+        result = duplicates.search(found, self._digest, self._closing)
         covers = {book: self._cover(book)
-                  for group in groups for book in group.books
+                  for group in result.with_covers for book in group.books
                   if not self._closing.is_set()}
-        GLib.idle_add(self._finished, groups, found, covers)
+        GLib.idle_add(self._finished, result, found, covers)
 
     def _progress(self, done: int, total: int) -> None:
         self._done, self._total = done, total
@@ -312,6 +338,7 @@ class DuplicatesDialog(Dialog):
     def _gone(self, books: Sequence[int]) -> None:
         """Take <books>, gone from the library, out of what can be
         ticked."""
+        self._left.update(books)
         for book in books:
             tick = self._ticks.pop(book, None)
             row = None if tick is None else tick.get_ancestor(Gtk.ListBoxRow)
@@ -361,7 +388,7 @@ class DuplicatesDialog(Dialog):
             self._ticking = False
         self._update_buttons()
 
-    def _finished(self, groups: Sequence[duplicates.Group],
+    def _finished(self, result: duplicates.Found,
                   found: Mapping[int, fingerprint.Fingerprint],
                   covers: Mapping[int, GdkPixbuf.Pixbuf | None]) -> bool:
         """Put the groups up in the progress' place, once the thread
@@ -369,41 +396,24 @@ class DuplicatesDialog(Dialog):
         GLib.source_remove(self._tick)
         self._thread.join()
         self.finished = True
+        self._result, self._found, self._covers = result, found, covers
         self._bar.set_visible(False)
         # Not every book left out was stopped short: one whose file is
         # gone, or damaged past reading, is left out of a whole search.
-        stopped = self._stop.is_set() and len(found) < self._searched
-        if not groups:
-            text = _('No copies found.')
-        else:
-            text = i18n.get_translation().ngettext(
-                '%d group of copies found.', '%d groups of copies found.',
-                len(groups)) % len(groups)
-        if stopped:
-            text += ' ' + i18n.get_translation().ngettext(
+        if self._stop.is_set() and len(found) < self._searched:
+            self._stopped = i18n.get_translation().ngettext(
                 'Stopped with %d book not yet read.',
                 'Stopped with %d books not yet read.',
                 self._searched - len(found)) % (
                     self._searched - len(found))
-        self._status.set_text(text)
-
-        if groups:
-            self._box.append(self._tick_buttons())
-            listed = Gtk.Box(orientation=Gtk.Orientation.VERTICAL,
-                             spacing=12)
-            for group in groups:
-                listed.append(self._group(group, found, covers))
-            scrolled = Gtk.ScrolledWindow(
-                hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True)
-            scrolled.set_child(listed)
-            self._box.append(scrolled)
+        self._show_groups()
 
         stop = self.get_widget_for_response(Response.CANCEL)
         if stop is not None:
             stop.set_label(_('_Close'))
             stop.set_use_underline(True)
             self.set_response_sensitive(Response.CANCEL, True)
-            if groups:
+            if result.with_covers:
                 row = stop.get_parent()
                 for label, response in (
                         (_('_Select in Library'), _SELECT),
@@ -418,6 +428,48 @@ class DuplicatesDialog(Dialog):
                         self.get_widget_for_response(_COLLECT))
                 self._update_buttons()
         return GLib.SOURCE_REMOVE
+
+    def _by_cover_toggled(self, button: Gtk.CheckButton) -> None:
+        prefs['duplicates by cover'] = button.get_active()
+        if self._result is not None:
+            self._show_groups()
+
+    def _show_groups(self) -> None:
+        """List the groups found, those of books whose covers alone
+        look the same too where asked for, in place of those listed
+        before: the ticks start again as recommended."""
+        assert self._result is not None
+        groups = self._result.with_covers if self._by_cover.get_active() \
+            else self._result.groups
+        if not groups:
+            text = _('No copies found.')
+        else:
+            text = i18n.get_translation().ngettext(
+                '%d group of copies found.', '%d groups of copies found.',
+                len(groups)) % len(groups)
+        self._status.set_text(' '.join(filter(None, (text, self._stopped))))
+
+        for shown in (self._ticking_buttons, self._listing):
+            if shown is not None:
+                self._box.remove(shown)
+        self._ticking_buttons = self._listing = None
+        self._ticks.clear()
+        self._row_books.clear()
+        self._recommended.clear()
+        self._members.clear()
+        self._by_hand.clear()
+        if groups:
+            self._ticking_buttons = self._tick_buttons()
+            self._box.append(self._ticking_buttons)
+            listed = Gtk.Box(orientation=Gtk.Orientation.VERTICAL,
+                             spacing=12)
+            for group in groups:
+                listed.append(self._group(group, self._found, self._covers))
+            self._listing = Gtk.ScrolledWindow(
+                hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True)
+            self._listing.set_child(listed)
+            self._box.append(self._listing)
+        self._update_buttons()
 
     def _tick_buttons(self) -> Gtk.Widget:
         """"Tick Recommended" and "Untick All", over the groups."""
@@ -460,24 +512,32 @@ class DuplicatesDialog(Dialog):
             _LIKENESS[group.likeness]()))
         box.append(heading)
         rows = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
-        kept = duplicates.to_keep(group.books, found)
+        # Books whose covers alone look the same are the reader's to
+        # tell apart: none is the copy to keep, none is ticked.
+        alike = group.likeness != duplicates.Likeness.SAME_COVER
+        kept = duplicates.to_keep(group.books, found) if alike else None
         self._members.append(list(group.books))
         for book in group.books:
-            self._recommended[book] = book != kept
+            self._recommended[book] = alike and book != kept
             rows.append(self._row(book, found[book], covers.get(book),
-                                  book == kept))
+                                  book == kept, self._recommended[book]))
         rows.connect('row-activated', self._activated)
         box.append(rows)
         return box
 
     def _row(self, book: int, made: fingerprint.Fingerprint,
-             cover: GdkPixbuf.Pixbuf | None, kept: bool) -> Gtk.ListBoxRow:
-        """A row for <book>, ticked unless it is the one <kept>."""
+             cover: GdkPixbuf.Pixbuf | None, kept: bool,
+             ticked: bool) -> Gtk.ListBoxRow:
+        """A row for <book>, marked as the one to keep where it is
+        <kept>, and <ticked>; greyed out where it left the library."""
         path = self._books[book]
         line = Gtk.Box(spacing=8)
-        tick = Gtk.CheckButton(active=not kept, valign=Gtk.Align.CENTER)
+        left = book in self._left
+        tick = Gtk.CheckButton(active=ticked and not left,
+                               valign=Gtk.Align.CENTER)
         tick.connect('toggled', lambda button: self._toggled(book))
-        self._ticks[book] = tick
+        if not left:
+            self._ticks[book] = tick
         line.append(tick)
         picture = Gtk.Picture(can_shrink=False)
         picture.set_size_request(_COVER_SIDE, _COVER_SIDE)
@@ -501,7 +561,8 @@ class DuplicatesDialog(Dialog):
                 i18n.to_display_string(os.path.dirname(path)),
                 ' · '.join(details))))
         line.append(text)
-        row = Gtk.ListBoxRow(child=line, activatable=True)
+        row = Gtk.ListBoxRow(child=line, activatable=True,
+                             sensitive=not left)
         self._row_books[row] = book
         return row
 
