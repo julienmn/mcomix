@@ -14,7 +14,7 @@ book as it was to the trash: that one loses detail.  survey() first
 tells which books it would change, and by how much.
 
 "Repack as ZIP..." writes each book again as a ZIP, every file in it
-as it was, stored where it is compressed already and deflated where
+as it was and with its date, stored where it is compressed already and deflated where
 that pays (archive_packer._ZipWriter); a RAR, 7z or tar is replaced by
 the ZIP, which takes its name but for the extension.
 
@@ -654,11 +654,26 @@ def _unpack(archive: archive_base.BaseArchive,
         # What came out of a damaged file before it failed is no file.
         with contextlib.suppress(FileNotFoundError):
             tools.remove_file(os.path.join(directory, name))
+    for name in names:
+        if name not in left_out:
+            _keep_date(archive, os.path.join(directory, name), name)
     pages = [name for name in pages if name not in left_out]
     tools.alphanumeric_sort(pages)
     listed = set(pages)
     return pages, [name for name in names
                    if name not in listed and name not in left_out], left_out
+
+
+def _keep_date(archive: archive_base.BaseArchive, path: str,
+               name: str) -> None:
+    """Give the file unpacked at <path> the date its member <name> has
+    in <archive>, so that a file written into the new archive as it was
+    keeps it there; one with no date, or one the file system refuses,
+    keeps the date it was unpacked at."""
+    date = archive.member_date(name)
+    if date is not None:
+        with contextlib.suppress(OSError, OverflowError, ValueError):
+            os.utime(path, (date, date))
 
 
 def _raise_unless_the_file(error: Exception, encrypted: bool) -> None:

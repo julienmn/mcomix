@@ -902,7 +902,11 @@ class _ZipWriter(_Writer):
 
     def __init__(self, archive_path: str) -> None:
         super().__init__(archive_path)
-        self._zip = zipfile.ZipFile(archive_path, 'w', zipfile.ZIP_DEFLATED)
+        # A file dated before 1980, which a ZIP cannot record (a tar
+        # member is often dated 1970), is written as of 1980 rather
+        # than failing the archive.
+        self._zip = zipfile.ZipFile(archive_path, 'w', zipfile.ZIP_DEFLATED,
+                                    strict_timestamps=False)
 
     def add(self, path: str, name: str) -> None:
         self._zip.write(path, name, compress_type=zipfile.ZIP_DEFLATED

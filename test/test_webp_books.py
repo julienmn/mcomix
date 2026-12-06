@@ -809,6 +809,28 @@ class RepackTest(_BookTest):
         self.assertEqual((before, os.path.getsize(zip_book)),
                          (converted.before, converted.after))
 
+    def test_each_file_keeps_its_date(self):
+        path = os.path.join(self.directory, 'book.cbz')
+        dates = {'01.png': (2003, 4, 5, 6, 7, 8),
+                 'notes.txt': (2011, 12, 13, 14, 15, 16)}
+        with zipfile.ZipFile(path, 'w') as book:
+            book.writestr(zipfile.ZipInfo('01.png', dates['01.png']),
+                          line_art_png())
+            book.writestr(zipfile.ZipInfo('notes.txt', dates['notes.txt']),
+                          self.TEXT)
+        self.convert(path)
+        with zipfile.ZipFile(path) as book:
+            self.assertEqual(dates, {info.filename: info.date_time
+                                     for info in book.infolist()})
+
+    def test_a_tar_dated_before_1980_is_repacked_as_of_1980(self):
+        # TarInfo dates a member 1970, before anything a ZIP records.
+        path = self.tar_book({'01.png': line_art_png()})
+        self.convert(path)
+        with zipfile.ZipFile(os.path.join(self.directory, 'book.cbz')) as book:
+            self.assertEqual((1980, 1, 1, 0, 0, 0),
+                             book.getinfo('01.png').date_time)
+
     def test_a_zip_that_does_not_read_back_leaves_the_book(self):
         """The archive a repack replaces is removed for good: the ZIP is
         read back first."""
