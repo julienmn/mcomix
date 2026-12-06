@@ -390,7 +390,13 @@ def _page(sample: Sample) -> _Page:
     image = Image.frombytes('L', (PICTURE_SIDE, PICTURE_SIDE), picture)
     cells = image.resize((_HASH_SIDE, _HASH_SIDE),
                          Image.Resampling.BOX).tobytes()
-    median = sorted(cells)[len(cells) // 2]
+    ordered = sorted(cells)
+    median = ordered[len(cells) // 2]
+    if median == ordered[-1]:
+        # More than half the cells are the lightest: none is lighter
+        # than the median, and every such page would have the same
+        # hash, so the lightest ones count as lighter instead.
+        median -= 1
     return _Page(sample.file_hash, picture,
                  bytes(level > median for level in cells))
 

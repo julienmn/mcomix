@@ -334,6 +334,35 @@ class FindTest(MComixTest):
                          self._found([book, book], stop))
         self.assertEqual([], self.digests_asked)
 
+    def test_a_copy_among_many_pages_mostly_white(self):
+        """Pages more than half white, as pages of text or of a few
+        lines are: each another, yet their coarse hashes were all
+        alike, so past _CROWDED of them no page was looked up at all."""
+        chance = random.Random(11)
+
+        def picture():
+            cells = bytearray(b'\xff' * fingerprint.PICTURE_SIDE ** 2)
+            for _ in range(3):
+                left = chance.randrange(fingerprint.PICTURE_SIDE - 6)
+                top = chance.randrange(fingerprint.PICTURE_SIDE - 6)
+                level = chance.randrange(160)
+                for row in range(top, top + 6):
+                    start = row * fingerprint.PICTURE_SIDE + left
+                    cells[start:start + 6] = bytes([level]) * 6
+            return bytes(cells)
+
+        books = {book: fingerprint.Fingerprint(book, 0, 2, tuple(
+            fingerprint.Sample(chance.randbytes(8), picture())
+            for _ in range(2))) for book in range(duplicates._CROWDED)}
+        copy = len(books)
+        books[copy] = fingerprint.Fingerprint(copy, 0, 2, tuple(
+            fingerprint.Sample(chance.randbytes(8), sample.picture)
+            for sample in books[0].samples))
+        # Pages this plain may be alike by chance: only the copy is
+        # asked for.
+        self.assertIn(Group((0, copy), Likeness.SIMILAR),
+                      duplicates.find(books, self._digest))
+
     def test_a_library_of_books_alike_in_nothing_is_quick(self):
         """Two thousand books, four pages each, every page another: no
         page is compared with every other, and none is taken for
