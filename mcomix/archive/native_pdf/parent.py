@@ -38,6 +38,7 @@ class FitzArchive(archive_base.BaseArchive):
         Raises HandlerUnusable where the worker cannot load PyMuPDF.
         """
         super().__init__(archive)
+        self._mgr: FitzProcessWrangler | None = None
         self.log = mp.get_logger()
         self.log.setLevel(getLevel())
         problem = self.mgr.cannot_load
@@ -74,13 +75,12 @@ class FitzArchive(archive_base.BaseArchive):
 
     def close(self) -> None:
         """Destroy the wrangler object and free resources."""
-        if hasattr(self, '_mgr'):
-            del self._mgr
+        self._mgr = None
 
     @property
     def mgr(self) -> FitzProcessWrangler:
         """The worker for this thread, started on first use."""
-        if not hasattr(self, '_mgr'):
+        if self._mgr is None:
             return self._open_doc()
         return self._mgr
 
