@@ -528,7 +528,8 @@ class PreferenceCallbacksTest(MainWindowOpenTest):
                'thumbnailsidebar.change_thumbnail_background_color',
                'load_library_covers',
                'cursor_handler.delay_changed',
-               'leave_fullscreen_button.delay_changed')
+               'leave_fullscreen_button.delay_changed',
+               'zoom.set_steps')
 
     def setUp(self):
         super().setUp()
@@ -583,7 +584,8 @@ class PreferenceCallbacksTest(MainWindowOpenTest):
                 ('number of key presses before page turn', 2, 2,
                  {'event_handler.reset_extra_scroll_events'}),
                 ('fit to size width wide', 500, 500, {'change_zoom_mode'}),
-                ('space between two pages', 4, 4, {'update_space'})):
+                ('space between two pages', 4, 4, {'update_space'}),
+                ('zoom steps', 8, 8, {'zoom.set_steps', 'draw_image'})):
             with self.subTest(preference=preference):
                 self.assertEqual(called, self._spin(preference, value))
                 self.assertEqual(stored, prefs[preference])

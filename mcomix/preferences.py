@@ -104,8 +104,8 @@ Preferences = TypedDict('Preferences', {
     'continuous for long strips': bool,
     'default fullscreen': bool,
     'zoom mode': int,
-    # The manual zoom step, in per cent of the size the pages stand at.
-    'zoom step': float,
+    # How many steps of the reader's zoom double the size of a page.
+    'zoom steps': int,
     'default manga mode': bool,
     # The dialog's spinner for this one has a decimal place.
     'lens magnification': float,
@@ -284,9 +284,7 @@ _DEFAULTS: Preferences = {
     'continuous for long strips': True,
     'default fullscreen': False,
     'zoom mode': constants.ZoomMode.BEST,
-    # One step of the reader's zoom, in per cent: what every MComix
-    # took before it was settable, four steps of which double a page.
-    'zoom step': constants.DEFAULT_ZOOM_STEP,
+    'zoom steps': 4,
     'default manga mode': False,
     'lens magnification': 2,
     'lens size': 200,

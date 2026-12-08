@@ -20,6 +20,7 @@ from mcomix import keybindings
 from mcomix import keybindings_editor
 from mcomix import theme
 from mcomix import i18n
+from mcomix import zoom
 from mcomix.i18n import _
 from mcomix.dialog import Response
 
@@ -487,11 +488,11 @@ class _PreferencesDialog(Dialog):
 
         page.new_section(_('Zoom'))
 
-        page.add_row(Gtk.Label(label=_('Zoom step (in per cent):')),
+        page.add_row(Gtk.Label(label=_('Zoom steps to double the size:')),
                      self._create_pref_spinner(
-                         'zoom step',
-                         1, 0.1, 100.0, 0.1, 1.0, 2,
-                         _('How much one step of zooming in enlarges, or one of zooming out shrinks, the pages, in per cent of the size they stand at. The zoom keys, CTRL with the mouse wheel, and a pinch all take steps of this size.')))
+                         'zoom steps',
+                         1, zoom.MIN_ZOOM_STEPS, zoom.MAX_ZOOM_STEPS, 1, 4, 0,
+                         _('How many steps of the zoom keys, of CTRL and the mouse wheel, or of a pinch double the size of the pages. More steps are smaller.')))
 
         page.new_section(_('Images'))
 
@@ -1226,7 +1227,7 @@ class _PreferencesDialog(Dialog):
 
         # Most preferences are plain pixel/item counts; only those stored in
         # another unit than the spinner displays need converting.
-        if preference in ('lens magnification', 'zoom step'):
+        if preference == 'lens magnification':
             preferences.set_by_name(preference, value)
         elif preference in ('slideshow delay', 'pointer hide delay'):
             preferences.set_by_name(preference, round(value * 1000))
@@ -1264,6 +1265,10 @@ class _PreferencesDialog(Dialog):
 
         elif preference == 'space between two pages':
             self._window.update_space()
+
+        elif preference == 'zoom steps':
+            self._window.zoom.set_steps(prefs['zoom steps'])
+            self._window.draw_image()
 
     def _entry_cb(self, entry: Gtk.Entry, *args: object) -> None:
         """Callback for entry-type preferences."""

@@ -4,7 +4,7 @@ import random
 
 from . import MComixTest
 
-from mcomix.constants import DEFAULT_ZOOM_STEP, PageAxis, ZoomMode
+from mcomix.constants import PageAxis, ZoomMode
 from mcomix.preferences import prefs
 from mcomix.zoom import IDENTITY_ZOOM, ZoomModel
 
@@ -240,140 +240,97 @@ class ZoomedSizeTest(MComixTest):
         self.assertEqual([[632, 308], [151, 308]], drawn)
 
 
-class ZoomStepTest(MComixTest):
+class ZoomStepsTest(MComixTest):
 
-    """The preference's step of the reader's zoom: how it is taken,
-    carried and bounded, however it is set.
+    """'zoom steps', how many steps of the reader's zoom double a page.
 
     The pages are bigger than the room they have, so that no fit mode
     scales them: every size below stands on the size the pages came in
-    at, and nothing else in the test moves."""
+    at."""
 
     PAGE = (10000, 10000)
     SCREEN = (9999, 9999)
+
+    def _model(self, steps=None):
+        if steps is not None:
+            prefs['zoom steps'] = steps
+        model = ZoomModel()
+        model.set_fit_mode(int(ZoomMode.MANUAL))
+        return model
 
     def _drawn_at(self, model):
         size, distorted = model.get_zoomed_size(
             [list(self.PAGE)], self.SCREEN, PageAxis.WIDTH, [False],
             False, False)
         self.assertFalse(distorted[0])
-        return size
+        return size[0][0]
 
-    def _drawn(self, steps, step=None):
-        """The pages after <steps> steps of the reader's zoom, of the
-        preference's <step> where one is named."""
-        if step is not None:
-            prefs['zoom step'] = step
-        model = ZoomModel()
-        model.set_fit_mode(int(ZoomMode.MANUAL))
-        for _ in range(abs(steps)):
-            if steps > 0:
+    def _as_far_as_it_goes(self, model, zoom):
+        """Zoom with <zoom> until the level stops moving."""
+        while True:
+            before = model.user_zoom_log
+            zoom(model)
+            if model.user_zoom_log == before:
+                return
+
+    def test_four_steps_double_a_page_by_default(self):
+        model = self._model()
+        model.zoom_out()
+        self.assertEqual(8409, self._drawn_at(model))
+        for _ in range(5):
+            model.zoom_in()
+        self.assertEqual(20000, self._drawn_at(model))
+
+    def test_the_steps_set_double_a_page(self):
+        for steps, one in ((1, 20000), (2, 14142), (8, 10905), (16, 10443)):
+            with self.subTest(steps=steps):
+                model = self._model(steps)
                 model.zoom_in()
-            else:
-                model.zoom_out()
-        return self._drawn_at(model)
+                self.assertEqual(one, self._drawn_at(model))
+                for _ in range(steps - 1):
+                    model.zoom_in()
+                self.assertEqual(20000, self._drawn_at(model))
 
-    def test_the_default_step_is_what_every_mcomix_took(self):
-        """Four steps double a page, and one out of them takes a fourth
-        root, as before the step was settable."""
-        self.assertEqual([[10000, 10000]], self._drawn(0))
-        self.assertEqual([[20000, 20000]], self._drawn(4))
-        self.assertEqual([[8409, 8409]], self._drawn(-1))
+    def test_the_bounds_do_not_move_with_the_steps(self):
+        """Eight times the fitted size, down to a thirty-second of it,
+        however many steps double a page."""
+        for steps in (1, 3, 4, 16):
+            with self.subTest(steps=steps):
+                model = self._model(steps)
+                self._as_far_as_it_goes(model, ZoomModel.zoom_in)
+                self.assertEqual(80000, self._drawn_at(model))
+                self._as_far_as_it_goes(model, ZoomModel.zoom_out)
+                self.assertIn(self._drawn_at(model), (312, 313))
 
-    def test_a_step_is_the_per_cent_it_says(self):
-        for step, sizes in ((1, (10100, 10201, 10303)),
-                           (2, (10200, 10404, 10612)),
-                           (5, (10500, 11025, 11576)),
-                           (10, (11000, 12100, 13310))):
-            for steps, drawn in enumerate(sizes, start=1):
-                with self.subTest(step=step, steps=steps):
-                    self.assertEqual([[drawn, drawn]],
-                                     self._drawn(steps, step))
-
-    def test_zooming_out_takes_the_pages_back_where_they_stood(self):
-        """The level is a count of steps, so the round trip is exact,
-        however large the step is."""
-        for step in (0.1, 1, 5, DEFAULT_ZOOM_STEP, 50):
-            # Five steps in is as far as even the largest step here goes.
-            for steps in (1, 3, 5):
-                with self.subTest(step=step, steps=steps):
-                    prefs['zoom step'] = step
-                    model = ZoomModel()
-                    model.set_fit_mode(int(ZoomMode.MANUAL))
-                    stood = self._drawn_at(model)
-                    for _ in range(steps):
-                        model.zoom_in()
-                    for _ in range(steps):
-                        model.zoom_out()
-                    self.assertEqual(stood, self._drawn_at(model))
-
-    def test_changing_the_step_keeps_the_pages_where_they_stood(self):
-        """The step moves the level to the count of it the pages' size
-        takes: they stand at the same size, and the next step takes the
-        new per cent from it."""
-        prefs['zoom step'] = DEFAULT_ZOOM_STEP
-        model = ZoomModel()
-        model.set_fit_mode(int(ZoomMode.MANUAL))
-        for _ in range(4):
+    def test_new_steps_keep_the_pages_at_the_nearest_step(self):
+        model = self._model(4)
+        for _ in range(3):
             model.zoom_in()
-        stood = self._drawn_at(model)
-        self.assertEqual([[20000, 20000]], stood)
-        prefs['zoom step'] = 2
-        self.assertAlmostEqual(stood[0][0], self._drawn_at(model)[0][0],
-                               delta=1)
+        self.assertEqual(16818, self._drawn_at(model))
+        model.set_steps(8)
+        self.assertEqual(16818, self._drawn_at(model))
         model.zoom_in()
-        took = self._drawn_at(model)
-        self.assertAlmostEqual(took[0][0], stood[0][0] * 1.02, delta=1)
+        self.assertEqual(18340, self._drawn_at(model))
         model.zoom_out()
-        # And out back where they stood before the step moved.
-        self.assertAlmostEqual(stood[0][0], self._drawn_at(model)[0][0],
-                               delta=1)
+        # Six of eight steps are two and a quarter of three.
+        model.set_steps(3)
+        self.assertEqual(2, model.user_zoom_log)
+        self.assertEqual(15874, self._drawn_at(model))
 
-    def test_the_default_step_reaches_what_every_mcomix_reached(self):
-        """Eight times the fitted size, down to a thirty-second of it:
-        twelve steps in and twenty out of the default's per cent, and no
-        further in either direction."""
-        model = ZoomModel()
-        model.set_fit_mode(int(ZoomMode.MANUAL))
-        for _ in range(12):
-            model.zoom_in()
-        model.zoom_in()
-        self.assertEqual(12, model.user_zoom_log)
-        self.assertEqual([[80000, 80000]], self._drawn_at(model))
-        for _ in range(12 + 20):
-            model.zoom_out()
-        model.zoom_out()
-        self.assertEqual(-20, model.user_zoom_log)
-        self.assertIn(self._drawn_at(model)[0][0], (312, 313))
+    def test_new_steps_keep_the_pages_within_the_bounds(self):
+        model = self._model(16)
+        self._as_far_as_it_goes(model, ZoomModel.zoom_in)
+        model.set_steps(1)
+        self.assertEqual(3, model.user_zoom_log)
+        self.assertEqual(80000, self._drawn_at(model))
 
-    def test_the_reader_stays_between_the_limits_however_the_step_is_set(self):
-        """The step changes how many steps there are, not how far the
-        reader may zoom: a thirty-second of the fitted size to eight
-        times it, in either direction."""
-        for step in (0.1, 2, DEFAULT_ZOOM_STEP, 50):
-            for zoom in (ZoomModel.zoom_in, ZoomModel.zoom_out):
-                with self.subTest(step=step, zoom=zoom):
-                    prefs['zoom step'] = step
-                    model = ZoomModel()
-                    model.set_fit_mode(int(ZoomMode.MANUAL))
-                    while True:
-                        before = model.user_zoom_log
-                        zoom(model)
-                        if model.user_zoom_log == before:
-                            break
-                    size = self._drawn_at(model)[0][PageAxis.WIDTH]
-                    self.assertGreaterEqual(size,
-                                             self.PAGE[PageAxis.WIDTH] / 32 - 1)
-                    self.assertLessEqual(size,
-                                         self.PAGE[PageAxis.WIDTH] * 8 + 1)
-
-    def test_a_step_that_is_not_a_positive_number_takes_the_default(self):
-        """A step of 0, below 0, or not a number at all names no size,
-        so the default's per cent does the taking."""
-        for value in (0, -5, float('nan')):
-            with self.subTest(value=value):
-                prefs['zoom step'] = value
-                self.assertEqual([[14142, 14142]], self._drawn(2))
+    def test_steps_out_of_range_go_to_the_nearest_allowed(self):
+        """A preferences file edited by hand may hold any number."""
+        for steps, one in ((0, 20000), (-3, 20000), (100, 10443)):
+            with self.subTest(steps=steps):
+                model = self._model(steps)
+                model.zoom_in()
+                self.assertEqual(one, self._drawn_at(model))
 
 
 # vim: expandtab:sw=4:ts=4

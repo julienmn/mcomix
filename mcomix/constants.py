@@ -65,10 +65,6 @@ CONTINUOUS_WIDTH_STEP = 10
 #: How many of a book's first pages are looked at to tell a book of long
 #: strips, which most of them have to be: at least twice as high as wide.
 CONTINUOUS_SAMPLE_PAGES = 6
-#: How much one step of the reader's zoom enlarges a page, in per cent of
-#: the size it stands at: what every MComix took before it was settable,
-#: four steps of which double a page.
-DEFAULT_ZOOM_STEP = (2 ** 0.25 - 1) * 100
 SCROLL_TO_CENTER = -2
 SCROLL_TO_START = -3
 SCROLL_TO_END = -4

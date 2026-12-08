@@ -25,7 +25,7 @@ class PinchTest(MainWindowOpenTest):
 
     def test_spreading_the_fingers_to_twice_their_distance_doubles_the_page(self):
         self._pinch(1.5, 2.0)
-        # Four steps at the default's per cent double a page.
+        # Four steps double a page by default.
         self.assertEqual(4, self.window.zoom.user_zoom_log)
 
     def test_bringing_them_together_zooms_out_from_where_it_was(self):
@@ -44,13 +44,14 @@ class PinchTest(MainWindowOpenTest):
         self.window.zoom.zoom_in()
         self.assertEqual(stopped, self.window.zoom.user_zoom_log)
 
-    def test_the_steps_it_takes_are_the_preference_s(self):
-        prefs['zoom step'] = 50
-        self._pinch(1.5)
+    def test_it_takes_the_steps_set(self):
+        self.window.zoom.set_steps(1)
+        self._pinch(2.0)
         self.assertEqual(1, self.window.zoom.user_zoom_log)
-        # Each pinch takes steps from where it began.
-        self._pinch(1.5)
-        self.assertEqual(2, self.window.zoom.user_zoom_log)
+        self._pinch(1.3)
+        self.assertEqual(1, self.window.zoom.user_zoom_log)
+        self._pinch(4.0)
+        self.assertEqual(3, self.window.zoom.user_zoom_log)
 
     def test_the_page_is_drawn_again_only_when_the_step_changes(self):
         with unittest.mock.patch.object(self.window, 'draw_image') as draw:

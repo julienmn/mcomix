@@ -112,14 +112,6 @@ class ReadPreferencesFileTest(MComixTest):
                 # number is a float's value, as JSON writes one.
                 self.assertEqual(3, prefs['lens magnification'])
 
-    def test_a_zoom_step_of_the_wrong_type_is_not_taken_in(self) -> None:
-        default = prefs['zoom step']
-        for value in ('2', None, True):
-            with self.subTest(value=value):
-                self._write(json.dumps({'zoom step': value}))
-                preferences.read_preferences_file()
-                self.assertEqual(default, prefs['zoom step'])
-
     def test_a_colour_of_the_wrong_length_is_not_taken_in(self) -> None:
         default = list(prefs['bg colour'])
         self._write(json.dumps({'config format version':
@@ -610,13 +602,10 @@ class WritePreferencesFileTest(MComixTest):
 
     def test_round_trips_through_the_file(self) -> None:
         prefs['lens size'] = 222
-        prefs['zoom step'] = 2
         preferences.write_preferences_file()
         prefs['lens size'] = 1
-        prefs['zoom step'] = 1
         preferences.read_preferences_file()
         self.assertEqual(prefs['lens size'], 222)
-        self.assertEqual(prefs['zoom step'], 2)
 
     def test_what_another_instance_changed_meanwhile_is_kept(self) -> None:
         """Every MComix window is a process of its own, each holding all

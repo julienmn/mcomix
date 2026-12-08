@@ -27,12 +27,23 @@ IDENTITY_ZOOM = 1.0
 #: The reader's zoom level standing at that scale.
 IDENTITY_ZOOM_LOG = 0
 #: How far the reader may zoom: down to a thirty-second of the size the
-#: fit mode asks for, up to eight times it.  The level is kept as a
-#: count of the preference's steps rather than as a scale, so that
-#: zooming out and back in again lands exactly where it started,
-#: however large the step is.
-MIN_USER_ZOOM = 1 / 32
-MAX_USER_ZOOM = 8.0
+#: fit mode asks for, up to eight times it, in doublings.  The level is
+#: kept as a count of steps, 'zoom steps' of them to a doubling, rather
+#: than as a scale, so that zooming out and back in again lands exactly
+#: where it started.
+MIN_USER_ZOOM_DOUBLINGS = -5
+MAX_USER_ZOOM_DOUBLINGS = 3
+#: The fewest and most steps 'zoom steps' may ask for to a doubling:
+#: one doubles a page at each step, sixteen take it about 4% at a time.
+MIN_ZOOM_STEPS = 1
+MAX_ZOOM_STEPS = 16
+
+
+def _steps_within(steps: int) -> int:
+    """<steps> to a doubling, as far as MIN_ZOOM_STEPS and MAX_ZOOM_STEPS
+    let them go: a preferences file edited by hand may hold any whole
+    number."""
+    return min(max(steps, MIN_ZOOM_STEPS), MAX_ZOOM_STEPS)
 
 
 @dataclass
@@ -82,11 +93,10 @@ class ZoomModel:
     def __init__(self) -> None:
         #: User zoom level.
         self._user_zoom_log = IDENTITY_ZOOM_LOG
-        #: The scale one step of the reader's zoom took the last time it
-        #: was looked at: a moved preference's step moves the level to
-        #: the count of steps it takes, the pages standing at the same
-        #: size.
-        self._last_step_scale = self._step_scale()
+        #: How many steps of the reader's zoom double the size of a page:
+        #: the preference, as it stood when this model last heard of it
+        #: (set_steps()).
+        self._steps = _steps_within(prefs['zoom steps'])
         #: Image fit mode. Determines the base zoom level for an image by
         #: calculating its maximum size.
         self._fitmode = constants.ZoomMode.MANUAL
@@ -110,41 +120,35 @@ class ZoomModel:
 
     def _set_user_zoom_log(self, zoom_log: int) -> None:
         """Put the reader's zoom at <zoom_log>, as far as it will go."""
-        self._clamp_user_zoom_log()
-        low, high = self._zoom_log_limits(self._last_step_scale)
-        self._user_zoom_log = min(max(zoom_log, low), high)
-
-    def _clamp_user_zoom_log(self) -> None:
-        """Carry the level over to the step the pages stand at, as far as
-        that step will go."""
-        step_scale = self._sync_zoom_step()
-        low, high = self._zoom_log_limits(step_scale)
-        self._user_zoom_log = min(max(self._user_zoom_log, low), high)
+        self._user_zoom_log = min(max(zoom_log,
+                                      MIN_USER_ZOOM_DOUBLINGS * self._steps),
+                                  MAX_USER_ZOOM_DOUBLINGS * self._steps)
 
     @property
     def user_zoom_log(self) -> int:
-        """The reader's zoom, in steps of the preference's per cent from
-        the size the fit mode asks for.
-
-        Zoom in and out take one step each, so that zooming out and back
-        in again lands exactly where it started."""
-        self._clamp_user_zoom_log()
+        """The reader's zoom, in steps from the size the fit mode asks
+        for: the preference 'zoom steps' of them double it."""
         return self._user_zoom_log
 
     @user_zoom_log.setter
     def user_zoom_log(self, zoom_log: int) -> None:
         self._set_user_zoom_log(zoom_log)
 
+    def set_steps(self, steps: int) -> None:
+        """Take <steps> steps to a doubling from now on, the pages
+        standing at the nearest step of them to the size they stood
+        at."""
+        steps = _steps_within(steps)
+        self._user_zoom_log = round(self._user_zoom_log * steps / self._steps)
+        self._steps = steps
+        self._set_user_zoom_log(self._user_zoom_log)
+
     def zoom_in(self) -> None:
         """Take the pages one step larger."""
-        # Where the step moved since the last step, the count it takes
-        # the pages where they stood at is what this one goes on from.
-        self._sync_zoom_step()
         self._set_user_zoom_log(self._user_zoom_log + 1)
 
     def zoom_out(self) -> None:
         """Take the pages one step smaller."""
-        self._sync_zoom_step()
         self._set_user_zoom_log(self._user_zoom_log - 1)
 
     def reset_user_zoom(self) -> None:
@@ -154,41 +158,8 @@ class ZoomModel:
     def steps_for_scale(self, scale: float) -> int:
         """How many steps of the reader's zoom enlarge the pages by
         <scale>, to the nearest whole number: a pinch reports its
-        spread in scales and is rounded to the steps the keys take."""
-        step_scale = self._sync_zoom_step()
-        return round(math.log(scale) / math.log(step_scale))
-
-    def _step_scale(self) -> float:
-        """The scale one step of the reader's zoom takes: one plus the
-        preference's per cent of the size the pages stand at, the
-        default's where the preference is not a positive number."""
-        step = prefs['zoom step']
-        if not (step > 0 and math.isfinite(step)):
-            step = constants.DEFAULT_ZOOM_STEP
-        return 1 + step / 100
-
-    def _sync_zoom_step(self) -> float:
-        """The step's scale as it stands now.
-
-        Where the preference's step moved since the last time it was
-        looked at, the level is carried over to the count of steps of
-        it the pages' size they stand at takes: the pages stand at the
-        same size, and the next step takes the new per cent from it."""
-        step_scale = self._step_scale()
-        if step_scale != self._last_step_scale:
-            self._user_zoom_log = round(self._user_zoom_log
-                                        * math.log(self._last_step_scale)
-                                        / math.log(step_scale))
-            self._last_step_scale = step_scale
-        return step_scale
-
-    def _zoom_log_limits(self, step_scale: float) -> tuple[int, int]:
-        """The fewest and most steps of <step_scale> the reader may stand
-        at, so that its scale stays between MIN_USER_ZOOM and
-        MAX_USER_ZOOM of the size the fit mode asks for."""
-        log = math.log(step_scale)
-        return (math.ceil(math.log(MIN_USER_ZOOM) / log - 1e-9),
-                math.floor(math.log(MAX_USER_ZOOM) / log + 1e-9))
+        spread as a scale and takes the steps the keys take."""
+        return round(math.log2(scale) * self._steps)
 
     def get_zoomed_size(self, image_sizes: Sequence[Sequence[int]],
                         screen_size: Sequence[int],
@@ -261,8 +232,7 @@ class ZoomModel:
                 preferred_scales = distributed_scales
         if not scale_up:
             preferred_scales = [min(x, IDENTITY_ZOOM) for x in preferred_scales]
-        self._clamp_user_zoom_log()
-        user_scale = self._last_step_scale ** self._user_zoom_log
+        user_scale = 2 ** (self._user_zoom_log / self._steps)
         res_scales = [scale * (IDENTITY_ZOOM if fixed else user_scale)
                       for scale, fixed in zip(preferred_scales,
                                               do_not_transform)]
