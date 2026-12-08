@@ -12,7 +12,6 @@
 - "Go → Books in library order" (CTRL+SHIFT+L) switches a book opened from the library between the library's books and its folder's for Next and Previous book.
 - A book keeps the reading direction set for it with M. Books never set open the way M was last set.
 - CTRL and the mouse wheel zoom about the pointer.
-- The size of a step of manual zoom is a preference: "Zoom step (in per cent)" in Preferences, 18.92 by default, four steps of which double a page.  Zooming out and back in lands where it started, however the step is set.
 - A running slideshow keeps the screen from dimming or locking.
 - "Hide the pointer after" in Preferences sets how long the pointer and the Leave fullscreen button stay; 0 keeps them.
 - A border width for thumbnails and library covers, in Preferences, Thumbnails; 0 draws none.

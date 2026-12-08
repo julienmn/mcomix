@@ -82,7 +82,7 @@ Fixed width for wide pages | "Fit size mode" gives wide pages, such as spreads, 
 Fixed height for wide pages | 960 by default.
 Fixed width for other pages | 1450 by default.
 Fixed height for other pages | 1800 by default.
-Zoom step (in per cent) | How much one step of zooming in enlarges, or one of zooming out shrinks, the pages, in per cent of the size they stand at. 18.92 by default: four steps of it double a page, as in every MComix before it was settable. The zoom keys, CTRL with the mouse wheel, and a pinch all take steps of this size. However large the step is, the pages stay between a thirty-second and eight times the size the fit mode asks for.
+Zoom steps to double the size | How many steps of the zoom keys, of CTRL and the mouse wheel, or of a pinch double the size of the pages: 4 by default, 1 to 16. However many there are, the pages stay between a thirty-second and eight times the size the fit mode asks for.
 Automatically rotate images according to their metadata | Such as an Exif orientation tag. Thumbnails, the file chooser's preview and library covers turn the same way. Thumbnails in the desktop's shared store stay upright, as other programs expect.
 Animation mode | "Normal" plays an animated image; "Never" shows its first frame. P pauses and resumes the one on screen; ] and [ play it faster and slower, from a quarter to four times its speed, until MComix closes.
 Scaling quality | "Nearest (pixel art)", "Normal (fast)", "Bilinear", "Bicubic" or "Lanczos (slow)", the default. Slower means sharper. "Nearest" enlarges every pixel to a square, which suits pixel art. Lanczos keeps fine lines and draws no moiré from screentones. On a slow computer, "Bilinear" turns pages faster. The lens scales bilinearly with Bicubic or Lanczos.
