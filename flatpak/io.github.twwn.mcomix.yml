@@ -104,8 +104,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/mircomir/jxrlib.git
-        tag: '1.4.4'
-        commit: ddda911f389362fc33ba3babf223ce912f3cc909
+        tag: '1.4.7'
+        commit: 0e9a58411bc876a2737963c54748cfc40744a326
         x-checker-data:
           type: git
           tag-pattern: ^([\d.]+)$
