@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-06 11:16-0500\n"
+"POT-Creation-Date: 2026-12-08 22:07+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -186,7 +186,7 @@ msgstr "_Ukloni"
 #
 # File: src/ui.py, line: 48
 #: mcomix/bookmark_dialog.py:34 mcomix/comment_dialog.py:29
-#: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:105
+#: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:106
 #: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:370
 #: mcomix/webp_dialog.py:620 mcomix/library/book_check_dialog.py:180
 #: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:413
@@ -352,7 +352,7 @@ msgstr "_Primijeni"
 
 #
 # File: src/edit.py, line: 50
-#: mcomix/edit_dialog.py:113 mcomix/preferences_dialog.py:496
+#: mcomix/edit_dialog.py:113 mcomix/preferences_dialog.py:497
 msgid "Images"
 msgstr "Slike"
 
@@ -566,7 +566,7 @@ msgstr ""
 "se okrenuti samo njezina Exif orijentacija, koju MComix ne slijedi dok je "
 "„%s” isključeno."
 
-#: mcomix/file_actions.py:600 mcomix/preferences_dialog.py:499
+#: mcomix/file_actions.py:600 mcomix/preferences_dialog.py:500
 msgid "Automatically rotate images according to their metadata"
 msgstr "Automatski rotiraj slike prema njihovim metapodacima"
 
@@ -911,7 +911,7 @@ msgstr "Prethodna stranica"
 #: mcomix/keybindings.py:61 mcomix/keybindings.py:62 mcomix/keybindings.py:64
 #: mcomix/keybindings.py:65 mcomix/keybindings.py:66 mcomix/keybindings.py:68
 #: mcomix/keybindings.py:69 mcomix/keybindings.py:70 mcomix/keybindings.py:71
-#: mcomix/keybindings.py:72 mcomix/preferences_dialog.py:129
+#: mcomix/keybindings.py:72 mcomix/preferences_dialog.py:130
 msgid "Navigation"
 msgstr "Navigacija"
 
@@ -1044,7 +1044,7 @@ msgstr "Poravnaj dolje lijevo"
 #: mcomix/keybindings.py:83 mcomix/keybindings.py:84 mcomix/keybindings.py:85
 #: mcomix/keybindings.py:87 mcomix/keybindings.py:88 mcomix/keybindings.py:89
 #: mcomix/keybindings.py:90 mcomix/keybindings.py:92 mcomix/keybindings.py:93
-#: mcomix/keybindings.py:117 mcomix/preferences_dialog.py:315
+#: mcomix/keybindings.py:117 mcomix/preferences_dialog.py:316
 msgid "Scroll"
 msgstr "Pomicanje"
 
@@ -1111,7 +1111,7 @@ msgstr "Uvećaj"
 #
 # File: src/ui.py, line: 42
 #: mcomix/keybindings.py:96 mcomix/keybindings.py:97 mcomix/keybindings.py:98
-#: mcomix/preferences_dialog.py:488
+#: mcomix/preferences_dialog.py:489
 msgid "Zoom"
 msgstr "Uvećanje"
 
@@ -1182,7 +1182,7 @@ msgstr "Automatska rotacija prema visini"
 #
 # File: src/preferences.py, line: 177
 # File: src/ui.py, line: 296
-#: mcomix/keybindings.py:113 mcomix/preferences_dialog.py:441 mcomix/ui.py:568
+#: mcomix/keybindings.py:113 mcomix/preferences_dialog.py:442 mcomix/ui.py:568
 msgid "Double page mode"
 msgstr "Prikaz dvostrukih stranica"
 
@@ -1208,7 +1208,7 @@ msgstr "Naslovnica zasebno"
 msgid "Manga mode"
 msgstr "Manga prikaz"
 
-#: mcomix/keybindings.py:116 mcomix/preferences_dialog.py:459 mcomix/ui.py:586
+#: mcomix/keybindings.py:116 mcomix/preferences_dialog.py:460 mcomix/ui.py:586
 msgid "Continuous mode"
 msgstr "Neprekinuti prikaz"
 
@@ -1218,7 +1218,7 @@ msgstr "Invertiranje pametnog pomicanja"
 
 #
 # File: src/ui.py, line: 298
-#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:515 mcomix/ui.py:595
+#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:516 mcomix/ui.py:595
 msgid "Magnifying lens"
 msgstr "Povećalo"
 
@@ -1276,7 +1276,7 @@ msgstr "Izađi iz cijelog zaslona"
 #: mcomix/keybindings.py:143 mcomix/keybindings.py:144
 #: mcomix/keybindings.py:145 mcomix/keybindings.py:146
 #: mcomix/keybindings.py:148 mcomix/keybindings.py:150
-#: mcomix/keybindings.py:152 mcomix/preferences_dialog.py:162
+#: mcomix/keybindings.py:152 mcomix/preferences_dialog.py:163
 msgid "User interface"
 msgstr "Korisničko sučelje"
 
@@ -1298,7 +1298,7 @@ msgstr "Prečaci tipkovnice"
 
 #
 # File: src/preferences.py, line: 271
-#: mcomix/keybindings.py:137 mcomix/preferences_dialog.py:218
+#: mcomix/keybindings.py:137 mcomix/preferences_dialog.py:219
 msgid "Fullscreen"
 msgstr "Cijeli zaslon"
 
@@ -1328,7 +1328,7 @@ msgstr "Trake pomicanja"
 
 #
 # File: src/preferences.py, line: 109
-#: mcomix/keybindings.py:144 mcomix/preferences_dialog.py:192
+#: mcomix/keybindings.py:144 mcomix/preferences_dialog.py:193
 msgid "Thumbnails"
 msgstr "Sličice"
 
@@ -1454,7 +1454,7 @@ msgstr "Svojstva"
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/keybindings.py:176 mcomix/preferences_dialog.py:101
+#: mcomix/keybindings.py:176 mcomix/preferences_dialog.py:102
 msgid "Preferences"
 msgstr "Postavke"
 
@@ -1812,43 +1812,43 @@ msgstr " od %s"
 
 #
 # File: src/preferences.py, line: 161
-#: mcomix/preferences_dialog.py:127
+#: mcomix/preferences_dialog.py:128
 msgid "Appearance"
 msgstr "Izgled"
 
 #
 # File: src/preferences.py, line: 237
-#: mcomix/preferences_dialog.py:128
+#: mcomix/preferences_dialog.py:129
 msgid "Behaviour"
 msgstr "Ponašanje"
 
 #
 # File: src/preferences.py, line: 297
-#: mcomix/preferences_dialog.py:130
+#: mcomix/preferences_dialog.py:131
 msgid "Display"
 msgstr "Prikaz"
 
-#: mcomix/preferences_dialog.py:131
+#: mcomix/preferences_dialog.py:132
 msgid "Advanced"
 msgstr "Napredno"
 
-#: mcomix/preferences_dialog.py:148
+#: mcomix/preferences_dialog.py:149
 msgid "Shortcuts"
 msgstr "Prečaci"
 
-#: mcomix/preferences_dialog.py:164
+#: mcomix/preferences_dialog.py:165
 msgid "Language (needs restart):"
 msgstr "Jezik (potrebno ponovno pokretanje):"
 
-#: mcomix/preferences_dialog.py:167
+#: mcomix/preferences_dialog.py:168
 msgid "Theme:"
 msgstr "Tema:"
 
-#: mcomix/preferences_dialog.py:170
+#: mcomix/preferences_dialog.py:171
 msgid "Hide the pointer after (in seconds):"
 msgstr "Sakrij pokazivač nakon (u sekundama):"
 
-#: mcomix/preferences_dialog.py:174
+#: mcomix/preferences_dialog.py:175
 msgid ""
 "Once the mouse rests over the page. The Leave fullscreen button goes with "
 "it. 0 keeps both."
@@ -1858,43 +1858,43 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 93
-#: mcomix/preferences_dialog.py:176
+#: mcomix/preferences_dialog.py:177
 msgid "Background"
 msgstr "Pozadina"
 
 #
 # File: src/preferences.py, line: 95
-#: mcomix/preferences_dialog.py:179
+#: mcomix/preferences_dialog.py:180
 msgid "Use this colour as background:"
 msgstr "Koristi ovu boju kao pozadinu:"
 
 #
 # File: src/preferences.py, line: 97
-#: mcomix/preferences_dialog.py:180
+#: mcomix/preferences_dialog.py:181
 msgid "Always use this selected colour as the background colour."
 msgstr "Uvijek koristi označenu boju kao boju pozadine."
 
 #
 # File: src/preferences.py, line: 102
-#: mcomix/preferences_dialog.py:181 mcomix/preferences_dialog.py:197
+#: mcomix/preferences_dialog.py:182 mcomix/preferences_dialog.py:198
 msgid "Use dynamic background colour"
 msgstr "Koristi dinamičnu boju pozadine"
 
 #
 # File: src/preferences.py, line: 106
-#: mcomix/preferences_dialog.py:183
+#: mcomix/preferences_dialog.py:184
 msgid "Automatically pick a background colour that fits the viewed image."
 msgstr "Automatski izaberi boju pozadine koja se slaže sa prikazanom slikom."
 
 #
 # File: src/preferences.py, line: 153
-#: mcomix/preferences_dialog.py:188
+#: mcomix/preferences_dialog.py:189
 msgid "Use checkered background for transparent images"
 msgstr "Koristi kockastu pozadinu za prozirne slike"
 
 #
 # File: src/preferences.py, line: 159
-#: mcomix/preferences_dialog.py:190
+#: mcomix/preferences_dialog.py:191
 msgid ""
 "Use a grey checkered background for transparent images. If this preference "
 "is unset, the background is plain white instead."
@@ -1904,19 +1904,19 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 95
-#: mcomix/preferences_dialog.py:195
+#: mcomix/preferences_dialog.py:196
 msgid "Use this colour as the thumbnail background:"
 msgstr "Koristi ovu boju kao pozadinu sličica:"
 
 #
 # File: src/preferences.py, line: 97
-#: mcomix/preferences_dialog.py:196
+#: mcomix/preferences_dialog.py:197
 msgid "Always use this selected colour as the thumbnail background colour."
 msgstr "Uvijek koristi odabranu boju kao boju pozadine sličica."
 
 #
 # File: src/preferences.py, line: 106
-#: mcomix/preferences_dialog.py:199
+#: mcomix/preferences_dialog.py:200
 msgid ""
 "Automatically use the colour that fits the viewed image for the thumbnail "
 "background."
@@ -1925,21 +1925,21 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 117
-#: mcomix/preferences_dialog.py:204
+#: mcomix/preferences_dialog.py:205
 msgid "Show page numbers on thumbnails"
 msgstr "Prikaži brojeve stranica na sličicama"
 
 #
 # File: src/preferences.py, line: 110
-#: mcomix/preferences_dialog.py:207
+#: mcomix/preferences_dialog.py:208
 msgid "Thumbnail size (in pixels):"
 msgstr "Veličina sličica (u pikselima):"
 
-#: mcomix/preferences_dialog.py:212
+#: mcomix/preferences_dialog.py:213
 msgid "Thumbnail border width (in pixels):"
 msgstr "Širina obruba sličica (u pikselima):"
 
-#: mcomix/preferences_dialog.py:216
+#: mcomix/preferences_dialog.py:217
 msgid ""
 "The frame round the thumbnails of pages, and round the covers of the "
 "library. 0 draws none."
@@ -1947,35 +1947,35 @@ msgstr ""
 "Obrub oko sličica stranica i naslovnica u biblioteci. Uz 0 ne crta se "
 "nikakav."
 
-#: mcomix/preferences_dialog.py:221
+#: mcomix/preferences_dialog.py:222
 msgid "Start in fullscreen"
 msgstr "Zadano koristi cijeli zaslon"
 
 #
 # File: src/preferences.py, line: 273
-#: mcomix/preferences_dialog.py:225
+#: mcomix/preferences_dialog.py:226
 msgid "Automatically hide all toolbars in fullscreen"
 msgstr "Automatski sakrij sve trake u cijelom zaslonu"
 
-#: mcomix/preferences_dialog.py:228
+#: mcomix/preferences_dialog.py:229
 msgid "Page number in fullscreen:"
 msgstr "Broj stranice u cijelom zaslonu:"
 
-#: mcomix/preferences_dialog.py:231
+#: mcomix/preferences_dialog.py:232
 msgid "Show the time beside the page number"
 msgstr "Prikaži vrijeme pokraj broja stranice"
 
-#: mcomix/preferences_dialog.py:246
+#: mcomix/preferences_dialog.py:247
 msgid "Startup"
 msgstr "Pokretanje"
 
-#: mcomix/preferences_dialog.py:249
+#: mcomix/preferences_dialog.py:250
 msgid "Reopen the last book read"
 msgstr "Pri pokretanju automatski otvori posljednju gledanu datoteku"
 
 #
 # File: src/preferences.py, line: 211
-#: mcomix/preferences_dialog.py:251
+#: mcomix/preferences_dialog.py:252
 msgid ""
 "Automatically open, on startup, the file that was open when MComix was last "
 "closed."
@@ -1983,15 +1983,15 @@ msgstr ""
 "Pri pokretanju automatski otvara datoteku koja je bila otvorena pri "
 "posljednjem zatvaranju MComixa."
 
-#: mcomix/preferences_dialog.py:254
+#: mcomix/preferences_dialog.py:255
 msgid "Open the library on startup"
 msgstr "Otvori biblioteku pri pokretanju"
 
-#: mcomix/preferences_dialog.py:258
+#: mcomix/preferences_dialog.py:259
 msgid "Show the library while no book is open"
 msgstr "Prikaži biblioteku dok nijedna knjiga nije otvorena"
 
-#: mcomix/preferences_dialog.py:260
+#: mcomix/preferences_dialog.py:261
 msgid ""
 "The window shows the covers of the books last read, or of every book in the "
 "library, where the pages would be. A double click on one opens it."
@@ -1999,11 +1999,11 @@ msgstr ""
 "Prozor prikazuje naslovnice zadnje čitanih knjiga, ili svih knjiga u "
 "biblioteci, na mjestu stranica. Dvostruki klik na naslovnicu otvara knjigu."
 
-#: mcomix/preferences_dialog.py:263
+#: mcomix/preferences_dialog.py:264
 msgid "Open files in the window that is already open"
 msgstr "Otvaraj datoteke u prozoru koji je već otvoren"
 
-#: mcomix/preferences_dialog.py:265
+#: mcomix/preferences_dialog.py:266
 msgid ""
 "A book opened from a file manager or a command line goes to the MComix that "
 "is running, instead of starting another. Takes effect when MComix is next "
@@ -2015,17 +2015,17 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 196
-#: mcomix/preferences_dialog.py:267
+#: mcomix/preferences_dialog.py:268
 msgid "Files"
 msgstr "Datoteke"
 
-#: mcomix/preferences_dialog.py:270
+#: mcomix/preferences_dialog.py:271
 msgid "Remember recently opened files"
 msgstr "Pamti nedavno otvorene datoteke"
 
 #
 # File: src/preferences.py, line: 219
-#: mcomix/preferences_dialog.py:272
+#: mcomix/preferences_dialog.py:273
 msgid ""
 "Add information about all files opened from within MComix to the shared "
 "recent files list."
@@ -2033,25 +2033,25 @@ msgstr ""
 "Dodaje podatke o svim datotekama otvorenima iz MComixa na zajednički popis "
 "nedavnih datoteka."
 
-#: mcomix/preferences_dialog.py:274
+#: mcomix/preferences_dialog.py:275
 msgid "Save page as opens at the last folder saved into"
 msgstr "„Spremi kao” otvara se u direktoriju u koji se posljednji put spremalo"
 
-#: mcomix/preferences_dialog.py:276
+#: mcomix/preferences_dialog.py:277
 msgid "Open the save dialog at the folder the last page was saved into."
 msgstr ""
 "Otvara dijalog „Spremi kao” u direktoriju u koji je spremljena posljednja "
 "datoteka."
 
-#: mcomix/preferences_dialog.py:278
+#: mcomix/preferences_dialog.py:279
 msgid "Save an edited archive as:"
 msgstr "Spremi uređenu arhivu kao:"
 
-#: mcomix/preferences_dialog.py:282
+#: mcomix/preferences_dialog.py:283
 msgid "Make pages smaller without loss when saving an archive"
 msgstr "Smanji stranice bez gubitka pri spremanju arhive"
 
-#: mcomix/preferences_dialog.py:284
+#: mcomix/preferences_dialog.py:285
 msgid ""
 "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
 "and each JPEG page with optimised tables, where that is smaller and keeps "
@@ -2061,11 +2061,11 @@ msgstr ""
 "gubitka, a svaku JPEG stranicu s optimiziranim tablicama, gdje je tako manja "
 "i zadržava svaki piksel. Neki drugi čitači stripova ne mogu prikazati WebP."
 
-#: mcomix/preferences_dialog.py:287
+#: mcomix/preferences_dialog.py:288
 msgid "Keep the original dates when saving an archive"
 msgstr "Zadrži izvorne datume pri spremanju arhive"
 
-#: mcomix/preferences_dialog.py:289
+#: mcomix/preferences_dialog.py:290
 msgid ""
 "A saved archive gets the modification and access dates of the archive it was "
 "made from, instead of the time of saving."
@@ -2073,11 +2073,11 @@ msgstr ""
 "Spremljena arhiva dobiva datume izmjene i pristupa arhive od koje je nastala "
 "umjesto vremena spremanja."
 
-#: mcomix/preferences_dialog.py:292
+#: mcomix/preferences_dialog.py:293
 msgid "Keep empty folders and comments when repacking as ZIP"
 msgstr "Zadrži prazne mape i komentare pri ponovnom pakiranju u ZIP"
 
-#: mcomix/preferences_dialog.py:294
+#: mcomix/preferences_dialog.py:295
 msgid ""
 "\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold no "
 "file, its comment and the comments of its files. The folders and comments of "
@@ -2087,23 +2087,23 @@ msgstr ""
 "datoteka, njegov komentar i komentare njegovih datoteka. Mape i komentari "
 "drugih formata ne čitaju se."
 
-#: mcomix/preferences_dialog.py:296
+#: mcomix/preferences_dialog.py:297
 msgid "Comment file extensions:"
 msgstr "Nastavci datoteka s komentarima:"
 
-#: mcomix/preferences_dialog.py:299
+#: mcomix/preferences_dialog.py:300
 msgid "Prompts answered for good"
 msgstr "Pitanja odgovorena jednom zauvijek"
 
 #
 # File: src/preferences.py, line: 169
-#: mcomix/preferences_dialog.py:318
+#: mcomix/preferences_dialog.py:319
 msgid "Use smart scrolling"
 msgstr "Koristi pametno pomicanje"
 
 #
 # File: src/preferences.py, line: 174
-#: mcomix/preferences_dialog.py:320
+#: mcomix/preferences_dialog.py:321
 msgid ""
 "With this preference set, the space key and mouse wheel do not only scroll "
 "down or up, but also sideways and so try to follow the natural reading order "
@@ -2113,29 +2113,29 @@ msgstr ""
 "i dolje nego i bočno, pokušavajući slijediti prirodni redoslijed čitanja "
 "stripa."
 
-#: mcomix/preferences_dialog.py:324
+#: mcomix/preferences_dialog.py:325
 msgid "Arrow key step (in pixels):"
 msgstr "Broj piksela pomaka po pritisku strelice:"
 
-#: mcomix/preferences_dialog.py:328
+#: mcomix/preferences_dialog.py:329
 msgid "Set the number of pixels to scroll on a page when using the arrow keys."
 msgstr ""
 "Postavlja za koliko se piksela stranica pomiče pri korištenju strelica."
 
-#: mcomix/preferences_dialog.py:330
+#: mcomix/preferences_dialog.py:331
 msgid "Mouse wheel step (in pixels):"
 msgstr "Broj piksela pomaka po okretaju kotačića miša:"
 
-#: mcomix/preferences_dialog.py:334
+#: mcomix/preferences_dialog.py:335
 msgid "Set the number of pixels to scroll on a page when using a mouse wheel."
 msgstr ""
 "Postavlja za koliko se piksela stranica pomiče pri korištenju kotačića miša."
 
-#: mcomix/preferences_dialog.py:336
+#: mcomix/preferences_dialog.py:337
 msgid "Space key step (in percent of the page):"
 msgstr "Dio stranice koji se pomiče po pritisku razmaknice (u postocima):"
 
-#: mcomix/preferences_dialog.py:340
+#: mcomix/preferences_dialog.py:341
 msgid ""
 "Sets the percentage by which the page will be scrolled down or up when the "
 "space key is pressed."
@@ -2143,15 +2143,15 @@ msgstr ""
 "Postavlja postotak za koji se stranica pomiče dolje ili gore pri pritisku "
 "razmaknice."
 
-#: mcomix/preferences_dialog.py:343
+#: mcomix/preferences_dialog.py:344
 msgid "Page turning"
 msgstr "Okretanje stranica"
 
-#: mcomix/preferences_dialog.py:346
+#: mcomix/preferences_dialog.py:347
 msgid "Turn the page when scrolling past its edge"
 msgstr "Okreni stranicu pri pomicanju preko ruba stranice"
 
-#: mcomix/preferences_dialog.py:348
+#: mcomix/preferences_dialog.py:349
 msgid ""
 "Flip pages when scrolling \"off the page\" with the scroll wheel or with the "
 "arrow keys. It takes n consecutive \"steps\" with the scroll wheel or the "
@@ -2161,11 +2161,11 @@ msgstr ""
 "strelicama. Za okretanje je potrebno n uzastopnih „koraka” kotačićem ili "
 "strelicama."
 
-#: mcomix/preferences_dialog.py:350
+#: mcomix/preferences_dialog.py:351
 msgid "Steps past the edge before the page turns:"
 msgstr "Broj „koraka” prije okretanja stranice:"
 
-#: mcomix/preferences_dialog.py:354
+#: mcomix/preferences_dialog.py:355
 msgid ""
 "Set the number of \"steps\" needed to flip to the next or previous page.  "
 "Less steps will allow for very fast page turning but you might find yourself "
@@ -2175,11 +2175,11 @@ msgstr ""
 "stranicu. Manje koraka omogućuje vrlo brzo okretanje, ali se lakše dogodi "
 "slučajno."
 
-#: mcomix/preferences_dialog.py:357
+#: mcomix/preferences_dialog.py:358
 msgid "Count the steps also when the page fits"
 msgstr "Brojati korake i kad stranica stane"
 
-#: mcomix/preferences_dialog.py:359
+#: mcomix/preferences_dialog.py:360
 msgid ""
 "A page that fits the window turns on the first step past it. With this, it "
 "takes as many steps as above."
@@ -2187,22 +2187,22 @@ msgstr ""
 "Stranica koja stane u prozor okreće se prvim korakom preko nje. S ovim treba "
 "onoliko koraka koliko je navedeno gore."
 
-#: mcomix/preferences_dialog.py:361
+#: mcomix/preferences_dialog.py:362
 msgid "Wheel pause after a page turn (in milliseconds):"
 msgstr "Milisekunde zanemarivanja kotačića nakon okretanja stranice:"
 
-#: mcomix/preferences_dialog.py:365
+#: mcomix/preferences_dialog.py:366
 msgid ""
 "Keeps a fast wheel from turning several pages at once. 0 ignores nothing."
 msgstr ""
 "Sprječava da brzi kotačić okrene nekoliko stranica odjednom. 0 ništa ne "
 "zanemaruje."
 
-#: mcomix/preferences_dialog.py:368
+#: mcomix/preferences_dialog.py:369
 msgid "Flip pages with a left click"
 msgstr "Okreni stranicu lijevim klikom"
 
-#: mcomix/preferences_dialog.py:370
+#: mcomix/preferences_dialog.py:371
 msgid ""
 "A left click on the page turns to the next one. Clicks with SHIFT or ALT "
 "turn pages either way."
@@ -2210,15 +2210,15 @@ msgstr ""
 "Lijevi klik na stranicu prelazi na sljedeću. Klikovi sa SHIFT ili ALT okreću "
 "stranice u svakom slučaju."
 
-#: mcomix/preferences_dialog.py:372
+#: mcomix/preferences_dialog.py:373
 msgid "Where a click lands:"
 msgstr "Gdje klik padne:"
 
-#: mcomix/preferences_dialog.py:376
+#: mcomix/preferences_dialog.py:377
 msgid "Skip pages that cannot be shown"
 msgstr "Preskoči stranice koje se ne mogu prikazati"
 
-#: mcomix/preferences_dialog.py:378
+#: mcomix/preferences_dialog.py:379
 msgid ""
 "Turn past a page whose image is damaged or cannot be read, instead of "
 "showing the broken-image icon in its place."
@@ -2226,15 +2226,15 @@ msgstr ""
 "Preskoči stranicu čija je slika oštećena ili se ne može pročitati, umjesto "
 "da se na njezinu mjestu prikaže ikona oštećene slike."
 
-#: mcomix/preferences_dialog.py:380
+#: mcomix/preferences_dialog.py:381
 msgid "Between books"
 msgstr "Između knjiga"
 
-#: mcomix/preferences_dialog.py:383
+#: mcomix/preferences_dialog.py:384
 msgid "Open the next book past the last page"
 msgstr "Automatski otvori sljedeću arhivu"
 
-#: mcomix/preferences_dialog.py:385
+#: mcomix/preferences_dialog.py:386
 msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
@@ -2242,11 +2242,11 @@ msgstr ""
 "Automatski otvori sljedeću arhivu u direktoriju kod okretanja zadnje "
 "stranice, ili prošlu arhivu kod okretanja prve stranice."
 
-#: mcomix/preferences_dialog.py:388
+#: mcomix/preferences_dialog.py:389
 msgid "Go on into the next folder"
 msgstr "Automatski otvori sljedeći direktorij"
 
-#: mcomix/preferences_dialog.py:390
+#: mcomix/preferences_dialog.py:391
 msgid ""
 "Automatically open the first file in the next sibling directory when "
 "flipping past the last page of the last file in a directory, or the previous "
@@ -2256,31 +2256,31 @@ msgstr ""
 "prijeđe posljednja stranica posljednje datoteke u direktoriju, odnosno "
 "prethodni direktorij kad se vrati prije prve stranice prve datoteke."
 
-#: mcomix/preferences_dialog.py:393
+#: mcomix/preferences_dialog.py:394
 msgid "Open the previous book at its first page"
 msgstr "Otvori prvu datoteku pri prelasku na prethodnu arhivu"
 
-#: mcomix/preferences_dialog.py:395
+#: mcomix/preferences_dialog.py:396
 msgid "Open the previous book at its first page rather than at its last."
 msgstr ""
 "Pri prelasku na prethodnu arhivu automatski otvara njezinu prvu datoteku, a "
 "ne posljednju."
 
-#: mcomix/preferences_dialog.py:398
+#: mcomix/preferences_dialog.py:399
 msgid "Open the previous folder at its first page"
 msgstr "Otvori prvu datoteku pri prelasku na prethodni direktorij"
 
-#: mcomix/preferences_dialog.py:400
+#: mcomix/preferences_dialog.py:401
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
 "Pri prelasku na prethodni direktorij automatski otvara njegovu prvu "
 "datoteku, a ne posljednju."
 
-#: mcomix/preferences_dialog.py:403
+#: mcomix/preferences_dialog.py:404
 msgid "Open a folder with the folders in it as one book"
 msgstr "Otvori mapu s mapama u njoj kao jednu knjigu"
 
-#: mcomix/preferences_dialog.py:405
+#: mcomix/preferences_dialog.py:406
 msgid ""
 "The files of the folders in a folder, two levels down, follow its own. The "
 "next directory is then the one beside it."
@@ -2288,37 +2288,37 @@ msgstr ""
 "Datoteke mapa u mapi, dvije razine u dubinu, slijede nakon njezinih. "
 "Sljedeći direktorij tada je onaj pokraj nje."
 
-#: mcomix/preferences_dialog.py:407
+#: mcomix/preferences_dialog.py:408
 msgid "File order"
 msgstr "Redoslijed datoteka"
 
-#: mcomix/preferences_dialog.py:409
+#: mcomix/preferences_dialog.py:410
 msgid "Sort files in a folder by:"
 msgstr "Razvrstaj datoteke i direktorije prema:"
 
-#: mcomix/preferences_dialog.py:412
+#: mcomix/preferences_dialog.py:413
 msgid "Sort pages inside an archive by:"
 msgstr "Razvrstaj stranice u arhivi prema:"
 
 #
 # File: src/preferences.py, line: 279
-#: mcomix/preferences_dialog.py:415 mcomix/slideshow.py:26
+#: mcomix/preferences_dialog.py:416 mcomix/slideshow.py:26
 msgid "Slideshow"
 msgstr "Prezentacija"
 
 #
 # File: src/preferences.py, line: 280
-#: mcomix/preferences_dialog.py:417
+#: mcomix/preferences_dialog.py:418
 msgid "Slideshow delay (in seconds):"
 msgstr "Odgoda prezentacije (u sekundama):"
 
 #
 # File: src/preferences.py, line: 280
-#: mcomix/preferences_dialog.py:422
+#: mcomix/preferences_dialog.py:423
 msgid "Slideshow step (in pixels):"
 msgstr "Korak prezentacije (u pikselima):"
 
-#: mcomix/preferences_dialog.py:426
+#: mcomix/preferences_dialog.py:427
 msgid ""
 "Specify the number of pixels to scroll while in slideshow mode. A positive "
 "value will scroll forward, a negative value will scroll backwards, and a "
@@ -2328,46 +2328,46 @@ msgstr ""
 "pomiče naprijed, negativna natrag, a vrijednost 0 čini da prezentacija "
 "uvijek prelazi na novu stranicu."
 
-#: mcomix/preferences_dialog.py:429
+#: mcomix/preferences_dialog.py:430
 msgid "Let the slideshow go on to the next book"
 msgstr "Tijekom prezentacije automatski otvori sljedeću arhivu"
 
-#: mcomix/preferences_dialog.py:431
+#: mcomix/preferences_dialog.py:432
 msgid "Past the last page during a slideshow, open the next book."
 msgstr "Dopušta da se u načinu prezentacije sljedeća arhiva otvori automatski."
 
-#: mcomix/preferences_dialog.py:444
+#: mcomix/preferences_dialog.py:445
 msgid "Turn two pages at a time"
 msgstr "Okreni dvije stranice u dvostranom načinu"
 
 #
 # File: src/preferences.py, line: 184
-#: mcomix/preferences_dialog.py:446
+#: mcomix/preferences_dialog.py:447
 msgid ""
 "Flip two pages, instead of one, each time we flip pages in double page mode."
 msgstr ""
 "Okreni dvije stranice, umjesto jedne, svaki put kad okrenemo stranicu kod "
 "prikaza dvostrukih stranica."
 
-#: mcomix/preferences_dialog.py:448
+#: mcomix/preferences_dialog.py:449
 msgid "Show a page alone:"
 msgstr "Prikaži samo jednu stranicu gdje je to prikladno:"
 
-#: mcomix/preferences_dialog.py:451
+#: mcomix/preferences_dialog.py:452
 msgid "Page auto-resizing:"
 msgstr "Automatska promjena veličine stranica:"
 
 #
 # File: src/preferences.py, line: 280
-#: mcomix/preferences_dialog.py:454
+#: mcomix/preferences_dialog.py:455
 msgid "Space between two pages (in pixels):"
 msgstr "Razmak između dviju stranica (u pikselima):"
 
-#: mcomix/preferences_dialog.py:462
+#: mcomix/preferences_dialog.py:463
 msgid "Open long strips in continuous mode"
 msgstr "Otvori duge trake u neprekinutom prikazu"
 
-#: mcomix/preferences_dialog.py:464
+#: mcomix/preferences_dialog.py:465
 msgid ""
 "A book most of whose first pages are at least twice as high as wide is shown "
 "in continuous mode. The View menu turns it off for that book."
@@ -2379,47 +2379,48 @@ msgstr ""
 #
 # File: src/preferences.py, line: 263
 # File: src/ui.py, line: 290
-#: mcomix/preferences_dialog.py:466 mcomix/ui.py:608
+#: mcomix/preferences_dialog.py:467 mcomix/ui.py:608
 msgid "Fit to size mode"
 msgstr "Način prilagodbe veličini"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:468
+#: mcomix/preferences_dialog.py:469
 msgid "Fixed width for wide pages:"
 msgstr "Stalna širina za široke stranice:"
 
 #
 # File: src/preferences.py, line: 264
 # File: src/ui.py, line: 292
-#: mcomix/preferences_dialog.py:473
+#: mcomix/preferences_dialog.py:474
 msgid "Fixed height for wide pages:"
 msgstr "Stalna visina za široke stranice:"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:478
+#: mcomix/preferences_dialog.py:479
 msgid "Fixed width for other pages:"
 msgstr "Stalna širina za ostale stranice:"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:483
+#: mcomix/preferences_dialog.py:484
 msgid "Fixed height for other pages:"
 msgstr "Stalna visina za ostale stranice:"
 
-#: mcomix/preferences_dialog.py:490
-msgid "Zoom step (in per cent):"
-msgstr ""
+#: mcomix/preferences_dialog.py:491
+msgid "Zoom steps to double the size:"
+msgstr "Koraka zumiranja do dvostruke veličine:"
 
-#: mcomix/preferences_dialog.py:494
+#: mcomix/preferences_dialog.py:495
 msgid ""
-"How much one step of zooming in enlarges, or one of zooming out shrinks, the "
-"pages, in per cent of the size they stand at. The zoom keys, CTRL with the "
-"mouse wheel, and a pinch all take steps of this size."
+"How many steps of the zoom keys, of CTRL and the mouse wheel, or of a pinch "
+"double the size of the pages. More steps are smaller."
 msgstr ""
+"Koliko koraka tipki za zumiranje, CTRL-a s kotačićem miša ili štipanja "
+"udvostručuje veličinu stranica. Više koraka znači manje korake."
 
-#: mcomix/preferences_dialog.py:501
+#: mcomix/preferences_dialog.py:502
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
 "metadata, such as in an Exif tag."
@@ -2427,29 +2428,29 @@ msgstr ""
 "Automatski rotira slike kad metapodaci slike navode orijentaciju, primjerice "
 "u Exif oznaci."
 
-#: mcomix/preferences_dialog.py:503
+#: mcomix/preferences_dialog.py:504
 msgid "Animation mode:"
 msgstr "Način animacije:"
 
-#: mcomix/preferences_dialog.py:506
+#: mcomix/preferences_dialog.py:507
 msgid "Scaling quality:"
 msgstr "Način skaliranja:"
 
-#: mcomix/preferences_dialog.py:509
+#: mcomix/preferences_dialog.py:510
 msgid "Screen colour profile:"
 msgstr "Profil boje zaslona:"
 
-#: mcomix/preferences_dialog.py:512
+#: mcomix/preferences_dialog.py:513
 msgid "Rendering intent:"
 msgstr "Namjera prikaza:"
 
-#: mcomix/preferences_dialog.py:517
+#: mcomix/preferences_dialog.py:518
 msgid "Lens size (in pixels):"
 msgstr "Veličina povećala (u pikselima):"
 
 #
 # File: src/preferences.py, line: 131
-#: mcomix/preferences_dialog.py:521
+#: mcomix/preferences_dialog.py:522
 msgid ""
 "Set the size of the magnifying lens. It is a square with a side of this many "
 "pixels."
@@ -2459,25 +2460,25 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 133
-#: mcomix/preferences_dialog.py:523
+#: mcomix/preferences_dialog.py:524
 msgid "Magnification factor:"
 msgstr "Faktor povećanja:"
 
 #
 # File: src/preferences.py, line: 140
-#: mcomix/preferences_dialog.py:527
+#: mcomix/preferences_dialog.py:528
 msgid "Set the magnification factor of the magnifying lens."
 msgstr "Postavi faktor uvećanja povećala."
 
-#: mcomix/preferences_dialog.py:537
+#: mcomix/preferences_dialog.py:538
 msgid "Extraction and cache"
 msgstr "Raspakiravanje i predmemorija"
 
-#: mcomix/preferences_dialog.py:545
+#: mcomix/preferences_dialog.py:546
 msgid "Extraction threads:"
 msgstr "Najveći broj istodobnih dretvi raspakiravanja:"
 
-#: mcomix/preferences_dialog.py:549
+#: mcomix/preferences_dialog.py:550
 msgid ""
 "Set the maximum number of concurrent threads for formats that support it. A "
 "value of 0 uses one thread for each processor. For PDFs, 0 also keeps within "
@@ -2487,11 +2488,11 @@ msgstr ""
 "Vrijednost 0 koristi jednu dretvu za svaki procesor. Za PDF-ove se 0 također "
 "drži šesnaestine memorije."
 
-#: mcomix/preferences_dialog.py:551
+#: mcomix/preferences_dialog.py:552
 msgid "Thumbnail threads:"
 msgstr "Najveći broj istodobnih dretvi za sličice:"
 
-#: mcomix/preferences_dialog.py:555
+#: mcomix/preferences_dialog.py:556
 msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. A "
 "value of 0 uses one thread for each processor. Takes effect the next time "
@@ -2501,15 +2502,15 @@ msgstr ""
 "koristi jednu dretvu za svaki procesor. Primjenjuje se pri sljedećem "
 "pokretanju MComixa."
 
-#: mcomix/preferences_dialog.py:557
+#: mcomix/preferences_dialog.py:558
 msgid "Unpack books in:"
 msgstr "Raspakiraj knjige u:"
 
-#: mcomix/preferences_dialog.py:560
+#: mcomix/preferences_dialog.py:561
 msgid "Pages to keep in the cache:"
 msgstr "Najveći broj stranica u predmemoriji:"
 
-#: mcomix/preferences_dialog.py:564
+#: mcomix/preferences_dialog.py:565
 msgid ""
 "Set the max number of pages to cache. A value of -1 will cache the entire "
 "archive."
@@ -2519,13 +2520,13 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 222
-#: mcomix/preferences_dialog.py:567
+#: mcomix/preferences_dialog.py:568
 msgid "Store thumbnails for opened files"
 msgstr "Spremaj sličice za otvorene datoteke"
 
 #
 # File: src/preferences.py, line: 227
-#: mcomix/preferences_dialog.py:569
+#: mcomix/preferences_dialog.py:570
 msgid ""
 "Store thumbnails for opened files according to the freedesktop.org "
 "specification. These thumbnails are shared by many other applications, such "
@@ -2535,19 +2536,19 @@ msgstr ""
 "Ove sličice se dijele između mnogo aplikacija, kao npr. većine upravitelja "
 "datotekama."
 
-#: mcomix/preferences_dialog.py:589
+#: mcomix/preferences_dialog.py:590
 msgid "_Reset keys"
 msgstr "_Vrati tipke"
 
-#: mcomix/preferences_dialog.py:591
+#: mcomix/preferences_dialog.py:592
 msgid "Resets all keyboard shortcuts to their default values."
 msgstr "Vraća sve tipkovne prečace na zadane vrijednosti."
 
-#: mcomix/preferences_dialog.py:594
+#: mcomix/preferences_dialog.py:595
 msgid "Clear _dialog choices"
 msgstr "Očisti odabire u _dijalozima"
 
-#: mcomix/preferences_dialog.py:596
+#: mcomix/preferences_dialog.py:597
 msgid ""
 "Clears all dialog choices that you have previously chosen not to be asked "
 "again."
@@ -2555,11 +2556,11 @@ msgstr ""
 "Čisti sve odgovore u dijalozima za koje ste ranije odabrali da vas se više "
 "ne pita."
 
-#: mcomix/preferences_dialog.py:638
+#: mcomix/preferences_dialog.py:639
 msgid "Ask every time"
 msgstr "Pitaj svaki put"
 
-#: mcomix/preferences_dialog.py:643
+#: mcomix/preferences_dialog.py:644
 msgid ""
 "What MComix answers this prompt with instead of asking. This is what the "
 "prompt's \"Do not ask again\" box sets."
@@ -2567,27 +2568,27 @@ msgstr ""
 "Odgovor koji MComix daje na ovo pitanje umjesto da ga postavi. To postavlja "
 "kućica „Ne pitaj ponovno.” na samom pitanju."
 
-#: mcomix/preferences_dialog.py:665
+#: mcomix/preferences_dialog.py:666
 msgid "Auto-detect (Default)"
 msgstr "Automatski prepoznaj (zadano)"
 
-#: mcomix/preferences_dialog.py:707
+#: mcomix/preferences_dialog.py:708
 msgid "Follow the system"
 msgstr "Prati sustav"
 
-#: mcomix/preferences_dialog.py:708
+#: mcomix/preferences_dialog.py:709
 msgid "Light"
 msgstr "Svijetla"
 
-#: mcomix/preferences_dialog.py:709
+#: mcomix/preferences_dialog.py:710
 msgid "Dark"
 msgstr "Tamna"
 
-#: mcomix/preferences_dialog.py:710
+#: mcomix/preferences_dialog.py:711
 msgid "Pitch black"
 msgstr "Potpuno crna"
 
-#: mcomix/preferences_dialog.py:716
+#: mcomix/preferences_dialog.py:717
 msgid ""
 "How MComix itself is painted, whatever the desktop asks for. Pitch black is "
 "the dark theme with black backgrounds, which a screen that lights its pixels "
@@ -2597,11 +2598,11 @@ msgstr ""
 "crna je tamna tema s crnim pozadinama, koju zaslon što pali piksele jedan po "
 "jedan prikazuje kao potpuni izostanak svjetla."
 
-#: mcomix/preferences_dialog.py:753
+#: mcomix/preferences_dialog.py:754
 msgid "Restart MComix in the language you picked?"
 msgstr "Ponovo pokrenuti MComix na odabranom jeziku?"
 
-#: mcomix/preferences_dialog.py:754
+#: mcomix/preferences_dialog.py:755
 msgid ""
 "MComix is translated as it starts, so most of the interface stays in the "
 "language it started in until it is started again. The book being read, its "
@@ -2611,24 +2612,24 @@ msgstr ""
 "je pokrenut sve dok se ponovo ne pokrene. Knjiga koja se čita, njezina "
 "stranica i veličina prozora ostaju sačuvani."
 
-#: mcomix/preferences_dialog.py:768 mcomix/preferences_dialog.py:962
-#: mcomix/preferences_dialog.py:1017 mcomix/ui.py:614
+#: mcomix/preferences_dialog.py:769 mcomix/preferences_dialog.py:963
+#: mcomix/preferences_dialog.py:1018 mcomix/ui.py:614
 msgid "Never"
 msgstr "Nikad"
 
-#: mcomix/preferences_dialog.py:769
+#: mcomix/preferences_dialog.py:770
 msgid "Only for title pages"
 msgstr "Samo za naslovnice"
 
-#: mcomix/preferences_dialog.py:770
+#: mcomix/preferences_dialog.py:771
 msgid "Only for wide images"
 msgstr "Samo za široke slike"
 
-#: mcomix/preferences_dialog.py:771 mcomix/preferences_dialog.py:963
+#: mcomix/preferences_dialog.py:772 mcomix/preferences_dialog.py:964
 msgid "Always"
 msgstr "Uvijek"
 
-#: mcomix/preferences_dialog.py:778
+#: mcomix/preferences_dialog.py:779
 msgid ""
 "When showing the first page of an archive, or an image's width exceeds its "
 "height, only a single page will be displayed."
@@ -2638,48 +2639,48 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/preferences_dialog.py:796
+#: mcomix/preferences_dialog.py:797
 msgid "Prefer same scale"
 msgstr "Prednost istom mjerilu"
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/preferences_dialog.py:797
+#: mcomix/preferences_dialog.py:798
 msgid "Prefer same size"
 msgstr "Prednost istoj veličini"
 
 #
 # File: src/preferences.py, line: 263
 # File: src/ui.py, line: 290
-#: mcomix/preferences_dialog.py:798
+#: mcomix/preferences_dialog.py:799
 msgid "Fit to same size"
 msgstr "Prilagodi istoj veličini"
 
-#: mcomix/preferences_dialog.py:805
+#: mcomix/preferences_dialog.py:806
 msgid "Maintain relative size or fit to same size."
 msgstr "Zadržava relativnu veličinu ili prilagođava istoj veličini."
 
-#: mcomix/preferences_dialog.py:819 mcomix/preferences_dialog.py:831
+#: mcomix/preferences_dialog.py:820 mcomix/preferences_dialog.py:832
 msgid "No sorting"
 msgstr "Bez razvrstavanja"
 
-#: mcomix/preferences_dialog.py:820
+#: mcomix/preferences_dialog.py:821
 msgid "File name"
 msgstr "Nazivu datoteke"
 
-#: mcomix/preferences_dialog.py:821
+#: mcomix/preferences_dialog.py:822
 msgid "File name (GLib)"
 msgstr "Nazivu datoteke (GLib)"
 
-#: mcomix/preferences_dialog.py:822 mcomix/library/book_area.py:504
+#: mcomix/preferences_dialog.py:823 mcomix/library/book_area.py:504
 msgid "File size"
 msgstr "Veličini datoteke"
 
-#: mcomix/preferences_dialog.py:823
+#: mcomix/preferences_dialog.py:824
 msgid "Last modified"
 msgstr "Vremenu izmjene"
 
-#: mcomix/preferences_dialog.py:825
+#: mcomix/preferences_dialog.py:826
 msgid ""
 "Files will be opened and displayed according to the sort order specified "
 "here. This option does not affect ordering within archives."
@@ -2687,19 +2688,19 @@ msgstr ""
 "Datoteke će se otvarati i prikazivati prema ovdje zadanom redoslijedu. Ova "
 "postavka ne utječe na redoslijed unutar arhiva."
 
-#: mcomix/preferences_dialog.py:832
+#: mcomix/preferences_dialog.py:833
 msgid "Natural order"
 msgstr "Prirodni redoslijed"
 
-#: mcomix/preferences_dialog.py:833
+#: mcomix/preferences_dialog.py:834
 msgid "Literal order"
 msgstr "Doslovni redoslijed"
 
-#: mcomix/preferences_dialog.py:834
+#: mcomix/preferences_dialog.py:835
 msgid "GLib order"
 msgstr "GLib redoslijed"
 
-#: mcomix/preferences_dialog.py:836
+#: mcomix/preferences_dialog.py:837
 msgid ""
 "Files within archives will be sorted according to the order specified here. "
 "Natural order will sort numbered files based on their natural order, i.e. 1, "
@@ -2714,21 +2715,21 @@ msgstr ""
 "ključeva usporedbe koje stvara GLib/GTK, a koje koriste i mnoge druge GTK "
 "aplikacije."
 
-#: mcomix/preferences_dialog.py:853 mcomix/library/book_area.py:512
+#: mcomix/preferences_dialog.py:854 mcomix/library/book_area.py:512
 msgid "Ascending"
 msgstr "Uzlazno"
 
-#: mcomix/preferences_dialog.py:854 mcomix/library/book_area.py:513
+#: mcomix/preferences_dialog.py:855 mcomix/library/book_area.py:513
 msgid "Descending"
 msgstr "Silazno"
 
 #
 # File: src/preferences.py, line: 214
-#: mcomix/preferences_dialog.py:883
+#: mcomix/preferences_dialog.py:884
 msgid "Delete information about recently opened files?"
 msgstr "Obrisati podatke o nedavno otvorenim datotekama?"
 
-#: mcomix/preferences_dialog.py:884
+#: mcomix/preferences_dialog.py:885
 msgid ""
 "This will remove all entries from the \"Recent\" menu, and clear information "
 "about last read pages."
@@ -2736,27 +2737,27 @@ msgstr ""
 "Time se uklanjaju sve stavke iz izbornika „Nedavno” i brišu podaci o "
 "posljednje pročitanim stranicama."
 
-#: mcomix/preferences_dialog.py:897
+#: mcomix/preferences_dialog.py:898
 msgid "Nearest (pixel art)"
 msgstr "Najbliži susjed (pikselna umjetnost)"
 
-#: mcomix/preferences_dialog.py:898
+#: mcomix/preferences_dialog.py:899
 msgid "Normal (fast)"
 msgstr "Uobičajeno (brzo)"
 
-#: mcomix/preferences_dialog.py:899
+#: mcomix/preferences_dialog.py:900
 msgid "Bilinear"
 msgstr "Bilinearno"
 
-#: mcomix/preferences_dialog.py:900
+#: mcomix/preferences_dialog.py:901
 msgid "Bicubic"
 msgstr "Bikubično"
 
-#: mcomix/preferences_dialog.py:901
+#: mcomix/preferences_dialog.py:902
 msgid "Lanczos (slow)"
 msgstr "Lanczos (sporo)"
 
-#: mcomix/preferences_dialog.py:907
+#: mcomix/preferences_dialog.py:908
 msgid ""
 "Changes how images are scaled. Slower algorithms result in higher quality "
 "resizing, but longer page loading times."
@@ -2764,19 +2765,19 @@ msgstr ""
 "Mijenja način skaliranja slika. Sporiji algoritmi daju bolju kvalitetu, ali "
 "se stranice dulje učitavaju."
 
-#: mcomix/preferences_dialog.py:924
+#: mcomix/preferences_dialog.py:925
 msgid "Anywhere: the next page"
 msgstr "Bilo gdje: sljedeća stranica"
 
-#: mcomix/preferences_dialog.py:925
+#: mcomix/preferences_dialog.py:926
 msgid "Halves: back and forward"
 msgstr "Polovice: natrag i naprijed"
 
-#: mcomix/preferences_dialog.py:926
+#: mcomix/preferences_dialog.py:927
 msgid "Thirds: back, fullscreen, forward"
 msgstr "Trećine: natrag, cijeli zaslon, naprijed"
 
-#: mcomix/preferences_dialog.py:934
+#: mcomix/preferences_dialog.py:935
 msgid ""
 "With \"Flip pages with a left click\": the left half or third of the page "
 "turns back and the right one forward; the middle third enters or leaves "
@@ -2786,21 +2787,21 @@ msgstr ""
 "vraća natrag, a desna ide naprijed; srednja trećina uključuje ili isključuje "
 "cijeli zaslon. U manga načinu lijevo i desno zamijene mjesta."
 
-#: mcomix/preferences_dialog.py:940
+#: mcomix/preferences_dialog.py:941
 msgid "A ZIP, where it is one; others through Save As"
 msgstr "ZIP, gdje to jest; ostale kroz Spremi kao"
 
 #
 # File: src/library.py, line: 769
-#: mcomix/preferences_dialog.py:942
+#: mcomix/preferences_dialog.py:943
 msgid "The format it was opened in"
 msgstr "Format u kojem je otvorena"
 
-#: mcomix/preferences_dialog.py:944
+#: mcomix/preferences_dialog.py:945
 msgid "Always a ZIP, replacing other formats"
 msgstr "Uvijek ZIP, umjesto drugih formata"
 
-#: mcomix/preferences_dialog.py:954
+#: mcomix/preferences_dialog.py:955
 msgid ""
 "Write an edited archive back as a ZIP, a tar, a 7z or a RAR, whichever it "
 "was read as. The last two need the 7z and rar programs, which MComix does "
@@ -2810,7 +2811,7 @@ msgstr ""
 "pročitan. Posljednja dva zahtijevaju programe 7z i rar, koje MComix ne "
 "instalira; format koji se ne može zapisati sprema se kao ZIP."
 
-#: mcomix/preferences_dialog.py:955
+#: mcomix/preferences_dialog.py:956
 msgid ""
 "Every archive is written as a ZIP, and a RAR, 7z or tar book saved in place "
 "is replaced by a ZIP of its name ending in .cbz or .zip."
@@ -2818,15 +2819,15 @@ msgstr ""
 "Svaka se arhiva zapisuje kao ZIP, a RAR, 7z ili tar knjiga spremljena na "
 "mjestu zamjenjuje se ZIP-om svojeg imena s nastavkom .cbz ili .zip."
 
-#: mcomix/preferences_dialog.py:964
+#: mcomix/preferences_dialog.py:965
 msgid "For a few seconds after a page turn"
 msgstr "Nekoliko sekundi nakon okretanja stranice"
 
-#: mcomix/preferences_dialog.py:969
+#: mcomix/preferences_dialog.py:970
 msgid "The pages on screen and the number of pages, in the lower right corner."
 msgstr "Stranice na zaslonu i broj stranica, u donjem desnom kutu."
 
-#: mcomix/preferences_dialog.py:990
+#: mcomix/preferences_dialog.py:991
 msgid ""
 "The ICC profile of the screen, such as one made by calibrating it. Pages are "
 "converted into it from sRGB. Leave it empty where the desktop already "
@@ -2836,27 +2837,27 @@ msgstr ""
 "njega pretvaraju iz sRGB-a. Ostavite prazno gdje radno okruženje već "
 "pretvara za zaslon."
 
-#: mcomix/preferences_dialog.py:991
+#: mcomix/preferences_dialog.py:992
 msgid "None"
 msgstr "Nijedan"
 
-#: mcomix/preferences_dialog.py:997
+#: mcomix/preferences_dialog.py:998
 msgid "Perceptual"
 msgstr "Osjetilno"
 
-#: mcomix/preferences_dialog.py:998
+#: mcomix/preferences_dialog.py:999
 msgid "Relative colorimetric"
 msgstr "Relativno kolorimetrijski"
 
-#: mcomix/preferences_dialog.py:999
+#: mcomix/preferences_dialog.py:1000
 msgid "Saturation"
 msgstr "Zasićenje"
 
-#: mcomix/preferences_dialog.py:1000
+#: mcomix/preferences_dialog.py:1001
 msgid "Absolute colorimetric"
 msgstr "Apsolutno kolorimetrijski"
 
-#: mcomix/preferences_dialog.py:1011
+#: mcomix/preferences_dialog.py:1012
 msgid ""
 "How colours the screen cannot show are brought within its range, when a "
 "screen colour profile is set. Perceptual keeps the colours in proportion; "
@@ -2866,15 +2867,15 @@ msgstr ""
 "postavljen profil boje zaslona. Osjetilno čuva omjere boja; relativno "
 "kolorimetrijski točno čuva one koje zaslon može prikazati."
 
-#: mcomix/preferences_dialog.py:1018 mcomix/library/book_area.py:520
+#: mcomix/preferences_dialog.py:1019 mcomix/library/book_area.py:520
 msgid "Normal"
 msgstr "Uobičajeno"
 
-#: mcomix/preferences_dialog.py:1024
+#: mcomix/preferences_dialog.py:1025
 msgid "Controls how animated images should be displayed."
 msgstr "Određuje kako se prikazuju animirane slike."
 
-#: mcomix/preferences_dialog.py:1066
+#: mcomix/preferences_dialog.py:1067
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "
 "disk. Empty, the system's temporary folder. Takes effect with the next book "
@@ -2883,13 +2884,13 @@ msgstr ""
 "Mapa u koju se arhive raspakiravaju tijekom čitanja, npr. RAM disk. Prazno: "
 "privremena mapa sustava. Vrijedi od sljedeće otvorene knjige."
 
-#: mcomix/preferences_dialog.py:1067
+#: mcomix/preferences_dialog.py:1068
 msgid "The temporary folder"
 msgstr "Privremena mapa"
 
 #
 # File: src/preferences.py, line: 295
-#: mcomix/preferences_dialog.py:1072
+#: mcomix/preferences_dialog.py:1073
 msgid ""
 "Treat all files found within archives, that have one of these file endings, "
 "as comments."
